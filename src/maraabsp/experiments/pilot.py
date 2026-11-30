@@ -1,0 +1,80 @@
+"""Pilot for H1. Usage: python -m maraabsp.experiments.pilot
+Writes results/pilot_raw.jsonl, results/pilot_calibration.jsonl and results/pilot_meta.json.
+Then build the report: python -m maraabsp.experiments.pilot_report
+
+Variants of each compressed context:
+  compressed       compressor output
+  oracle_critical  + every gold-critical span that is not fully intact (the oracle diagnostic)
+  oracle_minimal   + every gold-minimal span that is not fully intact
+  placebo          + as many damaged spans as oracle_critical restores, all outside both gold sets"""
+import json
+import random
+import sys
+import time
+
+import torch
+import transformers
+from tqdm import tqdm
+
+from ..compression import evidence as ev
+from ..compression.absp import ABSP
+from ..decision.loss import Y
+from ..decision.model import DecisionModel, fit_temperature, nll
+from .common import git_rev, load_cfg, load_data, write_jsonl
+
+
+def main():
+    cfg = load_cfg()
+    seed, comp, dec = cfg["seed"], cfg["compression"], cfg["decision"]
+    model = DecisionModel(dec["dev_model"], dec["labels"], dec["max_input_tokens"])
+    print("label first-token ids:", dict(zip(Y, model.first)), "device:", model.device, flush=True)
+    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "git": git_rev(), "config": cfg, "device": model.device,
+            "label_first_tokens": dict(zip(Y, model.first)), "torch": torch.__version__,
+            "transformers": transformers.__version__, "python": sys.version.split()[0],
+            "model_commit": getattr(model.model.config, "_commit_hash", None)}
+
+    # Temperature: calibration families, full context only.
+    cal = []
+    for x in tqdm([x for x in load_data("main") if x["split"] == "calibration"], desc="calibration", mininterval=20):
+        s = model.score(ev.render(x, ev.full_masks(x)), x["query"])
+        cal.append({"id": x["id"], "y": x["label"], "logp": s["logp"], "mass": s["mass"], "tokens": s["tokens"]})
+    write_jsonl("results/pilot_calibration.jsonl", cal)
+    lps, ys = [c["logp"] for c in cal], [c["y"] for c in cal]
+    T = fit_temperature(lps, ys)
+    meta.update(temperature=T, calibration_n=len(cal), calibration_nll_T1=nll(lps, ys, 1.0),
+                calibration_nll_T=nll(lps, ys, T))
+
+    absp, rows = ABSP(comp["proxy_model"], comp["window"]), []
+    for k, x in enumerate(tqdm(load_data("pilot"), desc="pilot", mininterval=20)):
+        crit, gmin = set(x["gold_critical"]), set(x["gold_minimal"])
+
+        def record(compressor, ratio, variant, masks, restored, proxy_tokens):
+            s = model.score(ev.render(x, masks), x["query"])
+            rows.append({"id": x["id"], "pair_id": x["pair_id"], "family": x["family"], "length": x["length"],
+                         "scenario": x["scenario"], "y": x["label"], "compressor": compressor, "ratio": ratio,
+                         "variant": variant, "logp": s["logp"], "mass": s["mass"], "decision_tokens": s["tokens"],
+                         "latency": s["latency"], "proxy_tokens": proxy_tokens, "restored": sorted(restored),
+                         "kept_fraction": ev.kept_fraction(masks), "gold_critical": x["gold_critical"],
+                         "gold_minimal": x["gold_minimal"]})
+
+        record("full", 1.0, "full", ev.full_masks(x), [], 0)
+        for r in comp["ratios"]:
+            outs = {"absp_normalized": absp.compress(x, r, "normalized"),
+                    "absp_column_sum": absp.compress(x, r, "column_sum"),
+                    "random": (ev.random_masks(x, r, seed + k), 0)}
+            for name, (m, ptok) in outs.items():
+                damaged = set(ev.not_verbatim(m))
+                oc, om = sorted(damaged & crit), sorted(damaged & gmin)
+                pool = sorted(damaged - crit - gmin)
+                pl = random.Random(seed * 1000 + k).sample(pool, min(len(oc), len(pool)))
+                for variant, ids in (("compressed", []), ("oracle_critical", oc),
+                                     ("oracle_minimal", om), ("placebo", pl)):
+                    record(name, r, variant, ev.restore(m, ids), ids, ptok)
+    write_jsonl("results/pilot_raw.jsonl", rows)
+    meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    json.dump(meta, open("results/pilot_meta.json", "w"), indent=1)
+    print(f"{len(rows)} rows, temperature {T:.3f}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,151 @@
+"""Builds results/pilot_tables.md and results/pilot_summary.json. Every number comes from the raw jsonl."""
+import json
+import random
+from collections import Counter, defaultdict
+
+import pandas as pd
+
+from ..decision.loss import CORRECT, decide, decide_argmax, loss_matrix
+from ..decision.model import probs
+from ..metrics.errors import is_comp_error, summarize
+
+COMPRESSORS = ("absp_normalized", "absp_column_sum", "random")
+
+
+def cluster_ci(rows, f, seed=0, B=2000):
+    """95% bootstrap CI, resampling counterfactual pairs together."""
+    cl = defaultdict(list)
+    for r in rows:
+        cl[r["pair_id"] or r["id"]].append(f(r))
+    groups, rng, vals = list(cl.values()), random.Random(seed), []
+    for _ in range(B):
+        s = [v for g in rng.choices(groups, k=len(groups)) for v in g]
+        vals.append(sum(s) / len(s))
+    vals.sort()
+    return f"[{vals[int(.025 * B)]:.2f}, {vals[int(.975 * B)]:.2f}]"
+
+
+def table(rows):
+    return pd.DataFrame(rows).round(3).to_markdown(index=False)
+
+
+def analyse(raw, rule, T, L):
+    for r in raw:
+        p = probs(r["logp"], T)
+        r["d"] = decide(p, L) if rule == "cost_sensitive" else decide_argmax(p)
+    full = {r["id"]: r for r in raw if r["variant"] == "full"}
+    for r in raw:
+        r["d_full"] = full[r["id"]]["d"]
+    by = defaultdict(dict)
+    for r in raw:
+        by[(r["compressor"], r["ratio"], r["variant"])][r["id"]] = r
+    errs, rec = [], []
+    b0 = list(full.values())
+    keep = ("accuracy", "e_UA", "e_IR", "e_UD", "e_UE", "loss", "coverage", "escalation")
+    s0 = summarize(b0, L)
+    errs.append({"method": "B0 full", "r": 1.0, **{k: s0[k] for k in keep},
+                 "tokens": sum(r["decision_tokens"] for r in b0) / len(b0), "proxy_tokens": 0.0})
+    for (c, ratio, v), d in sorted(by.items()):
+        if c == "full" or v != "compressed":
+            continue
+        rows = list(d.values())
+        s = summarize(rows, L)
+        errs.append({"method": c, "r": ratio, **{k: s[k] for k in keep}, "e_comp": s["e_comp"],
+                     "e_comp 95% CI": cluster_ci(rows, is_comp_error), "e_comp_UA": s["e_comp_UA"],
+                     "flip_rate": s["flip_rate"], "tokens": sum(r["decision_tokens"] for r in rows) / len(rows),
+                     "proxy_tokens": sum(r["proxy_tokens"] for r in rows) / len(rows)})
+        bad = [r["id"] for r in rows if is_comp_error(r)]
+        flips = [r["id"] for r in rows if r["d"] != r["d_full"]]
+        row = {"method": c, "r": ratio, "comp. errors": len(bad), "flips": len(flips)}
+        for var in ("oracle_critical", "oracle_minimal", "placebo"):
+            o = by[(c, ratio, var)]
+            row[f"{var}: errors fixed"] = sum(o[i]["d"] == CORRECT[o[i]["y"]] for i in bad) / len(bad) if bad else None
+            row[f"{var}: flips undone"] = sum(o[i]["d"] == o[i]["d_full"] for i in flips) / len(flips) if flips else None
+            row[f"{var}: accuracy"] = sum(q["d"] == CORRECT[q["y"]] for q in o.values()) / len(o)
+            row[f"{var}: tokens"] = sum(q["decision_tokens"] for q in o.values()) / len(o)
+        rec.append(row)
+    return errs, rec
+
+
+def omission(raw, tau):
+    out = []
+    for c in COMPRESSORS:
+        for ratio in sorted({r["ratio"] for r in raw if r["compressor"] == c}):
+            rows = [r for r in raw if (r["compressor"], r["ratio"], r["variant"]) == (c, ratio, "compressed")]
+            om = oc = omin = cr = cr_om = cr_dam = have = any_om = pl_eq = 0
+            for r in rows:
+                o = {i for i, f in enumerate(r["kept_fraction"]) if f < tau}
+                crit, gmin = set(r["gold_critical"]), set(r["gold_minimal"])
+                om, oc, omin = om + len(o), oc + len(o & crit), omin + len(o & gmin)
+                cr, cr_om = cr + len(crit), cr_om + len(o & crit)
+                cr_dam += sum(r["kept_fraction"][i] < 1 for i in crit)
+                have, any_om = have + bool(crit), any_om + bool(o & crit)
+            n_restored = {v: {r["id"]: len(r["restored"]) for r in raw
+                              if (r["compressor"], r["ratio"], r["variant"]) == (c, ratio, v)}
+                          for v in ("oracle_critical", "placebo")}
+            pl_eq = sum(n_restored["oracle_critical"][i] == n for i, n in n_restored["placebo"].items())
+            out.append({"method": c, "r": ratio, "omitted spans": om,
+                        "share gold-critical": oc / om if om else None, "share gold-minimal": omin / om if om else None,
+                        "critical spans": cr, "critical omitted": cr_om / cr if cr else None,
+                        "critical not intact": cr_dam / cr if cr else None,
+                        "instances with a critical span": have, "of those, >=1 omitted": any_om / have if have else None,
+                        "placebo size matched": f"{pl_eq}/{len(rows)}"})
+    return out
+
+
+def main():
+    raw = [json.loads(l) for l in open("results/pilot_raw.jsonl")]
+    meta = json.load(open("results/pilot_meta.json"))
+    cfg, T = meta["config"], meta["temperature"]
+    L, h1 = loss_matrix(**cfg["loss"]["default"]), cfg["h1_criteria"]
+    full = [r for r in raw if r["variant"] == "full"]
+    n, labels = len(full), Counter(r["y"] for r in full)
+    majority = max(labels.values()) / n
+    md = ["## Run", "", f"- Started {meta['started']}, finished {meta['finished']}; git `{meta['git']}`; seed {cfg['seed']}",
+          f"- {cfg['decision']['dev_model']} on {meta['device']}; proxy {cfg['compression']['proxy_model']}, T={cfg['compression']['window']}",
+          f"- {n} instances, {len(raw)} decision rows; labels {dict(labels)}",
+          f"- Label first-token ids {meta['label_first_tokens']}; mean probability on the three label tokens "
+          f"(full context): {sum(r['mass'] for r in full) / n:.3f}",
+          f"- Temperature {T:.3f}, fit on {meta['calibration_n']} calibration instances "
+          f"(NLL {meta['calibration_nll_T1']:.3f} at T=1, {meta['calibration_nll_T']:.3f} fitted; uniform = 1.099)", ""]
+    md += ["## Trivial baselines", "", table(
+        [{"policy": f"always {d}", "accuracy": sum(CORRECT[r["y"]] == d for r in full) / n,
+          "loss": sum(L[r["y"]][d] for r in full) / n} for d in "ADH"]), ""]
+    summary = {"n": n, "majority_rate": majority}
+    for rule in ("cost_sensitive", "argmax"):
+        errs, rec = analyse(raw, rule, T, L)
+        tag = " (PRIMARY, used for the H1 verdict)" if rule == h1["decision_rule"] else " (secondary)"
+        conf = Counter((r["y"], r["d"]) for r in full)
+        md += [f"## Decision rule: {rule}{tag}", "", "### Full-context (B0) decisions by true label", "",
+               table([{"y": y, **{f"d={d}": conf[(y, d)] for d in "ADH"}} for y in "ADI"]), "",
+               "### Errors and cost (mean tokens per instance)", "", table(errs), "",
+               "### Recovery (n/a when there is nothing to fix)", "", table(rec), ""]
+        summary[rule] = {"errors": errs, "recovery": rec}
+        if rule == h1["decision_rule"]:
+            b0 = errs[0]["accuracy"]
+            checks = []
+            for e, r in zip(errs[1:], rec):
+                assert (e["method"], e["r"]) == (r["method"], r["r"])
+                if e["method"] != h1["compressor"]:
+                    continue
+                fix, pl = r["oracle_critical: errors fixed"], r["placebo: errors fixed"]
+                checks.append({"r": e["r"], "e_comp": e["e_comp"], "oracle fix": fix, "placebo fix": pl,
+                               "all met": bool(e["e_comp"] >= h1["min_e_comp"] and fix is not None
+                                               and fix >= h1["min_oracle_fix_rate"] and fix > pl)})
+            testable = b0 > majority or not h1["b0_must_beat_majority"]
+            verdict = ("UNTESTABLE" if not testable else
+                       "SUPPORTED" if any(c["all met"] for c in checks) else "NOT SUPPORTED")
+    summary["h1"] = {"verdict": verdict, "b0_accuracy": b0, "majority_rate": majority, "checks": checks}
+    md = ["# Pilot tables (generated by pilot_report.py)", "",
+          f"**H1 verdict, using the criteria fixed before the run: {verdict}**", "",
+          f"B0 accuracy ({h1['decision_rule']}) = {b0:.3f}; majority-class rate = {majority:.3f}.", "",
+          table(checks), ""] + md
+    md += [f"## What compression drops (omitted = under {cfg['compression']['omitted_threshold']:.0%} of words kept)", "",
+           table(omission(raw, cfg["compression"]["omitted_threshold"])), ""]
+    open("results/pilot_tables.md", "w").write("\n".join(md))
+    json.dump(summary, open("results/pilot_summary.json", "w"), indent=1)
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()
