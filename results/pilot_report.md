@@ -1,5 +1,11 @@
 # Pilot report: H1, Qwen2.5-1.5B-Instruct, DistilGPT2 ABSP
 
+> **Oracle recovery is a diagnostic upper bound, not a method:** it uses gold labels to choose which spans to restore.
+>
+> This report covers the first run (`qwen1.5b`), with the original criteria and placebo. Later runs, which use the argmax
+> check, the length-matched placebo and the constraint-clause placebo, are in `results/pilot/qwen1.5b_v2/tables.md` and
+> `results/pilot/qwen1.5b_v3/tables.md`. H1 is untestable with the 1.5B model in all three.
+
 ## Interpretation (hand-written; every number below is in the tables that follow, except where marked)
 
 **H1 is UNTESTABLE with this model. It is neither supported nor rejected.** The criterion fixed before the run

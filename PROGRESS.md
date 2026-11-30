@@ -8,7 +8,7 @@
 >
 > **Proposed changes, in order:** (1) run the same pilot, data and criteria with Qwen2.5-7B on AWS;
 > (2) if B0 still fails, simplify the task (fewer clauses per policy) and fix new criteria before any new run;
-> (3) add a control that restores a non-critical *constraint* span (see "Findings", 3).
+> (3) a control that restores a non-critical *constraint* span: **done** (see "second placebo" below).
 > Harder instances or lower retention would not help while the model fails with the full context.
 
 ## Status
@@ -16,7 +16,7 @@
 |---|---|
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
-| 3 Core components | Built and tested (27 tests pass). The extractor is weak (see below) |
+| 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run is approved and waiting for AWS capacity** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
@@ -67,6 +67,15 @@ escalations, not the model's low accuracy. At r=0.2 / 0.4 / 0.6, e_comp is 0.14 
 those errors and the placebo fixes 0. These don't count as support, because the full-context check fails.
 Recovered spans were **already** restored in their source positions in the first pilot (now tested), so position does not explain
 finding 3. The gold label still chooses which span to restore, and the placebo does not control for that.
+
+**Update: second placebo** (requested by Shirin; `results/pilot/qwen1.5b_v3/`, git `3980c8a`). `placebo_constraint` restores non-critical
+constraint clauses in their source positions: clauses whose removal alone does not change the label. They may be in the strict minimal
+set, which often contains nearly every clause when y = A. There can be too few of them, so the comparison with the oracle uses only
+errors where both restore the same number of spans. Beating this placebo was added to the current H1 criteria **before any 7B result**;
+with no matched errors, the check is not met. v1 is unchanged.
+1.5B, argmax: at r=0.2, it fixes 0.43 of 7 matched errors (oracle 0.71); at 0.4, 0 of 5 (oracle 0.60); at 0.6, 0 of 6 (oracle 0.33).
+So at r=0.2, some recovery comes from restoring any policy clause. Very few errors, and H1 is still **untestable** (B0 0.34).
+**Oracle results are a diagnostic upper bound, not a method** (Shirin's decision); the reports now say so.
 
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
@@ -123,6 +132,9 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | Session | Start (UTC) | Stop (UTC) | Result | Final state | Estimated cost |
 |---|---|---|---|---|---|
 | 1 | never started (attempt 2026-11-30 15:46:43) | n/a (checked stopped 15:46:52) | InsufficientInstanceCapacity; SSH rule `sgr-0a554f795c602be77` added, then removed | stopped | $0.00 |
+
+**Fallback (Shirin's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
+(L4, 24 GB) in the same zone, **but only after asking Shirin**. It has not been changed.
 
 ## Open questions for Shirin
 - Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).

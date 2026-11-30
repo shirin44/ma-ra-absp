@@ -30,7 +30,10 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report --tag qwen1.5b` | `results/pilot/qwen1.5b/{tables.md,summary.json}` |
 | 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
 
-`results/pilot_report.md` is the hand-written interpretation followed by a copy of `results/pilot/qwen1.5b/tables.md`.
+Oracle results in the pilot tables use gold labels: they are a diagnostic upper bound, not a method. The two placebos restore
+length-matched spans: `placebo` picks non-gold spans, and `placebo_constraint` picks constraint clauses that are not critical.
+
+`results/pilot_report.md` covers the first 1.5B run only (see PROGRESS.md for v2 and v3). It is the hand-written interpretation followed by a copy of `results/pilot/qwen1.5b/tables.md`.
 
 Build the benchmark before running the experiments. Model outputs are cached in `results/cache/`
 (not in git), keyed by model, device, label tokens and prompt. Delete that folder to run every model call again.
