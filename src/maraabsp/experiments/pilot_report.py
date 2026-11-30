@@ -1,5 +1,8 @@
-"""Builds results/pilot_tables.md and results/pilot_summary.json. Every number comes from the raw jsonl."""
+"""python -m maraabsp.experiments.pilot_report --tag NAME -> tables.md and summary.json in results/pilot/NAME/.
+Every number comes from that folder's raw.jsonl."""
+import argparse
 import json
+import pathlib
 import random
 from collections import Counter, defaultdict
 
@@ -95,15 +98,18 @@ def omission(raw, tau):
 
 
 def main():
-    raw = [json.loads(l) for l in open("results/pilot_raw.jsonl")]
-    meta = json.load(open("results/pilot_meta.json"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", required=True)
+    out = pathlib.Path("results/pilot") / ap.parse_args().tag
+    raw = [json.loads(l) for l in open(out / "raw.jsonl")]
+    meta = json.load(open(out / "meta.json"))
     cfg, T = meta["config"], meta["temperature"]
     L, h1 = loss_matrix(**cfg["loss"]["default"]), cfg["h1_criteria"]
     full = [r for r in raw if r["variant"] == "full"]
     n, labels = len(full), Counter(r["y"] for r in full)
     majority = max(labels.values()) / n
     md = ["## Run", "", f"- Started {meta['started']}, finished {meta['finished']}; git `{meta['git']}`; seed {cfg['seed']}",
-          f"- {cfg['decision']['dev_model']} on {meta['device']}; proxy {cfg['compression']['proxy_model']}, T={cfg['compression']['window']}",
+          f"- {meta.get('model', cfg['decision']['dev_model'])} on {meta['device']}; proxy {cfg['compression']['proxy_model']}, T={cfg['compression']['window']}",
           f"- {n} instances, {len(raw)} decision rows; labels {dict(labels)}",
           f"- Label first-token ids {meta['label_first_tokens']}; mean probability on the three label tokens "
           f"(full context): {sum(r['mass'] for r in full) / n:.3f}",
@@ -143,8 +149,8 @@ def main():
           table(checks), ""] + md
     md += [f"## What compression drops (omitted = under {cfg['compression']['omitted_threshold']:.0%} of words kept)", "",
            table(omission(raw, cfg["compression"]["omitted_threshold"])), ""]
-    open("results/pilot_tables.md", "w").write("\n".join(md))
-    json.dump(summary, open("results/pilot_summary.json", "w"), indent=1)
+    open(out / "tables.md", "w").write("\n".join(md))
+    json.dump(summary, open(out / "summary.json", "w"), indent=1)
     print("\n".join(md))
 
 

@@ -1,13 +1,15 @@
-"""Pilot for H1. Usage: python -m maraabsp.experiments.pilot
-Writes results/pilot_raw.jsonl, results/pilot_calibration.jsonl and results/pilot_meta.json.
-Then build the report: python -m maraabsp.experiments.pilot_report
+"""Pilot for H1. Usage: python -m maraabsp.experiments.pilot [--model dev|main] --tag NAME
+Writes {raw,calibration}.jsonl and meta.json to results/pilot/NAME/. Refuses to overwrite a finished run.
+Then build the tables: python -m maraabsp.experiments.pilot_report --tag NAME
 
 Variants of each compressed context:
   compressed       compressor output
   oracle_critical  + every gold-critical span that is not fully intact (the oracle diagnostic)
   oracle_certify   + every span of the certifying set (not a paper definition) that is not fully intact
   placebo          + as many damaged spans as oracle_critical restores, all outside both of those gold sets"""
+import argparse
 import json
+import pathlib
 import random
 import sys
 import time
@@ -24,11 +26,18 @@ from .common import git_rev, load_cfg, load_data, write_jsonl
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", choices=["dev", "main"], default="dev")
+    ap.add_argument("--tag", required=True)
+    args = ap.parse_args()
+    out = pathlib.Path("results/pilot") / args.tag
+    if (out / "meta.json").exists():
+        sys.exit(f"{out} already holds a finished run; choose another --tag")
     cfg = load_cfg()
     seed, comp, dec = cfg["seed"], cfg["compression"], cfg["decision"]
-    model = DecisionModel(dec["dev_model"], dec["labels"], dec["max_input_tokens"])
+    model = DecisionModel(dec[args.model + "_model"], dec["labels"], dec["max_input_tokens"])
     print("label first-token ids:", dict(zip(Y, model.first)), "device:", model.device, flush=True)
-    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "git": git_rev(), "config": cfg, "device": model.device,
+    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "git": git_rev(), "config": cfg, "model": model.model_id, "device": model.device,
             "label_first_tokens": dict(zip(Y, model.first)), "torch": torch.__version__,
             "transformers": transformers.__version__, "python": sys.version.split()[0],
             "model_commit": getattr(model.model.config, "_commit_hash", None)}
@@ -38,7 +47,7 @@ def main():
     for x in tqdm([x for x in load_data("main") if x["split"] == "calibration"], desc="calibration", mininterval=20):
         s = model.score(ev.render(x, ev.full_masks(x)), x["query"])
         cal.append({"id": x["id"], "y": x["label"], "logp": s["logp"], "mass": s["mass"], "tokens": s["tokens"]})
-    write_jsonl("results/pilot_calibration.jsonl", cal)
+    write_jsonl(out / "calibration.jsonl", cal)
     lps, ys = [c["logp"] for c in cal], [c["y"] for c in cal]
     T = fit_temperature(lps, ys)
     meta.update(temperature=T, calibration_n=len(cal), calibration_nll_T1=nll(lps, ys, 1.0),
@@ -75,9 +84,9 @@ def main():
                 for variant, ids in (("compressed", []), ("oracle_critical", oc),
                                      ("oracle_certify", om), ("placebo", pl)):
                     record(name, r, variant, ev.restore(m, ids), ids, ptok)
-    write_jsonl("results/pilot_raw.jsonl", rows)
+    write_jsonl(out / "raw.jsonl", rows)
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
-    json.dump(meta, open("results/pilot_meta.json", "w"), indent=1)
+    json.dump(meta, open(out / "meta.json", "w"), indent=1)
     print(f"{len(rows)} rows, temperature {T:.3f}")
 
 
