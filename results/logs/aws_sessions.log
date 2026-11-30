@@ -1,1 +1,2 @@
 i-04cffd5de92e867bc start=2026-11-30T15:46:43Z stop=2026-11-30T15:46:52Z final_state=stopped result=failed tag=qwen7b est_cost_usd=0.00 (compute only, at $1.006/h; not from a bill)
+i-04cffd5de92e867bc start=2026-11-30T15:58:10Z stop=2026-11-30T16:06:21Z final_state=stopped result=failed tag=qwen7b est_cost_usd=0.14 (compute only, at $1.006/h; not from a bill)

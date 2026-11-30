@@ -17,7 +17,7 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run is approved and waiting for AWS capacity** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened: the instance disk is too full (see AWS)** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -132,6 +132,13 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | Session | Start (UTC) | Stop (UTC) | Result | Final state | Estimated cost |
 |---|---|---|---|---|---|
 | 1 | never started (attempt 2026-11-30 15:46:43) | n/a (checked stopped 15:46:52) | InsufficientInstanceCapacity; SSH rule `sgr-0a554f795c602be77` added, then removed | stopped | $0.00 |
+| 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
+
+**Blocked by disk space, not capacity,** so the g6 fallback does not apply. Nothing on the instance has been deleted, and no AISI files
+may be. Proposed fix, **not built or tested**: put the project, venv, pip cache and model cache on the instance's temporary NVMe disk
+(g5.xlarge should include one of about 250 GB; first check that it is there, mounted, writable and has space). It is wiped on stop, so
+results must be copied back first, as the script already does. Alternative: enlarge the 200 GB EBS volume, which adds an ongoing
+charge and cannot be shrunk afterwards. **Ask Shirin before either option or another start.**
 
 **Fallback (Shirin's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
 (L4, 24 GB) in the same zone, **but only after asking Shirin**. It has not been changed.
@@ -140,6 +147,6 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 - Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
 
 ## Next steps
-1. Get the g5.xlarge running (AWS had no capacity on the first try).
+1. Fix the disk space problem on the g5.xlarge, once Shirin approves an option and another start.
 2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
 3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.
