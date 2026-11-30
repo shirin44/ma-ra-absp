@@ -39,8 +39,8 @@ A cached row keeps the latency measured when it was first computed.
 ## Running on AWS
 
 The target is the existing `g5.xlarge` (A10G, 24 GB) in `us-east-1`, with Qwen2.5-7B-Instruct at fp16.
-**Starting it costs money (about $1/hour), so get Shirin's go-ahead first.** The scripts have not been run on a real
-instance yet. The device is chosen automatically (cuda, then mps, then cpu), but the 7B run refuses to start without CUDA.
+**Starting it costs money (about $1/hour), so get Shirin's go-ahead first.** See PROGRESS.md for past sessions.
+Your current IP must be allowed in the instance's security group. The device is chosen automatically (cuda, then mps, then cpu), but the 7B run refuses to start without CUDA.
 
 1. **Sign in on the Mac:** `aws sso login --profile AISI`. Never use or store access keys.
 2. **Find the instance** (read-only):
@@ -55,7 +55,7 @@ instance yet. The device is chosen automatically (cuda, then mps, then cpu), but
    AWS_PROFILE=AISI scripts/aws_session.sh INSTANCE_ID --go qwen7b
    ```
    It only continues if the instance is `stopped` and set to *stop* (not terminate) on shutdown. It then:
-   - starts the instance, looks up its new public IP, and sets a shutdown timer on it (`MAX_MIN`, 120 minutes by default)
+   - starts the instance (retrying every 5 minutes, up to 12 times, only if AWS has no capacity), looks up its new public IP, and sets a shutdown timer on it (`MAX_MIN`, 120 minutes by default)
    - runs `scripts/setup_aws.sh`, which needs Python 3.12 and 40 GB of free disk, installs `requirements.lock` and downloads the models
    - runs `scripts/run_main.sh qwen7b`: builds the data, runs the tests that need no models, smoke-tests 3 pilot instances, then runs the pilot and builds its tables
    - copies the results back to `results/`
@@ -85,8 +85,8 @@ project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are bloc
 ## How the benchmark works
 
 - **Labels.** Each check is True, False or unknown. Any False gives D; otherwise any unknown gives I; otherwise A.
-- **`gold_minimal`**: the smallest set with f*(C|E) = f*(C), as in Section 3.3. It is just the rule when y = A and empty when y = I.
-- **`gold_certifying`** (not in the paper): the smallest set that fixes the label whatever the omitted clauses say.
+- **`gold_minimal`**: the smallest set that fixes the label whatever the omitted clauses say (called `gold_certifying` in the first pilot's files).
+- **`gold_minimal_literal`**: Section 3.3 as first written, f*(C|E) = f*(C). It is just the rule when y = A and empty when y = I.
 - **`gold_critical`**: spans whose removal, on its own, changes the label when omitted clauses are simply missing.
   This can be empty, for example when two clauses each independently justify a denial.
 - **Splits** are by policy family: train (3), dev (1), calibration (1) and test (3). The pilot uses only

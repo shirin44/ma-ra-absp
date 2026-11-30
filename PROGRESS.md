@@ -16,8 +16,8 @@
 |---|---|
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
-| 3 Core components | Built and tested (24 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run is pending** (AWS sign-in, then Shirin's go) |
+| 3 Core components | Built and tested (27 tests pass). The extractor is weak (see below) |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run is approved and waiting for AWS capacity** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -61,6 +61,13 @@ The project is its own git repo at `~/Desktop/ma-ra-absp`, with no remote. `~/De
 No zero-shot LLM extractor was built or run. One LLM call per clause would probably process more tokens than reading the
 full policy (about 450 tokens per prompt). This is a judgement, not a measurement.
 
+**Update: 1.5B pilot v2** (`results/pilot/qwen1.5b_v2/`, git `5bdcfdc`), raw argmax, length-matched placebo: B0 accuracy is 0.34
+against a 0.50 majority rate, so H1 is **still untestable** under both sets of criteria. The 0.9 threshold explains the
+escalations, not the model's low accuracy. At r=0.2 / 0.4 / 0.6, e_comp is 0.14 / 0.10 / 0.12; the oracle fixes 0.71 / 0.60 / 0.33 of
+those errors and the placebo fixes 0. These don't count as support, because the full-context check fails.
+Recovered spans were **already** restored in their source positions in the first pilot (now tested), so position does not explain
+finding 3. The gold label still chooses which span to restore, and the placebo does not control for that.
+
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
 - `dev2` phrasings (with their own distractors): used for development, on train and dev families only.
@@ -74,17 +81,19 @@ full policy (about 450 tokens per prompt). This is a judgement, not a measuremen
   Phase 5 training would see a better lexical extractor than the test data does. Fix this before Phase 5.
 
 ## Decisions needing review
-1. **The "minimally sufficient" definition (Section 3.3) is degenerate in this benchmark.** Read literally,
-   f*(C|E) = f*(C) makes the set just {rule} when y = A and empty when y = I, because an omitted clause simply isn't
-   there. `gold_minimal` follows the paper. I added `gold_certifying` (the smallest set that fixes the label whatever
-   the omitted clauses say). Should the paper use that definition instead?
-2. **Edge direction (Sections 3.5 and 4.3).** I used exception -> the clause it modifies, and threshold -> its operator
-   clause. Because closure is one-way, keeping a rule does **not** bring back its exception, and Section 4.7's check won't
-   flag a missing exception. Adding rule -> exception edges would fix both, but that changes the method.
-3. **Budget overruns:** your answer said not to expand budgets silently. Section 4.4 raises the budget and flags it, so I
-   followed it and report every overrun. Is that right, or should B_0 be a hard limit?
+1. **Settled by Shirin: use the stricter minimal set** (now `gold_minimal`). The wording in Section 3.3 is kept as
+   `gold_minimal_literal` for comparison. The update was applied after the `qwen1.5b` pilot, where it is called `gold_certifying`.
+2. **Settled by Shirin: add the link from the modified clause to its exception.** The links now go both ways, in the gold edges and in
+   both extractors (a mechanical change made after test2 had been seen; nothing was tuned and rho_min stayed at 0.4).
+   For the semantic extractor, the overrun rate at r=0.2 / 0.4 / 0.6 changed on test2 from 0.357 / 0.047 / 0 to 0.377 / 0.053 / 0, and on
+   dev2 from 0.350 / 0.060 / 0 to 0.397 / 0.100 / 0. Edge recall on test2 went from 0.425 to 0.379 (the gold edges changed too).
+   See `results/extractor/{dev2,test2}_v2.md`; the files without `_v2` use the old edges.
+3. **Settled by Shirin: keep Section 4.4's rule.** The budget grows, and the overrun is logged, reported and charged in actual tokens.
+   Only the selection code exists so far; Phase 5 must charge the actual tokens.
 4. **rho_min = 0.4** lowers critical recall (finding 6). `eta = 1.0` is a default and has not been tuned.
-5. The H1 criteria and the 50% threshold for an "omitted" span are my choices. The criteria were fixed before the pilot.
+5. **H1 criteria changed at Shirin's request:** the full-context check and error counts now use raw argmax. This was changed
+   **after** the 1.5B results were seen (argmax B0 was already known to be 0.34) and **before** any 7B run. The original criteria
+   (`h1_criteria_v1`) are always reported too. The thresholds are unchanged, and are my choices, as is the 50% threshold for an "omitted" span.
 6. The base rule clause has its own category, `rule`, which isn't in the paper's taxonomy.
 
 ## Reproduce and find results
@@ -102,24 +111,23 @@ The pilot's decision-model cache was partly filled by the gpt2 run, so some late
 Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 
 ## AWS
-- **No instance has been looked up, started or launched, and nothing has been written to S3.** The SSO session has expired, so
-  step 1 (find the g5.xlarge and report its ID and state) still needs to be done. Instance ID: **not known yet**.
-- The scripts pass a syntax check, and `aws_session.sh` refuses to start without `--go`. **Not tested:** Linux setup,
-  SSH, and starting or stopping a real instance.
-- The pilot's results are small enough for git (about 1.4 MB for 1.5B), so this step doesn't need S3. Create a new
-  location only for large outputs, and never use the AISI bucket.
-- Each session adds start and stop times, final state, result and estimated cost to `results/logs/aws_sessions.log`.
-  Copy those lines, and the command used, into this table:
+- Instance: **`i-04cffd5de92e867bc`** (`AISI-gpu-training`), g5.xlarge, Deep Learning PyTorch 2.13 AMI (Ubuntu 26.04), 200 GB gp3,
+  stops (doesn't terminate) on shutdown. Profile `AISI`, us-east-1. Shirin approved the 7B pilot on 2026-11-30.
+- SSH: Shirin's IP was not in security group `sg-0c62ef291d7800ca7`. Shirin approved a temporary rule for that IP (/32, port 22).
+  It is removed once the instance is confirmed stopped. The five existing rules are not changed.
+- Nothing has been written to S3. Pilot results fit in git; never use the AISI bucket.
+- `results/logs/aws_sessions.log` has one line per session that ends normally or with an error.
+  Costs are compute-only estimates at an assumed $1.006/hour, not from a bill.
+- Command: `MAX_MIN=90 caffeinate -i scripts/aws_session.sh i-04cffd5de92e867bc --go qwen7b` (profile `AISI`)
 
-| Instance | Start (UTC) | Stop (UTC) | Command | Final state | Estimated cost |
+| Session | Start (UTC) | Stop (UTC) | Result | Final state | Estimated cost |
 |---|---|---|---|---|---|
-| none yet | | | | | |
+| 1 | never started (attempt 2026-11-30 15:46:43) | n/a (checked stopped 15:46:52) | InsufficientInstanceCapacity; SSH rule `sgr-0a554f795c602be77` added, then removed | stopped | $0.00 |
 
 ## Open questions for Shirin
-- Decisions 1 to 3 above, before Phase 5.
-- Please run `aws sso login --profile AISI`, then tell me it's done.
+- Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
 
 ## Next steps
-1. Find the instance and report its state; start it only after Shirin says go.
-2. Run the 7B smoke test and pilot, using the same data and criteria.
-3. Start Phase 5 only if H1 is supported. Before that, settle decisions 1 to 3 and vary the training phrasings.
+1. Get the g5.xlarge running (AWS had no capacity on the first try).
+2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
+3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.

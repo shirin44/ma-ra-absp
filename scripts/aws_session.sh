@@ -38,7 +38,16 @@ finish() {
 }
 trap finish EXIT
 trap 'exit 130' INT TERM HUP
-aws ec2 start-instances --instance-ids "$ID" >/dev/null
+# Retry only when AWS has no capacity; any other error ends the session.
+START_TRIES=${START_TRIES:-12}; START_WAIT=${START_WAIT:-300}
+for try in $(seq 1 "$START_TRIES"); do
+  if err=$(aws ec2 start-instances --instance-ids "$ID" 2>&1 >/dev/null); then err=; break; fi
+  echo "$(date -u +%FT%TZ) start attempt $try/$START_TRIES failed: $err"
+  case "$err" in *InsufficientInstanceCapacity*) ;; *) exit 1 ;; esac
+  [ "$try" -lt "$START_TRIES" ] || exit 1
+  sleep "$START_WAIT"
+done
+T0=$(date +%s)                      # billing starts about now, not while waiting for capacity
 aws ec2 wait instance-status-ok --instance-ids "$ID"
 IP=$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=20 -o ServerAliveInterval=30)
