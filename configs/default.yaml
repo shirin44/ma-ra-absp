@@ -47,6 +47,9 @@ h1_criteria:
   min_e_comp: 0.10                 # at >= 1 retention ratio
   min_oracle_fix_rate: 0.50        # share of compression-induced errors fixed, same ratio
   oracle_must_beat_placebo: true   # placebo: random omitted non-gold spans of matched length
+  # Added before any 7B result. Placebo: non-critical constraint clauses. Compared only on errors where
+  # both restore the same number of spans; if there are none, the check is not met.
+  oracle_must_beat_constraint_placebo: true
 
 # Original criteria, fixed before the first pilot. Always reported alongside the current ones. Do not edit.
 h1_criteria_v1:

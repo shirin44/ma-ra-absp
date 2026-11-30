@@ -175,3 +175,21 @@ def test_placebo_spans_are_omitted_non_gold_distinct_and_length_matched():
         matched += sum(abs(ln[t] - ln[p]) <= 2 for t, p in pairs)
         total += len(pairs)
     assert matched / total > 0.8
+
+
+def test_constraint_placebo_only_restores_noncritical_constraints():
+    from maraabsp.benchmark.rules import f_star
+    used = 0
+    for k, x in enumerate(generate(60, SPLITS, 8, {"short": 4}, "con")):
+        ok = ev.noncritical_constraints(x)
+        names = set(x["policy"]["slots"])
+        for i in ok:
+            s = x["spans"][i]
+            assert s["category"] not in ("neutral", "rule")
+            assert f_star(x["policy"], x["request"], names - {s["slot"]}) == x["label"]
+        m = ev.random_masks(x, 0.4, k)
+        targets = [i for i in x["gold_critical"] if i in ev.not_verbatim(m)]
+        picks = [p for _, p in ev.matched_placebo(x, m, targets, set(range(len(x["spans"]))) - ok, random.Random(k))]
+        assert set(picks) <= ok and len(picks) == len(set(picks)) <= len(targets)
+        used += len(picks)
+    assert used > 0

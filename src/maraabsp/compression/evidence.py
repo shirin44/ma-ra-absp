@@ -56,6 +56,13 @@ def matched_placebo(inst, masks, target_ids, exclude, rng, slack=2):
     return pairs
 
 
+def noncritical_constraints(inst):
+    """Constraint clauses (not neutral, not the base rule) whose removal alone does not change the label.
+    They may belong to the minimal sufficient set: when y = A, nearly every clause does."""
+    crit = set(inst["gold_critical"])
+    return {s["id"] for s in inst["spans"] if s["category"] not in ("neutral", "rule") and s["id"] not in crit}
+
+
 def kept_fraction(masks):
     return [sum(m) / len(m) for m in masks]
 

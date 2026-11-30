@@ -4,10 +4,14 @@ Then build the tables: python -m maraabsp.experiments.pilot_report --tag NAME
 
 Variants of each compressed context:
   compressed       compressor output
-  oracle_critical  + every gold-critical span that is not fully intact (the oracle diagnostic)
+  oracle_critical  + every gold-critical span that is not fully intact. Uses gold labels: a diagnostic
+                   upper bound, not a method (the same goes for oracle_certify)
   oracle_certify   + every span of the minimal sufficient set that is not fully intact
   placebo          + for each span oracle_critical restores, a random damaged span of matched length
                      from outside both of those gold sets
+  placebo_constraint  + for each such span, a damaged non-critical constraint clause, matched in length
+                     as closely as possible. There may be too few, so the report compares it with the
+                     oracle only where both restore the same number of spans
 Every restored span goes back to its original source position; nothing is appended."""
 import argparse
 import json
@@ -84,8 +88,11 @@ def main():
                 oc, om = sorted(damaged & crit), sorted(damaged & gmin)
                 pairs = ev.matched_placebo(x, m, oc, crit | gmin, random.Random(seed * 1000 + k))
                 pl = [p for _, p in pairs]
+                others = set(range(len(x["spans"]))) - ev.noncritical_constraints(x)
+                pc = [p for _, p in ev.matched_placebo(x, m, oc, others, random.Random(seed * 1000 + k + 500000))]
                 for variant, ids in (("compressed", []), ("oracle_critical", oc),
-                                     ("oracle_certify", om), ("placebo", pl)):
+                                     ("oracle_certify", om), ("placebo", pl),
+                                     ("placebo_constraint", pc)):
                     record(name, r, variant, ev.restore(m, ids), ids, ptok)
     write_jsonl(out / "raw.jsonl", rows)
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
