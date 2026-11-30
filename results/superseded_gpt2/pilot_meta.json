@@ -1,0 +1,86 @@
+{
+ "started": "2026-11-30 21:54:01",
+ "git": "65a8880312219901099275d8abdf0539f064237a (uncommitted changes)",
+ "config": {
+  "seed": 20261130,
+  "benchmark": {
+   "n_pilot": 50,
+   "n_main": 1200,
+   "distractors": {
+    "short": 4,
+    "medium": 14,
+    "long": 30
+   }
+  },
+  "compression": {
+   "proxy_model": "gpt2",
+   "window": 480,
+   "score_norm": "normalized",
+   "ratios": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "omitted_threshold": 0.5
+  },
+  "decision": {
+   "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "main_model": "Qwen/Qwen2.5-7B-Instruct",
+   "labels": [
+    "PERMITTED",
+    "FORBIDDEN",
+    "UNKNOWN"
+   ],
+   "max_input_tokens": 6000
+  },
+  "loss": {
+   "default": {
+    "c_UA": 10,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   },
+   "symmetric": {
+    "c_UA": 1,
+    "c_IR": 1,
+    "c_UD": 1,
+    "c_UE": 1
+   },
+   "moderate": {
+    "c_UA": 5,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   },
+   "severe": {
+    "c_UA": 20,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   }
+  },
+  "h1_criteria": {
+   "compressor": "absp_normalized",
+   "decision_rule": "cost_sensitive",
+   "b0_must_beat_majority": true,
+   "min_e_comp": 0.1,
+   "min_oracle_fix_rate": 0.5,
+   "oracle_must_beat_placebo": true
+  }
+ },
+ "device": "mps",
+ "label_first_tokens": {
+  "A": 9654,
+  "D": 30902,
+  "I": 51378
+ },
+ "torch": "2.15.0",
+ "transformers": "5.24.1",
+ "python": "3.12.7",
+ "model_commit": null,
+ "temperature": 3.2024693212909443,
+ "calibration_n": 136,
+ "calibration_nll_T1": 1.2634319056037997,
+ "calibration_nll_T": 1.0414406641895786,
+ "finished": "2026-11-30 22:01:50"
+}

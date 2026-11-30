@@ -33,9 +33,19 @@ def test_offsets(data):
             assert x["context"][s["start"]:s["end"]] == s["text"]
 
 
-def test_minimal_set_is_sufficient_and_every_span_is_needed(data):
+def test_minimal_set_follows_section_3(data):
+    from itertools import combinations
     for x in data:
         m = slots_of(x, x["gold_minimal"])
+        assert f_star(x["policy"], x["request"], m) == x["label"]
+        for k in range(len(m)):      # no proper subset is sufficient
+            for s in combinations(sorted(m), k):
+                assert f_star(x["policy"], x["request"], s) != x["label"]
+
+
+def test_certifying_set_fixes_the_label_and_every_span_is_needed(data):
+    for x in data:
+        m = slots_of(x, x["gold_certifying"])
         assert None not in m
         assert possible_labels(x["policy"], x["request"], m) == {x["label"]}
         for s in m:   # removing any one span means the label is no longer certified

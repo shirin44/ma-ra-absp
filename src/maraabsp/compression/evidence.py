@@ -3,6 +3,7 @@
 E_t is a list of keep-masks, one per span sigma_i and one bool per word. U_t = omitted(E_t, tau).
 Every condition (full context included) is rendered the same way: kept words in source order,
 joined by single spaces, as in the original ABSP. So formatting never differs between conditions."""
+import math
 import random
 
 
@@ -49,8 +50,13 @@ def not_verbatim(masks):
     return [i for i, f in enumerate(kept_fraction(masks)) if f < 1.0]
 
 
+def n_keep(n, ratio):
+    """floor(r*n), at least 1. The small tolerance avoids float error just below a whole number."""
+    return min(n, max(1, math.floor(ratio * n + 1e-9)))
+
+
 def random_masks(inst, ratio, seed):
     """Random baseline, same as RandomPruning in the original notebook."""
     n = sum(len(w) for w in span_words(inst))
-    k = min(max(1, int(n * ratio)), n)
+    k = n_keep(n, ratio)
     return from_flat(inst, set(random.Random(seed).sample(range(n), k)))

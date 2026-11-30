@@ -6,9 +6,9 @@ benchmark:
   distractors: {short: 4, medium: 14, long: 30}
 
 compression:
-  proxy_model: gpt2
-  window: 480              # T, as in the original ABSP notebook
-  score_norm: normalized   # normalized = gamma_j with 1/(T-j+1); column_sum = original notebook
+  proxy_model: distilgpt2  # the proxy reported in the published ABSP paper
+  window: 480              # published value; chunks are cut only between words
+  score_norm: normalized   # original ABSP (published formula); column_sum = notebook, side result only
   ratios: [0.2, 0.4, 0.6]
   omitted_threshold: 0.5   # a span counts as omitted if < this fraction of its words survive
 

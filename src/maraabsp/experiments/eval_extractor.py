@@ -27,7 +27,8 @@ def main():
         sc = [max(r, 0.0) for r in e.rho]
         for r in cfg["compression"]["ratios"]:
             B = int(r * sum(ln))
-            g, over = greedy(sc, ln, e.edges, e.mandatory, B)
+            sel = greedy(sc, ln, e.edges, e.mandatory, B)
+            g, over = sel.ids, sel.overrun
             o = ilp(sc, ln, e.edges, e.mandatory, B)
             opt = None if o is None else sum(sc[i] for i in o)
             rows.append({"ratio": r, "overflow": over, "feasible": o is not None,

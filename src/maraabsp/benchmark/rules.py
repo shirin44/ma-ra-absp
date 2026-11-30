@@ -100,7 +100,19 @@ def possible_labels(policy, req, visible):
 
 
 def minimal_sufficient(policy, req):
-    """Smallest slot set that certifies the label (ties: first in slot order)."""
+    """Section 3.3 as written: E is sufficient iff f*(C|E) = f*(C). This returns a smallest such set,
+    which is therefore minimal. Because C|E simply lacks the omitted clauses, the set is {rule} when
+    y = A and empty when y = I. See certifying_set for the stricter version."""
+    y, names = f_star(policy, req), list(policy["slots"])
+    for k in range(len(names) + 1):
+        for s in combinations(names, k):
+            if f_star(policy, req, s) == y:
+                return list(s)
+
+
+def certifying_set(policy, req):
+    """Not in the paper: smallest slot set that fixes the label whatever the omitted clauses say
+    (ties: first in slot order)."""
     names = list(policy["slots"])
     for k in range(len(names) + 1):
         for s in combinations(names, k):
@@ -116,10 +128,11 @@ def critical_slots(policy, req):
 
 
 def dependency_edges(policy):
-    """(dependent, head): the dependent clause changes how the head clause is read."""
+    """Edges (i, j) as in Section 3.5: keeping i without j may change how i is read.
+    Exception -> the clause it modifies; threshold -> its comparison-operator (boundary) clause."""
     s, edges = policy["slots"], []
     if "exception" in s:
         edges.append(("exception", s["exception"]["modifies"]))
     if "boundary" in s:
-        edges.append(("boundary", "threshold"))
+        edges.append(("threshold", "boundary"))
     return edges

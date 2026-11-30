@@ -32,7 +32,7 @@ def content(text):
 class Extraction:
     kappa: list
     rho: list
-    edges: list      # (dependent, head)
+    edges: list      # (i, j): keeping i requires j
     mandatory: list
     tokens: int      # encoder tokens processed (part of C_init)
     latency: float
@@ -44,8 +44,8 @@ def categorize(text):
 
 
 def predict_edges(texts, kappa):
-    """Link each exception, and each limit-boundary clause, to the constraint that shares the
-    most key terms with it. Ties go to the nearest clause."""
+    """Match each exception, and each limit-boundary clause, to the constraint that shares the most
+    key terms with it (ties: nearest). Edges: exception -> that clause; threshold -> boundary clause."""
     edges = []
     for i, t in enumerate(texts):
         if kappa[i] == "exception":
@@ -57,7 +57,8 @@ def predict_edges(texts, kappa):
         scored = [(len(content(t) & content(texts[j])), -abs(i - j), j) for j in heads]
         scored = [s for s in scored if s[0] > 0]
         if scored:
-            edges.append((i, max(scored)[2]))
+            j = max(scored)[2]
+            edges.append((i, j) if kappa[i] == "exception" else (j, i))
     return edges
 
 
@@ -72,10 +73,11 @@ class Extractor:
         kappa = [categorize(t) for t in texts]
         batch = texts + [inst["query"]]
         E = self.enc.encode(batch, normalize_embeddings=True, show_progress_bar=False)
-        rho = (E[:-1] @ E[-1]).astype(float).tolist()
+        rho = np.clip(E[:-1] @ E[-1], 0, 1).astype(float).tolist()   # rho_i in [0, 1]
         n_tok = int(sum(len(x) for x in self.enc.tokenizer(batch, truncation=True,
                                                            max_length=self.enc.max_seq_length)["input_ids"]))
-        M = [i for i in range(len(texts)) if kappa[i] != "neutral" and rho[i] >= self.rho_min]
+        # "rule" is not one of the taxonomy's constraint types (Sections 3.4 and 4.3)
+        M = [i for i in range(len(texts)) if kappa[i] not in ("neutral", "rule") and rho[i] > self.rho_min]
         return Extraction(kappa, rho, predict_edges(texts, kappa), M, n_tok, time.perf_counter() - t0)
 
 
@@ -104,6 +106,7 @@ def evaluate(insts, exts):
             tp, fp, fn = tp + len(g & p), fp + len(p - g), fn + len(g - p)
         out[name] = prf(tp, fp, fn)
     sets("dependency edges", lambda x: {tuple(e) for e in x["edges"]}, lambda e: set(e.edges))
-    sets("M vs gold minimal set", lambda x: set(x["gold_minimal"]), lambda e: set(e.mandatory))
+    sets("M vs gold minimal set (Section 3)", lambda x: set(x["gold_minimal"]), lambda e: set(e.mandatory))
+    sets("M vs certifying set", lambda x: set(x["gold_certifying"]), lambda e: set(e.mandatory))
     sets("M vs gold critical spans", lambda x: set(x["gold_critical"]), lambda e: set(e.mandatory))
     return out

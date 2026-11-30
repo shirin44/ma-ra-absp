@@ -1,17 +1,19 @@
-"""ABSP word scoring, ported from ABSP_thesis.ipynb (cell 12).
+"""ABSP word scoring with a DistilGPT2 proxy.
 
-Same as the notebook: whitespace words, each tokenised with a leading space, non-overlapping
-windows of T tokens, attention averaged over layers and heads, word score = mean token score,
-keep max(1, floor(r*n)) words in source order.
+Both variants: whitespace words, each tokenised with a leading space; attention averaged over layers
+and heads; word score = mean token score; keep floor(r*n) words (at least 1) in source order.
 score_norm:
-  "normalized"  gamma_j = (1/(T-j+1)) * sum_{i>=j} Abar[i,j]   (formula in the task prompt)
-  "column_sum"  gamma_j = sum_i Abar[i,j]                      (the notebook's scoring)
+  "normalized"  The published method (Eqs. 5-7) and Section 4.2 of this paper, i.e. "original ABSP":
+                gamma_j = (1/(T-j+1)) * sum_{i>=j} Abar[i,j], where T is the chunk's length.
+                Chunks have at most `window` tokens and are cut only between words.
+  "column_sum"  Side result only, matching ABSP_thesis.ipynb: gamma_j = sum_i Abar[i,j], fixed-size
+                chunks that may split a word.
 """
 import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-from .evidence import from_flat, span_words
+from .evidence import from_flat, n_keep, span_words
 
 
 def column_scores(abar, score_norm):
@@ -23,23 +25,37 @@ def column_scores(abar, score_norm):
     raise ValueError(score_norm)
 
 
+def chunk_bounds(spans, total, window, at_words):
+    """Token ranges of the chunks. With at_words=True, no word is split across two chunks."""
+    if not at_words:
+        return [(a, min(a + window, total)) for a in range(0, total, window)]
+    out, start = [], 0
+    for a, b in spans:
+        if b - a > window:
+            raise ValueError("a single word is longer than the attention window")
+        if b - start > window:
+            out.append((start, a))
+            start = a
+    return out + ([(start, total)] if total > start else [])
+
+
 class ABSP:
-    def __init__(self, model_id="gpt2", window=480):
+    def __init__(self, model_id="distilgpt2", window=480):
         self.model_id, self.window = model_id, window
         self.tok = AutoTokenizer.from_pretrained(model_id)
         # "eager" because SDPA attention does not return attention weights
         self.model = AutoModel.from_pretrained(model_id, attn_implementation="eager").eval()
         self._cache = {}
 
-    def _columns(self, words):
+    def _columns(self, words, at_words):
         ids, spans = [], []
         for w in words:
             t = self.tok.encode(" " + w, add_special_tokens=False)
             spans.append((len(ids), len(ids) + len(t)))
             ids += t
         abars = []
-        for a in range(0, len(ids), self.window):
-            chunk = ids[a:a + self.window]
+        for a, b in chunk_bounds(spans, len(ids), self.window, at_words):
+            chunk = ids[a:b]
             if len(chunk) < 2:
                 abars.append(None)
                 continue
@@ -53,7 +69,7 @@ class ABSP:
         words = [w for ws in span_words(inst) for w in ws]
         key = (tuple(words), score_norm)
         if key not in self._cache:
-            abars, spans, n = self._columns(words)
+            abars, spans, n = self._columns(words, at_words=score_norm == "normalized")
             tok = np.concatenate([np.ones(1) if A is None else column_scores(A, score_norm) for A in abars])
             self._cache[key] = (np.array([tok[a:b].mean() for a, b in spans]), n)
         return self._cache[key]
@@ -61,5 +77,5 @@ class ABSP:
     def compress(self, inst, ratio, score_norm="normalized"):
         """Returns (masks, proxy tokens processed)."""
         scores, n = self.score_words(inst, score_norm)
-        k = max(1, int(len(scores) * ratio))
+        k = n_keep(len(scores), ratio)
         return from_flat(inst, set(np.argsort(scores)[-k:].tolist())), n

@@ -1,0 +1,722 @@
+
+\section{Proposed Method}
+\label{sec:method}
+
+% Notation follows Section~\ref{sec:problem}. Additional symbols:
+%   \gamma_j, \gamma(w)  ABSP token / word importance (a_j in the original ABSP paper)
+%   \omega_i             structural importance of span \sigma_i
+%   \rho_i               query relevance of span \sigma_i
+%   \ell_i               length of span \sigma_i (words)
+%   \mathcal{M}          predicted mandatory spans
+%   \mathrm{cl}(\cdot)   dependency closure under \widehat{\mathcal{E}}
+%   k                    maximum number of candidate acquisition actions per step
+
+\subsection{Method Overview}
+\label{subsec:method_overview}
+
+This study proposes Multi-Agent Risk-Aware
+Attention-Based Semantic Preservation (MA-RA-ABSP),
+a decision-theoretic method for the sequential
+evidence acquisition problem formulated in
+Section~\ref{sec:problem}. The method extends
+ABSP~\cite{shujaa2026absp} in three ways:
+
+\begin{enumerate}[leftmargin=*]
+
+    \item \emph{Dependency-aware compression}
+    (Section~\ref{subsec:dependency_compression}),
+    which replaces word-level top-$k$ selection with
+    span selection under predicted logical dependencies,
+    producing the initial evidence $E_0$ and the
+    omitted-span index $U_0$.
+
+    \item \emph{Cost-sensitive evidence acquisition}
+    (Sections~\ref{subsec:decision_rule}--\ref{subsec:acquisition_learning}),
+    which decides at each step whether to commit to a
+    terminal action or to recover omitted evidence,
+    using a learned estimate of the resulting
+    reduction in decision loss.
+
+    \item \emph{Selective agent consultation}
+    (Section~\ref{subsec:selective_coordination}),
+    inspired by Chain of Agents~\cite{zhang2024chain},
+    in which consulting a context-processing agent is
+    treated as one acquisition action among others
+    rather than as an unconditional processing stage.
+
+\end{enumerate}
+
+The second mechanism is the principal contribution.
+The first supplies the controller with a structured
+evidence index; the third extends its action space.
+The original context remains accessible through
+source offsets throughout, so compression determines
+which evidence is currently visible to the decision
+model rather than which evidence is irreversibly
+discarded.
+
+Figure~\ref{fig:method_overview} shows the complete
+pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_method_overview}
+\caption{Overview of MA-RA-ABSP. ABSP scoring and
+rule-based evidence extraction feed dependency-aware
+compression, which produces the initial evidence $E_0$
+and the omitted-span index $U_0$. At each step, the
+acquisition controller estimates the policy-status
+distribution, forms the cost-sensitive candidate
+decision $d_t^{\star}$, and scores feasible acquisition
+actions with the utility estimator
+$\widehat{V}_{\phi}$, which is trained offline on
+realized loss reductions $\Delta L_{t,a}$. The
+controller either executes the highest-utility
+acquisition and updates the evidence (dashed feedback)
+or stops and returns $d_t^{\star}$ if verification
+passes and $H$ otherwise.}
+\label{fig:method_overview}
+\end{figure*}
+
+% ==========================================
+\subsection{Structural Importance Estimation}
+\label{subsec:structural_importance}
+
+The method retains the scoring mechanism of
+ABSP~\cite{shujaa2026absp} unchanged, so that
+performance differences can be attributed to the
+subsequent modifications.
+
+Each word of $C$ is mapped to its subword tokens
+under a lightweight proxy language model. For an
+attention window of $T$ tokens, attention is
+averaged over $L$ layers and $H$ heads:
+
+\begin{equation}
+\overline{A}
+=
+\frac{1}{LH}
+\sum_{l=1}^{L}
+\sum_{h=1}^{H}
+A^{(l,h)}.
+\end{equation}
+
+The importance of token $j$ is its
+position-normalized incoming attention:
+
+\begin{equation}
+\gamma_j
+=
+\frac{1}{T-j+1}
+\sum_{i=j}^{T}
+\overline{A}_{ij},
+\end{equation}
+
+and the importance of word $w$ with half-open
+subword span $[s_w,e_w)$ is:
+
+\begin{equation}
+\gamma(w)
+=
+\frac{1}{e_w-s_w}
+\sum_{j=s_w}^{e_w-1}\gamma_j.
+\end{equation}
+
+Original ABSP retains the
+$\lfloor rn\rfloor$ highest-scoring words and
+reconstructs them in source order. The structural
+importance of span $\sigma_i$ is defined as the
+mean importance of its words:
+
+\begin{equation}
+\omega_i
+=
+\frac{1}{\ell_i}
+\sum_{w\in\sigma_i}\gamma(w),
+\end{equation}
+
+where $\ell_i$ is the number of words in
+$\sigma_i$. Structural importance is treated as a
+heuristic indicator of contextual salience, not
+as a measure of decision criticality.
+
+% ==========================================
+\subsection{Evidence Extraction}
+\label{subsec:evidence_extraction}
+
+The context is segmented into non-overlapping,
+clause-level spans
+$\mathcal{S}=\{\sigma_1,\ldots,\sigma_m\}$, each
+recorded with its source offset $o_i$
+(Section~\ref{subsec:decision_critical}). An
+evidence extractor assigns each span a predicted
+constraint category $\kappa_i$ from the taxonomy of
+Section~\ref{subsec:constraint_taxonomy} and a query
+relevance score $\rho_i\in[0,1]$, and predicts the
+dependency edge set $\widehat{\mathcal{E}}$ of
+Section~\ref{subsec:evidence_dependencies}:
+
+\begin{equation}
+\bigl(\{\kappa_i,\rho_i\}_{i=1}^{m},
+\widehat{\mathcal{E}}\bigr)
+=
+X_{\psi}(\mathcal{S},q).
+\end{equation}
+
+The primary extractor is rule-based. Constraint
+categories are assigned from lexical cues for
+negation, exception, prerequisite, threshold,
+authorization, and temporal restriction. Dependency
+edges link each exception, threshold, or conjunctive
+condition to the clause it modifies, identified by
+proximity and shared key terms. Query relevance is
+the cosine similarity between sentence embeddings
+of $\sigma_i$ and $q$.
+
+A rule-based extractor is chosen because its cost
+is linear in the context length. Because the
+extractor processes the full context, its cost is
+counted in $C_{\mathrm{init}}$, so that efficiency
+comparisons with full-context inference remain fair.
+Extraction recall is evaluated separately against
+the reference annotations $\mathcal{S}^{*}_q$ and
+$G^{*}$, which are never available to the extractor.
+
+The set of predicted mandatory spans
+$\mathcal{M}\subseteq\mathcal{S}$ contains the spans
+whose category is a constraint type and whose
+relevance exceeds a threshold $\rho_{\min}$.
+
+\todo{Finalize cue lexicons, the dependency-linking
+rules, the embedding model, and $\rho_{\min}$; report
+extractor precision and recall on the development set.}
+
+% ==========================================
+\subsection{Dependency-Aware Context Compression}
+\label{subsec:dependency_compression}
+
+Let $z_i\in\{0,1\}$ indicate whether span $\sigma_i$
+is included in the initial evidence. Compression is
+formulated as:
+
+\begin{equation}
+\label{eq:dependency_selection}
+\begin{aligned}
+\max_{\mathbf{z}\in\{0,1\}^{m}}
+\quad&
+\sum_{i=1}^{m}(\omega_i+\eta\rho_i)\,z_i\\
+\text{subject to}\quad&
+\sum_{i=1}^{m}\ell_i z_i\leq B_0,\\
+&z_i\leq z_j,
+\quad\forall(i,j)\in\widehat{\mathcal{E}},\\
+&z_i=1,
+\quad\forall\sigma_i\in\mathcal{M},
+\end{aligned}
+\end{equation}
+
+where $B_0$ is the initial evidence budget in words
+and $\eta\geq 0$ weights query relevance. The
+precedence constraint $z_i\leq z_j$ encodes that
+retaining $\sigma_i$ requires retaining the span
+$\sigma_j$ on which its interpretation depends.
+
+Problem~\eqref{eq:dependency_selection} generalizes
+original ABSP. When every span is a single word
+($\ell_i=1$), $\widehat{\mathcal{E}}=\emptyset$,
+$\mathcal{M}=\emptyset$, $\eta=0$, and
+$B_0=\lfloor rn\rfloor$, its solution retains exactly
+the $\lfloor rn\rfloor$ highest-scoring words.
+
+\begin{proposition}[Complexity]
+\label{prop:np_hard}
+Problem~\eqref{eq:dependency_selection} is NP-hard.
+\end{proposition}
+
+\begin{proof}
+Setting $\widehat{\mathcal{E}}=\emptyset$ and
+$\mathcal{M}=\emptyset$ yields the 0--1 knapsack
+problem with values $\omega_i+\eta\rho_i$ and
+weights $\ell_i$, which is
+NP-hard~\cite{kellerer2004knapsack}. A polynomial
+algorithm for Problem~\eqref{eq:dependency_selection}
+would therefore solve 0--1 knapsack in polynomial
+time.
+\end{proof}
+
+Problem~\eqref{eq:dependency_selection} is an
+instance of the precedence-constrained knapsack
+problem~\cite{kellerer2004knapsack}. The
+implementation uses a greedy approximation over
+dependency closures. Let $\mathrm{cl}(\mathcal{A})$
+denote the smallest superset of
+$\mathcal{A}\subseteq\mathcal{S}$ that is closed
+under $\widehat{\mathcal{E}}$, that is, which
+contains $\sigma_j$ whenever it contains $\sigma_i$
+and $(i,j)\in\widehat{\mathcal{E}}$. The greedy
+procedure:
+
+\begin{enumerate}[leftmargin=*]
+    \item adds $\mathrm{cl}(\mathcal{M})$ to $E_0$;
+    \item repeatedly adds the closure
+    $\mathrm{cl}(\{\sigma_i\})\setminus E_0$ with the
+    highest ratio of added score to added length
+    that still fits within $B_0$;
+    \item stops when no further closure fits.
+\end{enumerate}
+
+Figure~\ref{fig:dependency_selection} contrasts this
+procedure with the top-scoring selection of original
+ABSP.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_dependency_selection}
+\caption{Dependency-aware selection with budget
+$B_0=3$ and spans of equal length. Arcs denote
+predicted dependencies in $\widehat{\mathcal{E}}$,
+dashed boxes denote omitted spans, and the bold box
+denotes a predicted mandatory span.
+(a)~Selecting the highest-scoring units, as in
+original ABSP, retains $\sigma_2$ and $\sigma_4$
+without the spans on which they depend (dashed arcs).
+(b)~Greedy closure selection first adds
+$\mathrm{cl}(\mathcal{M})=\{\sigma_2,\sigma_3\}$ and
+then $\sigma_1$, the remaining closure with the highest
+score-to-length ratio that fits the budget; the closure
+$\{\sigma_4,\sigma_5\}$ does not fit and is omitted as a
+whole. Scores are illustrative.}
+\label{fig:dependency_selection}
+\end{figure*}
+
+If $\mathrm{cl}(\mathcal{M})$ alone exceeds $B_0$,
+the budget is raised to its length and the instance
+is flagged, so that budget overruns are reported
+rather than hidden. The greedy solution is not
+claimed to be optimal; on small instances it is
+compared with exact solutions obtained by integer
+programming.
+
+The selected spans are reconstructed in source
+order to form $E_0$, and $U_0=\mathcal{S}\setminus E_0$
+is retained as an index of omitted spans with their
+offsets, categories, and dependency edges.
+
+\todo{Finalize $B_0$ (retention levels of 20\%, 40\%
+and 60\% are proposed), $\eta$, and the exact-solver
+comparison size.}
+
+% ==========================================
+\subsection{Cost-Sensitive Decision Rule}
+\label{subsec:decision_rule}
+
+At step $t$, the downstream model $F_{\theta}$ is
+queried on $C|_{E_t}$ and $q$. The policy-status
+distribution $\widehat{p}_t$ over $\mathcal{Y}$ is
+obtained from the log-probabilities of the label
+tokens for $A$, $D$, and $I$, renormalized over the
+three labels and calibrated by temperature scaling
+on a held-out calibration split. The candidate
+terminal action is the minimizer of estimated
+expected loss (Section~\ref{subsec:decision_cost}):
+
+\begin{equation}
+d_t^{\star}
+=
+\arg\min_{d\in\mathcal{D}}
+R_{\widehat{p}_t}(d),
+\qquad
+\widehat{R}^{\star}_t
+=
+\min_{d\in\mathcal{D}}
+R_{\widehat{p}_t}(d).
+\end{equation}
+
+By Proposition~\ref{prop:approval_threshold},
+$d_t^{\star}=A$ only when
+$\widehat{p}_t(A)\geq
+1-\overline{c}_{\mathrm{UE}}/\underline{c}_{\mathrm{UA}}$.
+
+\todo{Confirm that the chosen downstream model
+exposes label log-probabilities; otherwise specify
+the fallback estimator.}
+
+% ==========================================
+\subsection{Value of Information and Its Limitation}
+\label{subsec:voi}
+
+For an acquisition action
+$a\in\mathcal{Q}(s_t)$, the classical value of
+information~\cite{howard1966information} is the
+expected reduction in minimum expected loss:
+
+\begin{equation}
+\label{eq:voi}
+\operatorname{VOI}(a\mid s_t)
+=
+\widehat{R}^{\star}_t
+-
+\mathbb{E}\bigl[\widehat{R}^{\star}_{t+1}
+\mid s_t,a\bigr],
+\end{equation}
+
+where the expectation is over the evidence that
+$a$ may return.
+
+\begin{proposition}[Non-negativity of model-based VOI]
+\label{prop:voi_nonneg}
+Suppose $\widehat{p}_{t+1}$ is the Bayesian
+posterior of $\widehat{p}_t$ given the evidence
+returned by $a$, and the expectation in
+Eq.~\eqref{eq:voi} is taken under the predictive
+distribution implied by $\widehat{p}_t$. Then
+$\operatorname{VOI}(a\mid s_t)\geq 0$.
+\end{proposition}
+
+\begin{proof}
+The function
+$p\mapsto\min_{d}\sum_{y}p(y)L(y,d)$ is a pointwise
+minimum of linear functions of $p$ and is therefore
+concave. Under the stated conditions, the posterior
+is a martingale:
+$\mathbb{E}[\widehat{p}_{t+1}\mid s_t,a]=\widehat{p}_t$.
+By Jensen's inequality,
+$\mathbb{E}[\widehat{R}^{\star}_{t+1}\mid s_t,a]
+\leq\widehat{R}^{\star}_t$.
+\end{proof}
+
+Proposition~\ref{prop:voi_nonneg} identifies two
+reasons why model-based VOI is unsuitable as the
+acquisition criterion in this setting. First, the
+updated distribution of an LLM after reading new
+evidence is not a Bayesian posterior, and additional
+evidence can increase realized loss through
+distraction or conflicting interpretation, which
+Eq.~\eqref{eq:voi} cannot represent. Second, VOI is
+computed entirely under the model's own beliefs, so
+it cannot distinguish a confidently correct state
+from a confidently wrong one and tends to be small in
+both. Confident error is the characteristic failure
+when compression removes an exception
+(Section~\ref{subsec:compression_errors}).
+
+% ==========================================
+\subsection{Learning Acquisition Utility}
+\label{subsec:acquisition_learning}
+
+To address both limitations, the controller
+estimates the realized reduction in decision loss
+directly from offline acquisition experiments.
+
+For a development instance with known status $y$,
+the downstream decision $d_t^{\star}$ is obtained
+from $E_t$, a candidate action $a$ is executed, and
+the decision $d_{t+1}^{\star}(a)$ is recomputed. The
+training target is:
+
+\begin{equation}
+\Delta L_{t,a}
+=
+L\bigl(y,d_t^{\star}\bigr)
+-
+L\bigl(y,d_{t+1}^{\star}(a)\bigr),
+\end{equation}
+
+which is negative when the acquisition degrades the
+decision. A regression model $\widehat{V}_{\phi}$ is
+trained on
+$\mathcal{D}_{\mathrm{acq}}=\{(\mathbf{f}(s_t,a),
+\Delta L_{t,a})\}$ by minimizing squared error:
+
+\begin{equation}
+\phi^{*}
+=
+\arg\min_{\phi}
+\sum_{(s_t,a)\in\mathcal{D}_{\mathrm{acq}}}
+\bigl(\widehat{V}_{\phi}(s_t,a)-\Delta L_{t,a}\bigr)^2,
+\end{equation}
+
+so that $\widehat{V}_{\phi}(s_t,a)$ approximates
+$\mathbb{E}[\Delta L_{t,a}\mid\mathbf{f}(s_t,a)]$.
+
+The feature vector $\mathbf{f}(s_t,a)$ contains only
+quantities observable at inference time:
+$\widehat{p}_t$ and $\widehat{R}^{\star}_t$; the
+structural importance, relevance, and category of
+the candidate evidence; whether the candidate is
+linked by $\widehat{\mathcal{E}}$ to a span in $E_t$;
+the number of unresolved dependencies in $E_t$; the
+previous verification outcome; and the acquisition
+cost. The dependency-link feature is what allows the
+estimator to assign high utility to an omitted
+exception even when $\widehat{p}_t$ is confident.
+
+Ridge regression and gradient-boosted trees are
+compared. Development, calibration, and test
+instances are separated at the level of policy
+templates, so that the estimator is evaluated on
+policies it has not seen.
+
+The acquisition utility combines estimated loss
+reduction with estimated cost:
+
+\begin{equation}
+\widehat{U}(a\mid s_t)
+=
+\widehat{V}_{\phi}(s_t,a)
+-
+\lambda\,\widehat{C}(a),
+\end{equation}
+
+and the controller selects
+$a_t^{\star}=\arg\max_{a\in\mathcal{Q}(s_t)}\widehat{U}(a\mid s_t)$.
+An acquisition is executed only if
+$\widehat{U}(a_t^{\star}\mid s_t)>\epsilon$;
+otherwise the process stops. This is a one-step
+lookahead approximation to the objective in
+Eq.~\eqref{eq:objective}, not an optimal policy for
+the full sequential problem.
+
+\todo{Finalize trajectory sampling, training-set
+size, feature definitions, and $\epsilon$.}
+
+% ==========================================
+\subsection{Selective Agent Consultation}
+\label{subsec:selective_coordination}
+
+The acquisition set $\mathcal{Q}(s_t)$ contains
+three action types:
+
+\begin{equation}
+\mathcal{Q}(s_t)
+=
+\mathcal{Q}_{\mathrm{ret}}(s_t)
+\cup
+\mathcal{Q}_{\mathrm{agt}}(s_t)
+\cup
+\mathcal{Q}_{\mathrm{full}}(s_t).
+\end{equation}
+
+A retrieval action restores an omitted span
+together with its dependency closure; its cost is
+known exactly from its length. A full-context action
+restores $U_t$ entirely. An agent action consults a
+context worker.
+
+Following Chain of Agents~\cite{zhang2024chain}, the
+context is partitioned into source-indexed chunks
+$C=C_1\Vert\cdots\Vert C_K$. Worker $W_k$ receives
+the original chunk $C_k$, the query, the current
+evidence, and a request $r_t$ generated from the
+unresolved dependencies in $E_t$:
+
+\begin{equation}
+E(a)
+=
+W_k(C_k,q,E_t,r_t).
+\end{equation}
+
+Workers share the downstream model and differ only
+in their input chunk. A worker returns span
+identifiers rather than free text; returned spans
+are matched against source offsets, and any content
+that does not match the source is discarded. Worker
+output length is capped, so that $\widehat{C}(a)$ is
+an upper bound on realized cost.
+
+Unlike the original sequential chain, workers are
+activated only when their estimated utility exceeds
+that of every alternative action, including direct
+retrieval. Standard sequential Chain of Agents is
+retained as an experimental baseline to isolate the
+effect of selective activation.
+
+\todo{Finalize chunk size, worker output cap, and
+the maximum number of worker calls.}
+
+% ==========================================
+\subsection{Verification and Termination}
+\label{subsec:verification}
+
+Before committing to an autonomous action, the
+controller applies a deterministic check
+$v_t=V(E_t,d_t^{\star},\widehat{G})\in\{\mathrm{pass},\mathrm{fail}\}$.
+The check fails if a span in $E_t$ has a dependency
+in $U_t$, or if $E_t$ contains spans of opposing
+constraint categories that apply to the query and
+are not resolved by an exception. When the process
+stops, $d_t^{\star}$ is returned if $v_t=\mathrm{pass}$
+and $H$ is returned otherwise. Verification is a
+consistency check on the evidence; it does not
+guarantee policy correctness.
+
+\todo{Finalize the conflict rule and report how
+often verification triggers escalation.}
+
+% ==========================================
+\subsection{Algorithm}
+\label{subsec:algorithm}
+
+Algorithm~\ref{alg:maraabsp} summarizes the method.
+
+\begin{algorithm}[htbp]
+\caption{MA-RA-ABSP}
+\label{alg:maraabsp}
+\small
+\begin{algorithmic}[1]
+\Require Context $C$, query $q$, evidence budget
+$B_0$, acquisition budget $b_0$, cost weight
+$\lambda$, threshold $\epsilon$, step limit $J$
+\Ensure Terminal action $\hat{d}\in\mathcal{D}$,
+evidence $E$
+\State $\{\gamma(w)\}\gets\Call{ABSPScore}{C}$
+\State $(\mathcal{S},\{\kappa_i,\rho_i\},\widehat{\mathcal{E}},\mathcal{M})
+\gets\Call{Extract}{C,q}$
+\State $E_0\gets\Call{GreedyClosureSelect}{\mathcal{S},\widehat{\mathcal{E}},\mathcal{M},B_0}$
+\State $U_0\gets\mathcal{S}\setminus E_0$;\; $h_0\gets\emptyset$
+\For{$t=0,1,\ldots,J$}
+    \State $\widehat{p}_t\gets\Call{EstimateStatus}{F_{\theta},C|_{E_t},q}$
+    \State $d_t^{\star}\gets\arg\min_{d\in\mathcal{D}}R_{\widehat{p}_t}(d)$
+    \State $v_t\gets V(E_t,d_t^{\star},\widehat{G})$
+    \If{$t<J$}
+        \State $\mathcal{Q}\gets\{a\in\mathcal{Q}(s_t):a\notin h_t\}$
+    \Else
+        \State $\mathcal{Q}\gets\emptyset$
+    \EndIf
+    \If{$\mathcal{Q}\neq\emptyset$}
+        \State $a_t^{\star}\gets\arg\max_{a\in\mathcal{Q}}
+        \widehat{V}_{\phi}(s_t,a)-\lambda\widehat{C}(a)$
+    \EndIf
+    \If{$\mathcal{Q}=\emptyset$ \textbf{or}
+        $\widehat{U}(a_t^{\star}\mid s_t)\leq\epsilon$}
+        \If{$v_t=\mathrm{pass}$}
+            \State \Return $(d_t^{\star},E_t)$
+        \Else
+            \State \Return $(H,E_t)$
+        \EndIf
+    \EndIf
+    \State $(E_{\mathrm{new}},c)\gets\Call{Acquire}{a_t^{\star}}$
+    \State $E_{\mathrm{new}}\gets\Call{MatchSource}{E_{\mathrm{new}},C}$
+    \State $E_{t+1}\gets E_t\cup E_{\mathrm{new}}$;\;
+    $U_{t+1}\gets U_t\setminus E_{\mathrm{new}}$
+    \State $b_{t+1}\gets b_t-c$;\;
+    $h_{t+1}\gets h_t\cup\{(a_t^{\star},v_t)\}$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+% ==========================================
+\subsection{Illustrative Example}
+\label{subsec:example}
+
+Consider the scenario of
+Figure~\ref{fig:problem_formulation} with a request
+to reimburse a \$750 emergency medical expense that
+has a valid receipt but no managerial authorization,
+so that $y^{*}=A$. Let
+$c^{D}_{\mathrm{UA}}=c^{I}_{\mathrm{UA}}=10$,
+$c_{\mathrm{IR}}=c_{\mathrm{UD}}=2$, and
+$c^{A}_{\mathrm{UE}}=c^{D}_{\mathrm{UE}}=1$.
+
+Suppose compression retains the authorization rule
+but omits the exemption for emergency medical
+expenses, and the downstream model returns
+$\widehat{p}_0=(0.25,0.70,0.05)$ over $(A,D,I)$.
+Then:
+
+\begin{equation*}
+R(A)=7.50,\quad R(D)=0.60,\quad R(H)=0.95,
+\end{equation*}
+
+so $d_0^{\star}=D$, an incorrect rejection with
+realized loss $2$. Because the model is fairly
+confident, model-based VOI under its own beliefs is
+typically small. The omitted exemption, however, is linked by
+$\widehat{\mathcal{E}}$ to the retained rule, so the
+dependency-link feature gives it a high
+$\widehat{V}_{\phi}$, and the controller retrieves
+that single span.
+
+If the model then returns
+$\widehat{p}_1=(0.96,0.03,0.01)$:
+
+\begin{equation*}
+R(A)=0.40,\quad R(D)=1.94,\quad R(H)=0.99,
+\end{equation*}
+
+so $d_1^{\star}=A$, consistent with
+Proposition~\ref{prop:approval_threshold}
+($\widehat{p}_1(A)=0.96\geq 0.9$). The realized
+loss falls from $2$ to $0$
+($\Delta L_{0,a}=2$) after recovering one span
+rather than the full context. All probabilities in
+this example are illustrative and are not
+experimental results.
+
+% ==========================================
+\subsection{Structural Properties}
+\label{subsec:properties}
+
+\begin{proposition}[Structural guarantees]
+\label{prop:invariants}
+Assume acquisition costs are upper-bounded by
+$\widehat{C}$ and no action is executed twice.
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+    \item if $\ell(\mathrm{cl}(\mathcal{M}))\leq B_0$,
+    then $\mathrm{cl}(\mathcal{M})\subseteq E_0$;
+    \item $E_t\subseteq E_{t+1}$ for all $t<\tau$;
+    \item $\tau\leq J$, and the total realized
+    acquisition cost does not exceed $b_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)~The greedy procedure adds
+$\mathrm{cl}(\mathcal{M})$ before any other span and
+never removes spans.
+(ii)~Each acquisition updates $E_{t+1}=E_t\cup
+E_{\mathrm{new}}$.
+(iii)~The loop runs for at most $J+1$ iterations and
+sets $\mathcal{Q}=\emptyset$ at $t=J$, forcing a
+terminal action. Every executed action satisfies
+$\widehat{C}(a)\leq b_t$, and realized cost is at
+most $\widehat{C}(a)$, so $b_t\geq 0$ for all $t$.
+\end{proof}
+
+These properties concern the evidence and the
+budget, not the decision. Part~(i) holds only for
+dependencies the extractor detects. Part~(ii) does
+not imply that decision loss decreases with $t$,
+since additional evidence can degrade the
+downstream decision; this is why
+$\widehat{V}_{\phi}$ is trained on targets that may
+be negative.
+
+% ==========================================
+\subsection{Computational Complexity}
+\label{subsec:method_complexity}
+
+For $n$ context words, $m$ spans, and attention
+windows of $T$ tokens, ABSP scoring costs
+$\mathcal{O}(LHT^{2})$ per window and the original
+word ranking costs $\mathcal{O}(n\log n)$.
+Rule-based extraction is $\mathcal{O}(n)$, and
+dependency linking within a window of $w$ neighboring
+spans is $\mathcal{O}(mw)$. Greedy closure selection
+requires $\mathcal{O}(m)$ closure computations of at
+most $\mathcal{O}(m+|\widehat{\mathcal{E}}|)$ each,
+giving $\mathcal{O}(m(m+|\widehat{\mathcal{E}}|))$.
+
+Let $k$ be the maximum number of candidate actions
+per step and $C_{\phi}$ the cost of evaluating
+$\widehat{V}_{\phi}$ once. Candidate scoring costs
+$\mathcal{O}((J+1)\,k\,C_{\phi})$ in total. The
+dominant cost is downstream inference: at most $J+1$
+decision calls on $C|_{E_t}$, plus any worker calls.
+
+Efficiency is therefore reported as total processed
+tokens, number of model calls, and end-to-end
+latency, including extraction and agent messages,
+rather than as the retention ratio alone. Offline
+training costs for $\widehat{V}_{\phi}$ are reported
+separately from inference costs.

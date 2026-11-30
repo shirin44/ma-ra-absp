@@ -44,7 +44,7 @@ def analyse(raw, rule, T, L):
     keep = ("accuracy", "e_UA", "e_IR", "e_UD", "e_UE", "loss", "coverage", "escalation")
     s0 = summarize(b0, L)
     errs.append({"method": "B0 full", "r": 1.0, **{k: s0[k] for k in keep},
-                 "tokens": sum(r["decision_tokens"] for r in b0) / len(b0), "proxy_tokens": 0.0})
+                 "tokens": sum(r["decision_tokens"] for r in b0) / len(b0), "proxy_tokens": 0.0, "r_w": 1.0, "r_tok": 1.0})
     for (c, ratio, v), d in sorted(by.items()):
         if c == "full" or v != "compressed":
             continue
@@ -53,11 +53,12 @@ def analyse(raw, rule, T, L):
         errs.append({"method": c, "r": ratio, **{k: s[k] for k in keep}, "e_comp": s["e_comp"],
                      "e_comp 95% CI": cluster_ci(rows, is_comp_error), "e_comp_UA": s["e_comp_UA"],
                      "flip_rate": s["flip_rate"], "tokens": sum(r["decision_tokens"] for r in rows) / len(rows),
-                     "proxy_tokens": sum(r["proxy_tokens"] for r in rows) / len(rows)})
+                     "proxy_tokens": sum(r["proxy_tokens"] for r in rows) / len(rows),
+                     "r_w": sum(r["r_w"] for r in rows) / len(rows), "r_tok": sum(r["r_tok"] for r in rows) / len(rows)})
         bad = [r["id"] for r in rows if is_comp_error(r)]
         flips = [r["id"] for r in rows if r["d"] != r["d_full"]]
         row = {"method": c, "r": ratio, "comp. errors": len(bad), "flips": len(flips)}
-        for var in ("oracle_critical", "oracle_minimal", "placebo"):
+        for var in ("oracle_critical", "oracle_certify", "placebo"):
             o = by[(c, ratio, var)]
             row[f"{var}: errors fixed"] = sum(o[i]["d"] == CORRECT[o[i]["y"]] for i in bad) / len(bad) if bad else None
             row[f"{var}: flips undone"] = sum(o[i]["d"] == o[i]["d_full"] for i in flips) / len(flips) if flips else None
@@ -75,7 +76,7 @@ def omission(raw, tau):
             om = oc = omin = cr = cr_om = cr_dam = have = any_om = pl_eq = 0
             for r in rows:
                 o = {i for i, f in enumerate(r["kept_fraction"]) if f < tau}
-                crit, gmin = set(r["gold_critical"]), set(r["gold_minimal"])
+                crit, gmin = set(r["gold_critical"]), set(r["gold_certifying"])
                 om, oc, omin = om + len(o), oc + len(o & crit), omin + len(o & gmin)
                 cr, cr_om = cr + len(crit), cr_om + len(o & crit)
                 cr_dam += sum(r["kept_fraction"][i] < 1 for i in crit)
@@ -85,7 +86,7 @@ def omission(raw, tau):
                           for v in ("oracle_critical", "placebo")}
             pl_eq = sum(n_restored["oracle_critical"][i] == n for i, n in n_restored["placebo"].items())
             out.append({"method": c, "r": ratio, "omitted spans": om,
-                        "share gold-critical": oc / om if om else None, "share gold-minimal": omin / om if om else None,
+                        "share gold-critical": oc / om if om else None, "share in certifying set": omin / om if om else None,
                         "critical spans": cr, "critical omitted": cr_om / cr if cr else None,
                         "critical not intact": cr_dam / cr if cr else None,
                         "instances with a critical span": have, "of those, >=1 omitted": any_om / have if have else None,

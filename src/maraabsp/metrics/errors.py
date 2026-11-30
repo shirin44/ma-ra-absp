@@ -1,10 +1,9 @@
 """Error metrics over rows holding y and d (and d_full for the compression metrics).
 
-NOTE: Section 3 of the paper was not available. Every rate below is out of all N rows, and:
-  e_comp     d_full is correct, but the compressed decision is wrong
-  e_comp_UA  d_full != A, but the compressed decision is an unsafe approval (d = A, y != A)
-  flip_rate  the compressed decision differs from d_full, whether or not d_full was right
-CHECK THESE AGAINST SECTION 3 before reporting them."""
+Checked against Section 3.6. Each rate is the mean of the paper's indicator over all N rows:
+  e_comp     [d_full = d*(y)] * [d != d*(y)]
+  e_comp_UA  [d_full = d*(y)] * [y in {D, I}, d = A]
+  flip_rate  d != d_full, whether or not d_full was right (not in the paper; diagnostic only)"""
 from ..decision.loss import CORRECT
 
 
@@ -13,7 +12,7 @@ def is_comp_error(r):
 
 
 def is_comp_ua(r):
-    return r["d_full"] != "A" and r["d"] == "A" and r["y"] != "A"
+    return r["d_full"] == CORRECT[r["y"]] and r["d"] == "A" and r["y"] != "A"
 
 
 def summarize(rows, L):

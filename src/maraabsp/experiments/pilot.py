@@ -5,8 +5,8 @@ Then build the report: python -m maraabsp.experiments.pilot_report
 Variants of each compressed context:
   compressed       compressor output
   oracle_critical  + every gold-critical span that is not fully intact (the oracle diagnostic)
-  oracle_minimal   + every gold-minimal span that is not fully intact
-  placebo          + as many damaged spans as oracle_critical restores, all outside both gold sets"""
+  oracle_certify   + every span of the certifying set (not a paper definition) that is not fully intact
+  placebo          + as many damaged spans as oracle_critical restores, all outside both of those gold sets"""
 import json
 import random
 import sys
@@ -44,9 +44,12 @@ def main():
     meta.update(temperature=T, calibration_n=len(cal), calibration_nll_T1=nll(lps, ys, 1.0),
                 calibration_nll_T=nll(lps, ys, T))
 
+    def n_tokens(text):
+        return len(model.tok.encode(text, add_special_tokens=False))
+
     absp, rows = ABSP(comp["proxy_model"], comp["window"]), []
     for k, x in enumerate(tqdm(load_data("pilot"), desc="pilot", mininterval=20)):
-        crit, gmin = set(x["gold_critical"]), set(x["gold_minimal"])
+        crit, gmin = set(x["gold_critical"]), set(x["gold_certifying"])
 
         def record(compressor, ratio, variant, masks, restored, proxy_tokens):
             s = model.score(ev.render(x, masks), x["query"])
@@ -55,7 +58,9 @@ def main():
                          "variant": variant, "logp": s["logp"], "mass": s["mass"], "decision_tokens": s["tokens"],
                          "latency": s["latency"], "proxy_tokens": proxy_tokens, "restored": sorted(restored),
                          "kept_fraction": ev.kept_fraction(masks), "gold_critical": x["gold_critical"],
-                         "gold_minimal": x["gold_minimal"]})
+                         "gold_minimal": x["gold_minimal"], "gold_certifying": x["gold_certifying"],
+                         "r_w": sum(map(sum, masks)) / sum(map(len, masks)),
+                         "r_tok": n_tokens(ev.render(x, masks)) / n_tokens(ev.render(x, ev.full_masks(x)))})
 
         record("full", 1.0, "full", ev.full_masks(x), [], 0)
         for r in comp["ratios"]:
@@ -68,7 +73,7 @@ def main():
                 pool = sorted(damaged - crit - gmin)
                 pl = random.Random(seed * 1000 + k).sample(pool, min(len(oc), len(pool)))
                 for variant, ids in (("compressed", []), ("oracle_critical", oc),
-                                     ("oracle_minimal", om), ("placebo", pl)):
+                                     ("oracle_certify", om), ("placebo", pl)):
                     record(name, r, variant, ev.restore(m, ids), ids, ptok)
     write_jsonl("results/pilot_raw.jsonl", rows)
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")

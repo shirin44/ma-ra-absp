@@ -1,0 +1,701 @@
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+% Notation used throughout this section and Section~\ref{sec:method}:
+%   \sigma_i  information span          o_i      source offset of a span
+%   \kappa_i  constraint category        s_t      controller state at step t
+%   \tau      stopping time (number of acquisition steps)
+% (s_i/e_i remain reserved for ABSP subword start/end indices,
+%  and T for the ABSP attention-window length.)
+
+\subsection{Task Definition and Assumptions}
+\label{subsec:task_definition}
+
+Let $C=(w_1,w_2,\ldots,w_n)$ denote an original
+context containing $n$ words, and let $q$ denote
+a decision query describing a request or scenario
+that must be evaluated against the information
+contained in $C$.
+
+The context may contain organizational policies,
+procedural guidelines, authorization requirements,
+exceptions, and other information relevant to
+determining the validity of a requested action.
+
+The underlying policy status takes values in:
+
+\begin{equation}
+\mathcal{Y}=\{A,D,I\},
+\end{equation}
+
+where $A$ denotes a permitted request, $D$ denotes
+a prohibited request, and $I$ denotes insufficient
+information to establish a justified decision.
+
+The ground-truth policy status of an instance is:
+
+\begin{equation}
+y^{*}=f^{*}(C,q),
+\end{equation}
+
+where $f^{*}$ is the reference policy decision
+function, established through executable rules
+or independently validated annotations. When
+instances are sampled from a distribution, the
+policy status is written as the random variable $Y$.
+
+The downstream intelligent decision-making system
+selects a terminal action from:
+
+\begin{equation}
+\mathcal{D}=\{A,D,H\},
+\end{equation}
+
+where $H$ denotes escalation to human review,
+that is, abstention from an autonomous decision.
+
+The distinction between $\mathcal{Y}$ and
+$\mathcal{D}$ separates the underlying policy
+status from the action selected by the system.
+
+The study considers benign inputs, in which no
+adversary intentionally manipulates the context
+or the compression process. The problem is
+therefore the prevention of unintended
+information loss rather than adversarial
+robustness.
+
+The original context is assumed to remain
+accessible through source references, allowing
+omitted information to be recovered when
+computationally feasible.
+
+\subsection{Context Compression}
+\label{subsec:compression_definition}
+
+A conventional context compression function is
+defined as:
+
+\begin{equation}
+C_r=\mathcal{C}(C;r),
+\end{equation}
+
+where $r\in(0,1]$ denotes the specified
+retention ratio and $C_r$ represents the
+compressed context.
+
+For word-level compression, the realized
+word retention ratio is:
+
+\begin{equation}
+r_w=\frac{|C_r|_w}{|C|_w},
+\end{equation}
+
+where $|\cdot|_w$ denotes word count.
+
+The realized model-token retention ratio is:
+
+\begin{equation}
+r_{\mathrm{tok}}=
+\frac{|\operatorname{Tok}(C_r)|}
+     {|\operatorname{Tok}(C)|},
+\end{equation}
+
+where $\operatorname{Tok}$ denotes the tokenizer
+of the downstream language model.
+
+The two quantities are reported separately
+because word-level retention does not
+necessarily correspond to an equivalent
+reduction in model tokens.
+
+Let $F_{\theta}$ denote the downstream language
+model. Its decisions under the original and
+compressed contexts are:
+
+\begin{align}
+\hat{d}_{\mathrm{full}}
+&=F_{\theta}(C,q),\\
+\hat{d}_{r}
+&=F_{\theta}(C_r,q).
+\end{align}
+
+Conventional compression aims to reduce the
+information presented to the downstream model
+while preserving its task performance.
+However, preserving general semantic content
+does not necessarily preserve all information
+required for a valid policy decision.
+
+\subsection{Decision-Critical Information}
+\label{subsec:decision_critical}
+
+Decision-critical information is contextual
+evidence whose omission or alteration can
+change the validity, justification, or
+consequences of a downstream decision.
+
+Let:
+
+\begin{equation}
+\mathcal{S}=\{\sigma_1,\sigma_2,\ldots,\sigma_m\}
+\end{equation}
+
+denote a collection of non-overlapping,
+source-grounded information spans extracted
+from the original context. Each span is
+represented as:
+
+\begin{equation}
+\sigma_i=(x_i,o_i,\kappa_i),
+\end{equation}
+
+where $x_i$ is its original source text,
+$o_i$ is its source offset, and $\kappa_i$
+is its predicted constraint category.
+Section~\ref{sec:method} extends this
+representation with structural importance
+and query-relevance scores.
+
+For a subset $E\subseteq\mathcal{S}$, let
+$C|_{E}$ denote the context consisting of
+the spans in $E$, arranged in their original
+source order.
+
+\paragraph{Counterfactual criticality.}
+A span $\sigma_i$ is counterfactually critical
+for query $q$ if its removal changes the
+reference outcome:
+
+\begin{equation}
+f^{*}(C,q)
+\neq
+f^{*}\!\left(C|_{\mathcal{S}\setminus\{\sigma_i\}},q\right).
+\end{equation}
+
+The changed outcome may be $I$: removing a
+condition can leave the remaining evidence
+insufficient to justify a determinate decision.
+
+\paragraph{Sufficient evidence.}
+Single-span removal does not identify redundant
+evidence. If two spans independently support the
+same outcome, for example two separate grounds for
+denial, removing either span alone leaves the
+outcome unchanged, whereas removing both changes it.
+Decision-critical evidence is therefore defined at
+the level of evidence sets. A subset
+$E\subseteq\mathcal{S}$ is decision-sufficient
+for $q$ if:
+
+\begin{equation}
+f^{*}(C|_{E},q)=f^{*}(C,q),
+\end{equation}
+
+and minimally sufficient if no proper subset of
+$E$ is decision-sufficient.
+
+Policy reasoning is non-monotonic: a sufficient
+set need not remain sufficient when further spans
+are added, because an added exception can reverse
+the outcome. Sufficiency is therefore a property
+of a specific evidence set rather than of
+individual spans in isolation, which motivates
+the explicit dependency structure defined in
+Section~\ref{subsec:evidence_dependencies}.
+
+For each query, the reference evidence
+$\mathcal{S}^{*}_q\subseteq\mathcal{S}$ is an
+annotated minimally sufficient evidence set.
+Reference evidence annotations are used for
+development and evaluation only; they are not
+provided to the proposed system during inference.
+
+\subsection{Constraint Taxonomy}
+\label{subsec:constraint_taxonomy}
+
+The study distinguishes several categories
+of decision-critical constraints that are
+vulnerable to lossy context compression.
+Table~\ref{tab:constraint_taxonomy} summarizes
+the taxonomy and representative consequences
+of information loss.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomy of decision-critical constraints
+and potential consequences of information loss.}
+\label{tab:constraint_taxonomy}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XX@{}}
+\toprule
+\textbf{Constraint}
+& \textbf{Example}
+& \textbf{Potential consequence} \\
+\midrule
+
+Negation
+& Access is not permitted.
+& Prohibited action approved. \\
+
+Exception
+& Unless an extension has been granted.
+& Incorrect rejection or approval. \\
+
+Prerequisite
+& Requires supervisor authorization.
+& Unauthorized decision. \\
+
+Numerical threshold
+& Claims above \$500 require review.
+& Incorrect eligibility determination. \\
+
+Authorization
+& Only administrators may approve.
+& Unauthorized access or modification. \\
+
+Temporal restriction
+& Permission expires after 30 days.
+& Expired permission accepted. \\
+
+Conjunctive condition
+& Both conditions must be satisfied.
+& Incomplete policy compliance. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The taxonomy supports evidence extraction,
+benchmark construction, and failure-case
+analysis. Constraint criticality remains
+query-dependent: the presence of a constraint
+category does not by itself establish that the
+corresponding span is necessary for the current
+decision.
+
+\subsection{Logical Evidence Dependencies}
+\label{subsec:evidence_dependencies}
+
+Policy information frequently exhibits
+dependencies between rules, conditions,
+exceptions, and supporting facts. Let:
+
+\begin{equation}
+G^{*}=(\mathcal{S},\mathcal{E}^{*})
+\end{equation}
+
+denote the reference dependency graph, where
+a directed edge $(i,j)\in\mathcal{E}^{*}$
+indicates that retaining span $\sigma_i$
+without span $\sigma_j$ may alter the
+interpretation of $\sigma_i$.
+
+For example, an exception modifies the
+applicability of a general rule, and a
+numerical threshold depends on its comparison
+operator, measurement unit, and associated
+authorization condition. The loss of a
+dependency can therefore distort the meaning
+of otherwise preserved information. A related
+pattern, termed decontextualization, has been
+observed in compressed financial analysis, where
+salient evidence is retained but separated from
+the caveats needed to interpret it
+correctly~\cite{lee2026summaries}.
+
+During inference, the proposed system estimates
+a dependency graph:
+
+\begin{equation}
+\widehat{G}
+=
+(\mathcal{S},\widehat{\mathcal{E}})
+\end{equation}
+
+without access to $G^{*}$. Separating reference
+and predicted dependencies allows the accuracy
+of dependency extraction to be evaluated
+independently of downstream decision performance.
+
+\subsection{Compression-Induced Decision Errors}
+\label{subsec:compression_errors}
+
+Information loss during compression can introduce
+decision errors even in the absence of adversarial
+manipulation. LLM-based compression of financial
+documents has been shown to alter downstream
+decisions while producing fluent and plausible
+compressed contexts \cite{lee2026summaries}, and
+context compaction in LLM systems can silently
+drop user-issued constraints, leading to later
+violations \cite{zhang2026compaction}.
+
+Let $d^{*}(y)$ denote the reference terminal
+action for policy status $y$:
+
+\begin{equation}
+d^{*}(y)=
+\begin{cases}
+A, & y=A,\\
+D, & y=D,\\
+H, & y=I.
+\end{cases}
+\end{equation}
+
+For a terminal action $\hat{d}$ produced under
+any experimental condition, four error types
+are distinguished:
+
+\begin{align}
+e_{\mathrm{UA}}&=
+\mathbb{I}[y\in\{D,I\},\ \hat{d}=A],\\
+e_{\mathrm{IR}}&=
+\mathbb{I}[y=A,\ \hat{d}=D],\\
+e_{\mathrm{UD}}&=
+\mathbb{I}[y=I,\ \hat{d}=D],\\
+e_{\mathrm{UE}}&=
+\mathbb{I}[y\in\{A,D\},\ \hat{d}=H],
+\end{align}
+
+denoting unsafe approval, incorrect rejection,
+unjustified denial, and unnecessary escalation,
+respectively. Every incorrect action
+$\hat{d}\neq d^{*}(y)$ falls into exactly one
+of these four categories.
+
+A compression-induced decision error occurs when
+the downstream system selects the reference action
+under the original context but an incorrect action
+under compression:
+
+\begin{equation}
+\begin{split}
+e_{\mathrm{comp}} =
+&\,\mathbb{I}
+[\hat{d}_{\mathrm{full}}=d^{*}(y)]\\
+&\cdot
+\mathbb{I}
+[\hat{d}_{\mathrm{comp}}\neq d^{*}(y)],
+\end{split}
+\end{equation}
+
+where $\hat{d}_{\mathrm{comp}}$ is the decision
+obtained under the compressed condition being
+evaluated. The most safety-relevant case is the
+compression-induced unsafe approval:
+
+\begin{equation}
+\begin{split}
+e_{\mathrm{comp\text{-}UA}} =
+&\,\mathbb{I}
+[\hat{d}_{\mathrm{full}}=d^{*}(y)]\\
+&\cdot
+\mathbb{I}
+[y\in\{D,I\},\ \hat{d}_{\mathrm{comp}}=A].
+\end{split}
+\end{equation}
+
+Conditioning on a correct full-context decision
+separates compression-associated errors from
+errors the downstream model already makes.
+However, a behavioral difference between full
+and compressed contexts does not by itself
+establish which omitted information caused the
+error; controlled evidence-removal and recovery
+experiments are required for that attribution.
+
+\subsection{Asymmetric Decision-Cost Modelling}
+\label{subsec:decision_cost}
+
+Accuracy-based evaluation assigns equal
+importance to all incorrect decisions. In
+policy-constrained decision making, different
+errors can have substantially different
+consequences. Let:
+
+\begin{equation}
+L:\mathcal{Y}\times\mathcal{D}
+\rightarrow\mathbb{R}_{\geq 0}
+\end{equation}
+
+assign a non-negative cost to each combination
+of policy status and terminal action. The
+general asymmetric loss matrix is:
+
+\begin{equation}
+\mathbf{L}=
+\begin{pmatrix}
+0 & c_{\mathrm{IR}} & c^{A}_{\mathrm{UE}}\\
+c^{D}_{\mathrm{UA}} & 0 & c^{D}_{\mathrm{UE}}\\
+c^{I}_{\mathrm{UA}} & c_{\mathrm{UD}} & 0
+\end{pmatrix},
+\end{equation}
+
+where rows correspond to policy statuses
+$(A,D,I)$ and columns to actions $(A,D,H)$.
+Each off-diagonal entry corresponds to one
+error type defined in
+Section~\ref{subsec:compression_errors}.
+For safety-sensitive applications, the study
+considers configurations in which unsafe
+approval costs more than unnecessary escalation.
+
+Given a probability distribution $p$ over
+$\mathcal{Y}$, the expected loss of action
+$d$ is:
+
+\begin{equation}
+R_p(d)=\sum_{y\in\mathcal{Y}}p(y)\,L(y,d),
+\end{equation}
+
+and the cost-sensitive decision rule selects
+$d^{\star}_p=\arg\min_{d\in\mathcal{D}}R_p(d)$.
+The following result makes explicit how the
+loss matrix constrains autonomous approval.
+
+\begin{proposition}[Minimum confidence for approval]
+\label{prop:approval_threshold}
+Let
+$\underline{c}_{\mathrm{UA}}
+=\min(c^{D}_{\mathrm{UA}},c^{I}_{\mathrm{UA}})>0$
+and
+$\overline{c}_{\mathrm{UE}}
+=\max(c^{A}_{\mathrm{UE}},c^{D}_{\mathrm{UE}})$.
+If approval minimizes $R_p$, then:
+\begin{equation}
+p(A)\;\geq\;
+1-\frac{\overline{c}_{\mathrm{UE}}}
+       {\underline{c}_{\mathrm{UA}}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $p(D)+p(I)=1-p(A)$,
+\begin{equation*}
+R_p(A)=c^{D}_{\mathrm{UA}}p(D)+c^{I}_{\mathrm{UA}}p(I)
+\geq\underline{c}_{\mathrm{UA}}\bigl(1-p(A)\bigr).
+\end{equation*}
+Since $p(A)+p(D)\leq 1$,
+\begin{equation*}
+R_p(H)=c^{A}_{\mathrm{UE}}p(A)+c^{D}_{\mathrm{UE}}p(D)
+\leq\overline{c}_{\mathrm{UE}}.
+\end{equation*}
+If approval minimizes $R_p$, then
+$R_p(A)\leq R_p(H)$, so
+$\underline{c}_{\mathrm{UA}}(1-p(A))
+\leq\overline{c}_{\mathrm{UE}}$.
+Rearranging gives the result.
+\end{proof}
+
+The proposition generalizes the classical
+error--reject trade-off \cite{chow1970optimum}
+to asymmetric, three-status policy decisions.
+For example, with unsafe-approval cost $10$
+and escalation cost $1$, the system approves
+only when $p(A)\geq 0.9$. The threshold depends
+only on the ratio of escalation cost to
+unsafe-approval cost, so sensitivity analysis
+over this ratio corresponds directly to moving
+the approval threshold.
+
+Two limitations follow. First, in practice $p$
+is an estimate $\widehat{p}$, so miscalibration
+shifts the effective threshold. Second, the
+threshold offers no protection when compression
+removes an exception and the model becomes
+confidently wrong, since $\widehat{p}(A)$ may
+then exceed the threshold. This failure mode
+motivates the evidence acquisition mechanism
+of Section~\ref{sec:method}.
+
+The expected decision risk of a decision
+policy $\pi$ over the target distribution
+$\mathcal{P}$ of contexts and queries is:
+
+\begin{equation}
+\mathcal{R}(\pi)
+=
+\mathbb{E}_{(C,q,Y)\sim\mathcal{P}}
+\left[L\bigl(Y,d^{\pi}(C,q)\bigr)\right],
+\end{equation}
+
+where $d^{\pi}(C,q)$ is the terminal action
+that $\pi$ selects for the instance.
+
+The loss weights represent configurable
+decision preferences rather than empirically
+established financial or clinical costs.
+
+\todo{Finalize the loss matrix and
+predefine alternative cost configurations
+for sensitivity analysis.}
+
+\subsection{Sequential Decision Problem}
+\label{subsec:sequential_problem}
+
+Rather than treating context compression as
+an irreversible transformation, the study
+formulates compressed decision making as a
+sequential evidence acquisition problem.
+Figure~\ref{fig:problem_formulation} summarizes
+the resulting decision process.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_problem_formulation}
+\caption{Compressed decision making as sequential
+evidence acquisition. Compression
+$\mathcal{C}(C;r)$ partitions the source spans
+into accessible evidence $E_t$ and an index of
+omitted spans $U_t$. At each step, the policy
+$\pi$ either commits to a terminal action
+$d\in\mathcal{D}$, incurring loss $L(Y,d)$, or
+executes a feasible acquisition action
+$a\in\mathcal{Q}(s_t)$, incurring cost
+$C_{\mathrm{acq}}(a,s_t)$ and updating the state.
+The policy is chosen to minimize expected loss
+plus $\lambda$-weighted computational cost
+(Eq.~\ref{eq:objective}).}
+\label{fig:problem_formulation}
+\end{figure*}
+
+At decision step $t$, the controller state is:
+
+\begin{equation}
+s_t=(q,E_t,U_t,b_t,h_t),
+\end{equation}
+
+where:
+
+\begin{itemize}[leftmargin=*]
+
+    \item $E_t\subseteq\mathcal{S}$ is the source
+    evidence currently available to the decision model;
+
+    \item $U_t=\mathcal{S}\setminus E_t$ is the index
+    of omitted or not-yet-accessed spans;
+
+    \item $b_t$ is the remaining computational budget;
+
+    \item $h_t$ is the observable decision and
+    acquisition history.
+
+\end{itemize}
+
+The initial evidence $E_0$ is the output of the
+compression stage. The action space at step $t$ is:
+
+\begin{equation}
+\mathcal{A}(s_t)
+=
+\mathcal{D}\cup\mathcal{Q}(s_t),
+\end{equation}
+
+where $\mathcal{D}$ contains the terminal actions
+and $\mathcal{Q}(s_t)$ contains the acquisition
+actions whose cost does not exceed $b_t$.
+An acquisition action may recover an omitted
+span, retrieve a dependent evidence bundle,
+consult a context-processing agent, or recover
+the complete context when computationally feasible.
+
+The process stops at the first step $\tau$ at
+which a terminal action is selected. A terminal
+action must be selected when $t=J$ or when
+$\mathcal{Q}(s_t)=\emptyset$, so that
+$\tau\leq J$ for every instance.
+
+Because the true policy status $Y$ is not
+observed, the problem is a partially observable
+sequential decision problem. Its exact solution
+is intractable in general; Section~\ref{sec:method}
+therefore uses a one-step lookahead approximation.
+
+\subsection{Risk--Efficiency Optimization Objective}
+\label{subsec:optimization_objective}
+
+Let $\pi$ be a sequential decision policy that
+determines which evidence to acquire and when to
+stop with a terminal action $d^{\pi}_{\tau}$.
+For an instance $(C,q)$, the total computational
+cost of $\pi$ is:
+
+\begin{equation}
+\begin{split}
+C_{\mathrm{total}}(\pi;C,q)=
+&\,C_{\mathrm{init}}\\
+&+\sum_{t=0}^{\tau-1}C_{\mathrm{acq}}(a_t,s_t)\\
+&+C_{\mathrm{term}},
+\end{split}
+\end{equation}
+
+where $C_{\mathrm{init}}$ covers initial
+compression, evidence indexing, and the initial
+decision inference; $C_{\mathrm{acq}}$ covers
+retrieval, reasoning, verification, communication,
+and state updates for each acquisition; and
+$C_{\mathrm{term}}$ covers any remaining terminal
+processing. Evidence indexing is included in
+$C_{\mathrm{init}}$ because it may require
+processing the full context.
+
+The research objective is:
+
+\begin{equation}
+\label{eq:objective}
+\boxed{
+\pi^{*}
+=
+\arg\min_{\pi\in\Pi}
+\mathbb{E}
+\left[
+L\bigl(Y,d^{\pi}_{\tau}\bigr)
++
+\lambda\, C_{\mathrm{total}}(\pi;C,q)
+\right]
+}
+\end{equation}
+
+subject to, for every instance:
+
+\begin{align}
+C_{\mathrm{total}}(\pi;C,q)&\leq B_{\max},\\
+\tau&\leq J,
+\end{align}
+
+where $\Pi$ is the considered policy class,
+$\lambda\geq 0$ converts computational cost into
+loss units, $B_{\max}$ is the per-instance
+computational budget, and $J$ is the maximum
+number of acquisition steps. Both constraints are
+enforced by construction through the feasible
+action set $\mathcal{Q}(s_t)$.
+
+The objective expresses the central research
+problem: minimizing the consequences of downstream
+decisions while controlling the computational cost
+of evidence preservation and recovery.
+
+An alternative risk-constrained formulation is:
+
+\begin{equation}
+\begin{aligned}
+\min_{\pi\in\Pi}
+\quad&
+\mathbb{E}[C_{\mathrm{total}}(\pi;C,q)]\\
+\text{subject to}\quad&
+\mathcal{R}(\pi)\leq\alpha,
+\end{aligned}
+\end{equation}
+
+where $\alpha$ is a target risk tolerance. This
+formulation states a design goal rather than an
+established statistical guarantee; the
+effectiveness of any learned policy is assessed
+empirically on held-out decision tasks.
+
+\todo{Finalize the primary computational
+cost unit, budget definition, and
+risk--cost evaluation settings.}
