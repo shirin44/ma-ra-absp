@@ -55,11 +55,13 @@ def ilp(scores, lengths, edges, mandatory, budget, use_edges=True):
     p += pulp.lpSum(float(scores[i]) * x[i] for i in range(n))
     p += pulp.lpSum(int(lengths[i]) * x[i] for i in range(n)) <= budget
     for i in mandatory:
-        p += x[i] == 1
+        p += x[i] >= 1
     if use_edges:
         for a, b in edges:
-            p += x[a] == x[b]     # closure in both directions
-    status = p.solve(pulp.HiGHS(msg=False))
-    if pulp.LpStatus[status] != "Optimal":
+            # closure in both directions; PuLP 4 treats == between variables as a Python comparison
+            p += x[a] - x[b] <= 0
+            p += x[b] - x[a] <= 0
+    stats = p.solve(pulp.HiGHS(msg=False))
+    if stats.status != pulp.LpSolveStatus.Optimal:
         return None
     return [i for i in range(n) if x[i].value() > 0.5]

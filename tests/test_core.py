@@ -68,6 +68,8 @@ def test_greedy_is_feasible_and_never_beats_ilp():
             continue
         checked += 1
         assert set(M) <= set(g) and not overflow
+        assert set(M) <= set(best) and closure(best, edges) == set(best)
+        assert sum(ln[i] for i in best) <= B
         assert sum(s[i] for i in g) <= sum(s[i] for i in best) + 1e-6
     assert checked > 10
 
