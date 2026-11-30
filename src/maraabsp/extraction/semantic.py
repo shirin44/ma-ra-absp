@@ -2,7 +2,7 @@
 (mean of the top K cosine similarities, using the same encoder as rho). The prototypes are generic
 sentences and are not taken from any benchmark phrase set. Developed on dev2 only.
 
-Edges need no cue words: exception -> the most similar constraint span; among threshold spans, one
+Edges need no cue words: exception <-> the most similar constraint span (both directions); among threshold spans, one
 without digits is the boundary clause of the most similar one with digits (threshold -> boundary)."""
 import re
 import time
@@ -67,7 +67,8 @@ class SemanticExtractor(Extractor):
             if kappa[i] == "exception":
                 heads = [j for j in range(len(texts)) if kappa[j] not in ("neutral", "exception", "rule")]
                 if heads:
-                    edges.append((i, max(heads, key=lambda j: sim[i, j])))
+                    h = max(heads, key=lambda j: sim[i, j])
+                    edges += [(i, h), (h, i)]
             elif kappa[i] == "threshold" and not re.search(r"\d", texts[i]):
                 heads = [j for j in range(len(texts)) if j != i and kappa[j] == "threshold" and re.search(r"\d", texts[j])]
                 if heads:

@@ -5,8 +5,10 @@ Then build the tables: python -m maraabsp.experiments.pilot_report --tag NAME
 Variants of each compressed context:
   compressed       compressor output
   oracle_critical  + every gold-critical span that is not fully intact (the oracle diagnostic)
-  oracle_certify   + every span of the certifying set (not a paper definition) that is not fully intact
-  placebo          + as many damaged spans as oracle_critical restores, all outside both of those gold sets"""
+  oracle_certify   + every span of the minimal sufficient set that is not fully intact
+  placebo          + for each span oracle_critical restores, a random damaged span of matched length
+                     from outside both of those gold sets
+Every restored span goes back to its original source position; nothing is appended."""
 import argparse
 import json
 import pathlib
@@ -58,7 +60,7 @@ def main():
 
     absp, rows = ABSP(comp["proxy_model"], comp["window"]), []
     for k, x in enumerate(tqdm(load_data("pilot"), desc="pilot", mininterval=20)):
-        crit, gmin = set(x["gold_critical"]), set(x["gold_certifying"])
+        crit, gmin = set(x["gold_critical"]), set(x["gold_minimal"])
 
         def record(compressor, ratio, variant, masks, restored, proxy_tokens):
             s = model.score(ev.render(x, masks), x["query"])
@@ -67,7 +69,8 @@ def main():
                          "variant": variant, "logp": s["logp"], "mass": s["mass"], "decision_tokens": s["tokens"],
                          "latency": s["latency"], "proxy_tokens": proxy_tokens, "restored": sorted(restored),
                          "kept_fraction": ev.kept_fraction(masks), "gold_critical": x["gold_critical"],
-                         "gold_minimal": x["gold_minimal"], "gold_certifying": x["gold_certifying"],
+                         "gold_minimal": x["gold_minimal"],
+                         "span_words": [len(s["text"].split()) for s in x["spans"]],
                          "r_w": sum(map(sum, masks)) / sum(map(len, masks)),
                          "r_tok": n_tokens(ev.render(x, masks)) / n_tokens(ev.render(x, ev.full_masks(x)))})
 
@@ -79,8 +82,8 @@ def main():
             for name, (m, ptok) in outs.items():
                 damaged = set(ev.not_verbatim(m))
                 oc, om = sorted(damaged & crit), sorted(damaged & gmin)
-                pool = sorted(damaged - crit - gmin)
-                pl = random.Random(seed * 1000 + k).sample(pool, min(len(oc), len(pool)))
+                pairs = ev.matched_placebo(x, m, oc, crit | gmin, random.Random(seed * 1000 + k))
+                pl = [p for _, p in pairs]
                 for variant, ids in (("compressed", []), ("oracle_critical", oc),
                                      ("oracle_certify", om), ("placebo", pl)):
                     record(name, r, variant, ev.restore(m, ids), ids, ptok)

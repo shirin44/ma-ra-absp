@@ -45,7 +45,8 @@ def categorize(text):
 
 def predict_edges(texts, kappa):
     """Match each exception, and each limit-boundary clause, to the constraint that shares the most
-    key terms with it (ties: nearest). Edges: exception -> that clause; threshold -> boundary clause."""
+    key terms with it (ties: nearest). Edges: exception <-> that clause (both directions);
+    threshold -> boundary clause."""
     edges = []
     for i, t in enumerate(texts):
         if kappa[i] == "exception":
@@ -58,7 +59,7 @@ def predict_edges(texts, kappa):
         scored = [s for s in scored if s[0] > 0]
         if scored:
             j = max(scored)[2]
-            edges.append((i, j) if kappa[i] == "exception" else (j, i))
+            edges += [(i, j), (j, i)] if kappa[i] == "exception" else [(j, i)]
     return edges
 
 
@@ -106,7 +107,6 @@ def evaluate(insts, exts):
             tp, fp, fn = tp + len(g & p), fp + len(p - g), fn + len(g - p)
         out[name] = prf(tp, fp, fn)
     sets("dependency edges", lambda x: {tuple(e) for e in x["edges"]}, lambda e: set(e.edges))
-    sets("M vs gold minimal set (Section 3)", lambda x: set(x["gold_minimal"]), lambda e: set(e.mandatory))
-    sets("M vs certifying set", lambda x: set(x["gold_certifying"]), lambda e: set(e.mandatory))
+    sets("M vs gold minimal set (strict)", lambda x: set(x["gold_minimal"]), lambda e: set(e.mandatory))
     sets("M vs gold critical spans", lambda x: set(x["gold_critical"]), lambda e: set(e.mandatory))
     return out

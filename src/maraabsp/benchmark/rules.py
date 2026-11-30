@@ -99,10 +99,9 @@ def possible_labels(policy, req, visible):
     return {label_of(v) for v in product(*options)}
 
 
-def minimal_sufficient(policy, req):
-    """Section 3.3 as written: E is sufficient iff f*(C|E) = f*(C). This returns a smallest such set,
-    which is therefore minimal. Because C|E simply lacks the omitted clauses, the set is {rule} when
-    y = A and empty when y = I. See certifying_set for the stricter version."""
+def minimal_literal(policy, req):
+    """Section 3.3 as originally written, kept for comparison only: a smallest E with f*(C|E) = f*(C).
+    It is {rule} when y = A and empty when y = I."""
     y, names = f_star(policy, req), list(policy["slots"])
     for k in range(len(names) + 1):
         for s in combinations(names, k):
@@ -110,9 +109,9 @@ def minimal_sufficient(policy, req):
                 return list(s)
 
 
-def certifying_set(policy, req):
-    """Not in the paper: smallest slot set that fixes the label whatever the omitted clauses say
-    (ties: first in slot order)."""
+def minimal_sufficient(policy, req):
+    """The definition in use (Shirin's decision): the smallest slot set that fixes the label whatever
+    the omitted clauses say (ties: first in slot order)."""
     names = list(policy["slots"])
     for k in range(len(names) + 1):
         for s in combinations(names, k):
@@ -129,10 +128,11 @@ def critical_slots(policy, req):
 
 def dependency_edges(policy):
     """Edges (i, j) as in Section 3.5: keeping i without j may change how i is read.
-    Exception -> the clause it modifies; threshold -> its comparison-operator (boundary) clause."""
+    Exception -> the clause it modifies, and that clause -> the exception;
+    threshold -> its comparison-operator (boundary) clause."""
     s, edges = policy["slots"], []
     if "exception" in s:
-        edges.append(("exception", s["exception"]["modifies"]))
+        edges += [("exception", s["exception"]["modifies"]), (s["exception"]["modifies"], "exception")]
     if "boundary" in s:
         edges.append(("threshold", "boundary"))
     return edges

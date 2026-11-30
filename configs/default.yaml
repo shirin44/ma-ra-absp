@@ -37,11 +37,22 @@ extractor:
   min_critical_recall: 0.80
   eta: 1.0                 # weight on rho_i in omega_i + eta * rho_i (not tuned)
 
-# Fixed BEFORE the pilot was run. Do not edit after seeing results.
+# Current criteria, requested by Shirin: H1 is about decision flips, so both the full-context check and
+# the error counts use raw argmax. Changed AFTER the 1.5B results were seen (its argmax B0 was 0.34 against
+# a 0.50 majority rate, so that run fails this check too) and BEFORE any 7B run. Thresholds are unchanged.
 h1_criteria:
   compressor: absp_normalized
-  decision_rule: cost_sensitive
+  decision_rule: argmax
   b0_must_beat_majority: true      # otherwise H1 is UNTESTABLE with this model
   min_e_comp: 0.10                 # at >= 1 retention ratio
   min_oracle_fix_rate: 0.50        # share of compression-induced errors fixed, same ratio
-  oracle_must_beat_placebo: true   # placebo restores equally many non-critical spans
+  oracle_must_beat_placebo: true   # placebo: random omitted non-gold spans of matched length
+
+# Original criteria, fixed before the first pilot. Always reported alongside the current ones. Do not edit.
+h1_criteria_v1:
+  compressor: absp_normalized
+  decision_rule: cost_sensitive
+  b0_must_beat_majority: true
+  min_e_comp: 0.10
+  min_oracle_fix_rate: 0.50
+  oracle_must_beat_placebo: true

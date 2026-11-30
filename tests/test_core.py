@@ -147,3 +147,31 @@ def test_absp_keeps_floor_rn_words_and_matches_the_notebook_algorithm():
         imp[a:a + 200] = torch.stack(o.attentions, dim=0).squeeze(1).mean(0).mean(0).numpy().sum(axis=0)
     ref = np.array([imp[a:b].mean() for a, b in spans])
     assert np.allclose(ref, absp.score_words(x, "column_sum")[0], atol=1e-5)
+
+
+def test_restored_spans_go_back_to_their_source_positions():
+    for x in generate(10, SPLITS, 5, {"medium": 14}, "pos"):
+        for r in (0.2, 0.6):
+            m = ev.random_masks(x, r, 1)
+            for i in ev.not_verbatim(m):
+                out = ev.restore(m, [i])
+                # everything before span i is unchanged, then the whole span, then the rest unchanged
+                before = ev.render({"spans": x["spans"][:i]}, m[:i])
+                after = ev.render({"spans": x["spans"][i + 1:]}, m[i + 1:])
+                want = " ".join(p for p in (before, x["spans"][i]["text"], after) if p)
+                assert ev.render(x, out) == want
+
+
+def test_placebo_spans_are_omitted_non_gold_distinct_and_length_matched():
+    matched = total = 0
+    for k, x in enumerate(generate(60, SPLITS, 6, {"medium": 14}, "plc")):
+        m = ev.random_masks(x, 0.4, k)
+        gold = set(x["gold_critical"]) | set(x["gold_minimal"])
+        targets = [i for i in x["gold_critical"] if i in ev.not_verbatim(m)]
+        pairs = ev.matched_placebo(x, m, targets, gold, random.Random(k))
+        picks, ln = [p for _, p in pairs], [len(s["text"].split()) for s in x["spans"]]
+        assert len(picks) == len(set(picks)) == len(targets)
+        assert not set(picks) & gold and set(picks) <= set(ev.not_verbatim(m))
+        matched += sum(abs(ln[t] - ln[p]) <= 2 for t, p in pairs)
+        total += len(pairs)
+    assert matched / total > 0.8

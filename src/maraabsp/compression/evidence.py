@@ -38,6 +38,24 @@ def render(inst, masks):
     return " ".join(w for ws, m in zip(span_words(inst), masks, strict=True) for w, k in zip(ws, m, strict=True) if k)
 
 
+def matched_placebo(inst, masks, target_ids, exclude, rng, slack=2):
+    """For each target span, pick a random not-fully-kept span outside `exclude`, without repeats, whose
+    length is within `slack` words of the target. If there is none, take the closest length (ties at
+    random). Returns [(target, placebo), ...]; a target is left out if no spans remain.
+    The spans go back with restore(), so they keep their source positions."""
+    ln = [len(w) for w in span_words(inst)]
+    pool, pairs = [i for i in not_verbatim(masks) if i not in exclude], []
+    for t in target_ids:
+        if not pool:
+            break
+        gap = {i: abs(ln[i] - ln[t]) for i in pool}
+        best = max(slack, min(gap.values()))
+        pick = rng.choice([i for i in pool if gap[i] <= best])
+        pairs.append((t, pick))
+        pool.remove(pick)
+    return pairs
+
+
 def kept_fraction(masks):
     return [sum(m) / len(m) for m in masks]
 

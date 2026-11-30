@@ -33,19 +33,19 @@ def test_offsets(data):
             assert x["context"][s["start"]:s["end"]] == s["text"]
 
 
-def test_minimal_set_follows_section_3(data):
+def test_literal_minimal_set_follows_section_3_as_first_written(data):
     from itertools import combinations
     for x in data:
-        m = slots_of(x, x["gold_minimal"])
+        m = slots_of(x, x["gold_minimal_literal"])
         assert f_star(x["policy"], x["request"], m) == x["label"]
         for k in range(len(m)):      # no proper subset is sufficient
             for s in combinations(sorted(m), k):
                 assert f_star(x["policy"], x["request"], s) != x["label"]
 
 
-def test_certifying_set_fixes_the_label_and_every_span_is_needed(data):
+def test_minimal_set_fixes_the_label_and_every_span_is_needed(data):
     for x in data:
-        m = slots_of(x, x["gold_certifying"])
+        m = slots_of(x, x["gold_minimal"])
         assert None not in m
         assert possible_labels(x["policy"], x["request"], m) == {x["label"]}
         for s in m:   # removing any one span means the label is no longer certified
@@ -95,6 +95,20 @@ def test_splits_are_by_family_and_phrase_sets_are_disjoint(data):
 
 def test_deterministic():
     assert generate(30, SPLITS, 3, DIST, "d") == generate(30, SPLITS, 3, DIST, "d")
+
+
+def test_modified_clause_and_exception_need_each_other(data):
+    from maraabsp.compression.dependency_select import closure
+    seen = 0
+    for x in data:
+        s = x["policy"]["slots"]
+        if "exception" in s:
+            seen += 1
+            ids = {sp["slot"]: sp["id"] for sp in x["spans"] if sp["slot"]}
+            exc, head = ids["exception"], ids[s["exception"]["modifies"]]
+            edges = [tuple(e) for e in x["edges"]]
+            assert exc in closure({head}, edges) and head in closure({exc}, edges)
+    assert seen
 
 
 def test_articles(data):

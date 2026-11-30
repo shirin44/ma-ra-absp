@@ -9,7 +9,7 @@ from collections import Counter
 
 import yaml
 
-from .rules import certifying_set, critical_slots, dependency_edges, f_star, minimal_sufficient
+from .rules import critical_slots, dependency_edges, f_star, minimal_literal, minimal_sufficient
 from .templates import FAMILIES, PHRASES, SPLITS, TARGET, distractors
 
 CATEGORY = {"rule": "rule", "threshold": "threshold", "boundary": "threshold", "exception": "exception",
@@ -184,7 +184,7 @@ def build_instance(iid, split, policy, req, order, length, scenario, pair_id=Non
             "context": context, "query": render_request(policy, req), "spans": spans,
             "edges": [[slot_id[a], slot_id[b]] for a, b in dependency_edges(policy)],
             "gold_minimal": sorted(slot_id[n] for n in minimal_sufficient(policy, req)),
-            "gold_certifying": sorted(slot_id[n] for n in certifying_set(policy, req)),
+            "gold_minimal_literal": sorted(slot_id[n] for n in minimal_literal(policy, req)),
             "gold_critical": sorted(slot_id[n] for n in critical_slots(policy, req)),
             "label": f_star(policy, req), "policy": policy, "request": req}
 
