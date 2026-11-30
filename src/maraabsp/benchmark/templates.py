@@ -1,5 +1,7 @@
-"""Families and surface phrasings. PHRASES['dev'] is used for train/dev/calibration families,
-PHRASES['test'] only for test families. The extractor's cue lexicon may use 'dev' ONLY."""
+"""Families and surface phrasings.
+  dev   train/dev/calibration families; the lexical cues were written from this set
+  test  test families; SEEN (its extractor results were inspected). Frozen, never edited or tuned on
+  dev2  develops the semantic extractor (train and dev families only)"""
 
 def fam(item, qty, unit, limits, statuses, groups, roles, prereqs, docs, event):
     return dict(item=item, qty=qty, unit=unit, limits=limits, statuses=statuses, groups=groups,
@@ -38,7 +40,9 @@ TARGET = {  # how an exception names the check it waives
  "dev": {"threshold": "the limit on the {qty}", "prerequisite": "the requirement for {prereq}",
          "temporal": "the submission deadline"},
  "test": {"threshold": "the cap on the {qty}", "prerequisite": "the need for {prereq}",
-          "temporal": "the filing window"}}
+          "temporal": "the filing window"},
+ "dev2": {"threshold": "the ceiling for the {qty}", "prerequisite": "the rule about {prereq}",
+          "temporal": "the time allowance"}}
 
 PHRASES = {
  "dev": {
@@ -78,6 +82,25 @@ PHRASES = {
   "conjunctive": ["Submit {doc1} together with {doc2}.",
                   "The pair of {doc1} plus {doc2} has to be on file."]}}
 
+PHRASES["dev2"] = {
+  "rule": ["A {item} can go ahead if it satisfies everything set out here.",
+           "We accept a {item} so long as it complies with this text in full."],
+  "threshold": ["Keep the {qty} to {limit} {unit} or less.",
+                "The ceiling for the {qty} stands at {limit} {unit}."],
+  "boundary": ["If the {qty} lands right on the ceiling, treat it as {incl_dev2}."],
+  "exception": ["{status} cases do not have to follow {target}.",
+                "We set aside {target} for {status} cases."],
+  "prerequisite": ["Start only after {prereq} has been handed over.",
+                   "Each requester needs {prereq} beforehand."],
+  "authorization": ["The {role} has to give the go-ahead.",
+                    "Nothing proceeds unless the {role} says yes."],
+  "temporal": ["Send the {item} in no more than {days} days after {event}.",
+               "The time allowance is {days} days counted from {event}."],
+  "negation": ["We never accept a {item} from a requester listed as {group}.",
+               "A requester listed as {group} is ruled out."],
+  "conjunctive": ["Include {doc1} and also {doc2}; one alone is not enough.",
+                  "{doc1} and {doc2} are each needed, not just one of them."]}
+
 # Neutral clauses. Some deliberately contain numbers or cue-like words, but none affects f*.
 _TOPIC = ["archive", "help desk", "records team", "audit office", "training portal", "policy library",
           "service desk", "reporting dashboard", "staff newsletter", "document register"]
@@ -89,6 +112,15 @@ _DISTRACT = ["The {t} is open on weekdays and can answer general questions.",
              "The {t} uses a standard template with {n} sections for its own notes."]
 
 
-def distractors(rng, n):
-    pool = [(t, d) for t in _TOPIC for d in _DISTRACT]
+NEUTRAL = {"dev": _DISTRACT, "test": _DISTRACT, "dev2": [
+    "Questions about using the {t} can be raised at any time.",
+    "The {t} shares news and tips {n} times a year.",
+    "A short history of the {t} appears in appendix {n}.",
+    "People usually find the {t} helpful when they are new.",
+    "The {t} moved to a new building some time ago.",
+    "Formatting of this text follows the style used by the {t}."]}
+
+
+def distractors(rng, n, pset="dev"):
+    pool = [(t, d) for t in _TOPIC for d in NEUTRAL[pset]]
     return [d.format(t=t, n=rng.choice([2, 3, 5, 7])) for t, d in rng.sample(pool, n)]

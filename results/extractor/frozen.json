@@ -1,0 +1,10 @@
+{
+ "lexical": {
+  "rho_min": 0.4,
+  "rule_met": false
+ },
+ "semantic": {
+  "rho_min": 0.4,
+  "rule_met": false
+ }
+}

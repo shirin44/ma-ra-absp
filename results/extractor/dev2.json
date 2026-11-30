@@ -1,0 +1,394 @@
+{
+ "lexical": {
+  "rho_min": 0.4,
+  "rule_met": false,
+  "metrics": {
+   "category:authorization": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 157
+   },
+   "category:conjunctive": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 137
+   },
+   "category:exception": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 71,
+    "fn": 244
+   },
+   "category:negation": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 146
+   },
+   "category:neutral": {
+    "precision": 0.7397217445677662,
+    "recall": 1.0,
+    "tp": 4732,
+    "fp": 1665,
+    "fn": 0
+   },
+   "category:prerequisite": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 156
+   },
+   "category:rule": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 300
+   },
+   "category:temporal": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 152
+   },
+   "category:threshold": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 444
+   },
+   "constraint vs neutral": {
+    "precision": 1.0,
+    "recall": 0.04089861751152074,
+    "tp": 71,
+    "fp": 0,
+    "fn": 1665
+   },
+   "dependency edges": {
+    "precision": NaN,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 388
+   },
+   "M vs gold minimal set (Section 3)": {
+    "precision": 0.07692307692307693,
+    "recall": 0.004048582995951417,
+    "tp": 1,
+    "fp": 12,
+    "fn": 246
+   },
+   "M vs certifying set": {
+    "precision": 0.6923076923076923,
+    "recall": 0.010440835266821345,
+    "tp": 9,
+    "fp": 4,
+    "fn": 853
+   },
+   "M vs gold critical spans": {
+    "precision": 0.07692307692307693,
+    "recall": 0.002976190476190476,
+    "tp": 1,
+    "fp": 12,
+    "fn": 335
+   }
+  },
+  "rho_sweep": [
+   {
+    "rho_min": 0.2,
+    "critical recall": 0.06072874493927125,
+    "mean |M|": 0.22333333333333333,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.3,
+    "critical recall": 0.020242914979757085,
+    "mean |M|": 0.12333333333333334,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.4,
+    "critical recall": 0.004048582995951417,
+    "mean |M|": 0.043333333333333335,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.5,
+    "critical recall": 0.0,
+    "mean |M|": 0.0,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.6,
+    "critical recall": 0.0,
+    "mean |M|": 0.0,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.7,
+    "critical recall": 0.0,
+    "mean |M|": 0.0,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   }
+  ],
+  "greedy_vs_ilp": [
+   {
+    "r": 0.2,
+    "n": 102,
+    "ILP_feasible": 1.0,
+    "mean_gap": 0.03575825001183703,
+    "max_gap": 0.2578132823390642
+   },
+   {
+    "r": 0.4,
+    "n": 102,
+    "ILP_feasible": 1.0,
+    "mean_gap": 0.015491136815526942,
+    "max_gap": 0.09550737469215531
+   },
+   {
+    "r": 0.6,
+    "n": 102,
+    "ILP_feasible": 1.0,
+    "mean_gap": 0.002608122319843689,
+    "max_gap": 0.06089857380729213
+   }
+  ],
+  "encoder_tokens_per_instance": 365.0
+ },
+ "semantic": {
+  "rho_min": 0.4,
+  "rule_met": false,
+  "metrics": {
+   "category:authorization": {
+    "precision": 0.3656509695290859,
+    "recall": 0.8407643312101911,
+    "tp": 132,
+    "fp": 229,
+    "fn": 25
+   },
+   "category:conjunctive": {
+    "precision": 1.0,
+    "recall": 0.708029197080292,
+    "tp": 97,
+    "fp": 0,
+    "fn": 40
+   },
+   "category:exception": {
+    "precision": 0.7962962962962963,
+    "recall": 0.8811475409836066,
+    "tp": 215,
+    "fp": 55,
+    "fn": 29
+   },
+   "category:negation": {
+    "precision": 1.0,
+    "recall": 0.2945205479452055,
+    "tp": 43,
+    "fp": 0,
+    "fn": 103
+   },
+   "category:neutral": {
+    "precision": 1.0,
+    "recall": 0.9032121724429417,
+    "tp": 4274,
+    "fp": 0,
+    "fn": 458
+   },
+   "category:prerequisite": {
+    "precision": 0.1278538812785388,
+    "recall": 0.358974358974359,
+    "tp": 56,
+    "fp": 382,
+    "fn": 100
+   },
+   "category:rule": {
+    "precision": 0.4827586206896552,
+    "recall": 0.7466666666666667,
+    "tp": 224,
+    "fp": 240,
+    "fn": 76
+   },
+   "category:temporal": {
+    "precision": 0.4618055555555556,
+    "recall": 0.875,
+    "tp": 133,
+    "fp": 155,
+    "fn": 19
+   },
+   "category:threshold": {
+    "precision": 1.0,
+    "recall": 0.5247747747747747,
+    "tp": 233,
+    "fp": 0,
+    "fn": 211
+   },
+   "constraint vs neutral": {
+    "precision": 0.7912488605287147,
+    "recall": 1.0,
+    "tp": 1736,
+    "fp": 458,
+    "fn": 0
+   },
+   "dependency edges": {
+    "precision": 0.4937888198757764,
+    "recall": 0.4097938144329897,
+    "tp": 159,
+    "fp": 163,
+    "fn": 229
+   },
+   "M vs gold minimal set (Section 3)": {
+    "precision": 0.15572715572715573,
+    "recall": 0.4898785425101215,
+    "tp": 121,
+    "fp": 656,
+    "fn": 126
+   },
+   "M vs certifying set": {
+    "precision": 0.5392535392535392,
+    "recall": 0.48607888631090485,
+    "tp": 419,
+    "fp": 358,
+    "fn": 443
+   },
+   "M vs gold critical spans": {
+    "precision": 0.1956241956241956,
+    "recall": 0.4523809523809524,
+    "tp": 152,
+    "fp": 625,
+    "fn": 184
+   }
+  },
+  "rho_sweep": [
+   {
+    "rho_min": 0.2,
+    "critical recall": 0.8421052631578947,
+    "mean |M|": 4.4366666666666665,
+    "overrun rate r=0.2": 0.6066666666666667,
+    "mean budget / B0 when overrun r=0.2": 1.8531253318292251,
+    "overrun rate r=0.4": 0.2633333333333333,
+    "mean budget / B0 when overrun r=0.4": 1.2008822286286862,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.3,
+    "critical recall": 0.6882591093117408,
+    "mean |M|": 3.6766666666666667,
+    "overrun rate r=0.2": 0.51,
+    "mean budget / B0 when overrun r=0.2": 1.726463476793242,
+    "overrun rate r=0.4": 0.18,
+    "mean budget / B0 when overrun r=0.4": 1.1618733920163473,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.4,
+    "critical recall": 0.5344129554655871,
+    "mean |M|": 2.59,
+    "overrun rate r=0.2": 0.35,
+    "mean budget / B0 when overrun r=0.2": 1.5236166246749485,
+    "overrun rate r=0.4": 0.06,
+    "mean budget / B0 when overrun r=0.4": 1.1200546999368808,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.5,
+    "critical recall": 0.291497975708502,
+    "mean |M|": 1.1833333333333333,
+    "overrun rate r=0.2": 0.08,
+    "mean budget / B0 when overrun r=0.2": 1.4065207751821023,
+    "overrun rate r=0.4": 0.006666666666666667,
+    "mean budget / B0 when overrun r=0.4": 1.1111111111111112,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.6,
+    "critical recall": 0.06072874493927125,
+    "mean |M|": 0.27,
+    "overrun rate r=0.2": 0.0033333333333333335,
+    "mean budget / B0 when overrun r=0.2": 1.1428571428571428,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   },
+   {
+    "rho_min": 0.7,
+    "critical recall": 0.008097165991902834,
+    "mean |M|": 0.03333333333333333,
+    "overrun rate r=0.2": 0.0,
+    "mean budget / B0 when overrun r=0.2": null,
+    "overrun rate r=0.4": 0.0,
+    "mean budget / B0 when overrun r=0.4": null,
+    "overrun rate r=0.6": 0.0,
+    "mean budget / B0 when overrun r=0.6": null
+   }
+  ],
+  "greedy_vs_ilp": [
+   {
+    "r": 0.2,
+    "n": 102,
+    "ILP_feasible": 0.19607843137254902,
+    "mean_gap": 0.0,
+    "max_gap": 0.0
+   },
+   {
+    "r": 0.4,
+    "n": 102,
+    "ILP_feasible": 0.8235294117647058,
+    "mean_gap": 0.005205298940391579,
+    "max_gap": 0.09550737469215531
+   },
+   {
+    "r": 0.6,
+    "n": 102,
+    "ILP_feasible": 1.0,
+    "mean_gap": 0.0028433850955485278,
+    "max_gap": 0.06089857380729213
+   }
+  ],
+  "encoder_tokens_per_instance": 365.0
+ }
+}

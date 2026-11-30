@@ -129,6 +129,7 @@ def render_slot(policy, slot):
         inc = s["boundary"]["inclusive"]
         v["incl_dev"] = "within" if inc else "over"
         v["incl_test"] = "inside" if inc else "outside"
+        v["incl_dev2"] = "acceptable" if inc else "too high"
     text = PHRASES[pset][slot][policy["style"][slot]].format(**v)
     text = fix_articles(text)
     return text[0].upper() + text[1:]
@@ -159,7 +160,7 @@ def layout(rng, policy, n_distract):
     """Clause order: the rule first; other clauses and distractors shuffled.
     Returns a list of ('slot', name) or ('text', neutral clause)."""
     rest = [("slot", n) for n in policy["slots"] if n != "rule"]
-    rest += [("text", t) for t in distractors(rng, n_distract)]
+    rest += [("text", t) for t in distractors(rng, n_distract, policy["phrase_set"])]
     rng.shuffle(rest)
     return [("slot", "rule")] + rest
 
@@ -187,7 +188,7 @@ def build_instance(iid, split, policy, req, order, length, scenario, pair_id=Non
             "label": f_star(policy, req), "policy": policy, "request": req}
 
 
-def generate(n, families_by_split, seed, n_distract, prefix):
+def generate(n, families_by_split, seed, n_distract, prefix, pset=None):
     """About n instances, as counterfactual pairs where one exists. Instances are spread evenly over families."""
     rng = random.Random(seed)
     fams = [(sp, fm) for sp, fl in families_by_split.items() for fm in fl]
@@ -199,7 +200,7 @@ def generate(n, families_by_split, seed, n_distract, prefix):
         length = lengths[rnd % len(lengths)]
         scenario = ["A", "D", "A_exception", "I", "D", "I"][(rnd + k) % 6]
         k += 1
-        policy = make_policy(rng, family, "test" if split == "test" else "dev")
+        policy = make_policy(rng, family, pset or ("test" if split == "test" else "dev"))
         while scenario == "A_exception" and "exception" not in policy["slots"]:
             policy = make_policy(rng, family, policy["phrase_set"])
         req = make_request(rng, policy, scenario)
@@ -224,7 +225,9 @@ def main():
     # Pilot: train + dev families only, so the test families stay unseen.
     pilot = generate(b["n_pilot"], {k: SPLITS[k] for k in ("train", "dev")}, seed, b["distractors"], "pilot")
     main_set = generate(b["n_main"], SPLITS, seed + 1, b["distractors"], "main")
-    for name, rows in (("pilot", pilot), ("main", main_set)):
+    # Extractor development: dev2 phrasings, train and dev families only.
+    ext = generate(b["n_extractor"], {k: SPLITS[k] for k in ("train", "dev")}, seed + 2, b["distractors"], "extdev", "dev2")
+    for name, rows in (("pilot", pilot), ("main", main_set), ("extractor_dev", ext)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))
         print(f"{path}: {len(rows)} instances, {path.stat().st_size / 1e6:.1f} MB")
