@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Run ON THE MAC. STARTS A BILLED INSTANCE: run it only after Shirin has said go.
+#   AWS_PROFILE=AISI scripts/aws_session.sh i-0123456789abcdef0 --go [TAG]
+# Starts the given instance, copies this repo's HEAD over SSH, runs setup and run_main.sh, copies
+# results back, then ALWAYS stops the instance and checks that it is stopped. It doesn't use S3.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ID=${1:?instance ID required}
+[ "${2:-}" = "--go" ] || { echo "Refusing to start a billed instance without --go"; exit 2; }
+TAG=${3:-qwen7b}
+export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=
+KEY=$HOME/.ssh/aisi-gpu-key.pem
+MAX_MIN=${MAX_MIN:-120}             # the on-instance timer shuts it down after this many minutes
+RATE=${RATE:-1.006}                 # assumed g5.xlarge on-demand USD/hour in us-east-1; check current pricing
+LOG=results/logs/aws_sessions.log
+mkdir -p results/logs
+[ -z "$(git status --porcelain)" ] || { echo "Commit your changes first: only HEAD is sent"; exit 2; }
+aws sts get-caller-identity >/dev/null || { echo "Run: aws sso login --profile ${AWS_PROFILE:-AISI}"; exit 2; }
+
+state() { aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].State.Name' --output text; }
+[ "$(state)" = stopped ] || { echo "Instance is '$(state)', not 'stopped'. It may be in use, so nothing was changed"; exit 2; }
+behaviour=$(aws ec2 describe-instance-attribute --instance-id "$ID" --attribute instanceInitiatedShutdownBehavior \
+  --query 'InstanceInitiatedShutdownBehavior.Value' --output text)
+[ "$behaviour" = stop ] || { echo "Shutdown behaviour is '$behaviour', not 'stop'. The safety timer could terminate it, so it was not started"; exit 2; }
+
+T0=$(date +%s); RESULT=failed
+finish() {
+  trap - EXIT INT TERM HUP
+  set +e
+  echo "Stopping $ID ..."
+  aws ec2 stop-instances --instance-ids "$ID" >/dev/null
+  aws ec2 wait instance-stopped --instance-ids "$ID"
+  final=$(state); T1=$(date +%s)
+  cost=$(awk -v s=$((T1 - T0)) -v r="$RATE" 'BEGIN {printf "%.2f", s / 3600 * r}')
+  echo "$ID start=$(date -u -r "$T0" +%FT%TZ) stop=$(date -u -r "$T1" +%FT%TZ) final_state=$final result=$RESULT tag=$TAG est_cost_usd=$cost (compute only, at \$$RATE/h; not from a bill)" | tee -a "$LOG"
+  [ "$final" = stopped ] || { echo "!!! INSTANCE IS NOT STOPPED (state: $final). Stop it in the AWS console NOW !!!"; exit 3; }
+  [ "$RESULT" = ok ] || exit 1
+}
+trap finish EXIT
+trap 'exit 130' INT TERM HUP
+aws ec2 start-instances --instance-ids "$ID" >/dev/null
+aws ec2 wait instance-status-ok --instance-ids "$ID"
+IP=$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
+OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=20 -o ServerAliveInterval=30)
+HOST=ubuntu@$IP
+ssh "${OPTS[@]}" "$HOST" "sudo shutdown -h +$MAX_MIN"
+BUNDLE=$(mktemp -d)/repo.bundle
+git bundle create "$BUNDLE" HEAD >/dev/null 2>&1
+DIR=ma-ra-absp-$(git rev-parse --short HEAD)-$(date +%s)
+scp "${OPTS[@]}" "$BUNDLE" "$HOST:$DIR.bundle"
+ssh "${OPTS[@]}" "$HOST" "git clone -q $DIR.bundle $DIR && cd $DIR && bash scripts/setup_aws.sh"
+run_ok=1
+ssh "${OPTS[@]}" "$HOST" "cd $DIR && bash scripts/run_main.sh $TAG" || run_ok=0
+mkdir -p "results/pilot/$TAG"
+scp "${OPTS[@]}" -r "$HOST:$DIR/results/pilot/$TAG/." "results/pilot/$TAG/" || run_ok=0
+scp "${OPTS[@]}" "$HOST:$DIR/results/logs/$TAG.log" results/logs/ || run_ok=0
+[ "$run_ok" = 1 ] && RESULT=ok
+exit 0

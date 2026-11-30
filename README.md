@@ -23,21 +23,60 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Step | Command | Output |
 |---|---|---|
 | Tests | `.venv/bin/python -m pytest -q` (add `-m "not model"` to skip the test that needs distilgpt2) | |
-| Benchmark | `.venv/bin/python -m maraabsp.benchmark.build` | `data/pilot.jsonl`, `data/main.jsonl` (not in git) |
-| Extractor evaluation, greedy vs ILP | `.venv/bin/python -m maraabsp.experiments.eval_extractor` | `results/extractor_eval.{md,json}` |
-| Pilot (H1) | `.venv/bin/python -m maraabsp.experiments.pilot` | `results/pilot_{raw,calibration}.jsonl`, `results/pilot_meta.json` |
-| Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report` | `results/pilot_tables.md`, `results/pilot_summary.json` |
+| Benchmark | `.venv/bin/python -m maraabsp.benchmark.build` | `data/{pilot,main,extractor_dev,extractor_test}.jsonl` (not in git) |
+| Extractor on dev2 (**also re-selects and overwrites the frozen rho_min**) | `.venv/bin/python -m maraabsp.experiments.eval_extractor --data extractor_dev --tag dev2 --select` | `results/extractor/dev2.{md,json}`, `frozen.json` |
+| Extractor on held-out test2 (don't tune on it) | `.venv/bin/python -m maraabsp.experiments.eval_extractor --data extractor_test --tag test2` | `results/extractor/test2.{md,json}` |
+| Pilot (H1), 1.5B | `.venv/bin/python -m maraabsp.experiments.pilot --model dev --tag NAME` (use a new name; finished runs are never overwritten) | `results/pilot/NAME/{raw,calibration}.jsonl`, `meta.json` |
+| Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report --tag qwen1.5b` | `results/pilot/qwen1.5b/{tables.md,summary.json}` |
+| 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
+
+`results/pilot_report.md` is the hand-written interpretation followed by a copy of `results/pilot/qwen1.5b/tables.md`.
 
 Build the benchmark before running the experiments. Model outputs are cached in `results/cache/`
 (not in git), keyed by model, device, label tokens and prompt. Delete that folder to run every model call again.
 A cached row keeps the latency measured when it was first computed.
+
+## Running on AWS
+
+The target is the existing `g5.xlarge` (A10G, 24 GB) in `us-east-1`, with Qwen2.5-7B-Instruct at fp16.
+**Starting it costs money (about $1/hour), so get Shirin's go-ahead first.** The scripts have not been run on a real
+instance yet. The device is chosen automatically (cuda, then mps, then cpu), but the 7B run refuses to start without CUDA.
+
+1. **Sign in on the Mac:** `aws sso login --profile AISI`. Never use or store access keys.
+2. **Find the instance** (read-only):
+   ```bash
+   aws ec2 describe-instances --profile AISI --region us-east-1 \
+     --filters Name=instance-type,Values=g5.xlarge \
+     --query 'Reservations[].Instances[].[InstanceId,State.Name,ImageId,KeyName]' --output table
+   ```
+3. **Commit your changes.** Only the current commit is sent, as a git bundle over SSH. No GitHub remote is needed.
+4. **After the go-ahead,** start a session:
+   ```bash
+   AWS_PROFILE=AISI scripts/aws_session.sh INSTANCE_ID --go qwen7b
+   ```
+   It only continues if the instance is `stopped` and set to *stop* (not terminate) on shutdown. It then:
+   - starts the instance, looks up its new public IP, and sets a shutdown timer on it (`MAX_MIN`, 120 minutes by default)
+   - runs `scripts/setup_aws.sh`, which needs Python 3.12 and 40 GB of free disk, installs `requirements.lock` and downloads the models
+   - runs `scripts/run_main.sh qwen7b`: builds the data, runs the tests that need no models, smoke-tests 3 pilot instances, then runs the pilot and builds its tables
+   - copies the results back to `results/`
+   - **stops the instance whether the run succeeds or fails, waits, and checks that it is `stopped`.** If it isn't, it prints a
+     warning: stop it in the AWS console straight away. The timer is a backup in case the Mac disconnects, but it's only
+     set once SSH works, so check the instance state if the script is killed before that.
+5. **Record the session:** copy its line from `results/logs/aws_sessions.log` into PROGRESS.md, then commit the results. The
+   cost there is an estimate (compute only, at an assumed $1.006/hour; set `RATE` to change it).
+
+**S3:** this step doesn't need it, and the scripts don't use it. For large outputs later, use a new location for this
+project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are blocked, so using S3 from the instance needs
+`aws configure sso` there.
+
+`run_main.sh` currently runs only the 7B pilot. The Phase 5 experiments aren't built, because H1 has to pass first.
 
 ## Layout
 
 - `benchmark/`: policy templates, the executable rule `f*` (`rules.py`), and the generator
 - `compression/`: ABSP (two scorings), the random baseline, dependency-aware selection (greedy and ILP),
   and the evidence state shared by every method (`evidence.py`)
-- `extraction/`: the rule-based extractor and its precision/recall evaluation
+- `extraction/`: the rule-based (lexical) and semantic extractors, and their precision/recall evaluation
 - `decision/`: the local decision model, temperature scaling, the loss matrix and the decision rule
 - `metrics/`: error metrics and cost accounting
 - `experiments/`: the runners listed above
@@ -46,12 +85,14 @@ A cached row keeps the latency measured when it was first computed.
 ## How the benchmark works
 
 - **Labels.** Each check is True, False or unknown. Any False gives D; otherwise any unknown gives I; otherwise A.
-- **`gold_minimal`**: the smallest set of spans that guarantees the label whatever the omitted clauses say.
+- **`gold_minimal`**: the smallest set with f*(C|E) = f*(C), as in Section 3.3. It is just the rule when y = A and empty when y = I.
+- **`gold_certifying`** (not in the paper): the smallest set that fixes the label whatever the omitted clauses say.
 - **`gold_critical`**: spans whose removal, on its own, changes the label when omitted clauses are simply missing.
   This can be empty, for example when two clauses each independently justify a denial.
 - **Splits** are by policy family: train (3), dev (1), calibration (1) and test (3). The pilot uses only
   train and dev families.
-- **Phrasing.** The test families use a separate set of phrasings (`PHRASES["test"]`). The extractor's cue
-  words were written from `PHRASES["dev"]` only. The same author wrote both sets, so this reduces
-  circularity but doesn't remove it. The neutral distractor sentences are shared by all splits.
+- **Phrasing.** `dev` is used by the train, dev and calibration families, and is where the lexical cues came from. `test` was
+  the first test set; it has been seen and is kept unedited. `dev2` was used to develop the semantic extractor. `test2` is the
+  current test set, written after the extractors were frozen. `dev` and `test` share distractor sentences; `dev2` and
+  `test2` have their own. The same author wrote everything, so this reduces circularity but doesn't remove it.
 - **Categories.** The base rule clause is labelled `rule`, in addition to the taxonomy in the brief.
