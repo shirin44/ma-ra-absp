@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.env
+*.safetensors
+*.bin
+*.pt
+*.gguf
+# generated benchmark: regenerate with python -m maraabsp.benchmark.build
+data/*.jsonl
+# model score cache, regenerable
+results/cache/

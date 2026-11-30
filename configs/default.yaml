@@ -1,0 +1,34 @@
+seed: 20261130
+
+benchmark:
+  n_pilot: 50
+  n_main: 1200
+  distractors: {short: 4, medium: 14, long: 30}
+
+compression:
+  proxy_model: gpt2
+  window: 480              # T, as in the original ABSP notebook
+  score_norm: normalized   # normalized = gamma_j with 1/(T-j+1); column_sum = original notebook
+  ratios: [0.2, 0.4, 0.6]
+  omitted_threshold: 0.5   # a span counts as omitted if < this fraction of its words survive
+
+decision:
+  dev_model: Qwen/Qwen2.5-1.5B-Instruct
+  main_model: Qwen/Qwen2.5-7B-Instruct   # PENDING: does not fit in 16 GB unified memory in fp16
+  labels: [PERMITTED, FORBIDDEN, UNKNOWN]  # A, D, I; first tokens must be distinct (checked in code)
+  max_input_tokens: 6000
+
+loss:                      # L(y, d)
+  default:   {c_UA: 10, c_IR: 2, c_UD: 2, c_UE: 1}
+  symmetric: {c_UA: 1,  c_IR: 1, c_UD: 1, c_UE: 1}
+  moderate:  {c_UA: 5,  c_IR: 2, c_UD: 2, c_UE: 1}
+  severe:    {c_UA: 20, c_IR: 2, c_UD: 2, c_UE: 1}
+
+# Fixed BEFORE the pilot was run. Do not edit after seeing results.
+h1_criteria:
+  compressor: absp_normalized
+  decision_rule: cost_sensitive
+  b0_must_beat_majority: true      # otherwise H1 is UNTESTABLE with this model
+  min_e_comp: 0.10                 # at >= 1 retention ratio
+  min_oracle_fix_rate: 0.50        # share of compression-induced errors fixed, same ratio
+  oracle_must_beat_placebo: true   # placebo restores equally many non-critical spans
