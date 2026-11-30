@@ -129,6 +129,7 @@ def render_slot(policy, slot):
         inc = s["boundary"]["inclusive"]
         v["incl_dev"] = "within" if inc else "over"
         v["incl_test"] = "inside" if inc else "outside"
+        v["incl_test2"] = "fine" if inc else "going over"
         v["incl_dev2"] = "acceptable" if inc else "too high"
     text = PHRASES[pset][slot][policy["style"][slot]].format(**v)
     text = fix_articles(text)
@@ -200,7 +201,7 @@ def generate(n, families_by_split, seed, n_distract, prefix, pset=None):
         length = lengths[rnd % len(lengths)]
         scenario = ["A", "D", "A_exception", "I", "D", "I"][(rnd + k) % 6]
         k += 1
-        policy = make_policy(rng, family, pset or ("test" if split == "test" else "dev"))
+        policy = make_policy(rng, family, pset or ("test2" if split == "test" else "dev"))
         while scenario == "A_exception" and "exception" not in policy["slots"]:
             policy = make_policy(rng, family, policy["phrase_set"])
         req = make_request(rng, policy, scenario)
@@ -227,7 +228,9 @@ def main():
     main_set = generate(b["n_main"], SPLITS, seed + 1, b["distractors"], "main")
     # Extractor development: dev2 phrasings, train and dev families only.
     ext = generate(b["n_extractor"], {k: SPLITS[k] for k in ("train", "dev")}, seed + 2, b["distractors"], "extdev", "dev2")
-    for name, rows in (("pilot", pilot), ("main", main_set), ("extractor_dev", ext)):
+    # Fresh extractor test set: test2 phrasings, test families only.
+    ext_test = generate(b["n_extractor"], {"test": SPLITS["test"]}, seed + 3, b["distractors"], "exttest")
+    for name, rows in (("pilot", pilot), ("main", main_set), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))
         print(f"{path}: {len(rows)} instances, {path.stat().st_size / 1e6:.1f} MB")

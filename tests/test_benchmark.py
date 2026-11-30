@@ -86,9 +86,11 @@ def test_splits_are_by_family_and_phrase_sets_are_disjoint(data):
     assert len(fams) == len(set(fams)) == len(FAMILIES)
     for x in data:
         assert x["family"] in SPLITS[x["split"]]
-        assert x["phrase_set"] == ("test" if x["split"] == "test" else "dev")
+        assert x["phrase_set"] == ("test2" if x["split"] == "test" else "dev")
     for slot in PHRASES["dev"]:
-        assert not set(PHRASES["dev"][slot]) & set(PHRASES["test"][slot])
+        all_phrases = [p for ps in PHRASES.values() for p in ps[slot]]
+        assert len(all_phrases) == len(set(all_phrases))
+        assert len(PHRASES["test2"][slot]) == len(PHRASES["test"][slot])
 
 
 def test_deterministic():
