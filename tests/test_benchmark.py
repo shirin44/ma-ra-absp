@@ -1,0 +1,91 @@
+import pytest
+
+from maraabsp.benchmark.build import generate
+from maraabsp.benchmark.rules import critical_slots, f_star, possible_labels
+from maraabsp.benchmark.templates import FAMILIES, PHRASES, SPLITS
+
+DIST = {"short": 4, "medium": 14, "long": 30}
+
+
+@pytest.fixture(scope="module")
+def data():
+    return generate(400, SPLITS, 7, DIST, "t")
+
+
+def slots_of(x, ids):
+    return {x["spans"][i]["slot"] for i in ids}
+
+
+def test_labels_reproduced_and_all_present(data):
+    assert all(f_star(x["policy"], x["request"]) == x["label"] for x in data)
+    assert {x["label"] for x in data} == {"A", "D", "I"}
+
+
+def test_scenarios_give_the_intended_label(data):
+    for x in data:
+        if x["scenario"] != "counterfactual":
+            assert x["label"] == x["scenario"][0], x["id"]
+
+
+def test_offsets(data):
+    for x in data:
+        for s in x["spans"]:
+            assert x["context"][s["start"]:s["end"]] == s["text"]
+
+
+def test_minimal_set_is_sufficient_and_every_span_is_needed(data):
+    for x in data:
+        m = slots_of(x, x["gold_minimal"])
+        assert None not in m
+        assert possible_labels(x["policy"], x["request"], m) == {x["label"]}
+        for s in m:   # removing any one span means the label is no longer certified
+            assert len(possible_labels(x["policy"], x["request"], m - {s})) > 1
+
+
+def test_removing_a_critical_span_flips_the_label(data):
+    for x in data:
+        names = set(x["policy"]["slots"])
+        assert slots_of(x, x["gold_critical"]) == set(critical_slots(x["policy"], x["request"]))
+        for s in slots_of(x, x["gold_critical"]):
+            assert f_star(x["policy"], x["request"], names - {s}) != x["label"]
+
+
+def test_dropped_exception_turns_permit_into_deny(data):
+    xs = [x for x in data if x["scenario"] == "A_exception"]
+    assert xs
+    for x in xs:
+        assert "exception" in slots_of(x, x["gold_critical"])
+        assert f_star(x["policy"], x["request"], set(x["policy"]["slots"]) - {"exception"}) == "D"
+
+
+def test_counterfactual_pairs_differ_in_one_element(data):
+    pairs = {}
+    for x in data:
+        if x["pair_id"]:
+            pairs.setdefault(x["pair_id"], []).append(x)
+    assert pairs
+    assert {b["cf_kind"] for _, b in pairs.values()} == {"threshold", "exception", "negation", "authorization"}
+    for a, b in pairs.values():
+        assert a["label"] != b["label"] and a["split"] == b["split"]
+        ndiff = sum(s["text"] != t["text"] for s, t in zip(a["spans"], b["spans"], strict=True))
+        assert ndiff + (a["query"] != b["query"]) == 1
+
+
+def test_splits_are_by_family_and_phrase_sets_are_disjoint(data):
+    fams = [f for fl in SPLITS.values() for f in fl]
+    assert len(fams) == len(set(fams)) == len(FAMILIES)
+    for x in data:
+        assert x["family"] in SPLITS[x["split"]]
+        assert x["phrase_set"] == ("test" if x["split"] == "test" else "dev")
+    for slot in PHRASES["dev"]:
+        assert not set(PHRASES["dev"][slot]) & set(PHRASES["test"][slot])
+
+
+def test_deterministic():
+    assert generate(30, SPLITS, 3, DIST, "d") == generate(30, SPLITS, 3, DIST, "d")
+
+
+def test_articles(data):
+    import re
+    for x in data:
+        assert not re.search(r"\b[Aa] [aeiouAEIOU]", x["context"] + " " + x["query"])

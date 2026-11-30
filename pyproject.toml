@@ -9,7 +9,7 @@ description = "MA-RA-ABSP: risk-sensitive evidence acquisition for compressed LL
 requires-python = ">=3.11"
 dependencies = [
   "torch", "transformers", "sentence-transformers", "scikit-learn",
-  "lightgbm", "pandas", "pyyaml", "pytest", "tqdm", "pulp", "highspy", "matplotlib", "tabulate",
+  "lightgbm", "pandas", "pyyaml", "pytest", "tqdm", "pulp>=4", "highspy", "matplotlib", "tabulate",
 ]
 
 [tool.setuptools.packages.find]
