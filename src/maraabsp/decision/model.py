@@ -66,6 +66,57 @@ class DecisionModel:
         """Exact token count of the decision prompt (no model call)."""
         return len(self.tok(self.prompt(evidence, query), add_special_tokens=False).input_ids)
 
+    def chat(self, system, user):
+        return self.tok.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                                            tokenize=False, add_generation_prompt=True)
+
+    def _ids(self, text):
+        ids = self.tok(text, return_tensors="pt", add_special_tokens=False).input_ids
+        if ids.shape[1] > self.max_input:
+            raise ValueError(f"prompt of {ids.shape[1]} tokens is over the limit; not truncating silently")
+        return ids
+
+    def _save(self, r):
+        self.cache[r["key"]] = r
+        with self.cache_path.open("a") as f:
+            f.write(json.dumps(r) + "\n")
+        return r
+
+    def generate(self, text, max_new_tokens):
+        """Greedy generation. Returns {text, tokens_in, tokens_out, hit_cap, latency}."""
+        key = hashlib.sha256(f"gen|{self.model_id}|{self.device}|{max_new_tokens}|{text}".encode()).hexdigest()
+        if key not in self.cache:
+            ids = self._ids(text).to(self.device)
+            t0 = time.perf_counter()
+            with torch.no_grad():
+                out = self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=False,
+                                          temperature=None, top_p=None, top_k=None, max_new_tokens=max_new_tokens,
+                                          pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id)
+            new = out[0, ids.shape[1]:].tolist()
+            eos = self.model.generation_config.eos_token_id
+            eos = set(eos if isinstance(eos, list) else [eos])
+            self._save({"key": key, "text": self.tok.decode(new, skip_special_tokens=True), "tokens_in": int(ids.shape[1]),
+                        "tokens_out": len(new), "hit_cap": len(new) >= max_new_tokens and new[-1] not in eos,
+                        "latency": time.perf_counter() - t0})
+        return self.cache[key]
+
+    def choose(self, text, labels):
+        """Next-token log-probability of each label's first token. Returns {logp, tokens, latency}."""
+        first = [self.tok.encode(x, add_special_tokens=False)[0] for x in labels]
+        if len(set(first)) != len(labels):
+            raise ValueError(f"labels share a first token: {labels}")
+        key = hashlib.sha256(f"choose|{self.model_id}|{self.device}|{first}|{text}".encode()).hexdigest()
+        if key not in self.cache:
+            ids = self._ids(text)
+            t0 = time.perf_counter()
+            with torch.no_grad():
+                logits = self.model(input_ids=ids.to(self.device), logits_to_keep=1).logits[0, -1]
+                lp = torch.log_softmax(logits.float().cpu(), dim=-1)[first].tolist()
+            if not np.all(np.isfinite(lp)):
+                raise FloatingPointError("non-finite label log-probabilities")
+            self._save({"key": key, "logp": lp, "tokens": int(ids.shape[1]), "latency": time.perf_counter() - t0})
+        return self.cache[key]
+
     def score(self, evidence, query):
         """Returns {logp: [A, D, I], mass, tokens, latency}. mass = total probability on the three label
         tokens. Latency is from the run that filled the cache. Each call counts as one model call."""

@@ -10,6 +10,9 @@ benchmark:
   x1_targets: [1100, 2000, 2900]   # words per long policy; all policies fall within 1,000-3,000
   x1_reps: 4
   x1_short: 14                     # distractors in each matched short control
+  p6_test_reps: 5                  # Phase 6: cases per family x length x scenario, plus counterfactuals
+  p6_cal_reps: 5
+  p6_dev_reps: 1
   x3_reps: 8
   x4_reps: 8
 
@@ -82,3 +85,16 @@ phase5:
   cache_K: [10, 100]
   bootstrap: 10000
   seed: 20261201
+
+# Phase 6 settings (PHASE6_PLAN.md). Not tuned.
+phase6:
+  ratio: 0.2
+  challenger_types: [exception, prerequisite, negation, threshold, authorization, temporal]
+  challenger_chunk_words: 400
+  challenger_max_tokens: 32
+  challenger_max_ids: 5
+  chain_chunk_words: 500
+  chain_note_tokens: 256
+  gap_fraction: 0.5        # X in H3
+  bootstrap: 10000
+  seed: 20261202

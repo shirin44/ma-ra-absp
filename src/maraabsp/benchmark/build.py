@@ -246,7 +246,7 @@ def generate_crossed(families, psets, reps, seed, n_distract, prefix, split):
     return out
 
 
-def generate_long(families, pset, targets, reps, seed, n_short):
+def generate_long(families, pset, targets, reps, seed, n_short, prefix="x1", counterfactuals=True):
     """X1: every family x target length x scenario cell, as two matched data sets. Each long case has a short
     control with the same id, policy rules, request and counterfactual, so only the clauses around them differ.
     The long policy has its target number of words, plus at most one clause."""
@@ -262,18 +262,18 @@ def generate_long(families, pset, targets, reps, seed, n_short):
         rules = sum(len(render_slot(policy, n).split()) for n in policy["slots"])
         kinds = ["threshold", "exception", "negation", "authorization"]
         rng.shuffle(kinds)
-        cf = next(((kd, c) for kd in kinds if (c := counterfactual(rng, policy, req, kd))), None)
-        base = f"x1-{k:05d}"
+        cf = next(((kd, c) for kd in kinds if (c := counterfactual(rng, policy, req, kd))), None) if counterfactuals else None
+        base = f"{prefix}-{k:05d}"
         pid = base if cf else None
         for out, texts, length in ((long_set, long_distractors(rng, target - rules, pset), f"words_{target}"),
                                    (short_set, distractors(rng, n_short, pset), "short_control")):
             rest = [("slot", n) for n in policy["slots"] if n != "rule"] + [("text", t) for t in texts]
             rng.shuffle(rest)
             order = [("slot", "rule")] + rest
-            out.append(build_instance(base + "a", "x1", policy, req, order, length, scenario, pid))
+            out.append(build_instance(base + "a", prefix, policy, req, order, length, scenario, pid))
             if cf:
                 kd, (p2, r2) = cf
-                out.append(build_instance(base + "b", "x1", p2, r2, order, length, "counterfactual", pid, kd))
+                out.append(build_instance(base + "b", prefix, p2, r2, order, length, "counterfactual", pid, kd))
     return long_set, short_set
 
 
@@ -314,7 +314,12 @@ def main():
     # Exploratory studies, designed after the H2 results were seen (see plans/)
     x1_long, x1_short = generate_long(SPLITS["test"], "test2", b["x1_targets"], b["x1_reps"], seed + 41, b["x1_short"])
     new = list(NEW_FAMILIES)
-    extra = {"x1_long": x1_long, "x1_short": x1_short,
+    # Phase 6 (PHASE6_PLAN.md): long policies. The test uses the two new families; their short controls are not used.
+    p6 = {f"p6_{nm}": generate_long(fams, ps, b["x1_targets"], reps, seed + off, b["x1_short"], f"p6{nm}", cf)[0]
+          for nm, fams, ps, reps, off, cf in (("test", new, "test3", b["p6_test_reps"], 61, True),
+                                              ("cal", SPLITS["calibration"], "dev2", b["p6_cal_reps"], 62, False),
+                                              ("dev", SPLITS["dev"], "dev2", b["p6_dev_reps"], 63, False))}
+    extra = {**p6, "x1_long": x1_long, "x1_short": x1_short,
              "x3_new": generate_crossed(new, ("test3",), b["x3_reps"], seed + 43, b["distractors"], "x3", "x3"),
              "x4_test": generate_crossed(new, ("test3",), b["x4_reps"], seed + 44, b["distractors"], "x4", "x4")}
     for name, rows in (*extra.items(), *p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):

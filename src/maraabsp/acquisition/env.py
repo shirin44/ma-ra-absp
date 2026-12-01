@@ -34,18 +34,21 @@ class Cost:
     proxy_latency: float = 0.0
     encoder_latency: float = 0.0
     decision_latency: float = 0.0
+    agent_tokens: int = 0      # challenger or worker prompts plus generated tokens (Phase 6)
+    agent_calls: int = 0
+    agent_latency: float = 0.0
 
     def view_a(self):
         """Primary: every processed token, DistilGPT2 included every time."""
-        return self.proxy_tokens + self.encoder_tokens + self.decision_tokens
+        return self.proxy_tokens + self.encoder_tokens + self.decision_tokens + self.agent_tokens
 
     def view_b(self, K=None):
         """Amortized: ABSP scoring cached per policy. K=None is a cache hit (the limit for large K)."""
-        return self.encoder_tokens + self.decision_tokens + (self.proxy_tokens / K if K else 0)
+        return self.encoder_tokens + self.decision_tokens + self.agent_tokens + (self.proxy_tokens / K if K else 0)
 
     def view_c(self):
         """Supplementary, assistant's addition: span embeddings cached too, so only the query is encoded."""
-        return self.query_encoder_tokens + self.decision_tokens
+        return self.query_encoder_tokens + self.decision_tokens + self.agent_tokens
 
 
 class Env:
