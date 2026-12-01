@@ -164,19 +164,20 @@ X_{\psi}(\mathcal{S},q).
 \end{equation}
 
 Two extractors are implemented. The primary
-extractor is semantic: each span is assigned the
-category whose prototype embedding is most similar
-to the span's sentence embedding, and dependency
-edges link each exception, threshold, prerequisite,
-or conjunctive condition to the clause it modifies
-by embedding similarity and source proximity.
-Exceptions and the clauses they modify are linked in
-both directions
-(Section~\ref{subsec:evidence_dependencies}). A
-lexical extractor based on cue words serves as a
-baseline. Query relevance is the cosine similarity
-between the sentence embeddings of $\sigma_i$ and
-$q$.
+extractor is semantic. Each category is represented
+by several example sentences, and a span receives the
+category with the highest mean similarity over its
+two most similar examples. Dependency edges are
+predicted by embedding similarity between clauses:
+each exception is linked with the clause it modifies,
+in both directions
+(Section~\ref{subsec:evidence_dependencies}), and
+each numerical threshold is linked with its boundary
+clause. Prerequisites and conjunctive conditions are
+not linked in the current implementation. A lexical
+extractor based on cue words serves as a baseline.
+Query relevance is the cosine similarity between the
+sentence embeddings of $\sigma_i$ and $q$.
 
 Both extractors avoid per-clause language-model
 calls, whose token cost could exceed that of reading

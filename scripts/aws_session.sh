@@ -84,7 +84,7 @@ done
 T0=$(date +%s)                      # billing starts about now, not while waiting for capacity
 aws ec2 wait instance-status-ok --instance-ids "$ID"
 IP=$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
-OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=20 -o ServerAliveInterval=30)
+OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=20 -o ConnectionAttempts=10 -o ServerAliveInterval=30)
 HOST=ubuntu@$IP
 ssh "${OPTS[@]}" "$HOST" "sudo shutdown -h +$MAX_MIN"
 BUNDLE=$(mktemp -d)/repo.bundle

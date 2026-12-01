@@ -196,14 +196,7 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 (L4, 24 GB) in the same zone, **but only after asking the author**. It has not been changed.
 
 ## Open questions for the author
-- **Section 4.3 (updated .tex) does not match the frozen semantic extractor:**
-  - It says edges are predicted for prerequisites and conjunctive conditions. The code only predicts exception <-> clause and threshold -> boundary clause.
-  - It says edges use source proximity. The code uses only embedding similarity.
-  - It says each category has one prototype embedding. The code uses several example sentences per category, and averages the two most similar.
-
-  Changing the text to match the code is the safer option: the code is frozen, and the held-out set has been seen.
-- **Section 3.3 (updated .tex)** lets omitted spans have any admissible content. The benchmark instead keeps the policy's clause types fixed,
-  and lets each omitted rule or check be true, false or unknown (an omitted boundary clause can go either way). Please say so in the paper.
+- Sections 3.3 and 4.3 were updated by the author on 2026-12-01 and now cover the differences flagged earlier.
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
