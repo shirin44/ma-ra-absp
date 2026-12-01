@@ -17,11 +17,11 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened: the instance disk is too full (see AWS)** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: setup failed twice, and both causes are fixed (see AWS)** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
-The project is its own git repo at `~/Desktop/ma-ra-absp`, with no remote. `~/Desktop/ABSP` was only read.
+The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to the **private** repo https://github.com/shirin44/ma-ra-absp. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
 
 ## Checked against the papers (Sections 3 and 4, and `~/Downloads/ABSP__JCDL.pdf`)
 - **Original ABSP:** normalised score (Eq. 5), **DistilGPT2**, and 480-token chunks cut only at word boundaries. My
@@ -133,9 +133,17 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 |---|---|---|---|---|---|
 | 1 | never started (attempt 2026-11-30 15:46:43) | n/a (checked stopped 15:46:52) | InsufficientInstanceCapacity; SSH rule `sgr-0a554f795c602be77` added, then removed | stopped | $0.00 |
 | 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
+| 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
+
+**Session 3 fixes:** the old short name `distilgpt2` fails on a fresh Hugging Face download (reproduced on the Mac). It is now
+`distilbert/distilgpt2`, the **same model version** (`2290a62`), so earlier results are unaffected. A rehearsal in a fresh clone then found
+a second bug, a missing `data/` folder, before any more paid time (fixed in `86cf6a3`). With 1.5B standing in for 7B and DistilGPT2 downloaded
+from scratch, `run_main.sh` then passed on the Mac: all 2,300 rows match `qwen1.5b_v3` exactly (log-probabilities, compression and restored
+spans). **Still untested:** loading and running the 7B model on the GPU, and copying results back from a real instance.
+Estimated total for sessions 1 to 3: $0.41, compute only.
 
 **Blocked by disk space, not capacity,** so the g6 fallback does not apply. Nothing on the instance has been deleted, and no AISI files
-may be. **Fix, ready but not used on AWS yet:** `STORAGE=nvme` puts the code, packages, caches and models on the instance's temporary
+may be. **Fix (it worked in session 3):** `STORAGE=nvme` puts the code, packages, caches and models on the instance's temporary
 disk (AWS lists one 250 GB SSD for g5.xlarge). `scripts/find_nvme.sh` only accepts an instance-store disk that is already mounted, writable
 and has at least 60 GB free. It never formats, mounts or deletes anything; if there is no such disk, the session fails and the instance is stopped.
 The disk is wiped on stop, so a small copy of the results is also saved to the main disk after a finished run, and copying them to the
@@ -145,7 +153,7 @@ The alternative is to enlarge the 200 GB EBS volume, which adds an ongoing charg
 **Checked on 2026-12-01 (nothing was started):** every package in `requirements.lock` has a Linux x86-64 wheel for Python 3.12, 3.13 and
 3.14 (this does not cover the extra CUDA packages that torch needs on Linux). `aws_session.sh` was run in throwaway clones with stand-ins for
 aws, ssh and scp, in 10 cases. In all 7 with a start attempt, it sent a stop and ended stopped (success on each disk, no NVMe disk, and
-setup, run, copy and start errors). The other 3 were refused before any start. `find_nvme.sh` itself and the Linux setup have **not** run on a real instance.
+setup, run, copy and start errors). The other 3 were refused before any start. Both `find_nvme.sh` and most of the Linux setup have since run in session 3.
 
 **Fallback (Shirin's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
 (L4, 24 GB) in the same zone, **but only after asking Shirin**. It has not been changed.
@@ -154,6 +162,6 @@ setup, run, copy and start errors). The other 3 were refused before any start. `
 - Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
 
 ## Next steps
-1. Run the 7B session with `STORAGE=nvme`, once Shirin approves that option and another start.
+1. Run the 7B session again with `STORAGE=nvme`, once Shirin approves another start.
 2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
 3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.
