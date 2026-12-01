@@ -44,6 +44,19 @@ Build the benchmark before running the experiments. Model outputs are cached in 
 (not in git), keyed by model, device, label tokens and prompt. Delete that folder to run every model call again.
 A cached row keeps the latency measured when it was first computed.
 
+## Paper, presentation and demo
+
+| Task | Command |
+|---|---|
+| Check the paper's numbers, references and citations, then build `docs/paper/main.pdf` (needs `brew install tectonic`) | `bash scripts/build_paper.sh` |
+| Run only the paper check (writes `results/paper_check.md`) | `.venv/bin/python scripts/check_paper.py` |
+| Fill or check the numbers in the slide outline and overview | `.venv/bin/python scripts/build_presentation.py [--check]` |
+| Recompute the structural diagnostics (no decision model) | `.venv/bin/python -m maraabsp.experiments.phase5_diagnostics` |
+| Local demo (see `docs/presentation/demo_guide.md`) | `.venv/bin/python scripts/demo.py [--part 1 or 2]` |
+
+Result numbers in the paper come from `docs/paper/generated/`; don't type them by hand. The checker allows other typed numbers
+only if they are listed with a reason in `scripts/check_paper.py`.
+
 ## Running on AWS
 
 The target is the existing `g5.xlarge` (A10G, 24 GB) in `us-east-1`, with Qwen2.5-7B-Instruct at fp16.

@@ -288,4 +288,4 @@ Use `--check` to confirm that the generated text files match. The paper uses mac
 re-test case that meets the fixed rule in `real_case()`.
 
 ## Next steps
-See `MORNING_REPORT.md` (in progress overnight).
+See `MORNING_REPORT.md` for the results, open decisions and anything that could not be done.
