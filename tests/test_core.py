@@ -129,7 +129,7 @@ def test_metrics():
 def test_absp_keeps_floor_rn_words_and_matches_the_notebook_algorithm():
     import torch
     x = generate(6, SPLITS, 2, {"long": 30}, "m")[0]
-    absp = ABSP("distilgpt2", window=200)
+    absp = ABSP("distilbert/distilgpt2", window=200)
     words = x["context"].split()
     for norm in ("normalized", "column_sum"):
         masks, n_tok = absp.compress(x, 0.4, norm)

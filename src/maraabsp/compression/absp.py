@@ -40,7 +40,7 @@ def chunk_bounds(spans, total, window, at_words):
 
 
 class ABSP:
-    def __init__(self, model_id="distilgpt2", window=480):
+    def __init__(self, model_id="distilbert/distilgpt2", window=480):
         self.model_id, self.window = model_id, window
         self.tok = AutoTokenizer.from_pretrained(model_id)
         # "eager" because SDPA attention does not return attention weights
