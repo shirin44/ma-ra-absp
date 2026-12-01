@@ -443,14 +443,24 @@ $\widehat{p}_t$ and $\widehat{R}^{\star}_t$; the
 structural importance, relevance, and category of
 the candidate evidence; whether the candidate is
 linked by $\widehat{\mathcal{E}}$ to a span in $E_t$;
-a soft link, defined below; and the acquisition cost.
+a soft link, defined below; the acquisition cost;
+and whether the action recovers the full context.
+Span-level features describe only the span chosen for
+retrieval, not the dependent spans added with it; for
+the full-context action they are set to zero and the
+category to none. The cost feature is the token count
+of the entire next prompt.
 
-Under closure selection, every predicted dependency of
-a retained span is itself retained, so the hard-link
-feature is always zero
-(Proposition~\ref{prop:invariants}(i)). The critical
-clauses that remain omitted are those whose dependency
-the extractor failed to predict. To expose them, the
+Under closure selection, the predicted dependencies of
+retained spans are almost always retained as well, so
+the hard-link feature is almost always zero. It can be
+non-zero only through one-directional links, such as a
+threshold linked to its boundary clause when the
+boundary clause is retained without the threshold.
+Omitted critical clauses may therefore include clauses
+whose dependency the extractor failed to predict, as
+well as clauses dropped for lack of budget or because
+of low scores. To expose the former, the
 soft link of a candidate span $\sigma$ is its maximum
 embedding similarity to any retained span:
 
@@ -463,12 +473,22 @@ embedding similarity to any retained span:
 
 where $\mathbf{e}(\cdot)$ is the sentence embedding
 already computed by the extractor, so the feature
-requires no additional model calls. Combined with the
+requires no additional model calls, and is zero when
+$E_t$ is empty. Combined with the
 predicted category, the soft link allows the estimator
 to assign high utility to an omitted exception that is
 semantically related to a retained rule, even when no
 dependency was predicted and $\widehat{p}_t$ is
-confident.
+confident. Whether it does so is an empirical question
+evaluated in the results section.
+
+At each step, the candidate set contains at most seven
+retrieval actions and the full-context action, subject
+to the budget. Retrieval candidates are shortlisted by
+hard link first and then by query relevance $\rho$;
+the soft link affects only their utility, not the
+shortlist, so an omitted span with low relevance may
+not be considered.
 
 Ridge regression and gradient-boosted trees are
 compared. Development, calibration, and test
@@ -517,12 +537,15 @@ three action types:
 \end{equation}
 
 A retrieval action restores an omitted span
-together with its dependency closure; its cost is
-known exactly from its length. A full-context action
+together with its dependency closure; its cost, the
+token count of the resulting prompt, is known exactly
+before execution. A full-context action
 restores $U_t$ entirely. An agent action consults a
 context worker.
 
-Following Chain of Agents~\cite{zhang2024chain}, the
+Agent actions are part of the method design but were
+not implemented or evaluated in this study. Following
+Chain of Agents~\cite{zhang2024chain}, the
 context is partitioned into source-indexed chunks
 $C=C_1\Vert\cdots\Vert C_K$. Worker $W_k$ receives
 the original chunk $C_k$, the query, the current
@@ -566,11 +589,13 @@ selects $H$ when its expected loss is lowest.
 
 An evidence-consistency check, which would escalate
 whenever a retained span has a predicted dependency in
-$U_t$, was considered and rejected. Under closure
+$U_t$, was part of the original design and was removed
+before any evaluation of the controller. Under closure
 selection such a check can never fail: $E_0$ is closed
 under $\widehat{\mathcal{E}}$, and every retrieval adds
 a closed set. The check therefore cannot detect the
-missed dependencies that cause compression errors, and
+missed dependencies that can contribute to compression
+errors, and
 it is reported only as a diagnostic.
 
 % ==========================================
