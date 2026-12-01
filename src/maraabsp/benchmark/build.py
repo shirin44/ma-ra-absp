@@ -232,6 +232,7 @@ def main():
     ext_test = generate(b["n_extractor"], {"test": SPLITS["test"]}, seed + 3, b["distractors"], "exttest")
     for name, rows in (("pilot", pilot), ("main", main_set), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
+        path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))
         print(f"{path}: {len(rows)} instances, {path.stat().st_size / 1e6:.1f} MB")
         for key in ("split", "label", "length", "scenario", "cf_kind"):
