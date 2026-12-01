@@ -25,7 +25,7 @@ ALLOWED = [
     ("0[05678]*", "50", "matched coverage c=0.5, as a percentage"),
     ("0[58]*", "0.5", "matched coverage"), ("0[58]*", "0.3", "matched coverage"), ("0[58]*", "0.7", "matched coverage"),
     ("05*", "4", "baseline name B4"), ("05*", "5", "baseline name B5"),
-    ("0[568]*", "7", "7B model name"), ("0[568]*", "1.5", "1.5B model name"), ("08*", "5", "Phase 5"), ("06*", "5", "Phase 5"),
+    ("0[568]*", "7", "7B model name"), ("0[568]*", "1.5", "1.5B model name"), 
     ("0[45]*", "2.5", "Qwen2.5 model name"), ("01*", "30", "Wang et al. (2026): sessions with deletions after compaction"),
     ("01*", "100", "Wang et al. (2026): sessions"), ("01*", "28", "Wang et al. (2026): deletion sessions where the constraint was dropped"),
     ("03*", "30", "illustrative entry in the constraint taxonomy table"),

@@ -78,7 +78,7 @@ steps as P2 took (if feasible) \\
 escalation. For H2, we rank cases by the lower estimated
 risk of approval and denial. For \emph{loss at
 matched coverage} $c$, the lowest-risk
-$\lceil cn\rceil$ cases take their lower-risk autonomous
+$\lceil cN\rceil$ of the $N$ cases take their lower-risk autonomous
 action, and all other cases are escalated. The loss is
 averaged over all cases. This comparison prevents a
 method from improving only by escalating more. H2 is
@@ -198,6 +198,15 @@ descriptive 95\% intervals. \oraclenote}
 \input{generated/tab_h1}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\caption{A case from the H1 re-test that mirrors the
+running example. Decisions use argmax. \oraclenote}
+\label{tab:example}
+\small
+\input{generated/tab_example}
+\end{table*}
+
 \paragraph{Does the choice of clause matter?}
 The oracle corrected \HoneOracleTwo{}\%,
 \HoneOracleFour{}\%, and \HoneOracleSix{}\% of matched
@@ -252,15 +261,6 @@ case therefore does not isolate the effect of the
 exception. It illustrates the failure; it does not show
 how often the failure occurs.
 
-\begin{table*}[t]
-\centering
-\caption{A case from the H1 re-test that mirrors the
-running example. Decisions use argmax. \oraclenote}
-\label{tab:example}
-\small
-\input{generated/tab_example}
-\end{table*}
-
 \paragraph{Limits of the decision model and the costs.}
 With the full context, argmax decisions were correct for
 only \HoneIRight{} of \HoneITotal{}
@@ -296,6 +296,73 @@ information available at inference time.
 Does learned acquisition improve decisions when the
 controller does not know which clause is missing?
 
+\begin{table*}[t]
+\centering
+\caption{H2 conditions on \HtwoN{} test cases
+(\HtwoClusters{} clusters, $r=0.2$). Negative differences
+favor P2. All three conditions are required.}
+\label{tab:h2_checks}
+\small
+\input{generated/tab_h2_checks}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{H2 test results with the default costs at
+$r=0.2$ (\HtwoN{} cases: \HtwoLabelA{} $A$,
+\HtwoLabelD{} $D$, and \HtwoLabelI{} $I$). Coverage is
+the share of cases decided without escalation, and unsafe
+is the unsafe approval rate. The last three columns show
+loss at matched coverage $c$, which is not defined for
+always escalating. Intervals are descriptive.}
+\label{tab:outcomes}
+\small
+\input{generated/tab_outcomes}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_risk_coverage}
+\caption{Risk and coverage in the H2 test at $r=0.2$ with
+the default costs. (a)~Loss over all cases, with the rest
+escalated. (b)~Loss on cases decided automatically.
+Markers and descriptive 95\% cluster bootstrap intervals
+show $c=0.3$, $0.5$, and $0.7$. Markers and bars are
+shifted slightly for readability. The cases selected at
+each coverage are fixed before resampling. The horizontal
+line in (a) shows always escalating, which has zero
+coverage.}
+\label{fig:risk_coverage}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_frontier}
+\caption{Expected loss and mean tokens per request in the
+H2 test. Each curve connects results for one method at
+$r=0.2$, $0.4$, and $0.6$. Full context does not depend
+on $r$, so it is shown as a star. (a)~All processed tokens
+are counted for every request (primary). (b)~ABSP scores
+are already cached; this is a best case. View~(b) was
+added after the H1 re-test token table had been seen.
+Bars, and the gray band for always escalating, show
+descriptive 95\% cluster bootstrap intervals for loss.
+Always escalating uses no tokens.}
+\label{fig:frontier}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Ablations in the H2 test at $r=0.2$ with the
+default costs. The no-escalation variant allows only
+approval and denial. Intervals and comparisons are
+descriptive. Columns are the same as in
+Table~\ref{tab:outcomes}.}
+\label{tab:ablations}
+\small
+\input{generated/tab_ablations}
+\end{table*}
+
 \paragraph{Training and calibration.}
 The temperature was \Temperature{}, fitted on
 \CalN{} balanced calibration cases. The utility models
@@ -317,16 +384,6 @@ P1 and relevance acquisition included zero. They do not
 show a benefit from either acquisition or learned
 selection, nor do they show that the methods are
 equivalent.
-
-\begin{table*}[t]
-\centering
-\caption{H2 conditions on \HtwoN{} test cases
-(\HtwoClusters{} clusters, $r=0.2$). Negative differences
-favor P2. All three conditions are required.}
-\label{tab:h2_checks}
-\small
-\input{generated/tab_h2_checks}
-\end{table*}
 
 \paragraph{What did the controller do?}
 P2 made \HtwoAcquisitions{} acquisitions in
@@ -351,41 +408,12 @@ in the table (\HalfFull{}, compared with \HalfPOne{} for
 P1 and \HalfPTwo{} for P2). These comparisons with full
 context were not H2 tests.
 
-\begin{table*}[t]
-\centering
-\caption{H2 test results with the default costs at
-$r=0.2$ (\HtwoN{} cases: \HtwoLabelA{} $A$,
-\HtwoLabelD{} $D$, and \HtwoLabelI{} $I$). Coverage is
-the share of cases decided without escalation, and unsafe
-is the unsafe approval rate. The last three columns show
-loss at matched coverage $c$, which is not defined for
-always escalating. Intervals are descriptive.}
-\label{tab:outcomes}
-\small
-\input{generated/tab_outcomes}
-\end{table*}
-
 Figure~\ref{fig:risk_coverage} shows how loss changes with
 coverage. Panel~(a) includes all cases and escalates those
 that are not decided automatically. Panel~(b) includes
 only cases decided automatically. A method can therefore
 look better in one panel than in the other. Neither panel
 changes the verdict.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig_risk_coverage}
-\caption{Risk and coverage in the H2 test at $r=0.2$ with
-the default costs. (a)~Loss over all cases, with the rest
-escalated. (b)~Loss on cases decided automatically.
-Markers and descriptive 95\% cluster bootstrap intervals
-show $c=0.3$, $0.5$, and $0.7$. Markers and bars are
-shifted slightly for readability. The cases selected at
-each coverage are fixed before resampling. The horizontal
-line in (a) shows always escalating, which has zero
-coverage.}
-\label{fig:risk_coverage}
-\end{figure*}
 
 \paragraph{How many tokens did it use?}
 P2 did not save tokens in either view. At $r=0.2$, it used
@@ -411,22 +439,6 @@ ratio. The benchmark does not measure how often policies
 are reused, so the number of requests per policy is an
 assumption.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig_frontier}
-\caption{Expected loss and mean tokens per request in the
-H2 test. Each curve connects results for one method at
-$r=0.2$, $0.4$, and $0.6$. Full context does not depend
-on $r$, so it is shown as a star. (a)~All processed tokens
-are counted for every request (primary). (b)~ABSP scores
-are already cached; this is a best case. View~(b) was
-added after the H1 re-test token table had been seen.
-Bars, and the gray band for always escalating, show
-descriptive 95\% cluster bootstrap intervals for loss.
-Always escalating uses no tokens.}
-\label{fig:frontier}
-\end{figure*}
-
 \paragraph{Ablations and sensitivity.}
 Table~\ref{tab:ablations} reports the ablations at
 $r=0.2$. In the random and relevance variants, the number
@@ -440,18 +452,6 @@ the effect of edges during training. Without escalation,
 coverage was \CovNoEsc{}\%, but the loss was
 \LossNoEsc{} and the unsafe approval rate was
 \UnsafeNoEsc{}\%.
-
-\begin{table*}[t]
-\centering
-\caption{Ablations in the H2 test at $r=0.2$ with the
-default costs. The no-escalation variant allows only
-approval and denial. Intervals and comparisons are
-descriptive. Columns are the same as in
-Table~\ref{tab:outcomes}.}
-\label{tab:ablations}
-\small
-\input{generated/tab_ablations}
-\end{table*}
 
 Appendix~\ref{app:sensitivity} reports the other
 retention ratios, the four loss matrices, and the four

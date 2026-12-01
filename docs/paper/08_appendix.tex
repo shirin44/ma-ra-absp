@@ -6,24 +6,6 @@ tables below report the planned checks. They are
 descriptive and do not change the H2 verdict. All use the
 single H2 test run.
 
-\begin{table*}[!htb]
-\centering
-\caption{Outcomes at $r=0.4$ with the default costs.
-Columns are the same as in Table~\ref{tab:outcomes}.}
-\label{tab:outcomes_four}
-\small
-\input{generated/tab_outcomes_r04}
-\end{table*}
-
-\begin{table*}[!htb]
-\centering
-\caption{Outcomes at $r=0.6$ with the default costs.
-Columns are the same as in Table~\ref{tab:outcomes}.}
-\label{tab:outcomes_six}
-\small
-\input{generated/tab_outcomes_r06}
-\end{table*}
-
 \paragraph{Retention ratio.}
 Tables~\ref{tab:outcomes_four} and~\ref{tab:outcomes_six}
 repeat the main comparison at $r=0.4$ and $r=0.6$. P2
@@ -34,14 +16,38 @@ in \HtwoOverrunTwo{}\%, \HtwoOverrunFour{}\%, and
 \HtwoOverrunSix{}\% of cases. The additional tokens are
 included in all costs.
 
-\begin{table*}[!htb]
+\begin{table}[!htb]
+\centering
+\caption{Outcomes at $r=0.4$ with the default costs.
+Columns are the same as in Table~\ref{tab:outcomes}.}
+\label{tab:outcomes_four}
+\small
+\input{generated/tab_outcomes_r04}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Outcomes at $r=0.6$ with the default costs.
+Columns are the same as in Table~\ref{tab:outcomes}.}
+\label{tab:outcomes_six}
+\small
+\input{generated/tab_outcomes_r06}
+\end{table}
+
+\paragraph{Cost of each request.}
+Table~\ref{tab:cost} divides the cost of each request
+between the proxy, the encoder, and the decision model.
+
+\begin{table}[!htb]
 \centering
 \caption{Mean cost per request at $r=0.2$. Proxy, Enc.,
 and Dec.\ are the tokens processed by DistilGPT2, the
 sentence encoder, and the decision model. View~(a) is
 primary. View~(b) assumes cached ABSP scores and was
 added after the H1 re-test token table had been seen;
-$K$ is the number of requests that share a policy.
+here, $K$ is the number of requests that share a policy,
+not the number of chunks in
+Section~\ref{subsec:selective_coordination}.
 View~(c) also assumes cached span embeddings. It is
 supplementary and supports no claims. Min.\ $K$ is the
 smallest whole number of requests per policy at which
@@ -53,9 +59,16 @@ model, and other overhead.}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/tab_cost}
-\end{table*}
+\end{table}
 
-\begin{table*}[!htb]
+\paragraph{Decision costs.}
+Table~\ref{tab:cost_sensitivity} changes the cost of an
+unsafe approval. For each matrix, the utility model was
+refitted to the same rollouts. The symmetric matrix also
+tests equal error costs. Coverage, unsafe approvals, and
+loss should be read together.
+
+\begin{table}[!htb]
 \centering
 \caption{Sensitivity to the decision costs at $r=0.2$.
 $c_{\mathrm{UA}}$ is the cost of an unsafe approval. In
@@ -67,16 +80,16 @@ within a matrix.}
 \label{tab:cost_sensitivity}
 \small
 \input{generated/tab_cost_sensitivity}
-\end{table*}
+\end{table}
 
-\paragraph{Decision costs.}
-Table~\ref{tab:cost_sensitivity} changes the cost of an
-unsafe approval. For each matrix, the utility model was
-refitted to the same rollouts. The symmetric matrix also
-tests equal error costs. Coverage, unsafe approvals, and
-loss should be read together.
+\paragraph{Token price.}
+Table~\ref{tab:lambda} varies the price of a token. Only
+the value marked ``main'' was used for the H2 verdict.
+The additional results show how the outcome changes
+across these planned settings, but they cannot replace
+the main test.
 
-\begin{table*}[!htb]
+\begin{table}[!htb]
 \centering
 \caption{Sensitivity of P2 to the token price $\lambda$
 (loss per token) at $r=0.2$. Steps is the mean number of
@@ -85,14 +98,7 @@ tokens in views~(a) and~(b).}
 \label{tab:lambda}
 \small
 \input{generated/tab_lambda}
-\end{table*}
-
-\paragraph{Token price.}
-Table~\ref{tab:lambda} varies the price of a token. Only
-the value marked ``main'' was used for the H2 verdict.
-The additional results show how the outcome changes
-across these planned settings, but they cannot replace
-the main test.
+\end{table}
 
 \FloatBarrier
 \section{Protocol and Amendment History}
@@ -103,7 +109,7 @@ Table~\ref{tab:history} lists the main choices and changes
 in order. It includes changes that make the claims more
 limited.
 
-\begin{table*}[!htb]
+\begin{table}[!htb]
 \centering
 \caption{History of the main evaluation choices.}
 \label{tab:history}
@@ -127,14 +133,14 @@ The two 7B pilot verdicts and temperature; no detailed 7B
 results \\
 H2 plan & Fix the new balanced data, comparisons, cost
 views, and one-run rule & All H1 results and the
-extractor's errors on the held-out phrasings. No Phase~5
+extractor's errors on the held-out phrasings. No H2
 controller had been built. View~(b) was added after the
 re-test token table had been seen \\
 Amendment 1: $r=0.2$, soft link, and no verification &
 More gold-critical spans omitted at $r=0.2$, few hard
 links, and a check that could not fail & Structural
 training and development diagnostics and small 1.5B code
-checks; no 7B Phase~5 results \\
+checks; no 7B H2 results \\
 Correction to Amendment 1 & Hard links are almost always,
 but not always, absent & The 7B rollouts were running,
 but no results had been seen. The method did not change \\
@@ -152,7 +158,7 @@ models were frozen; no settings were changed. The raw
 test results were stored before they were read \\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{table}
 
 We corrected Amendment~1 without changing the method. The
 first diagnostic had covered only the starting states.

@@ -15,6 +15,15 @@
 \newcommand{\oraclenote}{$^{\dagger}$\,Diagnostic upper bound that uses gold labels; not a method.}
 \input{generated/numbers}
 \setlength{\emergencystretch}{2em}
+% Let wide floats share pages so that they stay near the text that uses them.
+\setcounter{dbltopnumber}{4}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\renewcommand{\floatpagefraction}{0.85}
 
 \title{When Is More Context Worth It?\\
 Risk-Sensitive Evidence Acquisition for\\
@@ -30,11 +39,12 @@ Compressed LLM Decision Making}
 \input{03_problem_formulation}
 \input{04_proposed_method}
 \input{05_results}
+\FloatBarrier
 \input{06_discussion}
 \input{07_conclusion}
 \bibliographystyle{plainnat}
-\bibliography{references}
-\clearpage
+{\small\bibliography{references}}
+\onecolumn
 \appendix
 \input{08_appendix}
 \end{document}
