@@ -277,21 +277,15 @@ ABSP.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{figures/fig_dependency_selection}
-\caption{Dependency-aware selection with budget
-$B_0=3$ and spans of equal length. Arcs denote
-predicted dependencies in $\widehat{\mathcal{E}}$,
-dashed boxes denote omitted spans, and the bold box
-denotes a predicted mandatory span.
-(a)~Selecting the highest-scoring units, as in
-original ABSP, retains $\sigma_2$ and $\sigma_4$
-without the spans on which they depend (dashed arcs).
-(b)~Greedy closure selection first adds
-$\mathrm{cl}(\mathcal{M})=\{\sigma_2,\sigma_3\}$ and
-then $\sigma_1$, the remaining closure with the highest
-score-to-length ratio that fits the budget; the closure
-$\{\sigma_4,\sigma_5\}$ does not fit and is omitted as a
-whole. Scores are illustrative.}
+\includegraphics[width=0.7\textwidth]{figures/fig_dependency_selection}
+\caption{Dependency-aware selection with a budget of
+two spans. The arc denotes the predicted dependency
+between the rule $\sigma_2$ and its exception
+$\sigma_3$; dashed boxes denote omitted spans.
+(a)~Selecting the highest-scoring spans, as in original
+ABSP, keeps $\sigma_2$ without $\sigma_3$.
+(b)~Greedy closure selection keeps the rule and its
+exception together.}
 \label{fig:dependency_selection}
 \end{figure*}
 
