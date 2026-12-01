@@ -42,7 +42,13 @@ class DecisionModel:
         self.first = [firsts[y] for y in Y]
         self.device = pick_device()
         dtype = torch.float32 if self.device == "cpu" else torch.float16
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.device).eval()
+        # Load straight onto the device. Loading into CPU memory first needs about 15 GB for the 7B model at
+        # fp16, and a g5.xlarge has only 16 GB of RAM. (device_map needs accelerate.)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            model_id, dtype=dtype, device_map={"": self.device}).eval()
+        devices = {str(p.device).split(":")[0] for p in self.model.parameters()}
+        if devices != {self.device}:
+            raise RuntimeError(f"model parameters are on {devices}, expected only {self.device}")
         self.cache_path = pathlib.Path(cache_dir) / (model_id.replace("/", "__") + ".jsonl")
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.cache = {}

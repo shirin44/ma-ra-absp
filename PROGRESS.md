@@ -17,7 +17,7 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: setup failed twice, and both causes are fixed (see AWS)** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: session 4 was killed while loading the model; a fix is ready but untested on a GPU (see AWS)** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -134,13 +134,24 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 1 | never started (attempt 2026-11-30 15:46:43) | n/a (checked stopped 15:46:52) | InsufficientInstanceCapacity; SSH rule `sgr-0a554f795c602be77` added, then removed | stopped | $0.00 |
 | 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
 | 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
+| 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
+
+**Session 4:** the process was `Killed` (`results/logs/qwen7b_session4_failed.log`). The likely cause, not confirmed on the instance, is
+running out of normal memory: the code loaded about 15 GB there before moving it to the GPU, and a g5.xlarge has 16 GB. The model now loads straight
+onto the GPU (using `accelerate`), and the code raises an error if any part of it is elsewhere. On 20 instances with the 1.5B model on the Mac, the
+log-probabilities are identical. **The Mac shares memory between CPU and GPU, so this does not prove the memory fix; only a GPU run can.**
+
+The Mac went offline while waiting for the stop to be confirmed. AWS's record shows that the stop request had already worked. `aws_sessions.log`
+shows 01:54:48 and $0.66 for this session; both are wrong, because they include time after the stop. `aws_session.sh` now keeps trying for
+about 20 minutes until AWS confirms the stop, and uses AWS's recorded stop time when there is one. It was tested with stand-ins: success, a failed
+run, an outage that ended, and an outage that did not (which ends with a warning). It is still not protected against the Mac shutting down
+completely; the on-instance timer is the backup for that. Estimated total for sessions 1 to 4: $0.56, compute only.
 
 **Session 3 fixes:** the old short name `distilgpt2` fails on a fresh Hugging Face download (reproduced on the Mac). It is now
 `distilbert/distilgpt2`, the **same model version** (`2290a62`), so earlier results are unaffected. A rehearsal in a fresh clone then found
 a second bug, a missing `data/` folder, before any more paid time (fixed in `86cf6a3`). With 1.5B standing in for 7B and DistilGPT2 downloaded
 from scratch, `run_main.sh` then passed on the Mac: all 2,300 rows match `qwen1.5b_v3` exactly (log-probabilities, compression and restored
-spans). **Still untested:** loading and running the 7B model on the GPU, and copying results back from a real instance.
-Estimated total for sessions 1 to 3: $0.41, compute only.
+spans). At that point, loading the 7B model was still untested; it failed in session 4 (below).
 
 **Blocked by disk space, not capacity,** so the g6 fallback does not apply. Nothing on the instance has been deleted, and no AISI files
 may be. **Fix (it worked in session 3):** `STORAGE=nvme` puts the code, packages, caches and models on the instance's temporary

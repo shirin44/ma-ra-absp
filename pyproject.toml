@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "MA-RA-ABSP: risk-sensitive evidence acquisition for compressed LLM decision making"
 requires-python = ">=3.11"
 dependencies = [
-  "torch", "transformers", "sentence-transformers", "scikit-learn",
+  "torch", "transformers", "accelerate", "sentence-transformers", "scikit-learn",
   "lightgbm", "pandas", "pyyaml", "pytest", "tqdm", "pulp>=4", "highspy", "matplotlib", "tabulate",
 ]
 

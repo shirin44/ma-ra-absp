@@ -1,0 +1,35 @@
+start 2026-12-01T01:22:51Z  git 07b6dd171ec1c9215078dcdb8e0bf90122fdcbc6  tag qwen7b
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+...........................                                              [100%]
+27 passed, 1 deselected in 4.79s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<07:51,  1.39s/it]Loading weights:   1%|          | 2/339 [00:05<16:51,  3.00s/it]Loading weights:  29%|██▉       | 100/339 [00:05<00:09, 25.15it/s]Loading weights:  33%|███▎      | 113/339 [00:07<00:12, 17.77it/s]Loading weights:  37%|███▋      | 124/339 [00:08<00:12, 16.90it/s]Loading weights:  38%|███▊      | 130/339 [00:09<00:14, 14.69it/s]Loading weights:  40%|████      | 136/339 [00:10<00:15, 12.97it/s]Loading weights:  41%|████      | 139/339 [00:10<00:18, 11.01it/s]Loading weights:  44%|████▎     | 148/339 [00:11<00:17, 10.62it/s]Loading weights:  47%|████▋     | 160/339 [00:13<00:18,  9.55it/s]Loading weights:  48%|████▊     | 162/339 [00:13<00:18,  9.75it/s]Loading weights:  51%|█████     | 172/339 [00:14<00:16,  9.91it/s]Loading weights:  51%|█████▏    | 174/339 [00:15<00:19,  8.37it/s]Loading weights:  54%|█████▍    | 184/339 [00:16<00:18,  8.41it/s]Loading weights:  55%|█████▍    | 185/339 [00:16<00:22,  6.92it/s]Loading weights:  58%|█████▊    | 196/339 [00:17<00:14, 10.09it/s]Loading weights:  58%|█████▊    | 198/339 [00:18<00:19,  7.37it/s]Loading weights:  61%|██████▏   | 208/339 [00:19<00:14,  9.12it/s]Loading weights:  65%|██████▍   | 220/339 [00:20<00:14,  8.23it/s]Loading weights:  68%|██████▊   | 232/339 [00:21<00:10,  9.89it/s]Loading weights:  69%|██████▉   | 234/339 [00:22<00:14,  7.05it/s]Loading weights:  72%|███████▏  | 244/339 [00:22<00:08, 10.74it/s]Loading weights:  73%|███████▎  | 248/339 [00:24<00:13,  6.79it/s]Loading weights:  76%|███████▌  | 256/339 [00:24<00:08,  9.62it/s]Loading weights:  77%|███████▋  | 260/339 [00:24<00:07, 10.55it/s]Loading weights:  79%|███████▉  | 268/339 [00:26<00:09,  7.16it/s]Loading weights:  83%|████████▎ | 280/339 [00:26<00:05, 10.68it/s]Loading weights:  83%|████████▎ | 283/339 [00:28<00:07,  7.12it/s]Loading weights:  86%|████████▌ | 292/339 [00:28<00:04,  9.43it/s]Loading weights:  87%|████████▋ | 294/339 [00:30<00:07,  5.89it/s]Loading weights:  90%|████████▉ | 304/339 [00:30<00:03,  9.42it/s]Loading weights:  91%|█████████ | 307/339 [00:30<00:03,  9.91it/s]/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-fx8fa85u'}
+  warnings.warn(
+scripts/run_main.sh: line 20:  2326 Killed                     $PY -m maraabsp.experiments.smoke --model main $CUDA_FLAG

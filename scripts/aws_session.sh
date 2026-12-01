@@ -34,9 +34,19 @@ finish() {
   trap - EXIT INT TERM HUP
   set +e
   echo "Stopping $ID ..."
-  aws ec2 stop-instances --instance-ids "$ID" >/dev/null
-  aws ec2 wait instance-stopped --instance-ids "$ID"
-  final=$(state); T1=$(date +%s)
+  # Keep trying until AWS confirms the stop, in case the Mac has lost its connection (about 20 minutes by default).
+  final=unknown
+  for n in $(seq 1 "${STOP_TRIES:-40}"); do
+    final=$(state 2>/dev/null) || final=unknown
+    [ "$final" = stopped ] && [ "$n" -gt 1 ] && break
+    [ "$final" = stopping ] || aws ec2 stop-instances --instance-ids "$ID" >/dev/null 2>&1 || echo "stop request $n failed (state: ${final:-unknown})"
+    sleep 30
+  done
+  T1=$(date +%s)
+  # Use AWS's recorded stop time when it falls within this session; otherwise use the time we confirmed the stop.
+  reason=$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].StateTransitionReason' --output text 2>/dev/null)
+  at=$(echo "$reason" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]{8}' | head -1)
+  if [ -n "$at" ] && e=$(date -u -j -f '%Y-%m-%d %H:%M:%S' "$at" +%s 2>/dev/null) && [ "$e" -ge "$T0" ] && [ "$e" -le "$T1" ]; then T1=$e; fi
   cost=$(awk -v s=$((T1 - T0)) -v r="$RATE" 'BEGIN {printf "%.2f", s / 3600 * r}')
   echo "$ID start=$(date -u -r "$T0" +%FT%TZ) stop=$(date -u -r "$T1" +%FT%TZ) final_state=$final result=$RESULT tag=$TAG est_cost_usd=$cost (compute only, at \$$RATE/h; not from a bill)" | tee -a "$LOG"
   [ "$final" = stopped ] || { echo "!!! INSTANCE IS NOT STOPPED (state: $final). Stop it in the AWS console NOW !!!"; exit 3; }
