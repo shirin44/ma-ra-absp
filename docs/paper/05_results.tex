@@ -1,0 +1,118 @@
+% DRAFT. Every number comes from results/pilot/qwen7b_confirm/ and docs/paper/figures/h1_retest*.csv.
+\section{Results}
+\label{sec:results}
+
+\subsection{H1: Compression-Induced Errors and Targeted Recovery}
+\label{subsec:results_h1}
+
+H1 was first examined in a 50-case pilot. Under the argmax
+criteria, the pilot supported H1. Under the original
+cost-sensitive criteria, H1 was untestable, because
+full-context accuracy ($0.50$) did not exceed the
+majority-class rate ($0.50$). The argmax criteria replaced
+the original criteria as primary after the results of a
+smaller model had been seen and before any run of the
+7B model.
+
+H1 was then re-tested on 300 new cases. The re-test was
+registered before it was run and before the detailed 7B
+pilot results were inspected. The two overall pilot
+verdicts and the fitted temperature were already known
+when it was registered. The re-test used the same four
+policy families and the same phrasings as the pilot, so it
+does not test generalization to new families or wording.
+
+With the full context, argmax accuracy was $0.670$, compared
+with a majority-class rate of $0.497$. ABSP produced
+compression-induced errors ($e_{\mathrm{comp}}$) in $43.3\%$,
+$32.3\%$, and $27.7\%$ of cases at $r=0.2$, $0.4$, and
+$0.6$. H1 was supported at every ratio under the registered
+argmax criteria. It was also supported under the original
+criteria, but with a much narrower full-context margin
+($0.520$ against $0.497$).
+
+Figure~\ref{fig:h1_retest} compares recovery on the same
+matched errors. Restoring the critical clause corrected
+$64$--$66\%$ of these errors, compared with $26$--$29\%$ for
+a non-critical constraint clause and $9$--$16\%$ for a
+non-gold span. The paired difference between the oracle and
+the constraint placebo was $35.7$ percentage points at
+$r=0.2$ (95\% CI $26.1$--$45.2$), $38.9$ at $r=0.4$
+($25.3$--$52.2$), and $38.5$ at $r=0.6$ ($23.7$--$52.4$).
+These intervals are exploratory and did not determine the
+registered verdict. The placebos also corrected some
+errors, so part of the recovery does not depend on
+restoring the critical clause.
+
+ABSP produced fewer errors than random compression by
+$11.7$ percentage points at $r=0.2$ (exploratory 95\% CI
+$6.3$--$17.1$) and $9.3$ at $r=0.4$ ($3.6$--$15.1$). At
+$r=0.6$, the difference was $2.3$ percentage points and its
+interval included zero.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_h1_retest}
+\caption{Compression-induced errors and targeted recovery
+in the registered H1 re-test (Qwen2.5-7B-Instruct, argmax
+decisions, 300 cases).
+(a)~Share of all cases with a compression-induced error
+($e_{\mathrm{comp}}=1$) under ABSP and random word
+compression.
+(b)~Share of ABSP errors corrected by restoring omitted
+text at its original position. Within each ratio, all three
+bars use the same matched errors: those for which the
+oracle and the constraint placebo restore the same number
+of spans. The oracle uses gold labels to restore the
+critical clauses; it is a \emph{diagnostic upper bound},
+not a method. The constraint placebo restores non-critical
+constraint clauses. The non-gold placebo restores spans
+outside both the critical set and the minimally sufficient
+set. Both placebos are matched to the oracle's spans in
+length as closely as possible. Error bars are 95\%
+percentile intervals from 10{,}000 bootstrap resamples
+shared across all bars, with counterfactual pairs
+resampled together. They are descriptive and did not
+determine the registered verdict. $n$ is the number of
+cases in (a) and of matched errors in (b). The same cases
+are used at every ratio, so the ratios are not
+independent.}
+\label{fig:h1_retest}
+\end{figure*}
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=*]
+    \item \emph{Cost.} H1 does not establish a token saving.
+    On these short policies (median 254 words), ABSP
+    processed on average $548$, $613$, and $680$ tokens per
+    request at $r=0.2$, $0.4$, and $0.6$, including its
+    DistilGPT2 proxy, compared with $492$ for the full
+    context. The decision model alone processed $231$,
+    $295$, and $363$ tokens, including its prompt.
+    Proxy tokens are cheaper to process than
+    decision-model tokens, but Section~\ref{sec:problem}
+    counts all processed tokens.
+    \item \emph{Expected loss.} Always escalating had an
+    expected loss of $0.780$, compared with $1.143$ for the
+    cost-sensitive rule with the full context. Later
+    comparisons therefore include an always-escalate
+    baseline and report coverage alongside loss.
+    \item \emph{Missing information.} With the full context,
+    argmax was correct on only $5$ of $66$
+    insufficient-information cases and approved $54$.
+    \item \emph{Calibration.} The temperature was fitted on
+    a set without insufficient-information cases, because
+    the generator tied base case types to policy families.
+    Temperature does not change argmax decisions, so it
+    does not affect the registered argmax verdict. It does
+    affect the cost-sensitive results, including those for
+    the original criteria. The same flaw confounds family
+    with case type, so families cannot be compared.
+\end{itemize}
+
+% Phase 5 results go here once they exist (see PHASE5_PLAN.md). There are none yet.
+\todo{Add the controller results. Report both pre-specified
+per-request cost views: (a) total tokens, including
+DistilGPT2 every time (primary), and (b) amortized, with
+ABSP scoring cached per policy. State that view (b) was
+added after the re-test token table had been seen.}
