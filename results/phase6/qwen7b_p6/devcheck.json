@@ -1,0 +1,581 @@
+{
+ "meta": {
+  "git": "c7da7b9e1c161d3c01abb2b17ac693e7638136cf",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "config": {
+   "seed": 20261130,
+   "benchmark": {
+    "n_pilot": 50,
+    "n_main": 1200,
+    "n_confirm": 300,
+    "n_extractor": 300,
+    "distractors": {
+     "short": 4,
+     "medium": 14,
+     "long": 30
+    },
+    "x1_targets": [
+     1100,
+     2000,
+     2900
+    ],
+    "x1_reps": 4,
+    "x1_short": 14,
+    "p6_test_reps": 5,
+    "p6_cal_reps": 5,
+    "p6_dev_reps": 1,
+    "x3_reps": 8,
+    "x4_reps": 8
+   },
+   "compression": {
+    "proxy_model": "distilbert/distilgpt2",
+    "window": 480,
+    "score_norm": "normalized",
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "omitted_threshold": 0.5
+   },
+   "decision": {
+    "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "main_model": "Qwen/Qwen2.5-7B-Instruct",
+    "labels": [
+     "PERMITTED",
+     "FORBIDDEN",
+     "UNKNOWN"
+    ],
+    "max_input_tokens": 6000
+   },
+   "loss": {
+    "default": {
+     "c_UA": 10,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "symmetric": {
+     "c_UA": 1,
+     "c_IR": 1,
+     "c_UD": 1,
+     "c_UE": 1
+    },
+    "moderate": {
+     "c_UA": 5,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "severe": {
+     "c_UA": 20,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    }
+   },
+   "extractor": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "rho_grid": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "rho_select": [
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "min_critical_recall": 0.8,
+    "eta": 1.0
+   },
+   "h1_criteria": {
+    "compressor": "absp_normalized",
+    "decision_rule": "argmax",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true,
+    "oracle_must_beat_constraint_placebo": true
+   },
+   "h1_criteria_v1": {
+    "compressor": "absp_normalized",
+    "decision_rule": "cost_sensitive",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true
+   },
+   "phase5": {
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "primary_ratio": 0.2,
+    "J": 2,
+    "k": 8,
+    "eta": 1.0,
+    "epsilon": 0.0,
+    "lambda": 0.0005,
+    "lambda_sensitivity": [
+     0.0,
+     0.0001,
+     0.001
+    ],
+    "budget_factor": 2,
+    "coverages": [
+     0.5,
+     0.3,
+     0.7
+    ],
+    "cache_K": [
+     10,
+     100
+    ],
+    "bootstrap": 10000,
+    "seed": 20261201
+   },
+   "phase6": {
+    "ratio": 0.2,
+    "challenger_types": [
+     "exception",
+     "prerequisite",
+     "negation",
+     "threshold",
+     "authorization",
+     "temporal"
+    ],
+    "challenger_chunk_words": 400,
+    "challenger_max_tokens": 32,
+    "challenger_max_ids": 5,
+    "chain_chunk_words": 500,
+    "chain_note_tokens": 256,
+    "gap_fraction": 0.5,
+    "bootstrap": 10000,
+    "seed": 20261202
+   }
+  },
+  "model_commit": null,
+  "torch": "2.15.0+cu132",
+  "limit": null,
+  "time": "2026-12-01 19:32:32"
+ },
+ "seconds_total": 555.7212069034576,
+ "cases": [
+  {
+   "id": "p6dev-00001a",
+   "words": 2008,
+   "wall_seconds": 50.84985160827637,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 5,
+   "notes_at_cap": 5,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 6
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 1.1083574329995827,
+    "ABSP (B2)": 2.371491691999836,
+    "Oracle (gold labels)": 2.368859729000178,
+    "Oracle on E0 (gold labels)": 2.9897019420004654,
+    "P1 (no challengers)": 2.9897019420004654,
+    "P2 (frozen from H2)": 2.9897019420004654,
+    "Decide-Challenge": 3.676619278000544,
+    "Chain of Agents (B6)": 45.65929567400053
+   },
+   "max_prompt_tokens": 2475
+  },
+  {
+   "id": "p6dev-00002a",
+   "words": 2015,
+   "wall_seconds": 50.212167263031006,
+   "challengers": 3,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 5,
+   "notes_at_cap": 5,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 4,
+    "Chain of Agents (B6)": 6
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.6270199109999339,
+    "ABSP (B2)": 2.2544319869998617,
+    "Oracle (gold labels)": 2.2915092120001646,
+    "Oracle on E0 (gold labels)": 2.9030696519998855,
+    "P1 (no challengers)": 2.9030696519998855,
+    "P2 (frozen from H2)": 2.9030696519998855,
+    "Decide-Challenge": 3.4935256670000854,
+    "Chain of Agents (B6)": 45.66436852699917
+   },
+   "max_prompt_tokens": 2478
+  },
+  {
+   "id": "p6dev-00003a",
+   "words": 1118,
+   "wall_seconds": 30.24118995666504,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 3,
+   "notes_at_cap": 3,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 4
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.37915903899965997,
+    "ABSP (B2)": 1.3278370909997648,
+    "Oracle (gold labels)": 1.328674227999727,
+    "Oracle on E0 (gold labels)": 1.7299174510003468,
+    "P1 (no challengers)": 1.7299174510003468,
+    "P2 (frozen from H2)": 1.7299174510003468,
+    "Decide-Challenge": 2.1072918340000797,
+    "Chain of Agents (B6)": 27.391471777000334
+   },
+   "max_prompt_tokens": 1456
+  },
+  {
+   "id": "p6dev-00004a",
+   "words": 2903,
+   "wall_seconds": 61.31014919281006,
+   "challengers": 4,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 6,
+   "notes_at_cap": 6,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 5,
+    "Chain of Agents (B6)": 7
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.8936694359999819,
+    "ABSP (B2)": 3.16535427800045,
+    "Oracle (gold labels)": 3.1660202410002967,
+    "Oracle on E0 (gold labels)": 4.069148667000263,
+    "P1 (no challengers)": 4.069148667000263,
+    "P2 (frozen from H2)": 4.069148667000263,
+    "Decide-Challenge": 4.897622535000664,
+    "Chain of Agents (B6)": 54.940975998999875
+   },
+   "max_prompt_tokens": 3493
+  },
+  {
+   "id": "p6dev-00005a",
+   "words": 2002,
+   "wall_seconds": 45.76216745376587,
+   "challengers": 3,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 5,
+   "notes_at_cap": 4,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 4,
+    "Chain of Agents (B6)": 6
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.626421498000127,
+    "ABSP (B2)": 2.2296736980001697,
+    "Oracle (gold labels)": 2.2296518080006535,
+    "Oracle on E0 (gold labels)": 2.854091912000058,
+    "P1 (no challengers)": 2.854091912000058,
+    "P2 (frozen from H2)": 2.854091912000058,
+    "Decide-Challenge": 3.442332740999973,
+    "Chain of Agents (B6)": 41.304031716000736
+   },
+   "max_prompt_tokens": 2450
+  },
+  {
+   "id": "p6dev-00006a",
+   "words": 1106,
+   "wall_seconds": 30.17712378501892,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 3,
+   "notes_at_cap": 3,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 4
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.3611505499998202,
+    "ABSP (B2)": 1.3191779919998226,
+    "Oracle (gold labels)": 1.3199865279998448,
+    "Oracle on E0 (gold labels)": 1.7143049509995762,
+    "P1 (no challengers)": 1.7143049509995762,
+    "P2 (frozen from H2)": 1.7143049509995762,
+    "Decide-Challenge": 2.0650806749995354,
+    "Chain of Agents (B6)": 27.389001018999807
+   },
+   "max_prompt_tokens": 1428
+  },
+  {
+   "id": "p6dev-00007a",
+   "words": 2916,
+   "wall_seconds": 59.31154942512512,
+   "challengers": 4,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 6,
+   "notes_at_cap": 5,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 5,
+    "Chain of Agents (B6)": 7
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.8941563790003784,
+    "ABSP (B2)": 3.205950039000072,
+    "Oracle (gold labels)": 3.207368177999797,
+    "Oracle on E0 (gold labels)": 4.060793156999807,
+    "P1 (no challengers)": 4.060793156999807,
+    "P2 (frozen from H2)": 4.060793156999807,
+    "Decide-Challenge": 4.9251227820004715,
+    "Chain of Agents (B6)": 52.922260445999655
+   },
+   "max_prompt_tokens": 3508
+  },
+  {
+   "id": "p6dev-00008a",
+   "words": 2011,
+   "wall_seconds": 49.89267826080322,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 5,
+   "notes_at_cap": 5,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 6
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.6270098129998587,
+    "ABSP (B2)": 2.2398215809998874,
+    "Oracle (gold labels)": 2.244409562999863,
+    "Oracle on E0 (gold labels)": 2.8006557490002706,
+    "P1 (no challengers)": 2.8006557490002706,
+    "P2 (frozen from H2)": 2.8006557490002706,
+    "Decide-Challenge": 3.2355778760006615,
+    "Chain of Agents (B6)": 45.63804094299985
+   },
+   "max_prompt_tokens": 2469
+  },
+  {
+   "id": "p6dev-00009a",
+   "words": 1106,
+   "wall_seconds": 25.356305837631226,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 3,
+   "notes_at_cap": 2,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 4
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.3614991340000415,
+    "ABSP (B2)": 1.3153080090000913,
+    "Oracle (gold labels)": 1.3159138510004595,
+    "Oracle on E0 (gold labels)": 1.678929713999878,
+    "P1 (no challengers)": 1.678929713999878,
+    "P2 (frozen from H2)": 1.678929713999878,
+    "Decide-Challenge": 2.0724372689996926,
+    "Chain of Agents (B6)": 22.55963337500043
+   },
+   "max_prompt_tokens": 1436
+  },
+  {
+   "id": "p6dev-00010a",
+   "words": 2915,
+   "wall_seconds": 61.11875295639038,
+   "challengers": 3,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 6,
+   "notes_at_cap": 6,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 4,
+    "Chain of Agents (B6)": 7
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.8944388899999467,
+    "ABSP (B2)": 3.2162314080001124,
+    "Oracle (gold labels)": 3.21805166500053,
+    "Oracle on E0 (gold labels)": 4.067467240000042,
+    "P1 (no challengers)": 4.067467240000042,
+    "P2 (frozen from H2)": 4.067467240000042,
+    "Decide-Challenge": 4.740544079999836,
+    "Chain of Agents (B6)": 54.919591655000204
+   },
+   "max_prompt_tokens": 3510
+  },
+  {
+   "id": "p6dev-00011a",
+   "words": 2905,
+   "wall_seconds": 61.19403386116028,
+   "challengers": 4,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 6,
+   "notes_at_cap": 6,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 5,
+    "Chain of Agents (B6)": 7
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.8936556430003293,
+    "ABSP (B2)": 3.1615791180001906,
+    "Oracle (gold labels)": 3.161719901000197,
+    "Oracle on E0 (gold labels)": 3.9738836380001885,
+    "P1 (no challengers)": 3.9738836380001885,
+    "P2 (frozen from H2)": 3.9738836380001885,
+    "Decide-Challenge": 4.834747579999657,
+    "Chain of Agents (B6)": 54.90285673899871
+   },
+   "max_prompt_tokens": 3490
+  },
+  {
+   "id": "p6dev-00012a",
+   "words": 1108,
+   "wall_seconds": 30.247030019760132,
+   "challengers": 2,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 3,
+   "notes_at_cap": 3,
+   "calls": {
+    "Always escalate": 0,
+    "Full context (B0)": 1,
+    "ABSP (B2)": 1,
+    "Oracle (gold labels)": 1,
+    "Oracle on E0 (gold labels)": 1,
+    "P1 (no challengers)": 1,
+    "P2 (frozen from H2)": 1,
+    "Decide-Challenge": 3,
+    "Chain of Agents (B6)": 4
+   },
+   "latency": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.3786649649996434,
+    "ABSP (B2)": 1.3053434010003002,
+    "Oracle (gold labels)": 1.3059147230005692,
+    "Oracle on E0 (gold labels)": 1.7306835590002265,
+    "P1 (no challengers)": 1.7306835590002265,
+    "P2 (frozen from H2)": 1.7306835590002265,
+    "Decide-Challenge": 2.1162743310001133,
+    "Chain of Agents (B6)": 27.388445511999635
+   },
+   "max_prompt_tokens": 1441
+  }
+ ],
+ "peak_gpu_gb": 15.9377408
+}

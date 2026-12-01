@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 import numpy as np
 import pandas as pd
 
-from ..decision.loss import CORRECT, loss_matrix, risks
+from ..decision.loss import CORRECT, decide_argmax, loss_matrix, risks
 from ..decision.model import probs
 from ..metrics.errors import summarize
 from .phase5_report import Boot
@@ -61,6 +61,25 @@ def required_statements(loss, boot):
     if not esc["ci_high"] < 0:
         s.append("DC **does not clearly beat always escalating**: the interval for the difference is not entirely below 0.")
     return {"dc_minus_p1": p1, "dc_minus_escalate": esc}, s
+
+
+def argmax_analysis(by, boot, L):
+    """EXPLORATORY (PHASE6_PLAN.md, Note 1): the same rows, but with an argmax decision on the last log-probabilities."""
+    act, out = {}, []
+    for m in ORDER:
+        act[m] = ["H" if r["logp"] is None or r["disputed"] else decide_argmax(probs(r["logp"])) for r in by[m]]
+        rows = [{**r, "d": d} for r, d in zip(by[m], act[m], strict=True)]
+        s = summarize(rows, L)
+        out.append({"method": m, "loss": s["loss"], "accuracy": s["accuracy"], "coverage": s["coverage"], "unsafe approval": s["e_UA"]})
+    loss = {m: np.array([L[r["y"]][d] for r, d in zip(by[m], act[m])], float) for m in ORDER}
+    diffs = [{"comparison": n, **boot.diff(loss[a], loss[b])} for n, a, b in
+             (("DC - P1", DC, P1), ("DC - ABSP", DC, ABSP), ("DC - B6", DC, B6), ("ABSP - oracle", ABSP, ORACLE))]
+    return {"outcomes": out, "differences": diffs}
+
+
+def low_coverage(outcomes, limit=0.05):
+    """Note 1: True if every method except always escalate decides at most `limit` of cases automatically."""
+    return all(o["coverage"] <= limit for o in outcomes if o["method"] != ESC)
 
 
 def rate(a, b):
@@ -147,6 +166,10 @@ def main():
                "loss": float(loss[m][q].mean()), "coverage": float(np.mean([by[m][i]["d"] != "H" for i in q])),
                "(a) total": float(np.mean([by[m][i]["view_a"] for i in q]))}
               for m in (FULL, ABSP, P1, B6, DC) for t in sorted({r["length"] for r in by[m]}, key=lambda s: int(s.split("_")[1]))]
+    am, low = argmax_analysis(by, boot, L), low_coverage(outcomes)
+    if low:
+        statements.append("**Coverage is at most 5% for every method except always escalate.** The verdict reflects the cost-sensitive rule "
+                          "giving almost no automatic decisions. It is **uninformative about whether challengers help** (plan, Note 1).")
     diag = diagnostics(by[DC], data)
     nnotes = sum(len(r["notes"]) for r in by[B6])
     diag_b6 = {"workers per case": nnotes / len(ids), "notes that reached the cap": rate(sum(r["capped"] for r in by[B6]), nnotes)}
@@ -154,7 +177,7 @@ def main():
     S = {"n": len(ids), "clusters": boot.m, "labels": dict(Counter(r["y"] for r in by[DC])), "meta": meta, "X": c6["gap_fraction"],
          "temperatures": {k: frozen[k] for k in ("full", "b6", "n", "labels")}, "H3": H, "required": req, "statements": statements,
          "outcomes": outcomes, "costs": costs, "token_differences": tok, "secondary_loss_differences": secondary, "by_length": by_len,
-         "challengers": diag, "b6": diag_b6, "p2": p2}
+         "challengers": diag, "b6": diag_b6, "p2": p2, "exploratory_argmax": am, "low_coverage": low}
     json.dump(S, open(out / "summary.json", "w"), indent=1)
 
     def md(x):
@@ -183,7 +206,11 @@ def main():
              "## Token differences (descriptive)", "", md(tok), "", "## By policy length (descriptive)", "", md(by_len), "",
              "## Challenger diagnostics (gold labels are used only for this analysis)", "",
              md([{"measure": k, "value": v} for k, v in diag.items() if k != "counts"]), "", "Counts:", "", f"`{json.dumps(diag['counts'])}`", "",
-             "## B6 and P2 diagnostics", "", md([{"measure": k, "value": v} for k, v in {**diag_b6, **p2}.items()]), ""]
+             "## EXPLORATORY: argmax decisions (plan, Note 1)", "",
+             "Added before the test but after seeing the calibration results. **It does not change the H3 verdict.** It applies argmax to each method's last "
+             "log-probabilities; disputed DC cases still take H. DC's challengers still responded to the cost-sensitive proposal, so this is "
+             "**not a test of an argmax version of Decide-Challenge**.", "", md(am["outcomes"]), "",
+             md(am["differences"]), "", "## B6 and P2 diagnostics", "", md([{"measure": k, "value": v} for k, v in {**diag_b6, **p2}.items()]), ""]
     (out / "REPORT.md").write_text("\n".join(parts))
     figures(S, by, loss, boot, L, out)
     print("\n".join(parts[:22]))

@@ -128,6 +128,12 @@ temperature as the pilot. **Verdict: SUPPORTED** (`h1_criteria`, raw argmax). **
 bootstrap resamples shared by all bars, with pairs kept together. `h1_retest_differences.csv` has the exploratory differences. The author's
 updated `make_h1_figure.py` was not found, so the requested changes were made in the repo copy. `h1_preview.csv` is pilot data and is not used.
 
+## Phase 6: Decide-Challenge (H3)
+Plan: `PHASE6_PLAN.md`, pushed before any language model ran on Phase 6 data (`a7c40f0`). The method code and its stand-in tests had already been written; the plan says so.
+Session 1 fitted the temperatures: **15.06 (full context) and 42.81 (B6)**. At these values, all 60 calibration cases are escalated with both methods.
+B6's notes reached their cap in 262 of 280 cases. Note 1 in the plan records this, what to expect from the test, and an exploratory argmax analysis. All of this was added **before the
+test, with no change to the method or to H3**. The author had approved the test in advance and ruled out changing criteria, so it runs as planned.
+
 ## Phase 5: findings before any Phase 5 results
 1. **Benchmark flaw (my mistake).** In the old generator, each family got only one or two base case types, so family and case type are
    confounded. The calibration family got only D (plus A counterfactuals), so **the old temperature was fitted with no I cases**. Argmax
@@ -237,6 +243,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | confirmed at 06:26:49 (already stopping at 06:23) | **OK:** pre-registered 300-case re-test, tag `qwen7b_confirm`, git `4eddc4f`; the model run finished at 06:20. Results were copied before shutdown. Every temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.65 |
 | 7 (`STORAGE=nvme`, `DATA=p5_rollouts`, `JOB_MAX=100m MAX_MIN=120`) | 2026-12-01 13:40:02 | confirmed at 14:42:14 (already stopping at 14:39) | **OK: Phase 5 training rollouts** (7B on p5_train, p5_dev and p5_cal; not p5_test), tag `qwen7b_p5`, git `a250252`. Results were copied before shutdown and checked for completeness without looking at outcomes. The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $1.04 |
 | 8 (`STORAGE=nvme`, `DATA=p5_test`, `JOB_MAX=70m MAX_MIN=90`) | 2026-12-01 15:32:18 (four attempts from 15:11 to 15:27 had no capacity; the fifth worked) | confirmed at 16:04:34 (already stopping at 15:59) | **OK: one-time Phase 5 final test**, tag `qwen7b_p5`, git `abf5654` (matches the freeze, `c779106`); finished at 15:57. The raw results were committed before they were read (`4da91d0`). The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.54 |
+| 9 (Phase 6, session 1 of at most 3; `DATA=p6_prep`, `JOB_MAX=60m MAX_MIN=90`) | 2026-12-01 18:31:12 (the first two attempts had no capacity) | confirmed at 19:38:49 | **OK:** p6_cal calibration and the technical p6_dev check, tag `qwen7b_p6`, git `c7da7b9`. Temporary SSH rule removed (checked; the 5 original rules remain) | stopped (checked) | at most $1.13 |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's

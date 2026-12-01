@@ -187,3 +187,25 @@ def test_phase6_test_is_refused_before_the_freeze():
     if d.exists():
         d.rmdir()
     assert r.returncode != 0 and "TEST RUN REFUSED" in r.stderr and "not committed" in r.stderr
+
+
+def test_low_coverage_rule_ignores_always_escalate():
+    from maraabsp.experiments import phase6 as p6
+    from maraabsp.experiments.phase6_report import low_coverage
+    rows = [{"method": p6.ESC, "coverage": 0.0}, {"method": p6.DC, "coverage": 0.05}, {"method": p6.FULL, "coverage": 0.0}]
+    assert low_coverage(rows)
+    assert not low_coverage(rows + [{"method": p6.ABSP, "coverage": 0.06}])
+
+
+def test_exploratory_argmax_ignores_temperature_but_keeps_disputes():
+    from maraabsp.experiments import phase6 as p6
+    from maraabsp.experiments.phase5_report import Boot
+    from maraabsp.experiments.phase6_report import argmax_analysis
+    lp = np.log([.02, .97, .01]).tolist()
+    rows = lambda disputed: [dict(y="D", d="H", logp=lp, temperature=40.0, disputed=disputed)] * 4
+    by = {m: rows(False) for m in (p6.FULL, p6.ABSP, p6.P1, p6.P2, p6.B6, p6.ORACLE, p6.ORACLE_E0)}
+    by[p6.ESC] = [dict(y="D", d="H", logp=None, temperature=None, disputed=False)] * 4
+    by[p6.DC] = rows(True)
+    r = {o["method"]: o for o in argmax_analysis(by, Boot(list("abcd"), 100, 0), L)["outcomes"]}
+    assert r[p6.FULL]["loss"] == 0 and r[p6.FULL]["coverage"] == 1
+    assert r[p6.DC]["loss"] == 1 and r[p6.DC]["coverage"] == 0 and r[p6.ESC]["loss"] == 1

@@ -116,3 +116,29 @@ interval evidence; 3(ii) is a point estimate, which is weaker, and must be descr
 At the author's request, P2 and ABSP (B2) will be compared using the **finished H2 test results** (p5_test, default costs). Both losses, and the fact that P2's is lower, **had already been seen**. The
 comparison uses native loss and loss at 50% coverage, at r = 0.2 (first), 0.4 and 0.6. Differences are paired, with the Phase 5 bootstrap (10,000 resamples of clusters, seed 20261201) and 95% intervals.
 It needs no new runs, has no pass/fail criterion, cannot change the H2 verdict, and is not corrected for multiple comparisons.
+
+---
+
+# Notes and amendments
+
+## Note 1 (2026-12-02): after session 1, before the test. The method, H3, its conditions and X are NOT changed
+**What had been seen:** session 1's technical dev check (no decisions or losses), and the 60 p6_cal cases with their labels. **No model had been run on p6_test.**
+- **Technical:** 33/33 challenger outputs could be parsed. There were no invalid IDs or challenger caps, and the peak GPU memory was 15.9 GB. The mean time was 46 s per dev case, so the
+  test should take about 170 minutes of model time. There was no technical failure, so there is no amendment to the method.
+- **Temperatures (fitted as planned, now frozen): 15.056 for full context and 42.807 for B6.** Both are very high, and the B6 value is close to the search limit of 50. After fitting,
+  the NLLs are 1.073 and 1.092, almost the same as uniform guessing (1.099).
+- **At these temperatures, all 60 p6_cal cases are escalated, both with full context and with B6 (coverage 0%).** Under full context, the highest p(A) is 0.55 (approval
+  needs 0.90) and the highest p(D) is 0.46. Argmax accuracy on p6_cal is 0.467 with full context (below the 0.50 majority rate) and 0.350 with B6.
+- **B6's notes reached the 256-token cap in 262 of 280 cases in calibration and 53 of 56 in the dev check.** This may put B6 at a disadvantage. Its prompts and
+  cap were fixed in advance and are not changed. The result must be reported with the share of notes that reached the cap.
+- **Expected result, stated before the test:** most or all methods may escalate every case. Their losses would then be at or near 0.863, the differences would be near 0, and the
+  ABSP-to-oracle gap may not be clearly above 0. H3 would then be **NOT SUPPORTED because the cost-sensitive rule gives almost no automatic decisions**. That would **not** be evidence
+  that challengers cannot help, and the report must say so. If coverage is near zero for every method except always escalate, the verdict must be described as uninformative about the challengers.
+- **Why the test still runs as planned:** the author approved it in advance and ruled out changing criteria after seeing results. Changing the temperature procedure or the decision rule
+  now would change the method after seeing data. Any new design needs its own plan and new test cases.
+
+**EXPLORATORY argmax analysis, added here before the test but after seeing the calibration results above.** It cannot change the H3 verdict. Each method's last
+decider or manager log-probabilities are mapped to an action by argmax (A to approve, D to deny, I to escalate), which does not depend on temperature. DC's disputed cases still take H. Always escalate is
+the reference. For each method, the report gives loss (default costs), accuracy, coverage and unsafe approval rate, and the paired differences DC - P1, DC - ABSP, DC - B6 and ABSP - oracle, with
+the same bootstrap. **Limit:** DC's challengers still respond to the cost-sensitive proposal d0, which may nearly always be escalate, and reviews
+respond to d1. So this analysis looks at the evidence that DC ended up with, under a different final rule. **It is not a test of a Decide-Challenge method that uses argmax decisions.**
