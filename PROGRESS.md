@@ -1,15 +1,10 @@
 # PROGRESS
 
-> ## H1 IS UNTESTABLE WITH THE 1.5B MODEL (neither supported nor rejected)
-> Even with the full policy, Qwen2.5-1.5B escalates 50/50 pilot instances under the cost-sensitive rule.
-> B0 accuracy is 0.18 against a majority-class rate of 0.50, which fails the criterion fixed before the run.
-> **Phase 5 has not been started, as the plan requires.** e_comp = 0 here does not show that ABSP is safe.
-> See `results/pilot_report.md`.
->
-> **Proposed changes, in order:** (1) run the same pilot, data and criteria with Qwen2.5-7B on AWS;
-> (2) if B0 still fails, simplify the task (fewer clauses per policy) and fix new criteria before any new run;
-> (3) a control that restores a non-critical *constraint* span: **done** (see "second placebo" below).
-> Harder instances or lower retention would not help while the model fails with the full context.
+> ## 7B PILOT: H1 SUPPORTED (current criteria). PHASE 5 IS ON HOLD UNTIL THE 300-CASE RE-TEST
+> Qwen2.5-7B, n = 50, raw argmax: B0 accuracy is 0.70 against a 0.50 majority rate, and all the checks pass at every r.
+> **Under the original criteria (cost-sensitive rule), H1 is UNTESTABLE:** B0 accuracy is exactly 0.50, not above the majority rate.
+> Phase 5 depends only on the re-test in `PREREGISTRATION.md`. **The re-test has not been run, and needs approval for another start.**
+> The 1.5B model could not test H1 (B0 argmax accuracy 0.34).
 
 ## Status
 | Phase | Status |
@@ -17,7 +12,7 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: session 5 is running without the Mac; no results yet (see AWS)** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B run done: supported under the current criteria; the re-test is pending** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -77,6 +72,29 @@ with no matched errors, the check is not met. v1 is unchanged.
 So at r=0.2, some recovery comes from restoring any policy clause. Very few errors, and H1 is still **untestable** (B0 0.34).
 **Oracle results are a diagnostic upper bound, not a method** (the author's decision); the reports now say so.
 
+## 7B pilot (`results/pilot/qwen7b/`, git `f884bfb`, CUDA, n = 50)
+Current criteria (raw argmax), `absp_normalized`. The last two columns use only errors where the constraint placebo and the oracle restore
+the same number of spans.
+
+| r | e_comp | Errors | Oracle fixes | Placebo fixes | Matched errors | Constraint placebo fixes (matched) | Oracle fixes (same errors) |
+|---|---|---|---|---|---|---|---|
+| 0.2 | 0.40 | 20 | 0.750 | 0.050 | 20 | 0.250 | 0.750 |
+| 0.4 | 0.32 | 16 | 0.688 | 0 | 14 | 0.286 | 0.714 |
+| 0.6 | 0.32 | 16 | 0.625 | 0.062 | 14 | 0.143 | 0.714 |
+
+- **Random compression causes more errors than ABSP** (e_comp 0.66 / 0.56 / 0.38). This is not evidence that ABSP is worse
+  than random. Random compression was not part of the H1 criteria.
+- **The column-sum side result** has e_comp 0.58 / 0.44 / 0.24.
+- **The full-context model gets none of the 9 insufficient-information (I) cases right** by argmax (7 A, 2 D). Its full-context unsafe approval rate is 0.20.
+- **Cost-sensitive rule:** it escalates 58% of full-context cases, and B0 accuracy is 0.50. e_comp is 0.24 / 0.20 / 0.22. At every r, the numbers meet
+  the v1 error and recovery checks, but v1 is UNTESTABLE because it fails the full-context check.
+- Temperature is 3.924 (calibration NLL 1.372 before fitting, 0.769 after).
+- The oracle is a diagnostic upper bound: gold labels choose its spans. It shows that the omitted clauses matter, not that a system could find them.
+- Error counts are 20 / 16 / 16, more than the 5 to 7 with 1.5B, but still small. Cases overlap across r, so these are not independent.
+
+**Pre-registration:** `PREREGISTRATION.md` (`34bd80c`) was committed and pushed at 03:30 UTC, before these detailed results were opened.
+The job log had already shown the two verdicts and the temperature at 03:24, as the plan states.
+
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
 - `dev2` phrasings (with their own distractors): used for development, on train and dev families only.
@@ -135,7 +153,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
 | 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
 | 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
-| 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | in progress at 03:19 | Job confirmed running at 03:08, git `f884bfb`. **No results seen yet.** SSH rule `sgr-04786bb0946107ab0` is still in place | running at 03:19 | not known yet |
+| 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -178,9 +196,17 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 (L4, 24 GB) in the same zone, **but only after asking the author**. It has not been changed.
 
 ## Open questions for the author
-- Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
+- **Section 4.3 (updated .tex) does not match the frozen semantic extractor:**
+  - It says edges are predicted for prerequisites and conjunctive conditions. The code only predicts exception <-> clause and threshold -> boundary clause.
+  - It says edges use source proximity. The code uses only embedding similarity.
+  - It says each category has one prototype embedding. The code uses several example sentences per category, and averages the two most similar.
+
+  Changing the text to match the code is the safer option: the code is frozen, and the held-out set has been seen.
+- **Section 3.3 (updated .tex)** lets omitted spans have any admissible content. The benchmark instead keeps the policy's clause types fixed,
+  and lets each omitted rule or check be true, false or unknown (an omitted boundary clause can go either way). Please say so in the paper.
+- The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. Run the 7B session again with `STORAGE=nvme`, once the author approves another start.
-2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
-3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.
+1. Run the pre-registered 300-case re-test on AWS (`DATA=confirm`, tag `qwen7b_confirm`), once the author approves another start.
+2. Start Phase 5 only if the re-test is SUPPORTED. First, vary the training phrasings. If it is not, Phase 5 stays on hold.
+3. Make the anonymous copy for submission, without the git history, names or AWS details.

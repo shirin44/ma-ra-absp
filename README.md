@@ -73,6 +73,10 @@ Your current IP must be allowed in the instance's security group. The device is 
    ```
    This never starts an instance. It copies the results, confirms that the instance has stopped, and removes the rule. If the
    instance stopped before the results were copied, they should still be on its main disk. Getting them needs another start, so ask first.
+   **Pre-registered re-test (300 cases, see PREREGISTRATION.md):** set `DATA=confirm` and use the tag `qwen7b_confirm`:
+   ```bash
+   AWS_PROFILE=AISI STORAGE=nvme DATA=confirm scripts/aws_session.sh INSTANCE_ID --go qwen7b_confirm
+   ```
 5. **Record the session:** copy its line from `results/logs/aws_sessions.log` into PROGRESS.md, then commit the results. The
    cost there is an estimate (compute only, at an assumed $1.006/hour; set `RATE` to change it).
 

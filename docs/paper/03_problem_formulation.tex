@@ -185,24 +185,38 @@ same outcome, for example two separate grounds for
 denial, removing either span alone leaves the
 outcome unchanged, whereas removing both changes it.
 Decision-critical evidence is therefore defined at
-the level of evidence sets. A subset
-$E\subseteq\mathcal{S}$ is decision-sufficient
-for $q$ if:
+the level of evidence sets.
+
+A naive criterion would call $E\subseteq\mathcal{S}$
+sufficient if $f^{*}(C|_{E},q)=f^{*}(C,q)$. This
+criterion is inadequate for policy reasoning, which
+is non-monotonic: a set containing only a general rule
+can reproduce a permitted outcome even though an
+omitted exception or prerequisite could have reversed
+it, and adding that clause back can change the
+outcome. Sufficiency is therefore defined robustly,
+with respect to what the omitted spans could say.
+
+Let $\mathcal{K}(E)$ denote the set of admissible
+contexts of the same policy family that contain
+every span in $E$, with arbitrary admissible content
+in place of the omitted spans. A subset
+$E\subseteq\mathcal{S}$ is decision-sufficient for
+$q$ if:
 
 \begin{equation}
-f^{*}(C|_{E},q)=f^{*}(C,q),
+f^{*}(C',q)=f^{*}(C,q),
+\qquad\forall\,C'\in\mathcal{K}(E),
 \end{equation}
 
-and minimally sufficient if no proper subset of
-$E$ is decision-sufficient.
-
-Policy reasoning is non-monotonic: a sufficient
-set need not remain sufficient when further spans
-are added, because an added exception can reverse
-the outcome. Sufficiency is therefore a property
-of a specific evidence set rather than of
-individual spans in isolation, which motivates
-the explicit dependency structure defined in
+and minimally sufficient if no proper subset of $E$
+is decision-sufficient. Because
+$E\subseteq E'$ implies
+$\mathcal{K}(E')\subseteq\mathcal{K}(E)$,
+decision-sufficiency is preserved when further spans
+of $C$ are added, unlike the naive criterion.
+Determining which spans must be retained together is
+the role of the dependency structure defined in
 Section~\ref{subsec:evidence_dependencies}.
 
 For each query, the reference evidence
@@ -291,6 +305,11 @@ a directed edge $(i,j)\in\mathcal{E}^{*}$
 indicates that retaining span $\sigma_i$
 without span $\sigma_j$ may alter the
 interpretation of $\sigma_i$.
+Dependencies are frequently mutual: a rule read
+without its exception overstates the rule, and an
+exception read without its rule has no referent, so
+both $(i,j)$ and $(j,i)$ belong to $\mathcal{E}^{*}$
+in such cases.
 
 For example, an exception modifies the
 applicability of a general rule, and a

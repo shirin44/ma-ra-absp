@@ -62,7 +62,7 @@ pipeline.
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_method_overview}
 \caption{Overview of MA-RA-ABSP. ABSP scoring and
-rule-based evidence extraction feed dependency-aware
+semantic evidence extraction feed dependency-aware
 compression, which produces the initial evidence $E_0$
 and the omitted-span index $U_0$. At each step, the
 acquisition controller estimates the policy-status
@@ -163,21 +163,27 @@ Section~\ref{subsec:evidence_dependencies}:
 X_{\psi}(\mathcal{S},q).
 \end{equation}
 
-The primary extractor is rule-based. Constraint
-categories are assigned from lexical cues for
-negation, exception, prerequisite, threshold,
-authorization, and temporal restriction. Dependency
-edges link each exception, threshold, or conjunctive
-condition to the clause it modifies, identified by
-proximity and shared key terms. Query relevance is
-the cosine similarity between sentence embeddings
-of $\sigma_i$ and $q$.
+Two extractors are implemented. The primary
+extractor is semantic: each span is assigned the
+category whose prototype embedding is most similar
+to the span's sentence embedding, and dependency
+edges link each exception, threshold, prerequisite,
+or conjunctive condition to the clause it modifies
+by embedding similarity and source proximity.
+Exceptions and the clauses they modify are linked in
+both directions
+(Section~\ref{subsec:evidence_dependencies}). A
+lexical extractor based on cue words serves as a
+baseline. Query relevance is the cosine similarity
+between the sentence embeddings of $\sigma_i$ and
+$q$.
 
-A rule-based extractor is chosen because its cost
-is linear in the context length. Because the
-extractor processes the full context, its cost is
-counted in $C_{\mathrm{init}}$, so that efficiency
-comparisons with full-context inference remain fair.
+Both extractors avoid per-clause language-model
+calls, whose token cost could exceed that of reading
+the full policy. Because the extractor processes the
+full context, its cost is counted in
+$C_{\mathrm{init}}$, so that efficiency comparisons
+with full-context inference remain fair.
 Extraction recall is evaluated separately against
 the reference annotations $\mathcal{S}^{*}_q$ and
 $G^{*}$, which are never available to the extractor.
@@ -187,9 +193,9 @@ $\mathcal{M}\subseteq\mathcal{S}$ contains the spans
 whose category is a constraint type and whose
 relevance exceeds a threshold $\rho_{\min}$.
 
-\todo{Finalize cue lexicons, the dependency-linking
-rules, the embedding model, and $\rho_{\min}$; report
-extractor precision and recall on the development set.}
+\todo{Report the embedding model, category
+prototypes, and $\rho_{\min}=0.4$; report extractor
+precision and recall on the held-out phrasings.}
 
 % ==========================================
 \subsection{Dependency-Aware Context Compression}
@@ -700,7 +706,8 @@ For $n$ context words, $m$ spans, and attention
 windows of $T$ tokens, ABSP scoring costs
 $\mathcal{O}(LHT^{2})$ per window and the original
 word ranking costs $\mathcal{O}(n\log n)$.
-Rule-based extraction is $\mathcal{O}(n)$, and
+Extraction requires one sentence-encoder pass per
+span, that is $\mathcal{O}(m)$ encoder passes, and
 dependency linking within a window of $w$ neighboring
 spans is $\mathcal{O}(mw)$. Greedy closure selection
 requires $\mathcal{O}(m)$ closure computations of at

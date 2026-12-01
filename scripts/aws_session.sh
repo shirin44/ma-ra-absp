@@ -14,6 +14,8 @@ ID=${1:?instance ID required}
 [ "${2:-}" = "--go" ] || { echo "Refusing to start a billed instance without --go"; exit 2; }
 TAG=${3:-qwen7b}
 STORAGE=${STORAGE:-home}
+DATA=${DATA:-pilot}                 # pilot, or confirm (the pre-registered re-test)
+case "$DATA" in pilot|confirm) ;; *) echo "DATA must be pilot or confirm"; exit 2 ;; esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }
 [ ! -e "results/pilot/$TAG/meta.json" ] || { echo "results/pilot/$TAG already holds a finished run"; exit 2; }
@@ -107,7 +109,7 @@ printf 'ID=%s\nIP=%s\nBACKUP=%s\nTAG=%s\nT0=%s\nRATE=%s\nSG=%s\nRULE=%s\n' \
 # ExecStopPost=+...: systemd shuts the instance down (as root) however the job ends.
 ssh "${OPTS[@]}" "$HOST" "sudo systemd-run --unit=maraabsp --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu \
   -p OOMPolicy=continue -p 'ExecStopPost=+/usr/sbin/shutdown -h now' \
-  /bin/bash $DIR/scripts/remote_job.sh $ROOT $BACKUP $TAG"
+  /bin/bash $DIR/scripts/remote_job.sh $ROOT $BACKUP $TAG $DATA"
 ssh "${OPTS[@]}" "$HOST" "sleep 5; systemctl is-active maraabsp && grep 'job started' $BACKUP/job.log"
 mv "$STATE_FILE.tmp" "$STATE_FILE"
 LAUNCHED=1
