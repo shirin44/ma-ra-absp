@@ -134,12 +134,13 @@ updated `make_h1_figure.py` was not found, so the requested changes were made in
    confounded. The calibration family got only D (plus A counterfactuals), so **the old temperature was fitted with no I cases**. Argmax
    decisions do not depend on temperature, so the registered argmax verdict is unaffected. The cost-sensitive results depend on it, including v1 verdicts, losses,
    coverage and the comparison with always escalating. The registered data and results are unchanged; Phase 5 uses new balanced data.
-2. **Verification never fails, and the dependency-link feature is always 0.** E_0 and every retrieval are closed under the predicted edges, and
-   exceptions are linked both ways. On p5_train and p5_dev (541 instances, frozen extractor, no decision model), verification failed in 0 starting states
+2. **Verification never fails, and the dependency-link feature is almost always 0** (corrected: I first said "always"). E_0 and every retrieval are closed
+   under the predicted edges, and exceptions are linked both ways. Thresholds link to their boundary clause in one direction only, so 2 of 75,496 candidate
+   actions at t = 1 were hard-linked (0 of 11,989 at t = 0). See the correction in `PHASE5_PLAN.md`. On p5_train and p5_dev (541 instances, frozen extractor, no decision model), verification failed in 0 starting states
    and after 0 of 11,989 single actions over the three r values; 0 retrievals were linked to E_t. So verification cannot cause escalation,
    and the link feature cannot point to a dropped exception, as the Section 4 example describes. The method was first built as planned. **Amendment 1** then added a soft link (highest embedding similarity to a retained
    span) and removed verification from the controller. The check is now only a diagnostic, and its vacuity will be reported as a finding. On the 12-instance debug
-   train and dev rollouts, the soft link varies (0.035 to 0.910, 886 retrievals), and the hard link is still always 0. Section 4 needs to be updated to match.
+   train and dev rollouts, the soft link varies (0.035 to 0.910, 886 retrievals), and no hard links appeared in those rows. Section 4 needs to be updated to match.
 3. **Little to recover at the primary r = 0.4.** In those 541 instances, P1 omits 146 / 65 / 14 gold-critical spans at r = 0.2 / 0.4 / 0.6, and one retrieval can
    reach 144 / 63 / 14 of them. This was a diagnostic using gold labels, and is not a controller input. H2 may have little power at r = 0.4,
    so **Amendment 1 made r = 0.2 primary**, based on these counts and not on decision results. Overrun rates there: 0.475 / 0.185 / 0.018.

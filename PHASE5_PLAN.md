@@ -177,3 +177,15 @@ counted in the 7B rollouts and the test run. The opposing-constraints check is s
 **Unchanged:** the data and their hashes, splits, 7B model, temperature procedure, loss matrices, lambda, epsilon, J, k, b_0,
 utility-model types and how one is chosen, baselines, the three H2 conditions and their thresholds (now at r = 0.2), matched coverages, bootstrap,
 cost views (a), (b) and (c) and what may be claimed from them, the single test run, and the order of work.
+
+## Correction to Amendment 1 (2026-12-01): facts only, no change to the method
+Written while the 7B training rollouts were running and before any of their results had been seen. Code, features and analysis are
+unchanged. Amendment 1 says that closure selection makes the hard link "always 0" and calls the hard-link feature "constant". **That is wrong.**
+- Exceptions are linked both ways, so under closure they cannot be split from the clause they modify.
+- A threshold is linked to its boundary clause **in one direction only**. If the boundary clause is in E_t and the threshold is
+  not, the threshold is a hard-linked candidate. On p5_train and p5_dev, 126 of the 1,370 predicted edges are one-way.
+- The earlier diagnostic covered only t = 0, where 0 of 11,989 candidate actions were hard-linked. A new one (frozen extractor, approximate
+  token counts, no decision model or labels) covered every t = 1 state reached by one t = 0 action (full context included). There, **2 of 75,496** candidate
+  actions were hard-linked (1 / 1 / 0 at r = 0.2 / 0.4 / 0.6). So the hard link is **almost always 0, not always**.
+- The **unresolved-dependency count is always 0 whenever edges are used**. E_0 and every set added to it are closed, and a union of
+  closed sets is closed. The new diagnostic found no exceptions. The finding that verification cannot fail therefore still holds, for the same reason.
