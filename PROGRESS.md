@@ -14,7 +14,7 @@
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
-| 5 Controller | Plan (`414c72a`) and **Amendment 1** (`a250252`: primary r = 0.2, soft link, no verification), both pushed before any 7B Phase 5 run. Built and tested (49 tests). **7B rollouts collected (session 7); outcomes not looked at. Fitting waits for the author's decision on Amendment 2.** Agents (P3, B6) are out of scope |
+| 5 Controller | Plan (`414c72a`), Amendments 1 (`a250252`) and 2 (`a9087db`), all pushed before fitting. Built and tested (50 tests). **7B models fitted and frozen (`c779106`). p5_test has not been run.** Agents (P3, B6) are out of scope |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
 The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
@@ -153,6 +153,24 @@ updated `make_h1_figure.py` was not found, so the requested changes were made in
 
 `docs/paper/05_results.tex` is a new draft with the H1 text, figure, caption and limits. No existing draft was found, and it has not been compiled (no LaTeX here).
 
+## Phase 5: fitting (`results/phase5/qwen7b_p5/frozen/`, code `a9087db`, models frozen in `c779106`)
+- **Temperature 6.279**, fitted on the balanced p5_cal (94 A / 136 D / 36 I). NLL is 2.363 at T = 1 and 0.857 after fitting. The old value, 3.924, came from a set with no I cases.
+- **LightGBM was selected:** dev MSE 0.0388, against 0.0426 for ridge. Always predicting 0 scores 0.0426 and always predicting the training mean scores 0.0427,
+  so the improvement over both is small, and ridge is barely better. Training targets: 95.8% zero, 2.5% positive and 1.8% negative.
+- The diagnostic verification check failed in 0 of 44,126 checks. The hard link and the unresolved count were 0 in all 22,063 rows.
+
+**Development diagnostics (not evidence), computed after the models were frozen. Nothing was changed because of them.**
+- **P2 rarely acquires.** At t = 0 on p5_dev, it acquires in 10 / 7 / 4 of 137 states at r = 0.2 / 0.4 / 0.6 (7.3% / 5.1% / 2.9%). The median best utility is below 0
+  (-0.118 at r = 0.2) after the token cost. The mean realised loss reduction over those states is 0.100 / 0.143 / 0.750, from very few cases.
+  With so few acquisitions, P2 and P1 will often be identical, so **H2 conditions 2 and 3 will be hard to meet**.
+- **Full context never approves on p5_cal.** With the new temperature, the highest p(A) is 0.899, just under the 0.9 that approval needs (Proposition 1). Coverage is
+  30.5% (50.4% with the old temperature), all denials. The loss is 0.605, against 0.865 for always escalate. The temperature was fitted on these same cases.
+- lambda = 5e-4 and the temperature procedure were fixed before these numbers were seen. Changing either now, to make P2 acquire more, would be a choice made
+  after seeing development results. The planned sensitivity checks already cover lambda = 0, 1e-4 and 1e-3, but cannot change the H2 verdict.
+
+**Section 4.7 check (author's file `69fb353b`, committed unchanged):** the listed inputs match, except that the full-context indicator is missing.
+The text wrongly says that the hard link is always zero, and cites a proposition that does not show it. The other wording differences were reported to the author.
+
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
 - `dev2` phrasings (with their own distractors): used for development, on train and dev families only.
@@ -260,8 +278,7 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. The author decides on Amendment 2 (proposed: remove the unresolved-dependency count, which is always 0 when edges are used). Nothing is fitted before that.
-2. Fit the temperature and utility models on the Mac (`phase5 fit --tag qwen7b_p5`), then commit and push `frozen/` before any test run.
-3. With the author's separate approval: run `DATA=p5_test` (same tag) once, then report every result.
-4. Check the author's updated Section 4.7 against the code (the repo still has the old version), update the paper, and make the anonymous copy
-   without the git history, names or AWS details.
+1. The author decides whether to run the one-time test now, as planned, knowing that P2 rarely acquired on p5_dev.
+2. With approval: run `DATA=p5_test` with tag `qwen7b_p5` once, then report every result, whatever it shows.
+3. The author fixes the Section 4 wording reported on 2026-12-01.
+4. Make the anonymous copy without the git history, names or AWS details.
