@@ -1,0 +1,139 @@
+{
+ "git": "abf565433f05943adb8b305ff22d3ef4cba4e0f1",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "device": "cuda",
+ "config": {
+  "seed": 20261130,
+  "benchmark": {
+   "n_pilot": 50,
+   "n_main": 1200,
+   "n_confirm": 300,
+   "n_extractor": 300,
+   "distractors": {
+    "short": 4,
+    "medium": 14,
+    "long": 30
+   }
+  },
+  "compression": {
+   "proxy_model": "distilbert/distilgpt2",
+   "window": 480,
+   "score_norm": "normalized",
+   "ratios": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "omitted_threshold": 0.5
+  },
+  "decision": {
+   "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "main_model": "Qwen/Qwen2.5-7B-Instruct",
+   "labels": [
+    "PERMITTED",
+    "FORBIDDEN",
+    "UNKNOWN"
+   ],
+   "max_input_tokens": 6000
+  },
+  "loss": {
+   "default": {
+    "c_UA": 10,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   },
+   "symmetric": {
+    "c_UA": 1,
+    "c_IR": 1,
+    "c_UD": 1,
+    "c_UE": 1
+   },
+   "moderate": {
+    "c_UA": 5,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   },
+   "severe": {
+    "c_UA": 20,
+    "c_IR": 2,
+    "c_UD": 2,
+    "c_UE": 1
+   }
+  },
+  "extractor": {
+   "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+   "rho_grid": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+   ],
+   "rho_select": [
+    0.4,
+    0.5,
+    0.6,
+    0.7
+   ],
+   "min_critical_recall": 0.8,
+   "eta": 1.0
+  },
+  "h1_criteria": {
+   "compressor": "absp_normalized",
+   "decision_rule": "argmax",
+   "b0_must_beat_majority": true,
+   "min_e_comp": 0.1,
+   "min_oracle_fix_rate": 0.5,
+   "oracle_must_beat_placebo": true,
+   "oracle_must_beat_constraint_placebo": true
+  },
+  "h1_criteria_v1": {
+   "compressor": "absp_normalized",
+   "decision_rule": "cost_sensitive",
+   "b0_must_beat_majority": true,
+   "min_e_comp": 0.1,
+   "min_oracle_fix_rate": 0.5,
+   "oracle_must_beat_placebo": true
+  },
+  "phase5": {
+   "ratios": [
+    0.2,
+    0.4,
+    0.6
+   ],
+   "primary_ratio": 0.2,
+   "J": 2,
+   "k": 8,
+   "eta": 1.0,
+   "epsilon": 0.0,
+   "lambda": 0.0005,
+   "lambda_sensitivity": [
+    0.0,
+    0.0001,
+    0.001
+   ],
+   "budget_factor": 2,
+   "coverages": [
+    0.5,
+    0.3,
+    0.7
+   ],
+   "cache_K": [
+    10,
+    100
+   ],
+   "bootstrap": 10000,
+   "seed": 20261201
+  }
+ },
+ "model_commit": null,
+ "torch": "2.15.0+cu132",
+ "limit": null,
+ "time": "2026-12-01 15:40:42",
+ "temperature": 6.279216187137677,
+ "split": "test",
+ "finished": "2026-12-01 15:57:36"
+}
