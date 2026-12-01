@@ -448,12 +448,20 @@ and whether the action recovers the full context.
 Span-level features describe only the span chosen for
 retrieval, not the dependent spans added with it; for
 the full-context action they are set to zero and the
-category to none. The cost feature is the token count
-of the entire next prompt.
+category to none. The category is encoded as ten binary
+indicators: the seven constraint types of
+Section~\ref{subsec:constraint_taxonomy}, the base rule,
+neutral, and none, which is used only for the
+full-context action. The cost feature is the token count
+of the entire next prompt divided by $1{,}000$; the
+penalty $\lambda\,\widehat{C}(a)$ uses the undivided
+token count.
 
 Under closure selection, the predicted dependencies of
-retained spans are almost always retained as well, so
-the hard-link feature is almost always zero. It can be
+retained spans are always retained as well. An omitted
+span can still depend on a retained one, but this is
+rare, so the hard-link feature is almost always zero.
+It can be
 non-zero only through one-directional links, such as a
 threshold linked to its boundary clause when the
 boundary clause is retained without the threshold.
@@ -479,8 +487,8 @@ predicted category, the soft link allows the estimator
 to assign high utility to an omitted exception that is
 semantically related to a retained rule, even when no
 dependency was predicted and $\widehat{p}_t$ is
-confident. Whether it does so is an empirical question
-evaluated in the results section.
+confident. This study does not test the soft link's
+contribution separately.
 
 At each step, the candidate set contains at most seven
 retrieval actions and the full-context action, subject
@@ -590,10 +598,12 @@ selects $H$ when its expected loss is lowest.
 An evidence-consistency check, which would escalate
 whenever a retained span has a predicted dependency in
 $U_t$, was part of the original design and was removed
-before any evaluation of the controller. Under closure
-selection such a check can never fail: $E_0$ is closed
+before any 7B run of the controller. The original design
+also included a check for opposing constraints, which
+was never implemented. Under closure
+selection the dependency check can never fail: $E_0$ is closed
 under $\widehat{\mathcal{E}}$, and every retrieval adds
-a closed set. The check therefore cannot detect the
+a closed set. The dependency check therefore cannot detect the
 missed dependencies that can contribute to compression
 errors, and
 it is reported only as a diagnostic.
