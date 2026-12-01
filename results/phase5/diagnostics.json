@@ -1,0 +1,40 @@
+{
+ "instances": 541,
+ "edges": 1370,
+ "one_way_edges": 126,
+ "by_r": {
+  "0.2": {
+   "overrun": 257,
+   "verify_fail_start": 0,
+   "critical_dropped": 146,
+   "critical_reachable": 144,
+   "t0": 4101,
+   "t0_linked": 0,
+   "verify_fail_one_action": 0,
+   "t1": 26371,
+   "t1_linked": 1
+  },
+  "0.4": {
+   "overrun": 100,
+   "verify_fail_start": 0,
+   "critical_dropped": 65,
+   "critical_reachable": 63,
+   "t0": 4063,
+   "t0_linked": 0,
+   "verify_fail_one_action": 0,
+   "t1": 25786,
+   "t1_linked": 1
+  },
+  "0.6": {
+   "overrun": 10,
+   "verify_fail_start": 0,
+   "critical_dropped": 14,
+   "critical_reachable": 14,
+   "t0": 3825,
+   "t0_linked": 0,
+   "verify_fail_one_action": 0,
+   "t1": 23339,
+   "t1_linked": 0
+  }
+ }
+}

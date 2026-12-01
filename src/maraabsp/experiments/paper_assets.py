@@ -21,7 +21,7 @@ from ..compression import evidence as ev
 from ..decision.loss import CORRECT, loss_matrix, risks
 from ..decision.model import probs
 from .phase5_report import AMORTIZED_NOTE, ESC, FULL, P1, P2, REL, Boot, matched_losses
-from .pilot_report import analyse
+from .pilot_report import analyse, omission
 
 PAPER = pathlib.Path("docs/paper")
 GEN, FIG = PAPER / "generated", PAPER / "figures"
@@ -155,6 +155,9 @@ def h1(N):
     N.add("OldTemperature", meta["temperature"], f2, "results/pilot/qwen7b_confirm/meta.json")
     conf = jl("data/confirm.jsonl")
     N.add("HoneMedianWords", statistics.median(len(x["context"].split()) for x in conf), i0, "data/confirm.jsonl")
+    for o in omission(raw, meta["config"]["compression"]["omitted_threshold"]):
+        if o["method"] == "absp_normalized":
+            N.add("HoneDropped" + RN[o["r"]], o["critical omitted"], p0, rsrc)
     tabs["tab_example"] = real_case(N, raw, {x["id"]: x for x in conf}, rsrc)
     return tabs
 
@@ -349,7 +352,97 @@ def h2(N, D):
     return tabs
 
 
+# ------------------------------------------------------------------ setup, extractor and diagnostics
+def setup(N, D):
+    cfgsrc = str(P5 / "eval_test_meta.json") + " (config)"
+    c, p = D.cfg, D.p5
+    for k, v, f in (("SetJ", p["J"], i0), ("SetK", p["k"], i0), ("SetRetrievals", p["k"] - 1, i0), ("SetBudget", p["budget_factor"], i0),
+                    ("SetWindow", c["compression"]["window"], i0), ("SetBoot", p["bootstrap"], comma),
+                    ("SetLambdaTokens", 1 / p["lambda"], comma), ("SetEpsilon", p["epsilon"], i0), ("SetEta", p["eta"], i0),
+                    ("SetMinEcomp", 100 * c["h1_criteria"]["min_e_comp"], i0), ("SetMinFix", 100 * c["h1_criteria"]["min_oracle_fix_rate"], i0)):
+        N.add(k, v, f, cfgsrc)
+    for k, v in c["loss"]["default"].items():
+        N.add("Cost" + k.replace("c_", ""), v, i0, cfgsrc)
+    N.add("CostRatioThreshold", 1 - c["loss"]["default"]["c_UE"] / c["loss"]["default"]["c_UA"], f2, cfgsrc)
+    rows = []
+    use = {"train": "Fit utility model", "dev": "Choose model type", "cal": "Temperature", "test": "Final test (one run)"}
+    for nm in ("train", "dev", "cal", "test"):
+        x = jl(f"data/p5_{nm}.jsonl")
+        y = Counter(i["label"] for i in x)
+        fams = sorted({i["family"].replace("_", " ") for i in x})
+        rows.append([use[nm], ", ".join(fams), str(len(x)), str(len({i["pair_id"] or i["id"] for i in x})),
+                     " / ".join(str(y[k]) for k in "ADI")])
+        N.add("Size" + nm.capitalize(), len(x), i0, f"data/p5_{nm}.jsonl")
+    xs = "results/extractor/test2_v2.json"
+    e = json.load(open(xs))
+    m, lx = e["semantic"]["metrics"], e["lexical"]["metrics"]
+    N.add("RhoMin", e["semantic"]["rho_min"], lambda z: f"{z:g}", xs)
+    for nm, q in (("Constraint", m["constraint vs neutral"]), ("Edge", m["dependency edges"])):
+        N.add("Sem" + nm + "Recall", q["recall"], f3, xs)
+        N.add("Sem" + nm + "Precision", q["precision"], f3, xs)
+    N.add("SemPrereqRecall", m["category:prerequisite"]["recall"], f3, xs)
+    N.add("SemExceptionRecall", m["category:exception"]["recall"], f3, xs)
+    N.add("SemCriticalRecall", next(q for q in e["semantic"]["rho_sweep"] if q["rho_min"] == e["semantic"]["rho_min"])["critical recall"], f3, xs)
+    N.add("LexConstraintRecall", lx["constraint vs neutral"]["recall"], f3, xs)
+    v1 = "results/extractor/extractor_v1_lexical.json"
+    N.add("LexFirstRecall", json.load(open(v1))["test"]["constraint vs neutral"]["recall"], f3, v1)
+    gap = {q["r"]: q for q in e["semantic"]["greedy_vs_ilp"]}
+    N.add("GreedyN", gap[0.4]["n"], i0, xs)
+    for r, R in RN.items():
+        N.add("GreedyGap" + R, gap[r]["mean_gap"], f3, xs)
+        N.add("GreedyFits" + R, gap[r]["ILP_feasible"], p0, xs)
+    ds = "results/phase5/diagnostics.json"
+    d = json.load(open(ds))
+    N.add("DiagN", d["instances"], i0, ds)
+    N.add("DiagEdges", d["edges"], comma, ds)
+    N.add("DiagOneWay", d["one_way_edges"], i0, ds)
+    q = d["by_r"]
+    for r, R in RN.items():
+        N.add("DiagDropped" + R, q[str(r)]["critical_dropped"], i0, ds)
+        N.add("DiagOverrun" + R, q[str(r)]["overrun"] / d["instances"], pc, ds)
+    tot = {k: sum(v.get(k, 0) for v in q.values()) for k in ("t0", "t0_linked", "t1", "t1_linked", "verify_fail_start", "verify_fail_one_action")}
+    for nm, k in (("Start", "t0"), ("StartLinked", "t0_linked"), ("Next", "t1"), ("NextLinked", "t1_linked"),
+                  ("FailStart", "verify_fail_start"), ("FailAction", "verify_fail_one_action")):
+        N.add("Diag" + nm, tot[k], comma, ds)
+    return {"tab_data": table("@{}llccc@{}", ["Use", "Policy families", "Cases", "Clusters", "A / D / I"], rows)}
+
+
 # ------------------------------------------------------------------ figures
+def running_example(plt, save):
+    """Figure 1. Illustrative: the text and probabilities are the worked example in Section 4, not results."""
+    L = loss_matrix(c_UA=10, c_IR=2, c_UD=2, c_UE=1)
+    from ..decision.loss import decide
+    states = [dict(A=.25, D=.70, I=.05), dict(A=.96, D=.03, I=.01)]
+    word = {"A": "Approve", "D": "Deny", "H": "Escalate"}
+    outs = [word[decide(p, L)] for p in states]
+    assert outs == ["Deny", "Approve"]
+    spans = [(r"$\sigma_1$", "Medical expenses with a\nvalid receipt can be reimbursed."),
+             (r"$\sigma_2$", "Claims above \\$500 require\nmanagerial authorization."),
+             (r"$\sigma_3$", "Emergency medical expenses\nare exempt from $\\sigma_2$.")]
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.75))
+    titles = ("(a) Full policy", "(b) After compression", "(c) After one retrieval")
+    foot = ("Correct: Approve", f"Wrong: {outs[0]} (loss {L['A']['D']})", f"Correct: {outs[1]} (loss {L['A']['A']})")
+    for k, ax in enumerate(axes):
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 10)
+        ax.axis("off")
+        ax.set_title(titles[k], fontsize=9, loc="left")
+        for j, (name, text) in enumerate(spans):
+            gone, back = k == 1 and j == 2, k == 2 and j == 2
+            y = 7.5 - 2.55 * j
+            ax.add_patch(plt.Rectangle((0.1, y), 9.7, 2.1, fc="0.93" if gone else "white", ec="0.45" if gone else "black",
+                                       ls="--" if gone else "-", lw=2 if back else 0.8))
+            ax.text(0.4, y + 1.05, name, va="center", fontsize=9, color="0.5" if gone else "black")
+            ax.text(1.7, y + 1.05, text, va="center", fontsize=7, color="0.5" if gone else "black")
+            if gone or back:
+                ax.text(9.6, y + 0.12, "omitted" if gone else "retrieved", ha="right", va="bottom", fontsize=6, style="italic")
+        ax.text(5, 0.9, foot[k], ha="center", va="center", fontsize=9, weight="bold")
+    fig.text(0.5, 0.015, "Request: reimburse a \\$750 emergency medical expense (valid receipt, no managerial authorization).",
+             ha="center", fontsize=8)
+    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=1.2)
+    save(fig, "fig_running_example")
+
+
 STYLE = {"B1 random": ("0.65", "v", ":"), "B2 ABSP": ("0.45", "s", "--"), "B4 ABSP + keywords": ("0.6", "D", "-."),
          "B5 ABSP + relevance recovery": ("0.3", "^", (0, (5, 1))), P1: ("#1b9e77", "P", "-"), P2: ("#08519c", "o", "-"),
          REL: ("#d95f02", "X", "--"), FULL: ("black", "*", "-")}
@@ -370,6 +463,7 @@ def figures(D):
         fig.savefig(FIG / f"{name}.png", dpi=300, metadata={"Software": None})
         plt.close(fig)
 
+    running_example(plt, save)
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7), sharey=True)
     for ax, key, title in zip(axes, ("(a) total", "(b) cache hit"), ("(a) All tokens (primary)", "(b) ABSP scoring cached per policy")):
         for m in BASE[2:]:
@@ -495,7 +589,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     N, D = Numbers(), P5Data()
-    tabs = {**h1(N), **h2(N, D)}
+    tabs = {**h1(N), **h2(N, D), **setup(N, D)}
     out = {GEN / "numbers.tex": N.tex(),
            GEN / "numbers.json": json.dumps(N.d, indent=1, sort_keys=True) + "\n",
            **{GEN / f"{k}.tex": v for k, v in tabs.items()}, P5 / "REPORT.md": report(N, D)}
@@ -510,7 +604,7 @@ def main():
     for p, t in out.items():
         p.write_text(t)
     figures(D)
-    print(f"wrote {len(out)} files ({len(N.d)} numbers) and 2 figures")
+    print(f"wrote {len(out)} files ({len(N.d)} numbers) and 3 figures")
 
 
 if __name__ == "__main__":

@@ -69,6 +69,31 @@
   "text": "1",
   "value": 1
  },
+ "CostIR": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "2",
+  "value": 2
+ },
+ "CostRatioThreshold": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "0.90",
+  "value": 0.9
+ },
+ "CostUA": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "10",
+  "value": 10
+ },
+ "CostUD": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "2",
+  "value": 2
+ },
+ "CostUE": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "1",
+  "value": 1
+ },
  "CovAbsp": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "9.2",
@@ -144,6 +169,81 @@
   "text": "5{,}583",
   "value": 5583
  },
+ "DiagDroppedFour": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "65",
+  "value": 65
+ },
+ "DiagDroppedSix": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "14",
+  "value": 14
+ },
+ "DiagDroppedTwo": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "146",
+  "value": 146
+ },
+ "DiagEdges": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "1{,}370",
+  "value": 1370
+ },
+ "DiagFailAction": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "0",
+  "value": 0
+ },
+ "DiagFailStart": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "0",
+  "value": 0
+ },
+ "DiagN": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "541",
+  "value": 541
+ },
+ "DiagNext": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "75{,}496",
+  "value": 75496
+ },
+ "DiagNextLinked": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "2",
+  "value": 2
+ },
+ "DiagOneWay": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "126",
+  "value": 126
+ },
+ "DiagOverrunFour": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "18.5",
+  "value": 0.18484288354898337
+ },
+ "DiagOverrunSix": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "1.8",
+  "value": 0.018484288354898338
+ },
+ "DiagOverrunTwo": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "47.5",
+  "value": 0.47504621072088726
+ },
+ "DiagStart": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "11{,}989",
+  "value": 11989
+ },
+ "DiagStartLinked": {
+  "source": "results/phase5/diagnostics.json",
+  "text": "0",
+  "value": 0
+ },
  "EncoderTokens": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "366",
@@ -188,6 +288,41 @@
   "source": "results/phase5/qwen7b_p5/eval_test.jsonl",
   "text": "74",
   "value": 74
+ },
+ "GreedyFitsFour": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "85",
+  "value": 0.8476190476190476
+ },
+ "GreedyFitsSix": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "100",
+  "value": 1.0
+ },
+ "GreedyFitsTwo": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "15",
+  "value": 0.1523809523809524
+ },
+ "GreedyGapFour": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.009",
+  "value": 0.009427556706690009
+ },
+ "GreedyGapSix": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.008",
+  "value": 0.00841535911955914
+ },
+ "GreedyGapTwo": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.000",
+  "value": 0.0
+ },
+ "GreedyN": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "105",
+  "value": 105
  },
  "HalfAbsp": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
@@ -373,6 +508,21 @@
   "source": "docs/paper/figures/h1_retest_differences.csv",
   "text": "6.3",
   "value": 0.06270627062706274
+ },
+ "HoneDroppedFour": {
+  "source": "results/pilot/qwen7b_confirm/raw.jsonl",
+  "text": "68",
+  "value": 0.68125
+ },
+ "HoneDroppedSix": {
+  "source": "results/pilot/qwen7b_confirm/raw.jsonl",
+  "text": "35",
+  "value": 0.35
+ },
+ "HoneDroppedTwo": {
+  "source": "results/pilot/qwen7b_confirm/raw.jsonl",
+  "text": "84",
+  "value": 0.840625
  },
  "HoneEcompFour": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
@@ -674,6 +824,16 @@
   "text": "0",
   "value": 0
  },
+ "LexConstraintRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.023",
+  "value": 0.02266124346310285
+ },
+ "LexFirstRecall": {
+  "source": "results/extractor/extractor_v1_lexical.json",
+  "text": "0.016",
+  "value": 0.015993907083015995
+ },
  "LossAbsp": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "0.839",
@@ -768,6 +928,121 @@
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "278",
   "value": 277.91336633663366
+ },
+ "RhoMin": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.4",
+  "value": 0.4
+ },
+ "SemConstraintPrecision": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.703",
+  "value": 0.7027027027027027
+ },
+ "SemConstraintRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.982",
+  "value": 0.9819872167344567
+ },
+ "SemCriticalRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.681",
+  "value": 0.6808510638297872
+ },
+ "SemEdgePrecision": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.660",
+  "value": 0.66
+ },
+ "SemEdgeRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.379",
+  "value": 0.37868852459016394
+ },
+ "SemExceptionRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.419",
+  "value": 0.4194915254237288
+ },
+ "SemPrereqRecall": {
+  "source": "results/extractor/test2_v2.json",
+  "text": "0.000",
+  "value": 0.0
+ },
+ "SetBoot": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "10{,}000",
+  "value": 10000
+ },
+ "SetBudget": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "2",
+  "value": 2
+ },
+ "SetEpsilon": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "0",
+  "value": 0.0
+ },
+ "SetEta": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "1",
+  "value": 1.0
+ },
+ "SetJ": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "2",
+  "value": 2
+ },
+ "SetK": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "8",
+  "value": 8
+ },
+ "SetLambdaTokens": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "2{,}000",
+  "value": 2000.0
+ },
+ "SetMinEcomp": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "10",
+  "value": 10.0
+ },
+ "SetMinFix": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "50",
+  "value": 50.0
+ },
+ "SetRetrievals": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "7",
+  "value": 7
+ },
+ "SetWindow": {
+  "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
+  "text": "480",
+  "value": 480
+ },
+ "SizeCal": {
+  "source": "data/p5_cal.jsonl",
+  "text": "266",
+  "value": 266
+ },
+ "SizeDev": {
+  "source": "data/p5_dev.jsonl",
+  "text": "137",
+  "value": 137
+ },
+ "SizeTest": {
+  "source": "data/p5_test.jsonl",
+  "text": "404",
+  "value": 404
+ },
+ "SizeTrain": {
+  "source": "data/p5_train.jsonl",
+  "text": "404",
+  "value": 404
  },
  "SmallFullAcc": {
   "source": "results/pilot/qwen1.5b_v3/summary.json",
