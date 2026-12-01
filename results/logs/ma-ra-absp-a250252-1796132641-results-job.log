@@ -1,0 +1,125 @@
+job started 2026-12-01T13:44:27Z
+NVIDIA A10G, 23028 MiB, 595.91.07
+torch 2.15.0+cu132 cuda 13.2
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00, 57.69it/s]Fetching 11 files:  64%|██████▎   | 7/11 [00:20<00:00, 57.69it/s]Fetching 11 files:  73%|███████▎  | 8/11 [01:07<00:32, 10.85s/it]Fetching 11 files:  82%|████████▏ | 9/11 [01:08<00:18,  9.01s/it]Fetching 11 files:  82%|████████▏ | 9/11 [01:20<00:18,  9.01s/it]Fetching 11 files:  91%|█████████ | 10/11 [01:28<00:11, 11.32s/it]Fetching 11 files: 100%|██████████| 11/11 [01:39<00:00, 11.38s/it]Fetching 11 files: 100%|██████████| 11/11 [01:39<00:00,  9.08s/it]
+Qwen/Qwen2.5-7B-Instruct /opt/dlami/nvme/ma-ra-absp-a250252-1796132641/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:02<00:00,  4.28it/s]Fetching 9 files: 100%|██████████| 9/9 [00:02<00:00,  4.28it/s]
+distilbert/distilgpt2 /opt/dlami/nvme/ma-ra-absp-a250252-1796132641/hf/hub/models--distilbert--distilgpt2/snapshots/2290a62682d06624634c1f46a6ad5be0f47f38aa
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 21.09it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 21.05it/s]
+sentence-transformers/all-MiniLM-L6-v2 /opt/dlami/nvme/ma-ra-absp-a250252-1796132641/hf/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+SETUP OK
+start 2026-12-01T13:48:08Z  git a2502523c596e8cdbb81e741bb701e205a005a7b  tag qwen7b_p5  data p5_rollouts
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+................................................                         [100%]
+48 passed, 1 deselected in 16.69s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<06:53,  1.22s/it]Loading weights:   1%|          | 2/339 [00:01<03:43,  1.51it/s]Loading weights:  15%|█▌        | 52/339 [00:01<00:05, 49.13it/s]Loading weights:  19%|█▉        | 65/339 [00:01<00:05, 54.09it/s]Loading weights:  22%|██▏       | 76/339 [00:02<00:04, 60.67it/s]Loading weights:  25%|██▌       | 85/339 [00:02<00:05, 42.68it/s]Loading weights:  27%|██▋       | 92/339 [00:03<00:12, 19.22it/s]Loading weights:  29%|██▉       | 100/339 [00:04<00:17, 13.90it/s]Loading weights:  31%|███       | 104/339 [00:04<00:15, 14.89it/s]Loading weights:  33%|███▎      | 112/339 [00:05<00:16, 13.72it/s]Loading weights:  37%|███▋      | 124/339 [00:06<00:15, 13.85it/s]Loading weights:  40%|████      | 136/339 [00:07<00:18, 11.16it/s]Loading weights:  44%|████▎     | 148/339 [00:08<00:15, 12.11it/s]Loading weights:  44%|████▍     | 150/339 [00:08<00:16, 11.46it/s]Loading weights:  47%|████▋     | 160/339 [00:09<00:16, 11.16it/s]Loading weights:  48%|████▊     | 162/339 [00:10<00:18,  9.47it/s]Loading weights:  51%|█████     | 172/339 [00:11<00:14, 11.18it/s]Loading weights:  51%|█████▏    | 174/339 [00:11<00:16,  9.71it/s]Loading weights:  54%|█████▍    | 184/339 [00:12<00:15,  9.83it/s]Loading weights:  58%|█████▊    | 197/339 [00:12<00:10, 13.97it/s]Loading weights:  59%|█████▊    | 199/339 [00:13<00:09, 14.17it/s]Loading weights:  61%|██████▏   | 208/339 [00:13<00:10, 12.48it/s]Loading weights:  62%|██████▏   | 210/339 [00:14<00:11, 11.49it/s]Loading weights:  65%|██████▍   | 220/339 [00:15<00:10, 10.99it/s]Loading weights:  65%|██████▌   | 222/339 [00:15<00:13,  8.91it/s]Loading weights:  68%|██████▊   | 232/339 [00:16<00:10, 10.41it/s]Loading weights:  69%|██████▉   | 234/339 [00:17<00:11,  9.04it/s]Loading weights:  72%|███████▏  | 244/339 [00:18<00:10,  9.34it/s]Loading weights:  73%|███████▎  | 246/339 [00:18<00:10,  9.15it/s]Loading weights:  76%|███████▌  | 256/339 [00:19<00:08,  9.28it/s]Loading weights:  76%|███████▌  | 257/339 [00:19<00:10,  8.19it/s]Loading weights:  79%|███████▉  | 268/339 [00:20<00:07, 10.03it/s]Loading weights:  79%|███████▉  | 269/339 [00:21<00:08,  8.00it/s]Loading weights:  80%|███████▉  | 270/339 [00:21<00:09,  7.08it/s]Loading weights:  83%|████████▎ | 280/339 [00:22<00:06,  9.42it/s]Loading weights:  83%|████████▎ | 282/339 [00:22<00:07,  7.66it/s]Loading weights:  86%|████████▌ | 292/339 [00:23<00:05,  8.34it/s]Loading weights:  90%|████████▉ | 304/339 [00:25<00:04,  8.59it/s]Loading weights:  90%|████████▉ | 305/339 [00:25<00:04,  7.91it/s]Loading weights:  93%|█████████▎| 316/339 [00:26<00:02,  9.79it/s]Loading weights:  94%|█████████▎| 317/339 [00:26<00:02,  7.93it/s]Loading weights:  94%|█████████▍| 318/339 [00:27<00:02,  7.13it/s]Loading weights:  97%|█████████▋| 328/339 [00:27<00:01,  9.22it/s]Loading weights:  97%|█████████▋| 330/339 [00:28<00:00,  9.63it/s]Loading weights: 100%|██████████| 339/339 [00:28<00:00, 12.09it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.66s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.11s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.989, 'I': 0.011} label mass 1.0 tokens 267 0.10s
+SMOKE OK
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-fbzbyl6l'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-fbzbyl6l': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:05<29:57,  5.32s/it]Loading weights:  27%|██▋       | 90/339 [00:05<00:10, 22.75it/s]Loading weights:  34%|███▎      | 114/339 [00:08<00:13, 16.41it/s]Loading weights:  38%|███▊      | 128/339 [00:09<00:14, 14.72it/s]Loading weights:  40%|████      | 137/339 [00:10<00:14, 14.09it/s]Loading weights:  44%|████▎     | 148/339 [00:11<00:14, 12.88it/s]Loading weights:  47%|████▋     | 160/339 [00:12<00:13, 13.25it/s]Loading weights:  48%|████▊     | 164/339 [00:12<00:14, 11.83it/s]Loading weights:  51%|█████     | 172/339 [00:13<00:14, 11.67it/s]Loading weights:  52%|█████▏    | 175/339 [00:14<00:15, 10.47it/s]Loading weights:  54%|█████▍    | 184/339 [00:14<00:14, 10.43it/s]Loading weights:  58%|█████▊    | 197/339 [00:15<00:10, 13.44it/s]Loading weights:  61%|██████▏   | 208/339 [00:16<00:11, 10.94it/s]Loading weights:  62%|██████▏   | 210/339 [00:17<00:11, 10.98it/s]Loading weights:  65%|██████▍   | 220/339 [00:17<00:10, 11.22it/s]Loading weights:  65%|██████▌   | 222/339 [00:18<00:12,  9.14it/s]Loading weights:  68%|██████▊   | 232/339 [00:19<00:11,  9.56it/s]Loading weights:  69%|██████▉   | 234/339 [00:20<00:13,  7.81it/s]Loading weights:  72%|███████▏  | 244/339 [00:21<00:10,  9.19it/s]Loading weights:  72%|███████▏  | 245/339 [00:21<00:10,  8.95it/s]Loading weights:  76%|███████▌  | 256/339 [00:22<00:10,  8.20it/s]Loading weights:  76%|███████▌  | 258/339 [00:22<00:09,  8.24it/s]Loading weights:  79%|███████▉  | 268/339 [00:23<00:06, 10.71it/s]Loading weights:  80%|███████▉  | 270/339 [00:23<00:07,  9.29it/s]Loading weights:  83%|████████▎ | 280/339 [00:24<00:05, 10.99it/s]Loading weights:  83%|████████▎ | 282/339 [00:25<00:07,  8.02it/s]Loading weights:  86%|████████▌ | 292/339 [00:26<00:04,  9.64it/s]Loading weights:  90%|████████▉ | 304/339 [00:27<00:04,  8.63it/s]Loading weights:  93%|█████████▎| 316/339 [00:28<00:02, 10.67it/s]Loading weights:  94%|█████████▍| 318/339 [00:29<00:02,  8.02it/s]Loading weights:  97%|█████████▋| 328/339 [00:30<00:01,  9.69it/s]Loading weights:  97%|█████████▋| 330/339 [00:30<00:00,  9.43it/s]Loading weights: 100%|██████████| 339/339 [00:30<00:00, 11.19it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2735.06it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2539.71it/s]
+cal:   0%|          | 0/266 [00:00<?, ?it/s]cal:  74%|███████▍  | 197/266 [00:30<00:10,  6.55it/s]cal: 100%|██████████| 266/266 [00:41<00:00,  6.45it/s]
+train:   0%|          | 0/404 [00:00<?, ?it/s]train:   2%|▏         | 7/404 [00:31<30:00,  4.53s/it]train:   2%|▏         | 7/404 [00:46<30:00,  4.53s/it]train:   4%|▍         | 18/404 [01:04<22:17,  3.46s/it]train:   4%|▍         | 18/404 [01:16<22:17,  3.46s/it]train:   6%|▋         | 26/404 [01:38<23:46,  3.77s/it]train:   6%|▋         | 26/404 [01:56<23:46,  3.77s/it]train:   8%|▊         | 33/404 [02:09<24:51,  4.02s/it]train:   8%|▊         | 33/404 [02:26<24:51,  4.02s/it]train:  10%|▉         | 39/404 [02:41<26:37,  4.38s/it]train:  10%|▉         | 39/404 [02:56<26:37,  4.38s/it]train:  12%|█▏        | 47/404 [03:13<25:24,  4.27s/it]train:  12%|█▏        | 47/404 [03:26<25:24,  4.27s/it]train:  13%|█▎        | 53/404 [03:46<27:01,  4.62s/it]train:  13%|█▎        | 53/404 [03:58<27:01,  4.62s/it]train:  14%|█▍        | 58/404 [04:18<29:05,  5.04s/it]train:  14%|█▍        | 58/404 [04:36<29:05,  5.04s/it]train:  16%|█▋        | 66/404 [04:50<26:21,  4.68s/it]train:  16%|█▋        | 66/404 [05:06<26:21,  4.68s/it]train:  18%|█▊        | 72/404 [05:23<27:04,  4.89s/it]train:  18%|█▊        | 72/404 [05:36<27:04,  4.89s/it]train:  20%|█▉        | 80/404 [05:56<24:55,  4.62s/it]train:  20%|█▉        | 80/404 [06:06<24:55,  4.62s/it]train:  22%|██▏       | 88/404 [06:27<23:06,  4.39s/it]train:  22%|██▏       | 88/404 [06:38<23:06,  4.39s/it]train:  24%|██▍       | 97/404 [06:59<20:52,  4.08s/it]train:  24%|██▍       | 97/404 [07:16<20:52,  4.08s/it]train:  26%|██▌       | 105/404 [07:35<20:58,  4.21s/it]train:  26%|██▌       | 105/404 [07:46<20:58,  4.21s/it]train:  27%|██▋       | 111/404 [08:08<22:05,  4.52s/it]train:  27%|██▋       | 111/404 [08:18<22:05,  4.52s/it]train:  30%|██▉       | 120/404 [08:40<19:57,  4.22s/it]train:  30%|██▉       | 120/404 [08:56<19:57,  4.22s/it]train:  31%|███       | 126/404 [09:12<20:48,  4.49s/it]train:  31%|███       | 126/404 [09:26<20:48,  4.49s/it]train:  34%|███▎      | 136/404 [09:46<18:13,  4.08s/it]train:  34%|███▎      | 136/404 [09:58<18:13,  4.08s/it]train:  35%|███▌      | 142/404 [10:21<19:39,  4.50s/it]train:  35%|███▌      | 142/404 [10:36<19:39,  4.50s/it]train:  37%|███▋      | 149/404 [10:52<18:59,  4.47s/it]train:  37%|███▋      | 149/404 [11:06<18:59,  4.47s/it]train:  39%|███▊      | 156/404 [11:22<18:19,  4.43s/it]train:  39%|███▊      | 156/404 [11:36<18:19,  4.43s/it]train:  41%|████      | 165/404 [11:54<16:21,  4.11s/it]train:  41%|████      | 165/404 [12:06<16:21,  4.11s/it]train:  43%|████▎     | 174/404 [12:26<15:02,  3.92s/it]train:  43%|████▎     | 174/404 [12:36<15:02,  3.92s/it]train:  45%|████▍     | 180/404 [12:58<15:58,  4.28s/it]train:  45%|████▍     | 180/404 [13:16<15:58,  4.28s/it]train:  46%|████▋     | 187/404 [13:32<16:07,  4.46s/it]train:  46%|████▋     | 187/404 [13:46<16:07,  4.46s/it]train:  48%|████▊     | 194/404 [14:06<15:54,  4.55s/it]train:  48%|████▊     | 194/404 [14:16<15:54,  4.55s/it]train:  50%|████▉     | 200/404 [14:37<16:06,  4.74s/it]train:  50%|████▉     | 200/404 [14:48<16:06,  4.74s/it]train:  51%|█████     | 206/404 [15:12<16:33,  5.02s/it]train:  51%|█████     | 206/404 [15:26<16:33,  5.02s/it]train:  52%|█████▏    | 212/404 [15:42<16:05,  5.03s/it]train:  52%|█████▏    | 212/404 [15:56<16:05,  5.03s/it]train:  54%|█████▍    | 219/404 [16:17<15:22,  4.99s/it]train:  54%|█████▍    | 219/404 [16:28<15:22,  4.99s/it]train:  55%|█████▌    | 224/404 [16:51<16:25,  5.47s/it]train:  55%|█████▌    | 224/404 [17:06<16:25,  5.47s/it]train:  57%|█████▋    | 229/404 [17:25<16:52,  5.79s/it]train:  57%|█████▋    | 229/404 [17:36<16:52,  5.79s/it]train:  59%|█████▉    | 238/404 [17:56<13:25,  4.85s/it]train:  59%|█████▉    | 238/404 [18:08<13:25,  4.85s/it]train:  61%|██████    | 246/404 [18:27<11:53,  4.51s/it]train:  61%|██████    | 246/404 [18:38<11:53,  4.51s/it]train:  63%|██████▎   | 255/404 [18:59<10:23,  4.19s/it]train:  63%|██████▎   | 255/404 [19:16<10:23,  4.19s/it]train:  65%|██████▍   | 262/404 [19:30<10:06,  4.27s/it]train:  65%|██████▍   | 262/404 [19:46<10:06,  4.27s/it]train:  66%|██████▋   | 268/404 [20:00<10:06,  4.46s/it]train:  66%|██████▋   | 268/404 [20:16<10:06,  4.46s/it]train:  68%|██████▊   | 273/404 [20:32<10:43,  4.91s/it]train:  68%|██████▊   | 273/404 [20:46<10:43,  4.91s/it]train:  70%|██████▉   | 281/404 [21:02<09:14,  4.51s/it]train:  70%|██████▉   | 281/404 [21:16<09:14,  4.51s/it]train:  71%|███████▏  | 288/404 [21:34<08:43,  4.52s/it]train:  71%|███████▏  | 288/404 [21:46<08:43,  4.52s/it]train:  73%|███████▎  | 294/404 [22:05<08:34,  4.68s/it]train:  73%|███████▎  | 294/404 [22:16<08:34,  4.68s/it]train:  74%|███████▍  | 300/404 [22:39<08:35,  4.95s/it]train:  74%|███████▍  | 300/404 [22:56<08:35,  4.95s/it]train:  76%|███████▌  | 307/404 [23:16<08:11,  5.07s/it]train:  76%|███████▌  | 307/404 [23:28<08:11,  5.07s/it]train:  77%|███████▋  | 313/404 [23:50<07:55,  5.22s/it]train:  77%|███████▋  | 313/404 [24:06<07:55,  5.22s/it]train:  79%|███████▉  | 320/404 [24:24<07:10,  5.12s/it]train:  79%|███████▉  | 320/404 [24:36<07:10,  5.12s/it]train:  81%|████████  | 326/404 [25:01<07:00,  5.39s/it]train:  81%|████████  | 326/404 [25:16<07:00,  5.39s/it]train:  83%|████████▎ | 334/404 [25:32<05:41,  4.88s/it]train:  83%|████████▎ | 334/404 [25:46<05:41,  4.88s/it]train:  84%|████████▍ | 340/404 [26:03<05:18,  4.98s/it]train:  84%|████████▍ | 340/404 [26:16<05:18,  4.98s/it]train:  86%|████████▋ | 349/404 [26:38<04:11,  4.57s/it]train:  86%|████████▋ | 349/404 [26:56<04:11,  4.57s/it]train:  88%|████████▊ | 357/404 [27:13<03:31,  4.49s/it]train:  88%|████████▊ | 357/404 [27:26<03:31,  4.49s/it]train:  91%|█████████ | 367/404 [27:44<02:27,  3.99s/it]train:  91%|█████████ | 367/404 [27:56<02:27,  3.99s/it]train:  92%|█████████▏| 372/404 [28:14<02:21,  4.42s/it]train:  92%|█████████▏| 372/404 [28:26<02:21,  4.42s/it]train:  94%|█████████▎| 378/404 [28:47<02:02,  4.71s/it]train:  94%|█████████▎| 378/404 [28:58<02:02,  4.71s/it]train:  96%|█████████▌| 386/404 [29:22<01:22,  4.57s/it]train:  96%|█████████▌| 386/404 [29:36<01:22,  4.57s/it]train:  97%|█████████▋| 391/404 [29:52<01:03,  4.92s/it]train:  97%|█████████▋| 391/404 [30:06<01:03,  4.92s/it]train:  99%|█████████▉| 400/404 [30:24<00:17,  4.41s/it]train:  99%|█████████▉| 400/404 [30:36<00:17,  4.41s/it]train: 100%|██████████| 404/404 [30:36<00:00,  4.55s/it]
+train 16480 rollout rows
+dev:   0%|          | 0/137 [00:00<?, ?it/s]dev:   4%|▍         | 6/137 [00:36<13:15,  6.07s/it]dev:   4%|▍         | 6/137 [00:49<13:15,  6.07s/it]dev:   9%|▉         | 13/137 [01:07<10:30,  5.09s/it]dev:   9%|▉         | 13/137 [01:19<10:30,  5.09s/it]dev:  14%|█▍        | 19/137 [01:40<10:19,  5.25s/it]dev:  14%|█▍        | 19/137 [01:51<10:19,  5.25s/it]dev:  20%|█▉        | 27/137 [02:14<08:47,  4.79s/it]dev:  20%|█▉        | 27/137 [02:29<08:47,  4.79s/it]dev:  25%|██▍       | 34/137 [02:47<08:11,  4.77s/it]dev:  25%|██▍       | 34/137 [02:59<08:11,  4.77s/it]dev:  31%|███       | 42/137 [03:18<07:02,  4.45s/it]dev:  31%|███       | 42/137 [03:29<07:02,  4.45s/it]dev:  36%|███▌      | 49/137 [03:56<06:55,  4.72s/it]dev:  36%|███▌      | 49/137 [04:09<06:55,  4.72s/it]dev:  45%|████▍     | 61/137 [04:31<04:59,  3.94s/it]dev:  45%|████▍     | 61/137 [04:49<04:59,  3.94s/it]dev:  49%|████▉     | 67/137 [05:08<05:13,  4.48s/it]dev:  49%|████▉     | 67/137 [05:19<05:13,  4.48s/it]dev:  55%|█████▍    | 75/137 [05:43<04:36,  4.46s/it]dev:  55%|█████▍    | 75/137 [05:59<04:36,  4.46s/it]dev:  58%|█████▊    | 80/137 [06:15<04:36,  4.86s/it]dev:  58%|█████▊    | 80/137 [06:29<04:36,  4.86s/it]dev:  64%|██████▍   | 88/137 [06:46<03:43,  4.56s/it]dev:  64%|██████▍   | 88/137 [06:59<03:43,  4.56s/it]dev:  71%|███████   | 97/137 [07:24<02:56,  4.41s/it]dev:  71%|███████   | 97/137 [07:39<02:56,  4.41s/it]dev:  75%|███████▌  | 103/137 [07:56<02:38,  4.67s/it]dev:  75%|███████▌  | 103/137 [08:09<02:38,  4.67s/it]dev:  81%|████████  | 111/137 [08:34<02:01,  4.67s/it]dev:  81%|████████  | 111/137 [08:49<02:01,  4.67s/it]dev:  85%|████████▌ | 117/137 [09:08<01:38,  4.94s/it]dev:  85%|████████▌ | 117/137 [09:19<01:38,  4.94s/it]dev:  93%|█████████▎| 128/137 [09:39<00:36,  4.08s/it]dev:  93%|█████████▎| 128/137 [09:49<00:36,  4.08s/it]dev:  99%|█████████▊| 135/137 [10:12<00:08,  4.27s/it]dev: 100%|██████████| 137/137 [10:25<00:00,  4.56s/it]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+dev 5583 rollout rows
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-7wmcxcs3'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-7wmcxcs3': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-01T14:31:28Z
+job finished 2026-12-01T14:31:28Z rc=0
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           1           0          12          14

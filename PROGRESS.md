@@ -14,7 +14,7 @@
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
-| 5 Controller | Plan (`414c72a`) and **Amendment 1** (`a250252`: primary r = 0.2, soft link, no verification), both pushed before any 7B Phase 5 run. Built and tested (49 tests). **7B training is running (session 7); no 7B results seen.** Agents (P3, B6) are out of scope |
+| 5 Controller | Plan (`414c72a`) and **Amendment 1** (`a250252`: primary r = 0.2, soft link, no verification), both pushed before any 7B Phase 5 run. Built and tested (49 tests). **7B rollouts collected (session 7); outcomes not looked at. Fitting waits for the author's decision on Amendment 2.** Agents (P3, B6) are out of scope |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
 The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
@@ -213,7 +213,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
 | 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
 | 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | confirmed at 06:26:49 (already stopping at 06:23) | **OK:** pre-registered 300-case re-test, tag `qwen7b_confirm`, git `4eddc4f`; the model run finished at 06:20. Results were copied before shutdown. Every temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.65 |
-| 7 (`STORAGE=nvme`, `DATA=p5_rollouts`, `JOB_MAX=100m MAX_MIN=120`) | 2026-12-01 13:40:02 | in progress | **Phase 5 training rollouts** (7B on p5_train, p5_dev and p5_cal; not p5_test), tag `qwen7b_p5`, git `a250252`. Job confirmed running at 13:44; its 100-minute limit, automatic shutdown and the backup timer (15:44 UTC) were checked on the instance. Temporary single-address SSH rules are handled by the helper (approved) | running at 13:44 | not known yet |
+| 7 (`STORAGE=nvme`, `DATA=p5_rollouts`, `JOB_MAX=100m MAX_MIN=120`) | 2026-12-01 13:40:02 | confirmed at 14:42:14 (already stopping at 14:39) | **OK: Phase 5 training rollouts** (7B on p5_train, p5_dev and p5_cal; not p5_test), tag `qwen7b_p5`, git `a250252`. Results were copied before shutdown and checked for completeness without looking at outcomes. The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $1.04 |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -260,7 +260,8 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. Collect the 7B rollouts (session 7), and confirm that the instance has stopped and the temporary SSH rules are gone.
+1. The author decides on Amendment 2 (proposed: remove the unresolved-dependency count, which is always 0 when edges are used). Nothing is fitted before that.
 2. Fit the temperature and utility models on the Mac (`phase5 fit --tag qwen7b_p5`), then commit and push `frozen/` before any test run.
 3. With the author's separate approval: run `DATA=p5_test` (same tag) once, then report every result.
-4. Update Sections 3 and 4 for the findings and Amendment 1, and make the anonymous copy without the git history, names or AWS details.
+4. Check the author's updated Section 4.7 against the code (the repo still has the old version), update the paper, and make the anonymous copy
+   without the git history, names or AWS details.

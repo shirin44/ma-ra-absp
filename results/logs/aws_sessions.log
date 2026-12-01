@@ -4,3 +4,4 @@ i-04cffd5de92e867bc start=2026-12-01T00:44:26Z stop=2026-12-01T01:00:47Z final_s
 i-04cffd5de92e867bc start=2026-12-01T01:15:27Z stop=2026-12-01T01:54:48Z final_state= result=failed tag=qwen7b est_cost_usd=0.66 (compute only, at $1.006/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-01T03:05:28Z stop=2026-12-01T03:32:27Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=qwen7b est_cost_usd=0.45 (compute only, at $1.006/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-01T05:47:54Z stop=2026-12-01T06:26:49Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=qwen7b_confirm est_cost_usd=0.65 (compute only, at $1.006/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-01T13:40:02Z stop=2026-12-01T14:42:14Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=qwen7b_p5 est_cost_usd=1.04 (compute only, at $1.006/h; not from a bill)
