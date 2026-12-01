@@ -118,7 +118,7 @@ def test_soft_link_is_the_highest_similarity_to_a_retained_span(data):
     for a in cands:
         f = env.features(E, a)
         want = 0.0 if a.kind == "full" else max(env.ext.sim[a.seed][j] for j in E)
-        assert f["soft_link"] == pytest.approx(want) and "last_v" not in f
+        assert f["soft_link"] == pytest.approx(want) and not {"last_v", "unresolved"} & set(f)
     assert {a.kind for a in cands} == {"retrieve", "full"}
     assert env.soft_link(0, frozenset()) == 0.0
     i = next(a for a in cands if a.kind == "retrieve")
@@ -146,7 +146,7 @@ def test_rollout_targets_and_utility_models(data, tmp_path):
     assert {r["t"] for r in rows} == {0, 1}
     X, t = dataset(rows, 1.0, L)
     assert len(X) == len(rows) and (t < 0).any() and (t > 0).any()      # harmful acquisitions are kept
-    assert X.shape[1] - dataset(rows, 1.0, L, use_edges=False)[0].shape[1] == 2
+    assert X.shape[1] - dataset(rows, 1.0, L, use_edges=False)[0].shape[1] == 1
     # the features do not depend on the label
     flipped = [{**r, "y": "A" if r["y"] != "A" else "D"} for r in rows]
     assert np.array_equal(X, dataset(flipped, 1.0, L)[0])
@@ -156,6 +156,18 @@ def test_rollout_targets_and_utility_models(data, tmp_path):
         assert np.allclose(m.predict(X[:9]), Utility.load(tmp_path / kind).predict(X[:9]))
     f = rows[0]["f"]
     assert len(vector(dict(A=.2, D=.3, I=.5), L, f)) == X.shape[1]
+
+
+def test_removing_an_always_zero_feature_does_not_change_predictions():
+    """Amendment 2: the unresolved-dependency count is always 0 when edges are used."""
+    g = np.random.default_rng(4)
+    X, Xn = g.normal(size=(1200, 6)), g.normal(size=(300, 6))
+    t = X[:, 0] * X[:, 1] + g.normal(scale=.2, size=1200)
+    zero = lambda A: np.hstack([A, np.zeros((len(A), 1))])
+    for kind in ("ridge", "lightgbm"):
+        a = Utility.fit(kind, X, t).predict(Xn)
+        b = Utility.fit(kind, zero(X), t).predict(zero(Xn))
+        assert np.allclose(a, b, atol=1e-10) and np.std(a) > 0.01
 
 
 def test_tree_walker_matches_lightgbm():

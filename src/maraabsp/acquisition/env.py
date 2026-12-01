@@ -80,7 +80,7 @@ class Env:
                     encoder_latency=self.ext.latency)
 
     def unresolved(self, E):
-        """Dependencies of spans in E that are not in E."""
+        """Dependencies of spans in E that are not in E. Used only by the diagnostic check (Amendment 2)."""
         return sum(1 for a, b in self.edges if a in E and b not in E)
 
     def verify(self, E):
@@ -120,7 +120,6 @@ class Env:
         return {"omega": 0.0 if full else self.omega[i], "rho": 0.0 if full else self.ext.rho[i],
                 "category": "none" if full else self.ext.kappa[i],
                 "linked": 0 if full else int(self.linked(i, set(E))),
-                "unresolved": self.unresolved(set(E)),
                 "soft_link": 0.0 if full else self.soft_link(i, E),
                 "cost": action.cost, "is_full": int(full)}
 

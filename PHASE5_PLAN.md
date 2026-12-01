@@ -189,3 +189,18 @@ unchanged. Amendment 1 says that closure selection makes the hard link "always 0
   actions were hard-linked (1 / 1 / 0 at r = 0.2 / 0.4 / 0.6). So the hard link is **almost always 0, not always**.
 - The **unresolved-dependency count is always 0 whenever edges are used**. E_0 and every set added to it are closed, and a union of
   closed sets is closed. The new diagnostic found no exceptions. The finding that verification cannot fail therefore still holds, for the same reason.
+
+## Amendment 2 (2026-12-01): after the 7B rollouts were collected, before anything was fitted
+Requested by the author. **What had been seen:** file completeness (row counts, instance IDs, commit, model version and feature names) and, for this
+amendment, three inputs that do not depend on decisions: the unresolved-dependency count, the hard link and the diagnostic verification result.
+**No probability, decision, loss or Delta L from the 7B Phase 5 data had been looked at, and nothing had been fitted.** No decision model had been run on p5_test.
+
+**Change: the unresolved-dependency count is removed from the utility model's features.** It is always 0 when edges are used (see the
+Correction above), and was 0 in all 22,063 saved p5_train and p5_dev rows. A unit test on synthetic data shows that removing an always-zero input
+does not change the predictions of ridge or LightGBM with these settings. The rollouts are **not** repeated. The saved rows still contain
+the count, but fitting no longer reads it. The models now have **20** inputs, or **19** without edges: p_t (3), minimum risk, omega,
+rho, soft link, cost / 1000, the full-context indicator, 10 category indicators, and the hard link (left out of the no-edges ablation).
+
+**Noted, not changed:** the hard link was also 0 in all 22,063 rows, so neither model can learn from it, even if it is nonzero
+on p5_test. It follows that the no-edges ablation's utility model gives the same predictions as P2's for the same inputs. That ablation can differ from P2 only
+through selection, closure and which candidates are offered. Everything else is unchanged.
