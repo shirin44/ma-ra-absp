@@ -135,10 +135,17 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
 
 **Blocked by disk space, not capacity,** so the g6 fallback does not apply. Nothing on the instance has been deleted, and no AISI files
-may be. Proposed fix, **not built or tested**: put the project, venv, pip cache and model cache on the instance's temporary NVMe disk
-(g5.xlarge should include one of about 250 GB; first check that it is there, mounted, writable and has space). It is wiped on stop, so
-results must be copied back first, as the script already does. Alternative: enlarge the 200 GB EBS volume, which adds an ongoing
-charge and cannot be shrunk afterwards. **Ask Shirin before either option or another start.**
+may be. **Fix, ready but not used on AWS yet:** `STORAGE=nvme` puts the code, packages, caches and models on the instance's temporary
+disk (AWS lists one 250 GB SSD for g5.xlarge). `scripts/find_nvme.sh` only accepts an instance-store disk that is already mounted, writable
+and has at least 60 GB free. It never formats, mounts or deletes anything; if there is no such disk, the session fails and the instance is stopped.
+The disk is wiped on stop, so a small copy of the results is also saved to the main disk after a finished run, and copying them to the
+Mac is tried 3 times. If the safety timer fires first, anything only on that disk is lost.
+The alternative is to enlarge the 200 GB EBS volume, which adds an ongoing charge and cannot be shrunk. **Ask Shirin before another start.**
+
+**Checked on 2026-12-01 (nothing was started):** every package in `requirements.lock` has a Linux x86-64 wheel for Python 3.12, 3.13 and
+3.14 (this does not cover the extra CUDA packages that torch needs on Linux). `aws_session.sh` was run in throwaway clones with stand-ins for
+aws, ssh and scp, in 10 cases. In all 7 with a start attempt, it sent a stop and ended stopped (success on each disk, no NVMe disk, and
+setup, run, copy and start errors). The other 3 were refused before any start. `find_nvme.sh` itself and the Linux setup have **not** run on a real instance.
 
 **Fallback (Shirin's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
 (L4, 24 GB) in the same zone, **but only after asking Shirin**. It has not been changed.
@@ -147,6 +154,6 @@ charge and cannot be shrunk afterwards. **Ask Shirin before either option or ano
 - Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
 
 ## Next steps
-1. Fix the disk space problem on the g5.xlarge, once Shirin approves an option and another start.
+1. Run the 7B session with `STORAGE=nvme`, once Shirin approves that option and another start.
 2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
 3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.

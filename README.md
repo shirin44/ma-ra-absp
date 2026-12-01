@@ -55,13 +55,16 @@ Your current IP must be allowed in the instance's security group. The device is 
 3. **Commit your changes.** Only the current commit is sent, as a git bundle over SSH. No GitHub remote is needed.
 4. **After the go-ahead,** start a session:
    ```bash
-   AWS_PROFILE=AISI scripts/aws_session.sh INSTANCE_ID --go qwen7b
+   AWS_PROFILE=AISI STORAGE=nvme scripts/aws_session.sh INSTANCE_ID --go qwen7b
    ```
+   `STORAGE=nvme` uses the instance's temporary SSD, because its main disk is nearly full (10 GB free on 2026-11-30). That disk
+   must already be mounted, and it is **wiped whenever the instance stops**. The default, `STORAGE=home`, uses the main disk.
+
    It only continues if the instance is `stopped` and set to *stop* (not terminate) on shutdown. It then:
    - starts the instance (retrying every 5 minutes, up to 12 times, only if AWS has no capacity), looks up its new public IP, and sets a shutdown timer on it (`MAX_MIN`, 120 minutes by default)
    - runs `scripts/setup_aws.sh`, which needs Python 3.12 and 40 GB of free disk, installs `requirements.lock` and downloads the models
    - runs `scripts/run_main.sh qwen7b`: builds the data, runs the tests that need no models, smoke-tests 3 pilot instances, then runs the pilot and builds its tables
-   - copies the results back to `results/`
+   - saves a small copy of the results on the main disk if the run finished (`~/ma-ra-absp-…-results`), then copies them back to `results/`, trying 3 times
    - **stops the instance whether the run succeeds or fails, waits, and checks that it is `stopped`.** If it isn't, it prints a
      warning: stop it in the AWS console straight away. The timer is a backup in case the Mac disconnects, but it's only
      set once SSH works, so check the instance state if the script is killed before that.
