@@ -28,6 +28,7 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Extractor on held-out test2 (don't tune on it) | `.venv/bin/python -m maraabsp.experiments.eval_extractor --data extractor_test --tag test2` | `results/extractor/test2.{md,json}` |
 | Pilot (H1), 1.5B | `.venv/bin/python -m maraabsp.experiments.pilot --model dev --tag NAME` (use a new name; finished runs are never overwritten) | `results/pilot/NAME/{raw,calibration}.jsonl`, `meta.json` |
 | Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report --tag qwen1.5b` | `results/pilot/qwen1.5b/{tables.md,summary.json}` |
+| H1 figure (re-test data only) | `.venv/bin/python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out docs/paper/figures/h1_retest.csv`, then `.venv/bin/python docs/paper/figures/make_h1_figure.py docs/paper/figures/h1_retest.csv docs/paper/figures/fig_h1_retest` | `docs/paper/figures/h1_retest*.csv`, `fig_h1_retest.{pdf,png}` |
 | 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
 
 Oracle results in the pilot tables use gold labels: they are a diagnostic upper bound, not a method. The two placebos restore

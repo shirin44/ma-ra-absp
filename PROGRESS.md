@@ -1,10 +1,11 @@
 # PROGRESS
 
-> ## 7B PILOT: H1 SUPPORTED (current criteria). PHASE 5 IS ON HOLD UNTIL THE 300-CASE RE-TEST
-> Qwen2.5-7B, n = 50, raw argmax: B0 accuracy is 0.70 against a 0.50 majority rate, and all the checks pass at every r.
-> **Under the original criteria (cost-sensitive rule), H1 is UNTESTABLE:** B0 accuracy is exactly 0.50, not above the majority rate.
-> Phase 5 depends only on the re-test in `PREREGISTRATION.md`. **The re-test is running (session 6, approved). No results have been seen.**
-> The 1.5B model could not test H1 (B0 argmax accuracy 0.34).
+> ## H1 SUPPORTED IN THE PRE-REGISTERED RE-TEST (n = 300). PHASE 5 CONDITION MET; NOT STARTED
+> Qwen2.5-7B, raw argmax: B0 accuracy is 0.670 against a 0.497 majority rate, and all the checks pass at every r. The original criteria
+> (cost-sensitive rule) also give SUPPORTED, with a much narrower margin on the full-context check (0.520 against 0.497).
+> **Two problems to settle before Phase 5** (see "Re-test"): counting proxy tokens, ABSP processes more tokens than the full policy, and
+> always escalating has a lower expected loss than 7B with the full policy.
+> The 7B pilot (n = 50) was SUPPORTED under the current criteria and UNTESTABLE under the original ones; 1.5B was untestable under both.
 
 ## Status
 | Phase | Status |
@@ -12,7 +13,7 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B run done: supported under the current criteria; the re-test is pending** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -95,6 +96,39 @@ the same number of spans.
 **Pre-registration:** `PREREGISTRATION.md` (`34bd80c`) was committed and pushed at 03:30 UTC, before these detailed results were opened.
 The job log had already shown the two verdicts and the temperature at 03:24, as the plan states.
 
+## Re-test (pre-registered: `PREREGISTRATION.md`, `34bd80c`; results in `results/pilot/qwen7b_confirm/`)
+One run, git `4eddc4f` (plan, configs and src identical to `34bd80c`), using the 300 planned cases in order, and the same model version and
+temperature as the pilot. **Verdict: SUPPORTED** (`h1_criteria`, raw argmax). **v1 (cost-sensitive): SUPPORTED.**
+
+| r | e_comp | Errors | Oracle fixes | Placebo fixes | Matched errors | Constraint placebo fixes (matched) | Oracle fixes (same errors) |
+|---|---|---|---|---|---|---|---|
+| 0.2 | 0.433 | 130 | 0.638 | 0.162 | 129 | 0.287 | 0.643 |
+| 0.4 | 0.323 | 97 | 0.649 | 0.144 | 95 | 0.274 | 0.663 |
+| 0.6 | 0.277 | 83 | 0.614 | 0.084 | 78 | 0.256 | 0.641 |
+
+- v1, cost-sensitive: e_comp is 0.317 / 0.270 / 0.227, the oracle fixes 0.747 / 0.667 / 0.662 and the placebo fixes 0.095 / 0.074 / 0.029.
+- **Exploratory** paired bootstrap differences (95% CI), r = 0.2 / 0.4 / 0.6. Oracle minus constraint placebo: +0.357 [0.261, 0.452],
+  +0.389 [0.253, 0.522], +0.385 [0.237, 0.524]. ABSP minus random e_comp: -0.117 [-0.171, -0.063], -0.093 [-0.151, -0.036],
+  -0.023 [-0.081, 0.034]. At r = 0.6, that interval includes 0.
+
+**Limits and problems**
+1. **No token saving in this setup.** Mean tokens for ABSP, counting the DistilGPT2 proxy: 548 / 613 / 680, against 492 for the full policy. The
+   decision model alone reads fewer (231 / 295 / 363, prompt included). A proxy token is cheaper than a 7B token, but Section 3 counts
+   every processed token. Policies are short (median about 240 words in the main set), so this may change with longer ones. Not tested.
+2. **Always escalating has an expected loss of 0.780.** The cost-sensitive rule's loss is 1.143 with the full policy and 0.983 / 1.053 / 1.250 with ABSP.
+   Argmax loses more (2.517, and 2.210 / 2.597 / 3.213). Random compression with the cost-sensitive rule has 0.773 / 0.780 / 0.880, but
+   mostly because it escalates 97.7% / 88.0% / 77.3% of cases. Phase 5 must include an always-escalate baseline, and report coverage next to loss.
+3. **Full-context argmax is weak on I cases:** 5 of 66 are right, and 54 are approved. Its unsafe approval rate is 0.237. With
+   the cost-sensitive rule, 22 of 66 I cases are approved (unsafe approval rate 0.073).
+4. The oracle is a diagnostic upper bound. A placebo fixes 8 to 29% of errors, so some recovery does not depend on the critical clause.
+5. New instances, but the **same four families and phrasings** as the pilot. This is not evidence for new families or wording.
+6. Verdicts are not corrected for three values of r. The same cases are used at each r. The 7B pilot verdicts and temperature were known when the plan was written.
+
+**Figure:** `docs/paper/figures/fig_h1_retest.{pdf,png}`, from `h1_retest.csv` (built from raw results by `h1_figure_data.py`, committed in
+`71dccbe` before any re-test results were on the Mac). All panel (b) bars use the same matched errors (129 / 95 / 78). The 95% CIs use 10,000
+bootstrap resamples shared by all bars, with pairs kept together. `h1_retest_differences.csv` has the exploratory differences. The author's
+updated `make_h1_figure.py` was not found, so the requested changes were made in the repo copy. `h1_preview.csv` is pilot data and is not used.
+
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
 - `dev2` phrasings (with their own distractors): used for development, on train and dev families only.
@@ -154,7 +188,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
 | 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
 | 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
-| 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | in progress | **Pre-registered 300-case re-test**, tag `qwen7b_confirm`, git `4eddc4f`. Job confirmed running at 05:52; automatic shutdown and the backup timer (07:21 UTC) checked on the instance. Because the Mac's IP keeps switching, a helper allows one address at a time and replaces the rule when the IP changes (approved) | running at 05:52 | not known yet |
+| 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | confirmed at 06:26:49 (already stopping at 06:23) | **OK:** pre-registered 300-case re-test, tag `qwen7b_confirm`, git `4eddc4f`; the model run finished at 06:20. Results were copied before shutdown. Every temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.65 |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -201,6 +235,6 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. Collect the 300-case re-test (session 6), confirm that the instance has stopped and the temporary SSH rules are gone, then report the result whatever it is.
-2. Start Phase 5 only if the re-test is SUPPORTED. First, vary the training phrasings. If it is not, Phase 5 stays on hold.
+1. The author decides whether to start Phase 5, and how to handle re-test problems 1 and 2.
+2. If it goes ahead: vary the training phrasings, then build the controller, baselines (including always escalate), ablations, cost-sensitivity tests and plots.
 3. Make the anonymous copy for submission, without the git history, names or AWS details.

@@ -1,0 +1,220 @@
+start 2026-12-01T05:56:03Z  git 4eddc4fd6754aa82a2c16885a4247095a5a7dc66  tag qwen7b_confirm  data confirm
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+............................                                             [100%]
+28 passed, 1 deselected in 5.85s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:06<36:01,  6.39s/it]Loading weights:   1%|          | 2/339 [00:07<16:50,  3.00s/it]Loading weights:  33%|███▎      | 112/339 [00:07<00:07, 29.17it/s]Loading weights:  39%|███▉      | 133/339 [00:08<00:07, 26.85it/s]Loading weights:  43%|████▎     | 147/339 [00:08<00:06, 27.71it/s]Loading weights:  46%|████▋     | 157/339 [00:10<00:09, 19.46it/s]Loading weights:  48%|████▊     | 164/339 [00:11<00:11, 14.70it/s]Loading weights:  51%|█████     | 172/339 [00:12<00:12, 13.25it/s]Loading weights:  52%|█████▏    | 176/339 [00:12<00:11, 13.63it/s]Loading weights:  54%|█████▍    | 184/339 [00:13<00:14, 10.94it/s]Loading weights:  58%|█████▊    | 197/339 [00:14<00:09, 14.61it/s]Loading weights:  61%|██████▏   | 208/339 [00:15<00:11, 11.69it/s]Loading weights:  65%|██████▍   | 220/339 [00:15<00:08, 14.59it/s]Loading weights:  66%|██████▌   | 223/339 [00:16<00:10, 11.16it/s]Loading weights:  68%|██████▊   | 232/339 [00:17<00:09, 11.68it/s]Loading weights:  69%|██████▉   | 234/339 [00:18<00:11,  9.02it/s]Loading weights:  72%|███████▏  | 244/339 [00:18<00:08, 11.03it/s]Loading weights:  73%|███████▎  | 246/339 [00:19<00:09,  9.97it/s]Loading weights:  76%|███████▌  | 256/339 [00:20<00:09,  9.13it/s]Loading weights:  76%|███████▌  | 258/339 [00:20<00:08,  9.30it/s]Loading weights:  79%|███████▉  | 268/339 [00:21<00:06, 10.30it/s]Loading weights:  80%|███████▉  | 270/339 [00:21<00:08,  8.09it/s]Loading weights:  83%|████████▎ | 280/339 [00:22<00:06,  9.02it/s]Loading weights:  83%|████████▎ | 282/339 [00:23<00:07,  7.28it/s]Loading weights:  86%|████████▌ | 292/339 [00:24<00:05,  9.00it/s]Loading weights:  86%|████████▋ | 293/339 [00:24<00:05,  8.72it/s]Loading weights:  90%|████████▉ | 304/339 [00:25<00:04,  8.06it/s]Loading weights:  90%|█████████ | 306/339 [00:26<00:03,  8.40it/s]Loading weights:  93%|█████████▎| 316/339 [00:27<00:02,  9.55it/s]Loading weights:  94%|█████████▎| 317/339 [00:27<00:02,  7.37it/s]Loading weights:  97%|█████████▋| 328/339 [00:28<00:01,  9.13it/s]Loading weights:  97%|█████████▋| 330/339 [00:28<00:00,  9.18it/s]Loading weights: 100%|██████████| 339/339 [00:28<00:00, 11.79it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.70s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.11s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.989, 'I': 0.011} label mass 1.0 tokens 267 0.10s
+SMOKE OK
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:06<36:12,  6.43s/it]Loading weights:   1%|          | 2/339 [00:07<16:52,  3.01s/it]Loading weights:  30%|███       | 102/339 [00:07<00:10, 22.47it/s]Loading weights:  33%|███▎      | 112/339 [00:08<00:11, 20.53it/s]Loading weights:  34%|███▍      | 116/339 [00:08<00:10, 21.18it/s]Loading weights:  37%|███▋      | 126/339 [00:10<00:13, 16.30it/s]Loading weights:  40%|████      | 136/339 [00:10<00:10, 19.60it/s]Loading weights:  42%|████▏     | 141/339 [00:10<00:09, 19.88it/s]Loading weights:  44%|████▎     | 148/339 [00:10<00:09, 19.62it/s]Loading weights:  45%|████▍     | 152/339 [00:11<00:15, 12.36it/s]Loading weights:  47%|████▋     | 160/339 [00:12<00:13, 13.28it/s]Loading weights:  48%|████▊     | 163/339 [00:13<00:17, 10.15it/s]Loading weights:  51%|█████     | 172/339 [00:14<00:17,  9.81it/s]Loading weights:  54%|█████▍    | 184/339 [00:15<00:15, 10.08it/s]Loading weights:  55%|█████▍    | 186/339 [00:15<00:15, 10.08it/s]Loading weights:  58%|█████▊    | 197/339 [00:15<00:09, 15.62it/s]Loading weights:  59%|█████▉    | 200/339 [00:16<00:15,  9.01it/s]Loading weights:  61%|██████▏   | 208/339 [00:17<00:13,  9.99it/s]Loading weights:  65%|██████▍   | 220/339 [00:19<00:13,  8.55it/s]Loading weights:  68%|██████▊   | 232/339 [00:19<00:10, 10.64it/s]Loading weights:  69%|██████▉   | 234/339 [00:20<00:13,  8.05it/s]Loading weights:  72%|███████▏  | 244/339 [00:21<00:10,  9.25it/s]Loading weights:  73%|███████▎  | 246/339 [00:22<00:12,  7.25it/s]Loading weights:  76%|███████▌  | 256/339 [00:23<00:09,  8.81it/s]Loading weights:  79%|███████▉  | 268/339 [00:24<00:08,  8.80it/s]Loading weights:  83%|████████▎ | 280/339 [00:24<00:05, 11.32it/s]Loading weights:  83%|████████▎ | 282/339 [00:25<00:06,  8.97it/s]Loading weights:  86%|████████▌ | 292/339 [00:26<00:04,  9.75it/s]Loading weights:  87%|████████▋ | 294/339 [00:26<00:04,  9.50it/s]Loading weights:  90%|████████▉ | 304/339 [00:27<00:03,  9.45it/s]Loading weights:  90%|████████▉ | 305/339 [00:28<00:03,  9.30it/s]Loading weights:  90%|█████████ | 306/339 [00:28<00:03,  9.27it/s]Loading weights:  93%|█████████▎| 316/339 [00:29<00:02,  9.94it/s]Loading weights:  94%|█████████▎| 317/339 [00:29<00:02,  9.20it/s]Loading weights:  94%|█████████▍| 318/339 [00:29<00:02,  8.85it/s]Loading weights:  97%|█████████▋| 328/339 [00:30<00:00, 11.30it/s]Loading weights:  97%|█████████▋| 329/339 [00:30<00:00, 11.09it/s]Loading weights: 100%|██████████| 339/339 [00:30<00:00, 11.17it/s]
+label first-token ids: {'A': 9654, 'D': 30902, 'I': 51378} device: cuda
+calibration:   0%|          | 0/136 [00:00<?, ?it/s]calibration:  90%|█████████ | 123/136 [00:20<00:02,  6.14it/s]calibration: 100%|██████████| 136/136 [00:22<00:00,  6.17it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2747.38it/s]
+pilot:   0%|          | 0/300 [00:00<?, ?it/s]pilot:   2%|▏         | 5/300 [00:21<21:09,  4.30s/it]pilot:   2%|▏         | 5/300 [00:36<21:09,  4.30s/it]pilot:   3%|▎         | 10/300 [00:43<21:00,  4.35s/it]pilot:   3%|▎         | 10/300 [00:56<21:00,  4.35s/it]pilot:   5%|▌         | 15/300 [01:06<21:17,  4.48s/it]pilot:   5%|▌         | 15/300 [01:16<21:17,  4.48s/it]pilot:   7%|▋         | 20/300 [01:27<20:21,  4.36s/it]pilot:   7%|▋         | 20/300 [01:37<20:21,  4.36s/it]pilot:   8%|▊         | 25/300 [01:48<19:39,  4.29s/it]pilot:   8%|▊         | 25/300 [02:06<19:39,  4.29s/it]pilot:  10%|▉         | 29/300 [02:13<21:55,  4.85s/it]pilot:  10%|▉         | 29/300 [02:26<21:55,  4.85s/it]pilot:  11%|█▏        | 34/300 [02:33<20:16,  4.57s/it]pilot:  11%|█▏        | 34/300 [02:46<20:16,  4.57s/it]pilot:  13%|█▎        | 40/300 [02:58<19:12,  4.43s/it]pilot:  13%|█▎        | 40/300 [03:16<19:12,  4.43s/it]pilot:  15%|█▌        | 45/300 [03:19<18:29,  4.35s/it]pilot:  15%|█▌        | 45/300 [03:36<18:29,  4.35s/it]pilot:  17%|█▋        | 50/300 [03:40<17:57,  4.31s/it]pilot:  17%|█▋        | 50/300 [03:56<17:57,  4.31s/it]pilot:  18%|█▊        | 55/300 [04:02<17:47,  4.36s/it]pilot:  18%|█▊        | 55/300 [04:16<17:47,  4.36s/it]pilot:  20%|██        | 60/300 [04:25<17:43,  4.43s/it]pilot:  20%|██        | 60/300 [04:36<17:43,  4.43s/it]pilot:  21%|██▏       | 64/300 [04:48<18:38,  4.74s/it]pilot:  21%|██▏       | 64/300 [05:06<18:38,  4.74s/it]pilot:  23%|██▎       | 70/300 [05:13<17:30,  4.57s/it]pilot:  23%|██▎       | 70/300 [05:26<17:30,  4.57s/it]pilot:  25%|██▌       | 75/300 [05:35<16:48,  4.48s/it]pilot:  25%|██▌       | 75/300 [05:46<16:48,  4.48s/it]pilot:  27%|██▋       | 81/300 [05:58<15:37,  4.28s/it]pilot:  27%|██▋       | 81/300 [06:16<15:37,  4.28s/it]pilot:  29%|██▊       | 86/300 [06:18<15:03,  4.22s/it]pilot:  29%|██▊       | 86/300 [06:36<15:03,  4.22s/it]pilot:  30%|███       | 91/300 [06:41<14:55,  4.29s/it]pilot:  30%|███       | 91/300 [06:56<14:55,  4.29s/it]pilot:  32%|███▏      | 96/300 [07:02<14:36,  4.30s/it]pilot:  32%|███▏      | 96/300 [07:16<14:36,  4.30s/it]pilot:  33%|███▎      | 100/300 [07:23<14:58,  4.49s/it]pilot:  33%|███▎      | 100/300 [07:36<14:58,  4.49s/it]pilot:  35%|███▌      | 105/300 [07:44<14:27,  4.45s/it]pilot:  35%|███▌      | 105/300 [07:56<14:27,  4.45s/it]pilot:  37%|███▋      | 111/300 [08:11<13:58,  4.44s/it]pilot:  37%|███▋      | 111/300 [08:26<13:58,  4.44s/it]pilot:  39%|███▉      | 117/300 [08:37<13:29,  4.43s/it]pilot:  39%|███▉      | 117/300 [08:56<13:29,  4.43s/it]pilot:  41%|████      | 122/300 [08:59<13:05,  4.41s/it]pilot:  41%|████      | 122/300 [09:16<13:05,  4.41s/it]pilot:  42%|████▏     | 127/300 [09:21<12:38,  4.39s/it]pilot:  42%|████▏     | 127/300 [09:36<12:38,  4.39s/it]pilot:  44%|████▍     | 132/300 [09:41<11:59,  4.28s/it]pilot:  44%|████▍     | 132/300 [09:56<11:59,  4.28s/it]pilot:  46%|████▌     | 137/300 [10:04<11:57,  4.40s/it]pilot:  46%|████▌     | 137/300 [10:16<11:57,  4.40s/it]pilot:  47%|████▋     | 142/300 [10:28<11:54,  4.52s/it]pilot:  47%|████▋     | 142/300 [10:46<11:54,  4.52s/it]pilot:  49%|████▉     | 147/300 [10:49<11:18,  4.43s/it]pilot:  49%|████▉     | 147/300 [11:06<11:18,  4.43s/it]pilot:  51%|█████     | 152/300 [11:11<10:49,  4.39s/it]pilot:  51%|█████     | 152/300 [11:26<10:49,  4.39s/it]pilot:  52%|█████▏    | 157/300 [11:33<10:29,  4.40s/it]pilot:  52%|█████▏    | 157/300 [11:46<10:29,  4.40s/it]pilot:  54%|█████▍    | 162/300 [11:55<10:05,  4.39s/it]pilot:  54%|█████▍    | 162/300 [12:06<10:05,  4.39s/it]pilot:  56%|█████▌    | 167/300 [12:15<09:32,  4.30s/it]pilot:  56%|█████▌    | 167/300 [12:26<09:32,  4.30s/it]pilot:  57%|█████▋    | 171/300 [12:36<09:41,  4.51s/it]pilot:  57%|█████▋    | 171/300 [12:46<09:41,  4.51s/it]pilot:  59%|█████▊    | 176/300 [12:59<09:25,  4.56s/it]pilot:  59%|█████▊    | 176/300 [13:16<09:25,  4.56s/it]pilot:  60%|██████    | 181/300 [13:21<08:52,  4.48s/it]pilot:  60%|██████    | 181/300 [13:36<08:52,  4.48s/it]pilot:  62%|██████▏   | 186/300 [13:41<08:14,  4.34s/it]pilot:  62%|██████▏   | 186/300 [13:56<08:14,  4.34s/it]pilot:  64%|██████▎   | 191/300 [14:07<08:20,  4.59s/it]pilot:  64%|██████▎   | 191/300 [14:17<08:20,  4.59s/it]pilot:  66%|██████▌   | 197/300 [14:33<07:43,  4.50s/it]pilot:  66%|██████▌   | 197/300 [14:46<07:43,  4.50s/it]pilot:  67%|██████▋   | 202/300 [14:56<07:24,  4.54s/it]pilot:  67%|██████▋   | 202/300 [15:06<07:24,  4.54s/it]pilot:  69%|██████▉   | 207/300 [15:19<07:03,  4.55s/it]pilot:  69%|██████▉   | 207/300 [15:36<07:03,  4.55s/it]pilot:  71%|███████   | 212/300 [15:40<06:32,  4.46s/it]pilot:  71%|███████   | 212/300 [15:56<06:32,  4.46s/it]pilot:  72%|███████▏  | 216/300 [16:02<06:35,  4.71s/it]pilot:  72%|███████▏  | 216/300 [16:16<06:35,  4.71s/it]pilot:  74%|███████▎  | 221/300 [16:25<06:10,  4.69s/it]pilot:  74%|███████▎  | 221/300 [16:36<06:10,  4.69s/it]pilot:  75%|███████▌  | 226/300 [16:49<05:49,  4.73s/it]pilot:  75%|███████▌  | 226/300 [17:06<05:49,  4.73s/it]pilot:  77%|███████▋  | 231/300 [17:11<05:20,  4.64s/it]pilot:  77%|███████▋  | 231/300 [17:26<05:20,  4.64s/it]pilot:  78%|███████▊  | 235/300 [17:32<05:12,  4.80s/it]pilot:  78%|███████▊  | 235/300 [17:46<05:12,  4.80s/it]pilot:  80%|███████▉  | 239/300 [17:58<05:20,  5.25s/it]pilot:  80%|███████▉  | 239/300 [18:16<05:20,  5.25s/it]pilot:  82%|████████▏ | 245/300 [18:22<04:22,  4.77s/it]pilot:  82%|████████▏ | 245/300 [18:36<04:22,  4.77s/it]pilot:  83%|████████▎ | 249/300 [18:43<04:09,  4.89s/it]pilot:  83%|████████▎ | 249/300 [18:56<04:09,  4.89s/it]pilot:  84%|████████▍ | 253/300 [19:03<03:53,  4.97s/it]pilot:  84%|████████▍ | 253/300 [19:16<03:53,  4.97s/it]pilot:  86%|████████▌ | 258/300 [19:26<03:21,  4.80s/it]pilot:  86%|████████▌ | 258/300 [19:36<03:21,  4.80s/it]pilot:  87%|████████▋ | 262/300 [19:47<03:07,  4.92s/it]pilot:  87%|████████▋ | 262/300 [19:57<03:07,  4.92s/it]pilot:  89%|████████▉ | 267/300 [20:07<02:33,  4.64s/it]pilot:  89%|████████▉ | 267/300 [20:17<02:33,  4.64s/it]pilot:  91%|█████████ | 273/300 [20:33<02:02,  4.55s/it]pilot:  91%|█████████ | 273/300 [20:46<02:02,  4.55s/it]pilot:  93%|█████████▎| 278/300 [20:55<01:39,  4.51s/it]pilot:  93%|█████████▎| 278/300 [21:06<01:39,  4.51s/it]pilot:  94%|█████████▍| 283/300 [21:20<01:18,  4.63s/it]pilot:  94%|█████████▍| 283/300 [21:36<01:18,  4.63s/it]pilot:  96%|█████████▌| 288/300 [21:42<00:54,  4.58s/it]pilot:  96%|█████████▌| 288/300 [21:56<00:54,  4.58s/it]pilot:  97%|█████████▋| 292/300 [22:03<00:37,  4.74s/it]pilot:  97%|█████████▋| 292/300 [22:16<00:37,  4.74s/it]pilot:  99%|█████████▊| 296/300 [22:26<00:20,  5.02s/it]pilot:  99%|█████████▊| 296/300 [22:36<00:20,  5.02s/it]pilot: 100%|██████████| 300/300 [22:43<00:00,  4.55s/it]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+13800 rows, temperature 3.924
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-3fv2db0z'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-3fv2db0z': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+# Pilot tables (generated by pilot_report.py)
+
+**Oracle results (oracle_critical, oracle_certify) are a DIAGNOSTIC UPPER BOUND, NOT A METHOD.** They use gold
+labels to choose which spans to restore, and no system has those labels at inference time.
+
+## Full-context model vs decision rule
+
+Raw argmax is the model's most likely label; it ignores the loss matrix and is unaffected by temperature.
+The cost-sensitive decision also applies temperature and the loss matrix.
+
+| decision       |   B0 accuracy |   majority rate | beats majority   |   escalation rate |
+|:---------------|--------------:|----------------:|:-----------------|------------------:|
+| argmax         |          0.67 |           0.497 | True             |             0.053 |
+| cost_sensitive |          0.52 |           0.497 | True             |             0.55  |
+
+**H1 verdict, current criteria, decision rule argmax: SUPPORTED**
+
+|   r |   e_comp |   oracle fix (upper bound) |   placebo fix |   matched errors |   constraint placebo fix (matched) |   oracle fix (same errors) | all met   |
+|----:|---------:|---------------------------:|--------------:|-----------------:|-----------------------------------:|---------------------------:|:----------|
+| 0.2 |    0.433 |                      0.638 |         0.162 |              129 |                              0.287 |                      0.643 | True      |
+| 0.4 |    0.323 |                      0.649 |         0.144 |               95 |                              0.274 |                      0.663 | True      |
+| 0.6 |    0.277 |                      0.614 |         0.084 |               78 |                              0.256 |                      0.641 | True      |
+
+**H1 verdict, original criteria (v1), decision rule cost_sensitive: SUPPORTED**
+
+|   r |   e_comp |   oracle fix (upper bound) |   placebo fix | all met   |
+|----:|---------:|---------------------------:|--------------:|:----------|
+| 0.2 |    0.317 |                      0.747 |         0.095 | True      |
+| 0.4 |    0.27  |                      0.667 |         0.074 | True      |
+| 0.6 |    0.227 |                      0.662 |         0.029 | True      |
+
+## Run
+
+- Started 2026-12-01 05:57:25, finished 2026-12-01 06:20:32; git `4eddc4fd6754aa82a2c16885a4247095a5a7dc66`; seed 20261130
+- Qwen/Qwen2.5-7B-Instruct on cuda; proxy distilbert/distilgpt2, T=480
+- 300 instances, 13800 decision rows; labels {'I': 66, 'D': 149, 'A': 85}
+- Label first-token ids {'A': 9654, 'D': 30902, 'I': 51378}; mean probability on the three label tokens (full context): 1.000
+- Temperature 3.924, fit on 136 calibration instances (NLL 1.372 at T=1, 0.769 fitted; uniform = 1.099)
+
+## Trivial baselines
+
+| policy   |   accuracy |   loss |
+|:---------|-----------:|-------:|
+| always A |      0.283 |  7.167 |
+| always D |      0.497 |  1.007 |
+| always H |      0.22  |  0.78  |
+
+## Decision rule: cost_sensitive (secondary)
+
+### Full-context (B0) decisions by true label
+
+| y   |   d=A |   d=D |   d=H |
+|:----|------:|------:|------:|
+| A   |    12 |     1 |    72 |
+| D   |     0 |   100 |    49 |
+| I   |    22 |     0 |    44 |
+
+### Errors and cost (mean tokens per instance)
+
+| method          |   r |   accuracy |   e_UA |   e_IR |   e_UD |   e_UE |   loss |   coverage |   escalation |   tokens |   proxy_tokens |   r_w |   r_tok |   e_comp | e_comp 95% CI   |   e_comp_UA |   flip_rate |
+|:----------------|----:|-----------:|-------:|-------:|-------:|-------:|-------:|-----------:|-------------:|---------:|---------------:|------:|--------:|---------:|:----------------|------------:|------------:|
+| B0 full         | 1   |      0.52  |  0.073 |  0.003 |  0     |  0.403 |  1.143 |      0.45  |        0.55  |  491.9   |          0     | 1     |   1     |  nan     | nan             |     nan     |     nan     |
+| absp_column_sum | 0.2 |      0.227 |  0.01  |  0.007 |  0.007 |  0.75  |  0.877 |      0.043 |        0.957 |  230.92  |        317.633 | 0.198 |   0.196 |    0.367 | [0.32, 0.41]    |       0.003 |       0.46  |
+| absp_column_sum | 0.4 |      0.33  |  0.013 |  0.043 |  0.013 |  0.6   |  0.847 |      0.207 |        0.793 |  295.97  |        317.633 | 0.398 |   0.395 |    0.287 | [0.24, 0.33]    |       0.003 |       0.43  |
+| absp_column_sum | 0.6 |      0.413 |  0.053 |  0.05  |  0.027 |  0.457 |  1.143 |      0.39  |        0.61  |  361.477 |        317.633 | 0.598 |   0.596 |    0.187 | [0.15, 0.23]    |       0.007 |       0.333 |
+| absp_normalized | 0.2 |      0.277 |  0.023 |  0.037 |  0.013 |  0.65  |  0.983 |      0.16  |        0.84  |  230.607 |        317.633 | 0.198 |   0.198 |    0.317 | [0.27, 0.37]    |       0.01  |       0.427 |
+| absp_normalized | 0.4 |      0.323 |  0.037 |  0.023 |  0.023 |  0.593 |  1.053 |      0.237 |        0.763 |  295.283 |        317.633 | 0.398 |   0.396 |    0.27  | [0.23, 0.32]    |       0.013 |       0.373 |
+| absp_normalized | 0.6 |      0.37  |  0.067 |  0.017 |  0.003 |  0.543 |  1.25  |      0.29  |        0.71  |  362.733 |        317.633 | 0.598 |   0.603 |    0.227 | [0.18, 0.27]    |       0.03  |       0.327 |
+| random          | 0.2 |      0.233 |  0     |  0.003 |  0.003 |  0.76  |  0.773 |      0.023 |        0.977 |  231.677 |          0     | 0.198 |   0.198 |    0.363 | [0.32, 0.41]    |       0     |       0.447 |
+| random          | 0.4 |      0.287 |  0.003 |  0.027 |  0.01  |  0.673 |  0.78  |      0.12  |        0.88  |  296.517 |          0     | 0.398 |   0.398 |    0.32  | [0.27, 0.37]    |       0     |       0.437 |
+| random          | 0.6 |      0.35  |  0.02  |  0.04  |  0.01  |  0.58  |  0.88  |      0.227 |        0.773 |  361.183 |          0     | 0.598 |   0.596 |    0.27  | [0.22, 0.32]    |       0.01  |       0.407 |
+
+### Recovery (oracle = diagnostic upper bound, not a method; n/a when there is nothing to fix)
+
+| method          |   r |   comp. errors |   flips |   oracle_critical: errors fixed |   oracle_critical: flips undone |   oracle_critical: accuracy |   oracle_critical: tokens |   oracle_certify: errors fixed |   oracle_certify: flips undone |   oracle_certify: accuracy |   oracle_certify: tokens |   placebo: errors fixed |   placebo: flips undone |   placebo: accuracy |   placebo: tokens |   constraint placebo: matched errors |   constraint placebo: fixed (matched) |   oracle_critical: fixed (same errors) |   placebo_constraint: accuracy |
+|:----------------|----:|---------------:|--------:|--------------------------------:|--------------------------------:|----------------------------:|--------------------------:|-------------------------------:|-------------------------------:|---------------------------:|-------------------------:|------------------------:|------------------------:|--------------------:|------------------:|-------------------------------------:|--------------------------------------:|---------------------------------------:|-------------------------------:|
+| absp_column_sum | 0.2 |            110 |     138 |                           0.845 |                           0.688 |                       0.63  |                   240.14  |                          0.882 |                          0.855 |                      0.567 |                  261.243 |                   0.036 |                   0.043 |               0.223 |           242.917 |                                  110 |                                 0.082 |                                  0.845 |                          0.243 |
+| absp_column_sum | 0.4 |             86 |     129 |                           0.826 |                           0.581 |                       0.613 |                   302.153 |                          0.907 |                          0.829 |                      0.573 |                  316.663 |                   0.058 |                   0.054 |               0.347 |           304.207 |                                   81 |                                 0.123 |                                  0.877 |                          0.34  |
+| absp_column_sum | 0.6 |             56 |     100 |                           0.714 |                           0.49  |                       0.58  |                   365.23  |                          0.857 |                          0.74  |                      0.587 |                  373.863 |                   0     |                   0.03  |               0.413 |           365.907 |                                   45 |                                 0.044 |                                  0.844 |                          0.393 |
+| absp_normalized | 0.2 |             95 |     128 |                           0.747 |                           0.625 |                       0.577 |                   242.503 |                          0.758 |                          0.719 |                      0.55  |                  264.417 |                   0.095 |                   0.094 |               0.283 |           242.32  |                                   93 |                                 0.151 |                                  0.763 |                          0.27  |
+| absp_normalized | 0.4 |             81 |     112 |                           0.667 |                           0.545 |                       0.543 |                   304.357 |                          0.778 |                          0.768 |                      0.53  |                  320.737 |                   0.074 |                   0.089 |               0.35  |           304.593 |                                   78 |                                 0.115 |                                  0.692 |                          0.323 |
+| absp_normalized | 0.6 |             68 |      98 |                           0.662 |                           0.541 |                       0.527 |                   368.22  |                          0.794 |                          0.745 |                      0.537 |                  378.613 |                   0.029 |                   0.092 |               0.367 |           369.297 |                                   65 |                                 0.123 |                                  0.677 |                          0.357 |
+| random          | 0.2 |            109 |     134 |                           0.844 |                           0.694 |                       0.607 |                   243.46  |                          0.835 |                          0.806 |                      0.583 |                  265.373 |                   0.101 |                   0.082 |               0.27  |           243.32  |                                  109 |                                 0.128 |                                  0.844 |                          0.257 |
+| random          | 0.4 |             96 |     131 |                           0.823 |                           0.649 |                       0.62  |                   305.42  |                          0.896 |                          0.847 |                      0.573 |                  321.89  |                   0.104 |                   0.107 |               0.317 |           305.26  |                                   96 |                                 0.156 |                                  0.823 |                          0.33  |
+| random          | 0.6 |             81 |     122 |                           0.778 |                           0.59  |                       0.593 |                   367.427 |                          0.889 |                          0.795 |                      0.57  |                  378.397 |                   0.025 |                   0.074 |               0.337 |           367.013 |                                   81 |                                 0.099 |                                  0.778 |                          0.35  |
+
+## Decision rule: argmax (PRIMARY, used for the H1 verdict)
+
+### Full-context (B0) decisions by true label
+
+| y   |   d=A |   d=D |   d=H |
+|:----|------:|------:|------:|
+| A   |    75 |    10 |     0 |
+| D   |    17 |   121 |    11 |
+| I   |    54 |     7 |     5 |
+
+### Errors and cost (mean tokens per instance)
+
+| method          |   r |   accuracy |   e_UA |   e_IR |   e_UD |   e_UE |   loss |   coverage |   escalation |   tokens |   proxy_tokens |   r_w |   r_tok |   e_comp | e_comp 95% CI   |   e_comp_UA |   flip_rate |
+|:----------------|----:|-----------:|-------:|-------:|-------:|-------:|-------:|-----------:|-------------:|---------:|---------------:|------:|--------:|---------:|:----------------|------------:|------------:|
+| B0 full         | 1   |      0.67  |  0.237 |  0.033 |  0.023 |  0.037 |  2.517 |      0.947 |        0.053 |  491.9   |          0     | 1     |   1     |  nan     | nan             |     nan     |     nan     |
+| absp_column_sum | 0.2 |      0.247 |  0.237 |  0.053 |  0.017 |  0.447 |  2.953 |      0.453 |        0.547 |  230.92  |        317.633 | 0.198 |   0.196 |    0.523 | [0.47, 0.57]    |       0.113 |       0.707 |
+| absp_column_sum | 0.4 |      0.437 |  0.23  |  0.13  |  0.047 |  0.157 |  2.81  |      0.777 |        0.223 |  295.97  |        317.633 | 0.398 |   0.395 |    0.33  | [0.28, 0.38]    |       0.103 |       0.49  |
+| absp_column_sum | 0.6 |      0.523 |  0.203 |  0.14  |  0.063 |  0.07  |  2.51  |      0.903 |        0.097 |  361.477 |        317.633 | 0.598 |   0.596 |    0.223 | [0.18, 0.27]    |       0.057 |       0.353 |
+| absp_normalized | 0.2 |      0.367 |  0.16  |  0.093 |  0.043 |  0.337 |  2.21  |      0.56  |        0.44  |  230.607 |        317.633 | 0.198 |   0.198 |    0.433 | [0.38, 0.49]    |       0.07  |       0.64  |
+| absp_normalized | 0.4 |      0.447 |  0.213 |  0.07  |  0.053 |  0.217 |  2.597 |      0.713 |        0.287 |  295.283 |        317.633 | 0.398 |   0.396 |    0.323 | [0.27, 0.38]    |       0.077 |       0.507 |
+| absp_normalized | 0.6 |      0.467 |  0.287 |  0.07  |  0.03  |  0.147 |  3.213 |      0.823 |        0.177 |  362.733 |        317.633 | 0.598 |   0.603 |    0.277 | [0.23, 0.33]    |       0.107 |       0.41  |
+| random          | 0.2 |      0.283 |  0.08  |  0.063 |  0.01  |  0.563 |  1.51  |      0.27  |        0.73  |  231.677 |          0     | 0.198 |   0.198 |    0.55  | [0.50, 0.60]    |       0.03  |       0.797 |
+| random          | 0.4 |      0.387 |  0.127 |  0.11  |  0.037 |  0.34  |  1.9   |      0.56  |        0.44  |  296.517 |          0     | 0.398 |   0.398 |    0.417 | [0.37, 0.47]    |       0.043 |       0.603 |
+| random          | 0.6 |      0.46  |  0.207 |  0.1   |  0.047 |  0.187 |  2.547 |      0.76  |        0.24  |  361.183 |          0     | 0.598 |   0.596 |    0.3   | [0.26, 0.34]    |       0.08  |       0.46  |
+
+### Recovery (oracle = diagnostic upper bound, not a method; n/a when there is nothing to fix)
+
+| method          |   r |   comp. errors |   flips |   oracle_critical: errors fixed |   oracle_critical: flips undone |   oracle_critical: accuracy |   oracle_critical: tokens |   oracle_certify: errors fixed |   oracle_certify: flips undone |   oracle_certify: accuracy |   oracle_certify: tokens |   placebo: errors fixed |   placebo: flips undone |   placebo: accuracy |   placebo: tokens |   constraint placebo: matched errors |   constraint placebo: fixed (matched) |   oracle_critical: fixed (same errors) |   placebo_constraint: accuracy |
+|:----------------|----:|---------------:|--------:|--------------------------------:|--------------------------------:|----------------------------:|--------------------------:|-------------------------------:|-------------------------------:|---------------------------:|-------------------------:|------------------------:|------------------------:|--------------------:|------------------:|-------------------------------------:|--------------------------------------:|---------------------------------------:|-------------------------------:|
+| absp_column_sum | 0.2 |            157 |     212 |                           0.707 |                           0.557 |                       0.71  |                   240.14  |                          0.943 |                          0.858 |                      0.71  |                  261.243 |                   0.096 |                   0.104 |               0.283 |           242.917 |                                  157 |                                 0.178 |                                  0.707 |                          0.267 |
+| absp_column_sum | 0.4 |             99 |     147 |                           0.586 |                           0.415 |                       0.683 |                   302.153 |                          0.899 |                          0.796 |                      0.713 |                  316.663 |                   0.091 |                   0.095 |               0.433 |           304.207 |                                   79 |                                 0.152 |                                  0.734 |                          0.427 |
+| absp_column_sum | 0.6 |             67 |     106 |                           0.463 |                           0.321 |                       0.647 |                   365.23  |                          0.866 |                          0.764 |                      0.707 |                  373.863 |                   0.015 |                   0.019 |               0.513 |           365.907 |                                   33 |                                 0.091 |                                  0.879 |                          0.477 |
+| absp_normalized | 0.2 |            130 |     192 |                           0.638 |                           0.49  |                       0.64  |                   242.503 |                          0.892 |                          0.802 |                      0.697 |                  264.417 |                   0.162 |                   0.135 |               0.4   |           242.32  |                                  129 |                                 0.287 |                                  0.643 |                          0.39  |
+| absp_normalized | 0.4 |             97 |     152 |                           0.649 |                           0.474 |                       0.653 |                   304.357 |                          0.907 |                          0.776 |                      0.683 |                  320.737 |                   0.144 |                   0.138 |               0.467 |           304.593 |                                   95 |                                 0.274 |                                  0.663 |                          0.47  |
+| absp_normalized | 0.6 |             83 |     123 |                           0.614 |                           0.455 |                       0.643 |                   368.22  |                          0.831 |                          0.707 |                      0.687 |                  378.613 |                   0.084 |                   0.098 |               0.46  |           369.297 |                                   78 |                                 0.256 |                                  0.641 |                          0.5   |
+| random          | 0.2 |            165 |     239 |                           0.679 |                           0.494 |                       0.7   |                   243.46  |                          0.958 |                          0.845 |                      0.753 |                  265.373 |                   0.103 |                   0.105 |               0.317 |           243.32  |                                  165 |                                 0.261 |                                  0.679 |                          0.33  |
+| random          | 0.4 |            125 |     181 |                           0.616 |                           0.453 |                       0.64  |                   305.42  |                          0.928 |                          0.801 |                      0.727 |                  321.89  |                   0.112 |                   0.105 |               0.393 |           305.26  |                                  125 |                                 0.216 |                                  0.616 |                          0.377 |
+| random          | 0.6 |             90 |     138 |                           0.633 |                           0.457 |                       0.673 |                   367.427 |                          0.9   |                          0.754 |                      0.713 |                  378.397 |                   0.1   |                   0.094 |               0.457 |           367.013 |                                   90 |                                 0.189 |                                  0.633 |                          0.447 |
+
+## Placebo length matching (mean words per instance in the restored spans)
+
+| method          |   r |   oracle_critical: words restored |   placebo: words restored |
+|:----------------|----:|----------------------------------:|--------------------------:|
+| absp_normalized | 0.2 |                            10.713 |                    11.163 |
+| absp_normalized | 0.4 |                             9.737 |                    10.14  |
+| absp_normalized | 0.6 |                             9.197 |                     9.563 |
+| absp_column_sum | 0.2 |                            12.167 |                    12.613 |
+| absp_column_sum | 0.4 |                             9.393 |                     9.93  |
+| absp_column_sum | 0.6 |                             6.47  |                     7.053 |
+| random          | 0.2 |                            12.167 |                    12.607 |
+| random          | 0.4 |                            12.167 |                    12.607 |
+| random          | 0.6 |                            12.167 |                    12.597 |
+
+## What compression drops (omitted = under 50% of words kept)
+
+| method          |   r |   omitted spans |   share gold-critical |   share in certifying set |   critical spans |   critical omitted |   critical not intact |   instances with a critical span |   of those, >=1 omitted | placebo size matched   |
+|:----------------|----:|----------------:|----------------------:|--------------------------:|-----------------:|-------------------:|----------------------:|---------------------------------:|------------------------:|:-----------------------|
+| absp_normalized | 0.2 |            5423 |                 0.05  |                     0.138 |              320 |              0.841 |                 0.875 |                              300 |                   0.857 | 300/300                |
+| absp_normalized | 0.4 |            4401 |                 0.05  |                     0.135 |              320 |              0.681 |                 0.778 |                              300 |                   0.707 | 300/300                |
+| absp_normalized | 0.6 |            2670 |                 0.042 |                     0.131 |              320 |              0.35  |                 0.728 |                              300 |                   0.37  | 300/300                |
+| absp_column_sum | 0.2 |            5558 |                 0.037 |                     0.123 |              320 |              0.647 |                 1     |                              300 |                   0.683 | 300/300                |
+| absp_column_sum | 0.4 |            4223 |                 0.034 |                     0.114 |              320 |              0.453 |                 0.806 |                              300 |                   0.483 | 300/300                |
+| absp_column_sum | 0.6 |            2626 |                 0.029 |                     0.089 |              320 |              0.238 |                 0.562 |                              300 |                   0.253 | 300/300                |
+| random          | 0.2 |            6638 |                 0.047 |                     0.136 |              320 |              0.984 |                 1     |                              300 |                   0.983 | 300/300                |
+| random          | 0.4 |            4877 |                 0.051 |                     0.142 |              320 |              0.778 |                 1     |                              300 |                   0.783 | 300/300                |
+| random          | 0.6 |            1247 |                 0.061 |                     0.151 |              320 |              0.238 |                 1     |                              300 |                   0.253 | 300/300                |
+
+end 2026-12-01T06:20:40Z
