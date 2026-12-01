@@ -443,11 +443,32 @@ $\widehat{p}_t$ and $\widehat{R}^{\star}_t$; the
 structural importance, relevance, and category of
 the candidate evidence; whether the candidate is
 linked by $\widehat{\mathcal{E}}$ to a span in $E_t$;
-the number of unresolved dependencies in $E_t$; the
-previous verification outcome; and the acquisition
-cost. The dependency-link feature is what allows the
-estimator to assign high utility to an omitted
-exception even when $\widehat{p}_t$ is confident.
+a soft link, defined below; and the acquisition cost.
+
+Under closure selection, every predicted dependency of
+a retained span is itself retained, so the hard-link
+feature is always zero
+(Proposition~\ref{prop:invariants}(i)). The critical
+clauses that remain omitted are those whose dependency
+the extractor failed to predict. To expose them, the
+soft link of a candidate span $\sigma$ is its maximum
+embedding similarity to any retained span:
+
+\begin{equation}
+\ell^{\mathrm{soft}}(\sigma\mid E_t)
+=
+\max_{\sigma'\in E_t}
+\cos\bigl(\mathbf{e}(\sigma),\mathbf{e}(\sigma')\bigr),
+\end{equation}
+
+where $\mathbf{e}(\cdot)$ is the sentence embedding
+already computed by the extractor, so the feature
+requires no additional model calls. Combined with the
+predicted category, the soft link allows the estimator
+to assign high utility to an omitted exception that is
+semantically related to a retained rule, even when no
+dependency was predicted and $\widehat{p}_t$ is
+confident.
 
 Ridge regression and gradient-boosted trees are
 compared. Development, calibration, and test
@@ -505,8 +526,8 @@ Following Chain of Agents~\cite{zhang2024chain}, the
 context is partitioned into source-indexed chunks
 $C=C_1\Vert\cdots\Vert C_K$. Worker $W_k$ receives
 the original chunk $C_k$, the query, the current
-evidence, and a request $r_t$ generated from the
-unresolved dependencies in $E_t$:
+evidence, and a request $r_t$ listing the omitted
+spans in $C_k$ with the highest estimated utility:
 
 \begin{equation}
 E(a)
@@ -533,23 +554,24 @@ effect of selective activation.
 the maximum number of worker calls.}
 
 % ==========================================
-\subsection{Verification and Termination}
+\subsection{Termination and Escalation}
 \label{subsec:verification}
 
-Before committing to an autonomous action, the
-controller applies a deterministic check
-$v_t=V(E_t,d_t^{\star},\widehat{G})\in\{\mathrm{pass},\mathrm{fail}\}$.
-The check fails if a span in $E_t$ has a dependency
-in $U_t$, or if $E_t$ contains spans of opposing
-constraint categories that apply to the query and
-are not resolved by an exception. When the process
-stops, $d_t^{\star}$ is returned if $v_t=\mathrm{pass}$
-and $H$ is returned otherwise. Verification is a
-consistency check on the evidence; it does not
-guarantee policy correctness.
+The process stops when no feasible acquisition has
+estimated utility above $\epsilon$, or when $t=J$, and
+returns the cost-sensitive action $d_t^{\star}$.
+Escalation therefore arises only from the decision
+rule of Section~\ref{subsec:decision_rule}, which
+selects $H$ when its expected loss is lowest.
 
-\todo{Finalize the conflict rule and report how
-often verification triggers escalation.}
+An evidence-consistency check, which would escalate
+whenever a retained span has a predicted dependency in
+$U_t$, was considered and rejected. Under closure
+selection such a check can never fail: $E_0$ is closed
+under $\widehat{\mathcal{E}}$, and every retrieval adds
+a closed set. The check therefore cannot detect the
+missed dependencies that cause compression errors, and
+it is reported only as a diagnostic.
 
 % ==========================================
 \subsection{Algorithm}
@@ -575,7 +597,6 @@ evidence $E$
 \For{$t=0,1,\ldots,J$}
     \State $\widehat{p}_t\gets\Call{EstimateStatus}{F_{\theta},C|_{E_t},q}$
     \State $d_t^{\star}\gets\arg\min_{d\in\mathcal{D}}R_{\widehat{p}_t}(d)$
-    \State $v_t\gets V(E_t,d_t^{\star},\widehat{G})$
     \If{$t<J$}
         \State $\mathcal{Q}\gets\{a\in\mathcal{Q}(s_t):a\notin h_t\}$
     \Else
@@ -587,18 +608,14 @@ evidence $E$
     \EndIf
     \If{$\mathcal{Q}=\emptyset$ \textbf{or}
         $\widehat{U}(a_t^{\star}\mid s_t)\leq\epsilon$}
-        \If{$v_t=\mathrm{pass}$}
-            \State \Return $(d_t^{\star},E_t)$
-        \Else
-            \State \Return $(H,E_t)$
-        \EndIf
+        \State \Return $(d_t^{\star},E_t)$
     \EndIf
     \State $(E_{\mathrm{new}},c)\gets\Call{Acquire}{a_t^{\star}}$
     \State $E_{\mathrm{new}}\gets\Call{MatchSource}{E_{\mathrm{new}},C}$
     \State $E_{t+1}\gets E_t\cup E_{\mathrm{new}}$;\;
     $U_{t+1}\gets U_t\setminus E_{\mathrm{new}}$
     \State $b_{t+1}\gets b_t-c$;\;
-    $h_{t+1}\gets h_t\cup\{(a_t^{\star},v_t)\}$
+    $h_{t+1}\gets h_t\cup\{a_t^{\star}\}$
 \EndFor
 \end{algorithmic}
 \end{algorithm}
@@ -629,11 +646,13 @@ R(A)=7.50,\quad R(D)=0.60,\quad R(H)=0.95,
 so $d_0^{\star}=D$, an incorrect rejection with
 realized loss $2$. Because the model is fairly
 confident, model-based VOI under its own beliefs is
-typically small. The omitted exemption, however, is linked by
-$\widehat{\mathcal{E}}$ to the retained rule, so the
-dependency-link feature gives it a high
-$\widehat{V}_{\phi}$, and the controller retrieves
-that single span.
+typically small. The extractor did not predict the
+dependency between the rule and the exemption, which is
+why compression omitted it. However, the omitted span
+is categorized as an exception and has a high soft link
+to the retained authorization rule, so
+$\widehat{V}_{\phi}$ assigns it high utility, and the
+controller retrieves that single span.
 
 If the model then returns
 $\widehat{p}_1=(0.96,0.03,0.01)$:
