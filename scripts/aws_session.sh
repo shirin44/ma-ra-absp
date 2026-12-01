@@ -14,11 +14,16 @@ ID=${1:?instance ID required}
 [ "${2:-}" = "--go" ] || { echo "Refusing to start a billed instance without --go"; exit 2; }
 TAG=${3:-qwen7b}
 STORAGE=${STORAGE:-home}
-DATA=${DATA:-pilot}                 # pilot, or confirm (the pre-registered re-test)
-case "$DATA" in pilot|confirm) ;; *) echo "DATA must be pilot or confirm"; exit 2 ;; esac
+DATA=${DATA:-pilot}
+case "$DATA" in
+  pilot|confirm) OUT=results/pilot/$TAG; DONE_FILE=meta.json ;;
+  p5_rollouts) OUT=results/phase5/$TAG; DONE_FILE=rollouts_meta.json ;;
+  p5_test) OUT=results/phase5/$TAG; DONE_FILE=eval_test.jsonl ;;      # one run only, see PHASE5_PLAN.md
+  *) echo "DATA must be pilot, confirm, p5_rollouts or p5_test"; exit 2 ;;
+esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }
-[ ! -e "results/pilot/$TAG/meta.json" ] || { echo "results/pilot/$TAG already holds a finished run"; exit 2; }
+[ ! -e "$OUT/$DONE_FILE" ] || { echo "$OUT already holds a finished run"; exit 2; }
 export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=
 KEY=$HOME/.ssh/aisi-gpu-key.pem
 MAX_MIN=${MAX_MIN:-120}             # the on-instance timer shuts it down after this many minutes
@@ -103,8 +108,8 @@ scp "${OPTS[@]}" "$BUNDLE" "$HOST:$ROOT/repo.bundle"
 BACKUP=/home/ubuntu/$NAME-results
 ssh "${OPTS[@]}" "$HOST" "mkdir $BACKUP && git clone -q $ROOT/repo.bundle $DIR"
 # Save this first, so a session can always be collected.
-printf 'ID=%s\nIP=%s\nBACKUP=%s\nTAG=%s\nT0=%s\nRATE=%s\nSG=%s\nRULE=%s\n' \
-  "$ID" "$IP" "$BACKUP" "$TAG" "$T0" "$RATE" "${SG:-}" "$RULE" > "$STATE_FILE.tmp"
+printf 'ID=%s\nIP=%s\nBACKUP=%s\nOUT=%s\nTAG=%s\nT0=%s\nRATE=%s\nSG=%s\nRULE=%s\n' \
+  "$ID" "$IP" "$BACKUP" "$OUT" "$TAG" "$T0" "$RATE" "${SG:-}" "$RULE" > "$STATE_FILE.tmp"
 # OOMPolicy=continue: if a Python process runs out of memory, the job can still save its log.
 # ExecStopPost=+...: systemd shuts the instance down (as root) however the job ends.
 ssh "${OPTS[@]}" "$HOST" "sudo systemd-run --unit=maraabsp --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu \

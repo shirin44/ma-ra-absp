@@ -17,7 +17,7 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 from huggingface_hub import snapshot_download
 from maraabsp.experiments.common import load_cfg
 c = load_cfg()
-for m in (c["decision"]["main_model"], c["compression"]["proxy_model"]):
+for m in (c["decision"]["main_model"], c["compression"]["proxy_model"], c["extractor"]["encoder"]):
     print(m, snapshot_download(m, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model"]))
 PY
 echo "SETUP OK"

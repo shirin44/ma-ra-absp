@@ -36,6 +36,7 @@ class Extraction:
     mandatory: list
     tokens: int      # encoder tokens processed (part of C_init)
     latency: float
+    query_tokens: int = 0   # the part of `tokens` spent on the query
 
 
 def categorize(text):
@@ -75,11 +76,12 @@ class Extractor:
         batch = texts + [inst["query"]]
         E = self.enc.encode(batch, normalize_embeddings=True, show_progress_bar=False)
         rho = np.clip(E[:-1] @ E[-1], 0, 1).astype(float).tolist()   # rho_i in [0, 1]
-        n_tok = int(sum(len(x) for x in self.enc.tokenizer(batch, truncation=True,
-                                                           max_length=self.enc.max_seq_length)["input_ids"]))
+        per_text = [len(x) for x in self.enc.tokenizer(batch, truncation=True,
+                                                       max_length=self.enc.max_seq_length)["input_ids"]]
+        n_tok = int(sum(per_text))
         # "rule" is not one of the taxonomy's constraint types (Sections 3.4 and 4.3)
         M = [i for i in range(len(texts)) if kappa[i] not in ("neutral", "rule") and rho[i] > self.rho_min]
-        return Extraction(kappa, rho, predict_edges(texts, kappa), M, n_tok, time.perf_counter() - t0)
+        return Extraction(kappa, rho, predict_edges(texts, kappa), M, n_tok, time.perf_counter() - t0, per_text[-1])
 
 
 def prf(tp, fp, fn):

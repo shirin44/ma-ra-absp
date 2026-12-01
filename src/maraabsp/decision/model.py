@@ -62,6 +62,10 @@ class DecisionModel:
                 {"role": "user", "content": USER.format(evidence=evidence, query=query, **self.labels)}]
         return self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
 
+    def n_tokens(self, evidence, query):
+        """Exact token count of the decision prompt (no model call)."""
+        return len(self.tok(self.prompt(evidence, query), add_special_tokens=False).input_ids)
+
     def score(self, evidence, query):
         """Returns {logp: [A, D, I], mass, tokens, latency}. mass = total probability on the three label
         tokens. Latency is from the run that filled the cache. Each call counts as one model call."""

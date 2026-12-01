@@ -55,10 +55,11 @@ class SemanticExtractor(Extractor):
         rho = np.clip(S @ q, 0, 1).astype(float).tolist()
         scores = np.stack([np.sort(S @ self.protos[c].T, axis=1)[:, -TOP_K:].mean(1) for c in self.cats], axis=1)
         kappa = [self.cats[i] for i in scores.argmax(1)]
-        n_tok = int(sum(len(x) for x in self.enc.tokenizer(batch, truncation=True,
-                                                           max_length=self.enc.max_seq_length)["input_ids"]))
+        per_text = [len(x) for x in self.enc.tokenizer(batch, truncation=True,
+                                                       max_length=self.enc.max_seq_length)["input_ids"]]
+        n_tok = int(sum(per_text))
         M = [i for i in range(len(texts)) if kappa[i] not in ("neutral", "rule") and rho[i] > self.rho_min]
-        return Extraction(kappa, rho, self._edges(texts, kappa, S), M, n_tok, time.perf_counter() - t0)
+        return Extraction(kappa, rho, self._edges(texts, kappa, S), M, n_tok, time.perf_counter() - t0, per_text[-1])
 
     @staticmethod
     def _edges(texts, kappa, S):

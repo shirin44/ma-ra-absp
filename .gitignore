@@ -17,3 +17,5 @@ results/cache/
 .aws_session
 .aws_session.*
 .aws_fetch/
+# Phase 5 debugging runs (not evidence)
+results/phase5/debug*/

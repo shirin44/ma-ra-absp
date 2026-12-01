@@ -43,7 +43,7 @@ if [ "$got" = 1 ]; then
   mkdir -p results/logs
   cp "$FETCH/job.log" "results/logs/$(basename "$BACKUP")-job.log"
   [ -f "$FETCH/$TAG.log" ] && cp "$FETCH/$TAG.log" "results/logs/$(basename "$BACKUP")-run.log"
-  if [ "$result" = ok ]; then mkdir -p "results/pilot/$TAG" && cp -R "$FETCH/$TAG/." "results/pilot/$TAG/"; fi
+  if [ "$result" = ok ]; then mkdir -p "$OUT" && cp -R "$FETCH/$TAG/." "$OUT/"; fi
 fi
 cost=$(awk -v s=$((T1 - T0)) -v r="$RATE" 'BEGIN {printf "%.2f", s / 3600 * r}')
 echo "$ID start=$(date -u -r "$T0" +%FT%TZ) stop=$(date -u -r "$T1" +%FT%TZ) ($src) final_state=stopped result=$result tag=$TAG est_cost_usd=$cost (compute only, at \$$RATE/h; not from a bill)" | tee -a results/logs/aws_sessions.log
