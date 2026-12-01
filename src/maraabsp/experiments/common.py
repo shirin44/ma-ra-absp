@@ -22,4 +22,4 @@ def write_jsonl(path, rows):
 def git_rev():
     def run(*a):
         return subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
-    return run("rev-parse", "HEAD") + (" (uncommitted changes)" if run("status", "--porcelain") else "")
+    return run("rev-parse", "HEAD") + (" (uncommitted changes)" if run("status", "--porcelain", "--", ".", ":(exclude)results") else "")

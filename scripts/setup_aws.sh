@@ -4,8 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=$(command -v python3.12 || command -v python3)
 "$PY" -c 'import sys; sys.exit("Python 3.12+ is required (requirements.lock was made on 3.12)" if sys.version_info < (3,12) else 0)'
-avail=$(df -Pk "$HOME" | awk 'NR==2 {print int($4/1048576)}')
-[ "$avail" -ge 40 ] || { echo "Only ${avail} GB free; at least 40 GB is needed"; exit 1; }
+# Packages go in this folder and models in HF_HOME; aws_session.sh puts both on the same disk.
+avail=$(df -Pk . | awk 'NR==2 {print int($4/1048576)}')
+[ "$avail" -ge 40 ] || { echo "Only ${avail} GB free on the disk holding $PWD; at least 40 GB is needed"; exit 1; }
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 [ -x .venv/bin/python ] || "$PY" -m venv .venv
 .venv/bin/pip install -q --upgrade pip
