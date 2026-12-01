@@ -60,21 +60,19 @@ pipeline.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig_method_overview}
-\caption{Overview of MA-RA-ABSP. ABSP scoring and
-semantic evidence extraction feed dependency-aware
-compression, which produces the initial evidence $E_0$
-and the omitted-span index $U_0$. At each step, the
-acquisition controller estimates the policy-status
-distribution, forms the cost-sensitive candidate
-decision $d_t^{\star}$, and scores feasible acquisition
-actions with the utility estimator
-$\widehat{V}_{\phi}$, which is trained offline on
-realized loss reductions $\Delta L_{t,a}$. The
-controller either executes the highest-utility
-acquisition and updates the evidence (dashed feedback)
-or stops and returns $d_t^{\star}$ if verification
-passes and $H$ otherwise.}
+\includegraphics[width=0.9\textwidth]{figures/fig_method_overview}
+\caption{Overview of MA-RA-ABSP. Dependency-aware
+compression (Mechanism~1) produces the visible
+evidence $E_t$ and an index of omitted spans $U_t$.
+At each step, the controller (Mechanism~2) uses a
+utility model $\widehat{V}_{\phi}$, trained offline,
+to decide whether fetching more evidence is worth its
+cost. If so, it executes one acquisition action:
+retrieving an omitted span, consulting a worker agent
+that reads one chunk of the original context
+(Mechanism~3), or recovering the full context; the
+result is added to $E_t$. Otherwise, it returns a
+terminal action in $\{A,D,H\}$.}
 \label{fig:method_overview}
 \end{figure*}
 
