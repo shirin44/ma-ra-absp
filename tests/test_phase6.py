@@ -113,3 +113,77 @@ def test_agent_tokens_count_in_every_cost_view():
     c = Cost(proxy_tokens=300, encoder_tokens=360, query_encoder_tokens=60, decision_tokens=250, agent_tokens=1000)
     assert (c.view_a(), c.view_b(), c.view_c()) == (1910, 1610, 1310)
     assert np.isclose(c.view_b(10), 1640) and CFG["k"] == 8
+
+
+# ---- H3 rules and the report
+def _case(n=60):
+    from maraabsp.experiments.phase5_report import Boot
+    return Boot([f"c{i // 2}" for i in range(n)], 2000, 1), n
+
+
+def _losses(n, **means):
+    """Deterministic 0/1 losses with the given means, spread evenly over the cases."""
+    from maraabsp.experiments import phase6 as p6
+    names = {"absp": p6.ABSP, "b6": p6.B6, "dc": p6.DC, "oracle": p6.ORACLE, "p1": p6.P1, "esc": p6.ESC}
+    return {names[k]: (np.arange(n) < round(v * n)).astype(float) for k, v in means.items()}
+
+
+def test_h3_needs_all_three_conditions():
+    from maraabsp.experiments.phase6_report import h3
+    boot, n = _case()
+    good = h3(_losses(n, absp=.8, b6=.7, dc=.3, oracle=.2), boot, 0.5)
+    assert good["verdict"] == "SUPPORTED" and good["fraction_closed"] == pytest.approx(5 / 6)
+    assert h3(_losses(n, absp=.3, b6=.7, dc=.3, oracle=.1), boot, 0.5)["c1"] is False
+    worse_b6 = h3(_losses(n, absp=.8, b6=.3, dc=.3, oracle=.2), boot, 0.5)
+    assert not worse_b6["c2"] and worse_b6["c1"] and worse_b6["verdict"] == "NOT SUPPORTED"
+
+
+def test_gap_rule_uses_the_point_estimate_and_needs_a_clear_gap():
+    from maraabsp.experiments.phase6_report import h3
+    boot, n = _case()
+    half = h3(_losses(n, absp=.8, b6=.9, dc=.5, oracle=.2), boot, 0.5)
+    assert half["fraction_closed"] == pytest.approx(0.5) and half["c3"]
+    under = h3(_losses(n, absp=.8, b6=.9, dc=.55, oracle=.2), boot, 0.5)
+    assert under["fraction_closed"] < 0.5 and not under["c3"] and under["verdict"] == "NOT SUPPORTED"
+    none = h3(_losses(n, absp=.5, b6=.9, dc=.1, oracle=.5), boot, 0.5)
+    assert not none["gap_clear"] and none["fraction_closed"] is None and not none["c3"]
+
+
+def test_required_statements_appear_when_needed():
+    from maraabsp.experiments.phase6_report import required_statements
+    boot, n = _case()
+    _, s = required_statements(_losses(n, dc=.5, p1=.5, esc=.5), boot)
+    assert len(s) == 2 and "no clear evidence that the challengers help" in s[0] and "always escalating" in s[1]
+    assert required_statements(_losses(n, dc=.2, p1=.6, esc=.8), boot)[1] == []
+
+
+def test_matched_coverage_ranks_disputed_cases_last():
+    from maraabsp.experiments.phase6_report import matched
+    sure, unsure = np.log([.01, .98, .01]).tolist(), np.log([.3, .4, .3]).tolist()
+    rows = [dict(y="D", logp=sure, temperature=1.0, disputed=True), dict(y="A", logp=unsure, temperature=1.0, disputed=False)]
+    assert matched(rows, 0.5, L).tolist() == [1, 2]       # the undisputed case is taken (wrongly denied); the disputed one is escalated
+
+
+def test_diagnostics_count_flags_against_gold():
+    from maraabsp.experiments.phase6_report import diagnostics
+    row = dict(id="x", y="A", E0=[0, 1], E=[0, 1, 5, 6], flagged=[5, 7], overrun=True, disputed=False, d0="D", d="A",
+               challengers=[dict(chunk=[5, 7], flags=[5, 7], invalid_ids=1, hit_cap=False, output="5, 7, 99", review="AGREE"),
+                            dict(chunk=[8], flags=[], invalid_ids=0, hit_cap=False, output="NONE", review=None)])
+    d = diagnostics([row], {"x": dict(label="A", gold_critical=[0, 5, 6], gold_minimal=[0, 5, 7])})
+    assert d["flag precision, gold-critical"] == 0.5 and d["flag precision, gold minimal set"] == 1.0
+    assert d["flag rate, challengers"] == 0.5 and d["flag rate, cases"] == 1.0
+    assert d["omitted critical spans shown to a challenger"] == 0.5 and d["omitted critical spans flagged"] == 0.5
+    assert d["omitted critical spans restored (with closure)"] == 1.0
+    assert d["counts"]["became_correct"] == 1 and d["counts"]["unparsed"] == 0 and d["counts"]["invalid"] == 1
+
+
+def test_phase6_test_is_refused_before_the_freeze():
+    import pathlib
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, "-m", "maraabsp.experiments.phase6", "test", "--model", "dev", "--tag", "pytest_guard6"],
+                       capture_output=True, text=True)
+    d = pathlib.Path("results/phase6/pytest_guard6")
+    if d.exists():
+        d.rmdir()
+    assert r.returncode != 0 and "TEST RUN REFUSED" in r.stderr and "not committed" in r.stderr

@@ -19,3 +19,5 @@ results/cache/
 .aws_fetch/
 # Phase 5 debugging runs (not evidence)
 results/phase5/debug*/
+# Phase 6 debugging runs (not evidence)
+results/phase6/debug*/
