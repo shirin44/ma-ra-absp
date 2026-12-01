@@ -32,6 +32,7 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Phase 5 training rollouts (7B, GPU) | `bash scripts/run_main.sh qwen7b_p5 p5_rollouts` | `results/phase5/qwen7b_p5/` |
 | Phase 5 fit, then **commit `frozen/`** | `.venv/bin/python -m maraabsp.experiments.phase5 fit --tag qwen7b_p5` | `results/phase5/qwen7b_p5/frozen/` |
 | Phase 5 test (7B, GPU; **runs once** and refuses unless the models are committed) | `bash scripts/run_main.sh qwen7b_p5 p5_test` | `eval_test.jsonl`, `report_test/` with tables and frontier plots |
+| Paper numbers, tables, Phase 5 figures and report | `.venv/bin/python -m maraabsp.experiments.paper_assets` (add `--check` to compare the text files without writing) | `docs/paper/generated/`, `docs/paper/figures/fig_{frontier,risk_coverage}.*`, `results/phase5/qwen7b_p5/REPORT.md` |
 | 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
 
 Oracle results in the pilot tables use gold labels: they are a diagnostic upper bound, not a method. The two placebos restore

@@ -1,11 +1,10 @@
 # PROGRESS
 
-> ## H1 SUPPORTED IN THE PRE-REGISTERED RE-TEST (n = 300). PHASE 5 IS BUILT; NO PHASE 5 RESULTS YET
-> Qwen2.5-7B, raw argmax: B0 accuracy is 0.670 against a 0.497 majority rate, and all the checks pass at every r. The original criteria
-> (cost-sensitive rule) also give SUPPORTED, with a much narrower margin on the full-context check (0.520 against 0.497).
-> **Two problems, handled in `PHASE5_PLAN.md`** (see "Re-test"): counting proxy tokens, ABSP processes more tokens than the full policy, and
-> always escalating has a lower expected loss than 7B with the full policy.
-> The 7B pilot (n = 50) was SUPPORTED under the current criteria and UNTESTABLE under the original ones; 1.5B was untestable under both.
+> ## FINAL RESULTS: H1 SUPPORTED, H2 NOT SUPPORTED
+> **H1** was supported in the pre-registered 300-case re-test. **H2** was not supported in the one-time final test (404 cases): P2's loss is lower
+> than always escalating's, but P2 is not clearly better than P1 or relevance acquisition at 50% coverage. P2 uses more tokens
+> than full context in both cost views. In view (b) only, ABSP alone uses fewer, but its loss is higher.
+> See `results/phase5/qwen7b_p5/REPORT.md` (generated from the raw results).
 
 ## Status
 | Phase | Status |
@@ -14,7 +13,7 @@
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
-| 5 Controller | Plan (`414c72a`), Amendments 1 (`a250252`) and 2 (`a9087db`), all pushed before fitting. Built and tested (50 tests). **7B models fitted and frozen (`c779106`). The one-time p5_test run is in progress (session 8); no results seen.** Agents (P3, B6) are out of scope |
+| 5 Controller | Plan (`414c72a`), Amendments 1 (`a250252`) and 2 (`a9087db`), all pushed before fitting. Built and tested (50 tests). **7B models fitted and frozen (`c779106`). The one-time p5_test run is finished (session 8): H2 is not supported. It will not be repeated.** Agents (P3, B6) are out of scope |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
 The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
@@ -237,7 +236,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
 | 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | confirmed at 06:26:49 (already stopping at 06:23) | **OK:** pre-registered 300-case re-test, tag `qwen7b_confirm`, git `4eddc4f`; the model run finished at 06:20. Results were copied before shutdown. Every temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.65 |
 | 7 (`STORAGE=nvme`, `DATA=p5_rollouts`, `JOB_MAX=100m MAX_MIN=120`) | 2026-12-01 13:40:02 | confirmed at 14:42:14 (already stopping at 14:39) | **OK: Phase 5 training rollouts** (7B on p5_train, p5_dev and p5_cal; not p5_test), tag `qwen7b_p5`, git `a250252`. Results were copied before shutdown and checked for completeness without looking at outcomes. The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $1.04 |
-| 8 (`STORAGE=nvme`, `DATA=p5_test`, `JOB_MAX=70m MAX_MIN=90`) | 2026-12-01 15:32:18 (four attempts from 15:11 to 15:27 had no capacity; the fifth worked) | in progress | **One-time Phase 5 final test**, tag `qwen7b_p5`, git `abf5654` (plan, code, configs and frozen models match `c779106`). Job confirmed running at 15:38; its 70-minute limit, automatic shutdown and the backup timer (about 17:05 UTC) were checked on the instance. A temporary single-address SSH rule is in place | running at 15:38 | not known yet |
+| 8 (`STORAGE=nvme`, `DATA=p5_test`, `JOB_MAX=70m MAX_MIN=90`) | 2026-12-01 15:32:18 (four attempts from 15:11 to 15:27 had no capacity; the fifth worked) | confirmed at 16:04:34 (already stopping at 15:59) | **OK: one-time Phase 5 final test**, tag `qwen7b_p5`, git `abf5654` (matches the freeze, `c779106`); finished at 15:57. The raw results were committed before they were read (`4da91d0`). The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.54 |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -283,8 +282,10 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - Sections 3.3 and 4.3 were updated by the author on 2026-12-01 and now cover the differences flagged earlier.
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
+## Paper numbers, tables and figures
+`python -m maraabsp.experiments.paper_assets` builds `docs/paper/generated/`, the Phase 5 figures and `REPORT.md` from result files.
+Use `--check` to confirm that the generated text files match. The paper uses macros for results. The example case is the first
+re-test case that meets the fixed rule in `real_case()`.
+
 ## Next steps
-1. Collect the one-time test (session 8), confirm that the instance has stopped and the SSH rule is gone, and report every planned result, whatever it shows.
-2. The author fixes the three Section 4 points above.
-3. Add the Phase 5 results to the results section, including cost views (a) and (b) and the note on when (b) was added.
-4. Make the anonymous copy without the git history, names or AWS details.
+See `MORNING_REPORT.md` (in progress overnight).
