@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs ON the instance as the systemd service "maraabsp", so it doesn't need the Mac or an SSH connection.
-# Usage: remote_job.sh ROOT BACKUP TAG [pilot|confirm|p5_rollouts|p5_test]
+# Usage: remote_job.sh ROOT BACKUP TAG [pilot|confirm|p5_rollouts|p5_test|p6_prep|p6_test]
 # Runs setup and the experiments, saves the results to BACKUP (main disk, which survives a stop), waits up to
 # 10 minutes for the Mac to collect them, then shuts the instance down. The service's ExecStopPost also shuts
 # it down if this script dies, and a separate timer is a third backup.
@@ -16,7 +16,7 @@ rc=$?
 echo "job finished $(date -u +%FT%TZ) rc=$rc"
 free -g | sed -n '1,2p' || true
 cp "results/logs/$TAG.log" "$BACKUP/" 2>/dev/null
-case "$DATA" in p5_*) OUT=results/phase5/$TAG ;; *) OUT=results/pilot/$TAG ;; esac
+case "$DATA" in p6_*) OUT=results/phase6/$TAG ;; p5_*) OUT=results/phase5/$TAG ;; *) OUT=results/pilot/$TAG ;; esac
 if [ -d "$OUT" ]; then cp -r "$OUT" "$BACKUP/" || rc=90; elif [ "$rc" = 0 ]; then rc=91; fi
 sync
 echo "$rc" > "$BACKUP/DONE.tmp" && mv "$BACKUP/DONE.tmp" "$BACKUP/DONE" && sync
