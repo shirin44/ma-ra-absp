@@ -13,6 +13,8 @@ cd "$(dirname "$0")/.."
 ID=${1:?instance ID required}
 [ "${2:-}" = "--go" ] || { echo "Refusing to start a billed instance without --go"; exit 2; }
 TAG=${3:-qwen7b}
+JOB_MAX=${JOB_MAX:-70m}             # job time limit on the instance
+[[ "$JOB_MAX" =~ ^[0-9]+m$ ]] || { echo "JOB_MAX must look like 70m"; exit 2; }
 STORAGE=${STORAGE:-home}
 DATA=${DATA:-pilot}
 case "$DATA" in
@@ -39,6 +41,7 @@ behaviour=$(aws ec2 describe-instance-attribute --instance-id "$ID" --attribute 
   --query 'InstanceInitiatedShutdownBehavior.Value' --output text)
 [ "$behaviour" = stop ] || { echo "Shutdown behaviour is '$behaviour', not 'stop'. The safety timer could terminate it, so it was not started"; exit 2; }
 
+[ $((${JOB_MAX%m} + 20)) -le "$MAX_MIN" ] || { echo "MAX_MIN must be at least 20 minutes more than JOB_MAX"; exit 2; }
 T0=$(date +%s); RESULT=failed; LAUNCHED=0; RULE=
 STATE_FILE=.aws_session              # local and not in git; read by aws_collect.sh
 [ ! -e "$STATE_FILE" ] || { echo "An earlier session has not been collected: run scripts/aws_collect.sh"; exit 2; }
@@ -112,7 +115,7 @@ printf 'ID=%s\nIP=%s\nBACKUP=%s\nOUT=%s\nTAG=%s\nT0=%s\nRATE=%s\nSG=%s\nRULE=%s\
   "$ID" "$IP" "$BACKUP" "$OUT" "$TAG" "$T0" "$RATE" "${SG:-}" "$RULE" > "$STATE_FILE.tmp"
 # OOMPolicy=continue: if a Python process runs out of memory, the job can still save its log.
 # ExecStopPost=+...: systemd shuts the instance down (as root) however the job ends.
-ssh "${OPTS[@]}" "$HOST" "sudo systemd-run --unit=maraabsp --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu \
+ssh "${OPTS[@]}" "$HOST" "sudo systemd-run --unit=maraabsp --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu --setenv=JOB_MAX=$JOB_MAX \
   -p OOMPolicy=continue -p 'ExecStopPost=+/usr/sbin/shutdown -h now' \
   /bin/bash $DIR/scripts/remote_job.sh $ROOT $BACKUP $TAG $DATA"
 ssh "${OPTS[@]}" "$HOST" "sleep 5; systemctl is-active maraabsp && grep 'job started' $BACKUP/job.log"

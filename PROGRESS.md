@@ -1,9 +1,9 @@
 # PROGRESS
 
-> ## H1 SUPPORTED IN THE PRE-REGISTERED RE-TEST (n = 300). PHASE 5 CONDITION MET; NOT STARTED
+> ## H1 SUPPORTED IN THE PRE-REGISTERED RE-TEST (n = 300). PHASE 5 IS BUILT; NO PHASE 5 RESULTS YET
 > Qwen2.5-7B, raw argmax: B0 accuracy is 0.670 against a 0.497 majority rate, and all the checks pass at every r. The original criteria
 > (cost-sensitive rule) also give SUPPORTED, with a much narrower margin on the full-context check (0.520 against 0.497).
-> **Two problems to settle before Phase 5** (see "Re-test"): counting proxy tokens, ABSP processes more tokens than the full policy, and
+> **Two problems, handled in `PHASE5_PLAN.md`** (see "Re-test"): counting proxy tokens, ABSP processes more tokens than the full policy, and
 > always escalating has a lower expected loss than 7B with the full policy.
 > The 7B pilot (n = 50) was SUPPORTED under the current criteria and UNTESTABLE under the original ones; 1.5B was untestable under both.
 
@@ -14,7 +14,7 @@
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
-| 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
+| 5 Controller | Plan pushed first (`414c72a`). Controller, baselines, ablations, training, evaluation and reports are built and tested. **No 7B runs yet.** Agents (P3, B6) are out of scope |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
 The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
@@ -129,6 +129,27 @@ temperature as the pilot. **Verdict: SUPPORTED** (`h1_criteria`, raw argmax). **
 bootstrap resamples shared by all bars, with pairs kept together. `h1_retest_differences.csv` has the exploratory differences. The author's
 updated `make_h1_figure.py` was not found, so the requested changes were made in the repo copy. `h1_preview.csv` is pilot data and is not used.
 
+## Phase 5: findings before any Phase 5 results
+1. **Benchmark flaw (my mistake).** In the old generator, each family got only one or two base case types, so family and case type are
+   confounded. The calibration family got only D (plus A counterfactuals), so **the old temperature was fitted with no I cases**. Argmax
+   decisions do not depend on temperature, so the registered argmax verdict is unaffected. The cost-sensitive results depend on it, including v1 verdicts, losses,
+   coverage and the comparison with always escalating. The registered data and results are unchanged; Phase 5 uses new balanced data.
+2. **Verification never fails, and the dependency-link feature is always 0.** E_0 and every retrieval are closed under the predicted edges, and
+   exceptions are linked both ways. On p5_train and p5_dev (541 instances, frozen extractor, no decision model), verification failed in 0 starting states
+   and after 0 of 11,989 single actions over the three r values; 0 retrievals were linked to E_t. So verification cannot cause escalation,
+   and the link feature cannot point to a dropped exception, as the Section 4 example describes. The method was built as planned and not changed.
+3. **Little to recover at the primary r = 0.4.** In those 541 instances, P1 omits 146 / 65 / 14 gold-critical spans at r = 0.2 / 0.4 / 0.6, and one retrieval can
+   reach 144 / 63 / 14 of them. This was a diagnostic using gold labels, and is not a controller input. H2 may have little power at r = 0.4.
+   The primary r was **not** changed. Overrun rates there: 0.475 / 0.185 / 0.018.
+4. **P1 and P2 are unlikely to use fewer tokens than full context in view (b).** They use about 384 encoder tokens and 290 DistilGPT2 tokens per
+   request, plus at least one decision prompt. With that encoder cost, their decision calls would need to average under roughly 110 tokens to beat
+   a full prompt of about 490, and the instructions and request alone are probably longer. Caching the span embeddings too (view (c)) might change
+   this, but (c) is supplementary and cannot support a claim.
+5. **The 1.5B debugging run is not evidence.** It used 12 instances per split. A crash with LightGBM and PyTorch in one process was
+   fixed by making predictions from the saved trees, which match LightGBM's predictions in a test.
+
+`docs/paper/05_results.tex` is a new draft with the H1 text, figure, caption and limits. No existing draft was found, and it has not been compiled (no LaTeX here).
+
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
 - `dev2` phrasings (with their own distractors): used for development, on train and dev families only.
@@ -235,6 +256,7 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. The author decides whether to start Phase 5, and how to handle re-test problems 1 and 2.
-2. If it goes ahead: vary the training phrasings, then build the controller, baselines (including always escalate), ablations, cost-sensitivity tests and plots.
-3. Make the anonymous copy for submission, without the git history, names or AWS details.
+1. The author decides whether to keep r = 0.4 as primary. Any change must be a dated amendment to `PHASE5_PLAN.md` before any 7B Phase 5 run.
+2. With approval: run `DATA=p5_rollouts` (tag `qwen7b_p5`) on AWS, fit the models on the Mac, and commit the frozen models.
+3. With separate approval: run `DATA=p5_test` (same tag) once, then report every result.
+4. Update Sections 3 and 4 for findings 1 to 4, and make the anonymous copy without the git history, names or AWS details.

@@ -29,6 +29,9 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Pilot (H1), 1.5B | `.venv/bin/python -m maraabsp.experiments.pilot --model dev --tag NAME` (use a new name; finished runs are never overwritten) | `results/pilot/NAME/{raw,calibration}.jsonl`, `meta.json` |
 | Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report --tag qwen1.5b` | `results/pilot/qwen1.5b/{tables.md,summary.json}` |
 | H1 figure (re-test data only) | `.venv/bin/python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out docs/paper/figures/h1_retest.csv`, then `.venv/bin/python docs/paper/figures/make_h1_figure.py docs/paper/figures/h1_retest.csv docs/paper/figures/fig_h1_retest` | `docs/paper/figures/h1_retest*.csv`, `fig_h1_retest.{pdf,png}` |
+| Phase 5 training rollouts (7B, GPU) | `bash scripts/run_main.sh qwen7b_p5 p5_rollouts` | `results/phase5/qwen7b_p5/` |
+| Phase 5 fit, then **commit `frozen/`** | `.venv/bin/python -m maraabsp.experiments.phase5 fit --tag qwen7b_p5` | `results/phase5/qwen7b_p5/frozen/` |
+| Phase 5 test (7B, GPU; **runs once** and refuses unless the models are committed) | `bash scripts/run_main.sh qwen7b_p5 p5_test` | `eval_test.jsonl`, `report_test/` with tables and frontier plots |
 | 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
 
 Oracle results in the pilot tables use gold labels: they are a diagnostic upper bound, not a method. The two placebos restore
@@ -78,6 +81,9 @@ Your current IP must be allowed in the instance's security group. The device is 
    ```bash
    AWS_PROFILE=AISI STORAGE=nvme DATA=confirm scripts/aws_session.sh INSTANCE_ID --go qwen7b_confirm
    ```
+   **Phase 5:** use `DATA=p5_rollouts` or `DATA=p5_test` with the tag `qwen7b_p5`. Training is longer, so add `JOB_MAX=100m MAX_MIN=120`
+   (`MAX_MIN` must be at least 20 minutes more than `JOB_MAX`).
+
 5. **Record the session:** copy its line from `results/logs/aws_sessions.log` into PROGRESS.md, then commit the results. The
    cost there is an estimate (compute only, at an assumed $1.006/hour; set `RATE` to change it).
 
@@ -85,7 +91,7 @@ Your current IP must be allowed in the instance's security group. The device is 
 project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are blocked, so using S3 from the instance needs
 `aws configure sso` there.
 
-`run_main.sh` currently runs only the 7B pilot. The Phase 5 experiments aren't built, because H1 has to pass first.
+`run_main.sh` runs the H1 pilot, the H1 re-test, Phase 5 training rollouts or the one-time Phase 5 test.
 
 ## Layout
 
@@ -96,7 +102,8 @@ project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are bloc
 - `decision/`: the local decision model, temperature scaling, the loss matrix and the decision rule
 - `metrics/`: error metrics and cost accounting
 - `experiments/`: the runners listed above
-- `acquisition/`, `agents/`: empty placeholders (Phase 5)
+- `acquisition/`: the controller (Algorithm 1), costs, training rollouts and utility model (see PHASE5_PLAN.md)
+- `agents/`: empty (P3 and B6 are out of scope)
 
 ## How the benchmark works
 
