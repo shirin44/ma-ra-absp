@@ -14,7 +14,7 @@
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
 | 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: 7B pilot and pre-registered re-test done: the re-test is supported** |
-| 5 Controller | Plan (`414c72a`), Amendments 1 (`a250252`) and 2 (`a9087db`), all pushed before fitting. Built and tested (50 tests). **7B models fitted and frozen (`c779106`). p5_test has not been run.** Agents (P3, B6) are out of scope |
+| 5 Controller | Plan (`414c72a`), Amendments 1 (`a250252`) and 2 (`a9087db`), all pushed before fitting. Built and tested (50 tests). **7B models fitted and frozen (`c779106`). The one-time p5_test run is in progress (session 8); no results seen.** Agents (P3, B6) are out of scope |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
 The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
@@ -168,8 +168,13 @@ updated `make_h1_figure.py` was not found, so the requested changes were made in
 - lambda = 5e-4 and the temperature procedure were fixed before these numbers were seen. Changing either now, to make P2 acquire more, would be a choice made
   after seeing development results. The planned sensitivity checks already cover lambda = 0, 1e-4 and 1e-3, but cannot change the H2 verdict.
 
-**Section 4.7 check (author's file `69fb353b`, committed unchanged):** the listed inputs match, except that the full-context indicator is missing.
-The text wrongly says that the hard link is always zero, and cites a proposition that does not show it. The other wording differences were reported to the author.
+**Section 4 check (author's file `216d6c4c`, committed unchanged in `1b26c17`):** the Section 4.7 feature list now matches the code. Reported to the author:
+1. Dependencies of retained spans are **always** retained. The rare hard link comes from an omitted span that depends on a retained one.
+2. The text says verification was removed before "any evaluation" of the controller, but a 12-instance 1.5B debugging evaluation had already run with it. It was removed before any **7B** Phase 5 run.
+3. The text says the results section will evaluate whether the soft link helps, but no planned ablation tests it separately.
+
+**`docs/paper` edits are never reset:** on 2026-12-01, a search found no stash, reset, checkout, restore or similar command in the project scripts or the assistant's
+shell helpers, and no Git hooks, stashes or extra worktrees. Apart from commits, the reflog has no entries. This cannot rule out other programs, such as an editor or sync tool.
 
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
@@ -232,6 +237,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
 | 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | confirmed at 06:26:49 (already stopping at 06:23) | **OK:** pre-registered 300-case re-test, tag `qwen7b_confirm`, git `4eddc4f`; the model run finished at 06:20. Results were copied before shutdown. Every temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.65 |
 | 7 (`STORAGE=nvme`, `DATA=p5_rollouts`, `JOB_MAX=100m MAX_MIN=120`) | 2026-12-01 13:40:02 | confirmed at 14:42:14 (already stopping at 14:39) | **OK: Phase 5 training rollouts** (7B on p5_train, p5_dev and p5_cal; not p5_test), tag `qwen7b_p5`, git `a250252`. Results were copied before shutdown and checked for completeness without looking at outcomes. The temporary SSH rule was removed (checked; the 5 original rules remain) | stopped (checked) | at most $1.04 |
+| 8 (`STORAGE=nvme`, `DATA=p5_test`, `JOB_MAX=70m MAX_MIN=90`) | 2026-12-01 15:32:18 (four attempts from 15:11 to 15:27 had no capacity; the fifth worked) | in progress | **One-time Phase 5 final test**, tag `qwen7b_p5`, git `abf5654` (plan, code, configs and frozen models match `c779106`). Job confirmed running at 15:38; its 70-minute limit, automatic shutdown and the backup timer (about 17:05 UTC) were checked on the instance. A temporary single-address SSH rule is in place | running at 15:38 | not known yet |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -278,7 +284,7 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. The author decides whether to run the one-time test now, as planned, knowing that P2 rarely acquired on p5_dev.
-2. With approval: run `DATA=p5_test` with tag `qwen7b_p5` once, then report every result, whatever it shows.
-3. The author fixes the Section 4 wording reported on 2026-12-01.
+1. Collect the one-time test (session 8), confirm that the instance has stopped and the SSH rule is gone, and report every planned result, whatever it shows.
+2. The author fixes the three Section 4 points above.
+3. Add the Phase 5 results to the results section, including cost views (a) and (b) and the note on when (b) was added.
 4. Make the anonymous copy without the git history, names or AWS details.
