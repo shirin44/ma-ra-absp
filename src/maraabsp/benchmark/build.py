@@ -10,7 +10,7 @@ from collections import Counter
 import yaml
 
 from .rules import critical_slots, dependency_edges, f_star, minimal_literal, minimal_sufficient
-from .templates import FAMILIES, PHRASES, SPLITS, TARGET, distractors
+from .templates import FAMILIES, NEW_FAMILIES, PHRASES, SPLITS, TARGET, distractors, long_distractors
 
 CATEGORY = {"rule": "rule", "threshold": "threshold", "boundary": "threshold", "exception": "exception",
             "prerequisite": "prerequisite", "authorization": "authorization", "temporal": "temporal",
@@ -129,6 +129,7 @@ def render_slot(policy, slot):
         inc = s["boundary"]["inclusive"]
         v["incl_dev"] = "within" if inc else "over"
         v["incl_test"] = "inside" if inc else "outside"
+        v["incl_test3"] = "allowed" if inc else "too much"
         v["incl_test2"] = "fine" if inc else "going over"
         v["incl_dev2"] = "acceptable" if inc else "too high"
     text = PHRASES[pset][slot][policy["style"][slot]].format(**v)
@@ -245,6 +246,37 @@ def generate_crossed(families, psets, reps, seed, n_distract, prefix, split):
     return out
 
 
+def generate_long(families, pset, targets, reps, seed, n_short):
+    """X1: every family x target length x scenario cell, as two matched data sets. Each long case has a short
+    control with the same id, policy rules, request and counterfactual, so only the clauses around them differ.
+    The long policy has its target number of words, plus at most one clause."""
+    rng = random.Random(seed)
+    cells = [(f, t, sc) for f in families for t in targets for sc in ("A", "A_exception", "D", "I") for _ in range(reps)]
+    rng.shuffle(cells)
+    long_set, short_set = [], []
+    for k, (family, target, scenario) in enumerate(cells, 1):
+        policy = make_policy(rng, family, pset)
+        while scenario == "A_exception" and "exception" not in policy["slots"]:
+            policy = make_policy(rng, family, pset)
+        req = make_request(rng, policy, scenario)
+        rules = sum(len(render_slot(policy, n).split()) for n in policy["slots"])
+        kinds = ["threshold", "exception", "negation", "authorization"]
+        rng.shuffle(kinds)
+        cf = next(((kd, c) for kd in kinds if (c := counterfactual(rng, policy, req, kd))), None)
+        base = f"x1-{k:05d}"
+        pid = base if cf else None
+        for out, texts, length in ((long_set, long_distractors(rng, target - rules, pset), f"words_{target}"),
+                                   (short_set, distractors(rng, n_short, pset), "short_control")):
+            rest = [("slot", n) for n in policy["slots"] if n != "rule"] + [("text", t) for t in texts]
+            rng.shuffle(rest)
+            order = [("slot", "rule")] + rest
+            out.append(build_instance(base + "a", "x1", policy, req, order, length, scenario, pid))
+            if cf:
+                kd, (p2, r2) = cf
+                out.append(build_instance(base + "b", "x1", p2, r2, order, length, "counterfactual", pid, kd))
+    return long_set, short_set
+
+
 def select_confirm(main_set, n, seed):
     """Pre-registered H1 re-test sample (PREREGISTRATION.md): every dev instance, then whole train
     clusters (a counterfactual pair, or a single instance) in a seeded random order, up to n in total."""
@@ -279,7 +311,13 @@ def main():
           for nm, (sp, ps, reps, off) in {"train": ("train", ("dev", "dev2"), 3, 21), "dev": ("dev", ("dev", "dev2"), 3, 22),
                                           "cal": ("calibration", ("dev", "dev2"), 6, 23),
                                           "test": ("test", ("test2",), 6, 24)}.items()}
-    for name, rows in (*p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
+    # Exploratory studies, designed after the H2 results were seen (see plans/)
+    x1_long, x1_short = generate_long(SPLITS["test"], "test2", b["x1_targets"], b["x1_reps"], seed + 41, b["x1_short"])
+    new = list(NEW_FAMILIES)
+    extra = {"x1_long": x1_long, "x1_short": x1_short,
+             "x3_new": generate_crossed(new, ("test3",), b["x3_reps"], seed + 43, b["distractors"], "x3", "x3"),
+             "x4_test": generate_crossed(new, ("test3",), b["x4_reps"], seed + 44, b["distractors"], "x4", "x4")}
+    for name, rows in (*extra.items(), *p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))

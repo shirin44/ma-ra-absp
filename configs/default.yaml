@@ -6,6 +6,12 @@ benchmark:
   n_confirm: 300           # pre-registered H1 re-test sample, see PREREGISTRATION.md
   n_extractor: 300         # extractor_dev (and later, the fresh extractor test set)
   distractors: {short: 4, medium: 14, long: 30}
+  # Exploratory studies (designed after H2)
+  x1_targets: [1100, 2000, 2900]   # words per long policy; all policies fall within 1,000-3,000
+  x1_reps: 4
+  x1_short: 14                     # distractors in each matched short control
+  x3_reps: 8
+  x4_reps: 8
 
 compression:
   proxy_model: distilbert/distilgpt2  # the proxy reported in the published ABSP paper

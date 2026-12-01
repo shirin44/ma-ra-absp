@@ -2,7 +2,7 @@ import pytest
 
 from maraabsp.benchmark.build import generate
 from maraabsp.benchmark.rules import critical_slots, f_star, possible_labels
-from maraabsp.benchmark.templates import FAMILIES, PHRASES, SPLITS
+from maraabsp.benchmark.templates import FAMILIES, NEW_FAMILIES, PHRASES, SPLITS
 
 DIST = {"short": 4, "medium": 14, "long": 30}
 
@@ -83,7 +83,8 @@ def test_counterfactual_pairs_differ_in_one_element(data):
 
 def test_splits_are_by_family_and_phrase_sets_are_disjoint(data):
     fams = [f for fl in SPLITS.values() for f in fl]
-    assert len(fams) == len(set(fams)) == len(FAMILIES)
+    assert len(fams) == len(set(fams)) == len(FAMILIES) - len(NEW_FAMILIES)
+    assert not set(fams) & set(NEW_FAMILIES)      # the new families are in no split
     for x in data:
         assert x["family"] in SPLITS[x["split"]]
         assert x["phrase_set"] == ("test2" if x["split"] == "test" else "dev")
@@ -143,3 +144,28 @@ def test_crossed_generator_puts_every_scenario_in_every_cell():
     assert all(x["label"] == x["scenario"][0] for x in base)
     ids = Counter(x["pair_id"] for x in xs if x["pair_id"])
     assert set(ids.values()) == {2} and len({x["id"] for x in xs}) == len(xs)
+
+
+def test_long_policies_and_their_short_controls():
+    from maraabsp.benchmark.build import generate_long
+    from maraabsp.benchmark.rules import f_star
+    L, S = generate_long(SPLITS["test"][:1], "test2", [1100, 2900], 2, 5, 14)
+    assert [x["id"] for x in L] == [x["id"] for x in S] and {x["label"] for x in L} == {"A", "D", "I"}
+    for a, b in zip(L, S, strict=True):
+        assert (a["policy"], a["request"], a["query"], a["label"]) == (b["policy"], b["request"], b["query"], b["label"])
+        assert f_star(a["policy"], a["request"]) == a["label"]
+        n = len(a["context"].split())
+        target = int(a["length"].split("_")[1])
+        assert 1000 <= n <= 3000 and target <= n <= target + 30
+        assert len({s["text"] for s in a["spans"]}) == len(a["spans"])              # no repeated clause
+        rules = lambda x: sorted(s["text"] for s in x["spans"] if s["slot"])
+        assert rules(a) == rules(b)
+        for s in a["spans"]:
+            if s["text"].startswith("For a"):
+                assert s["category"] == "neutral" and " only, " in s["text"]
+    by = {}
+    for x in L:
+        if x["pair_id"]:
+            by.setdefault(x["pair_id"], []).append(x)
+    for a, b in by.values():
+        assert sum(s["text"] != t["text"] for s, t in zip(a["spans"], b["spans"], strict=True)) + (a["query"] != b["query"]) == 1

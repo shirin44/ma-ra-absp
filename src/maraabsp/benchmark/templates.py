@@ -2,6 +2,7 @@
   dev   train/dev/calibration families; the lexical cues were written from this set
   test  test families; SEEN (its extractor results were inspected). Frozen, never edited or tuned on
   dev2  develops the semantic extractor (train and dev families only)
+  test3 new phrasings and distractors for the exploratory studies X3 and X4 (written after H2 was seen)
   test2 FRESH test set for the test families, written after the extractors were frozen (b98d70e).
         Never tune anything on it. It has as many phrasings per slot as 'test'"""
 
@@ -153,3 +154,99 @@ NEUTRAL = {"dev": _DISTRACT, "test": _DISTRACT, "dev2": [
 def distractors(rng, n, pset="dev"):
     pool = [(t, d) for t in _TOPIC for d in NEUTRAL[pset]]
     return [d.format(t=t, n=rng.choice([2, 3, 5, 7])) for t, d in rng.sample(pool, n)]
+
+
+# ------------------------------------------------------------------ exploratory studies X1, X3 and X4
+# Two families written after the H2 results were seen. They are in no split, so no earlier data or model used them.
+NEW_FAMILIES = {
+ "vehicle_booking": fam("vehicle booking", "trip distance", "km", [150, 300, 500, 800],
+    ["emergency relief", "official delegation"], ["learner driver", "temporary staff member"],
+    ["fleet manager", "transport officer"], ["a signed driver declaration", "proof of insurance"],
+    [("a trip form", "a vehicle checklist")], "the booking notice"),
+ "training_sponsorship": fam("training sponsorship request", "course fee", "NZD", [400, 900, 1500, 3000],
+    ["critical skills programme", "regulatory certification"], ["short-term contractor", "agency worker"],
+    ["learning manager", "programme director"], ["a course outline", "a supervisor statement"],
+    [("an enrolment form", "a cost breakdown")], "the course announcement"),
+}
+FAMILIES.update(NEW_FAMILIES)
+TARGET["test3"] = {"threshold": "the upper bound on the {qty}", "prerequisite": "the demand for {prereq}",
+                   "temporal": "the closing date"}
+PHRASES["test3"] = {
+  "rule": ["Approval of a {item} follows once every requirement for it is met.",
+           "Each {item} is cleared when it meets all the requirements set for it."],
+  "threshold": ["The {qty} may reach {limit} {unit} but go no higher.",
+                "The upper bound on the {qty} is {limit} {unit}."],
+  "boundary": ["A {qty} sitting at the upper bound itself counts as {incl_test3}."],
+  "exception": ["A case tagged {status} is free of {target}.",
+                "Set aside {target} in any case tagged {status}."],
+  "prerequisite": ["The requester should already have {prereq} on record.",
+                   "Check that {prereq} is on record for the requester before going on."],
+  "authorization": ["The {role} must countersign the {item}.",
+                    "A countersignature from the {role} completes the {item}."],
+  "temporal": ["Lodge the {item} by day {days} after {event}.",
+               "The closing date comes {days} days after {event}."],
+  "negation": ["Refuse each {item} from people recorded as {group}.",
+               "People recorded as {group} are shut out of making a {item}."],
+  "conjunctive": ["Supply {doc1} and {doc2} at the same time.",
+                  "The file is complete only with {doc1} plus {doc2}."]}
+NEUTRAL["test3"] = ["The {t} keeps a noticeboard near the main entrance.",
+                    "New members of the {t} receive a welcome pack.",
+                    "The {t} usually answers letters in {n} weeks.",
+                    "A photograph of the {t} is printed on page {n}.",
+                    "The {t} was given its present name {n} years ago.",
+                    "Visitors often thank the {t} for its patience."]
+
+# X1: longer clauses. Off-topic rules use realistic policy wording and cue words, but each one names another kind of
+# request and says "only", so none affects f* for the request being decided.
+OTHER_REQUESTS = ["parking permit", "meeting room booking", "library loan", "locker rental", "courier collection",
+                  "print order", "catering order", "poster display", "bicycle storage pass", "newsletter listing",
+                  "photography booking", "guest lecture listing", "archive viewing", "furniture repair job",
+                  "plant care visit", "key replacement", "lost property claim", "recycling collection",
+                  "music room booking", "noticeboard posting", "survey listing", "name badge order",
+                  "exhibition stand", "garden plot"]
+OFFTOPIC = [
+    "For a {o} only, the applicant must give the coordinator at least {n} working days of notice.",
+    "For a {o} only, the fee must not exceed {m} credits unless the estates coordinator agrees to a higher amount.",
+    "For a {o} only, written approval from the estates coordinator is required before any arrangements are made.",
+    "For a {o} only, applicants who have missed {n} earlier appointments cannot apply again in the same term.",
+    "For a {o} only, both a contact number and a preferred time must be included with the application form.",
+    "For a {o} only, the usual waiting period does not apply if the applicant has a registered accessibility need.",
+    "For a {o} only, changes must be made within {n} days of confirmation, using the online form.",
+    "For a {o} only, the maximum duration is {m} minutes, including any time needed to set up and clear away.",
+    "For a {o} only, an orientation session must be completed before the first application can be considered.",
+    "For a {o} only, cancellations are not permitted after the coordinator has confirmed the arrangements.",
+    "For a {o} only, the coordinator may ask for a deposit of {m} credits, which is returned when the service ends.",
+    "For a {o} only, repeat applications are limited to {n} in each quarter, except during the summer period.",
+    "For a {o} only, a second contact person is required whenever the service takes place outside normal hours.",
+    "For a {o} only, unused allocations expire after {m} days and are then offered to other applicants."]
+OFFICES = ["records office", "facilities team", "communications unit", "planning group", "quality team",
+           "community office", "heritage unit", "library service", "design studio", "events team"]
+ADMIN = [
+    "The {u} reviews the layout of this document every {n} years and records each change in a public register.",
+    "Definitions in the glossary are provided by the {u} to help readers and do not add requirements.",
+    "The {u} was formed by joining {n} smaller groups, and its history is described in the annual report.",
+    "Summaries prepared by the {u} are for information only and do not change any decision in this document.",
+    "The {u} thanks the {n} volunteers who commented on the wording of earlier editions of this document.",
+    "Staff in the {u} can explain how this document is organised, but they do not decide individual cases.",
+    "An archive of earlier editions is kept by the {u} in {n} formats for people interested in its history.",
+    "The {u} publishes general statistics about its own activities, with personal details removed beforehand.",
+    "Training events held by the {u} are open to everyone, and their slides are posted online afterwards.",
+    "The {u} uses numbered headings so that readers can move between the {n} main parts of its guides.",
+    "Translations are prepared by the {u} over several weeks and are checked by experienced readers.",
+    "The {u} collects suggestions about accessibility and discusses them at a meeting held every {n} months."]
+
+
+def long_distractors(rng, n_words, pset):
+    """About n_words of distractor text (whole clauses, no repeats): half off-topic rules, half administrative text."""
+    off = [t.format(o=o, n=rng.choice([2, 3, 4, 5]), m=rng.choice([20, 40, 60, 90])) for o in OTHER_REQUESTS for t in OFFTOPIC]
+    adm = [t.format(u=u, n=rng.choice([2, 3, 4, 5])) for u in OFFICES for t in ADMIN]
+    adm += [d.format(t=t, n=rng.choice([2, 3, 5, 7])) for t in _TOPIC for d in NEUTRAL[pset]]
+    rng.shuffle(off)
+    rng.shuffle(adm)
+    out, words = [], 0
+    while words < n_words:
+        for pool in (off, adm):
+            if words < n_words:
+                out.append(pool.pop())
+                words += len(out[-1].split())
+    return out
