@@ -196,7 +196,8 @@ def generate(n, families_by_split, seed, n_distract, prefix, pset=None):
     lengths, out, k = list(n_distract), [], 0
     while len(out) < n:
         split, family = fams[k % len(fams)]
-        # step length and scenario once per pass over the families, so neither is tied to a family
+        # KNOWN FLAW, kept so registered data stay reproducible: with 8 families, (rnd + k) % 6 gives each
+        # family only one or two scenario types (the calibration family gets D only). generate_crossed() fixes it.
         rnd = k // len(fams)
         length = lengths[rnd % len(lengths)]
         scenario = ["A", "D", "A_exception", "I", "D", "I"][(rnd + k) % 6]
@@ -213,6 +214,32 @@ def generate(n, families_by_split, seed, n_distract, prefix, pset=None):
         pid = base if cf and len(out) + 2 <= n else None
         out.append(build_instance(base + "a", split, policy, req, order, length, scenario, pid))
         if pid:
+            kd, (p2, r2) = cf
+            out.append(build_instance(base + "b", split, p2, r2, order, length, "counterfactual", pid, kd))
+    return out
+
+
+def generate_crossed(families, psets, reps, seed, n_distract, prefix, split):
+    """Phase 5 data: `reps` base instances for every family x phrase set x length x scenario cell, in random
+    order, each with a counterfactual where one exists. No scenario is tied to a family, length or phrasing."""
+    rng = random.Random(seed)
+    cells = [(f, p, ln, sc) for f in families for p in psets for ln in n_distract
+             for sc in ("A", "A_exception", "D", "I") for _ in range(reps)]
+    rng.shuffle(cells)
+    out = []
+    for k, (family, pset, length, scenario) in enumerate(cells, 1):
+        policy = make_policy(rng, family, pset)
+        while scenario == "A_exception" and "exception" not in policy["slots"]:
+            policy = make_policy(rng, family, pset)
+        req = make_request(rng, policy, scenario)
+        order = layout(rng, policy, n_distract[length])
+        base = f"{prefix}-{k:05d}"
+        kinds = ["threshold", "exception", "negation", "authorization"]
+        rng.shuffle(kinds)
+        cf = next(((kd, c) for kd in kinds if (c := counterfactual(rng, policy, req, kd))), None)
+        pid = base if cf else None
+        out.append(build_instance(base + "a", split, policy, req, order, length, scenario, pid))
+        if cf:
             kd, (p2, r2) = cf
             out.append(build_instance(base + "b", split, p2, r2, order, length, "counterfactual", pid, kd))
     return out
@@ -247,7 +274,12 @@ def main():
     # Fresh extractor test set: test2 phrasings, test families only.
     ext_test = generate(b["n_extractor"], {"test": SPLITS["test"]}, seed + 3, b["distractors"], "exttest")
     confirm = select_confirm(main_set, b["n_confirm"], seed + 10)
-    for name, rows in (("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
+    # Phase 5 (PHASE5_PLAN.md): (families from split, phrase sets, repetitions per cell, seed offset)
+    p5 = {f"p5_{nm}": generate_crossed(SPLITS[sp], ps, reps, seed + off, b["distractors"], f"p5{nm}", sp)
+          for nm, (sp, ps, reps, off) in {"train": ("train", ("dev", "dev2"), 3, 21), "dev": ("dev", ("dev", "dev2"), 3, 22),
+                                          "cal": ("calibration", ("dev", "dev2"), 6, 23),
+                                          "test": ("test", ("test2",), 6, 24)}.items()}
+    for name, rows in (*p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))

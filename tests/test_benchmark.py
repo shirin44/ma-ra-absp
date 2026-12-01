@@ -129,3 +129,17 @@ def test_confirm_sample_follows_the_preregistration():
     assert {x["id"] for x in main_set if x["split"] == "dev"} <= {x["id"] for x in s}
     in_main, in_s = Counter(x["pair_id"] for x in main_set), Counter(x["pair_id"] for x in s)
     assert all(in_s[p] == in_main[p] for p in in_s if p)       # pairs are never split
+
+
+def test_crossed_generator_puts_every_scenario_in_every_cell():
+    from collections import Counter
+
+    from maraabsp.benchmark.build import generate_crossed
+    xs = generate_crossed(SPLITS["test"], ("test2",), 2, 5, DIST, "x", "test")
+    base = [x for x in xs if x["scenario"] != "counterfactual"]
+    cells = Counter((x["family"], x["length"], x["scenario"]) for x in base)
+    assert len(cells) == len(SPLITS["test"]) * 3 * 4 and set(cells.values()) == {2}
+    assert all(f_star(x["policy"], x["request"]) == x["label"] for x in xs)
+    assert all(x["label"] == x["scenario"][0] for x in base)
+    ids = Counter(x["pair_id"] for x in xs if x["pair_id"])
+    assert set(ids.values()) == {2} and len({x["id"] for x in xs}) == len(xs)
