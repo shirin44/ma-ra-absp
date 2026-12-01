@@ -1,118 +1,467 @@
-% DRAFT. Every number comes from results/pilot/qwen7b_confirm/ and docs/paper/figures/h1_retest*.csv.
 \section{Results}
 \label{sec:results}
+
+Does compression cause the errors defined in
+Section~\ref{sec:problem}, and can the method of
+Section~\ref{sec:method} recover evidence well enough to
+improve decisions? We first describe the evaluation. We
+then test recovery when the critical clauses are known
+(H1) and when the controller must choose for itself (H2).
+
+\subsection{Evaluation Design}
+\label{subsec:evaluation_design}
+
+\paragraph{Benchmark.}
+Each synthetic policy consists of clauses with known
+categories, dependencies, and neutral distractors. An
+executable rule function assigns $A$, $D$, or $I$ to each
+request. Where possible, cases come in counterfactual
+pairs that differ in one fact or clause. In this
+controlled benchmark, we define critical clauses by
+whether removing each one alone changes the label.
+
+\paragraph{Data for H1 and H2.}
+H1 uses a \PilotN{}-case pilot and a \HoneN{}-case
+re-test. H2 uses new, balanced data, divided by policy
+family (Table~\ref{tab:data}). No test instance was used
+to fit or choose a model. Both H2 utility models and the
+temperature were frozen before the single test run.
+
+\begin{table*}[t]
+\centering
+\caption{Data for H2. Policy families do not overlap
+between uses. A cluster is a counterfactual pair or a
+single case.}
+\label{tab:data}
+\small
+\input{generated/tab_data}
+\end{table*}
+
+\paragraph{Models and baselines.}
+The 7B decision model is
+Qwen2.5-7B-Instruct~\cite{qwen2024technical}. ABSP uses
+DistilGPT2 as its proxy model with windows of
+\SetWindow{} tokens, as in the original
+work~\cite{absp2026}. The H2 utility models are ridge
+regression and gradient-boosted trees, implemented with
+LightGBM~\cite{ke2017lightgbm}. LightGBM was selected by
+its mean squared error on the development family. We
+compare the methods in Table~\ref{tab:methods}. A Chain
+of Agents baseline was not implemented.
+
+\begin{table}[t]
+\centering
+\caption{Methods compared in the H2 test. Every method
+except always escalate uses the same decision model,
+temperature, and cost-sensitive rule.}
+\label{tab:methods}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Method & Context and decision \\
+\midrule
+Always escalate & No context; always $H$ \\
+B0 & Full context \\
+B1 / B2 & Random / ABSP word compression \\
+B4 & ABSP and clauses matched by lexical cues \\
+B5 & ABSP, then the most relevant omitted span, if any \\
+P1 & Dependency-aware compression \\
+P2 & P1 with learned acquisition \\
+Relevance & P1, then the most relevant span, for as many
+steps as P2 took (if feasible) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Measures.}
+\emph{Coverage} is the share of cases decided without
+escalation. For H2, we rank cases by the lower estimated
+risk of approval and denial. For \emph{loss at
+matched coverage} $c$, the lowest-risk
+$\lceil cn\rceil$ cases take their lower-risk autonomous
+action, and all other cases are escalated. The loss is
+averaged over all cases. This comparison prevents a
+method from improving only by escalating more. H2 is
+tested at $c=0.5$. We also report losses at $c=0.3$ and
+$c=0.7$.
+
+We report two views of tokens per request:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{(a) Total tokens (primary).} This
+    includes the proxy, encoder, and decision models for
+    every request.
+    \item \textbf{(b) Amortized.} This assumes that the
+    ABSP score is already cached. It includes the encoder
+    and decision model and is a best case for ABSP
+    scoring. \emph{This view was added after the H1
+    re-test token table had been seen.}
+\end{itemize}
+
+The bootstrap intervals use \SetBoot{} resamples of
+counterfactual clusters. Comparisons between methods use
+the same resamples. Intervals are descriptive unless
+they belong to a pre-specified H2 comparison or token
+claim.
+
+\paragraph{Protocol.}
+The H1 re-test was registered before it was run and
+before the detailed 7B pilot results were inspected. The
+overall pilot verdicts and temperature were already
+known. The H2 plan and its amendments were recorded
+before any utility model was fitted. The test was run
+once, and the raw results were stored before they were
+read. Appendix~\ref{app:history} lists the changes and
+their timing. With the conditions fixed, H1 can ask
+whether the evidence itself matters.
 
 \subsection{H1: Compression-Induced Errors and Targeted Recovery}
 \label{subsec:results_h1}
 
-H1 was first examined in a 50-case pilot. Under the argmax
-criteria, the pilot supported H1. Under the original
-cost-sensitive criteria, H1 was untestable, because
-full-context accuracy ($0.50$) did not exceed the
-majority-class rate ($0.50$). The argmax criteria replaced
-the original criteria as primary after the results of a
-smaller model had been seen and before any run of the
-7B model.
+Can one missing clause change a decision, and does
+restoring that clause help more than restoring other
+text?
 
-H1 was then re-tested on 300 new cases. The re-test was
-registered before it was run and before the detailed 7B
-pilot results were inspected. The two overall pilot
-verdicts and the fitted temperature were already known
-when it was registered. The re-test used the same four
-policy families and the same phrasings as the pilot, so it
-does not test generalization to new families or wording.
+\paragraph{Criteria.}
+The current H1 criteria use argmax decisions. First,
+full-context accuracy must exceed the majority-class
+rate. Then, at one or more ratios,
+$e_{\mathrm{comp}}$ must be at least \SetMinEcomp{}\%. At
+the same ratio, the oracle must also correct at least
+\SetMinFix{}\% of the errors, outperform the non-gold
+placebo, and outperform the constraint placebo on matched
+errors. The original criteria
+used the cost-sensitive rule and did not include the
+constraint placebo. We changed the criteria after seeing
+results from a smaller model but before any 7B run.
 
-With the full context, argmax accuracy was $0.670$, compared
-with a majority-class rate of $0.497$. ABSP produced
-compression-induced errors ($e_{\mathrm{comp}}$) in $43.3\%$,
-$32.3\%$, and $27.7\%$ of cases at $r=0.2$, $0.4$, and
-$0.6$. H1 was supported at every ratio under the registered
-argmax criteria. It was also supported under the original
-criteria, but with a much narrower full-context margin
-($0.520$ against $0.497$).
+\paragraph{Pilot.}
+The 7B pilot supported H1 under the current criteria.
+Under the original criteria, H1 could not be tested:
+full-context accuracy was \PilotFullAccCost{}, which did
+not exceed the majority-class rate of \PilotMajority{}.
+The smaller 1.5B model could not test H1 under either
+set of criteria. Its argmax accuracy was
+\SmallFullAcc{}, below its majority-class rate of
+\SmallMajority{}.
 
-Figure~\ref{fig:h1_retest} compares recovery on the same
-matched errors. Restoring the critical clause corrected
-$64$--$66\%$ of these errors, compared with $26$--$29\%$ for
-a non-critical constraint clause and $9$--$16\%$ for a
-non-gold span. The paired difference between the oracle and
-the constraint placebo was $35.7$ percentage points at
-$r=0.2$ (95\% CI $26.1$--$45.2$), $38.9$ at $r=0.4$
-($25.3$--$52.2$), and $38.5$ at $r=0.6$ ($23.7$--$52.4$).
-These intervals are exploratory and did not determine the
-registered verdict. The placebos also corrected some
-errors, so part of the recovery does not depend on
-restoring the critical clause.
+\paragraph{Registered re-test.}
+On \HoneN{} new cases, full-context argmax accuracy was
+\HoneFullAcc{}, compared with a majority-class rate of
+\HoneMajority{}. H1 was supported under the registered
+criteria. The original criteria also supported it, but
+full-context accuracy was only slightly above the
+majority-class rate (\HoneFullAccCost{} compared with
+\HoneMajority{}). These are new cases from the same four
+families and phrasings as the pilot, not a test of new
+families.
 
-ABSP produced fewer errors than random compression by
-$11.7$ percentage points at $r=0.2$ (exploratory 95\% CI
-$6.3$--$17.1$) and $9.3$ at $r=0.4$ ($3.6$--$15.1$). At
-$r=0.6$, the difference was $2.3$ percentage points and its
-interval included zero.
+Figure~\ref{fig:h1_retest} and Table~\ref{tab:h1} show
+the results. ABSP caused errors in \HoneEcompTwo{}\%,
+\HoneEcompFour{}\%, and \HoneEcompSix{}\% of cases at
+$r=0.2$, $0.4$, and $0.6$. It kept fewer than half of
+the words in \HoneDroppedTwo{}\%, \HoneDroppedFour{}\%,
+and \HoneDroppedSix{}\% of critical spans.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig_h1_retest}
-\caption{Compression-induced errors and targeted recovery
-in the registered H1 re-test (Qwen2.5-7B-Instruct, argmax
-decisions, 300 cases).
-(a)~Share of all cases with a compression-induced error
-($e_{\mathrm{comp}}=1$) under ABSP and random word
-compression.
-(b)~Share of ABSP errors corrected by restoring omitted
-text at its original position. Within each ratio, all three
-bars use the same matched errors: those for which the
-oracle and the constraint placebo restore the same number
-of spans. The oracle uses gold labels to restore the
-critical clauses; it is a \emph{diagnostic upper bound},
-not a method. The constraint placebo restores non-critical
+\caption{Compression-induced errors and targeted
+recovery in the registered H1 re-test (7B model, argmax
+decisions, \HoneN{} cases). (a)~Share of cases with a
+compression-induced error. (b)~Share of matched ABSP
+errors corrected after text is restored at its original
+position. Within each ratio, all three bars use the same
+errors, for which the oracle and constraint placebo
+restore the same number of spans. The oracle uses gold
+labels; it is a \emph{diagnostic upper bound}, not a
+method. The constraint placebo restores non-critical
 constraint clauses. The non-gold placebo restores spans
-outside both the critical set and the minimally sufficient
-set. Both placebos are matched to the oracle's spans in
-length as closely as possible. Error bars are 95\%
-percentile intervals from 10{,}000 bootstrap resamples
-shared across all bars, with counterfactual pairs
-resampled together. They are descriptive and did not
-determine the registered verdict. $n$ is the number of
-cases in (a) and of matched errors in (b). The same cases
-are used at every ratio, so the ratios are not
+outside both the critical and minimally sufficient sets.
+Placebo spans are matched in length as closely as
+possible. Error bars are descriptive 95\% intervals from
+shared cluster bootstrap resamples. $n$ is the number of
+cases in (a) and matched errors in (b). The same cases
+are used at every ratio, so results across ratios are not
 independent.}
 \label{fig:h1_retest}
 \end{figure*}
 
-\paragraph{Limitations.}
+\begin{table*}[t]
+\centering
+\caption{H1 re-test. ABSP and random columns show the
+percentage of cases with a compression-induced error.
+The last three columns show the percentage of matched
+ABSP errors that were corrected. Brackets show
+descriptive 95\% intervals. \oraclenote}
+\label{tab:h1}
+\small
+\input{generated/tab_h1}
+\end{table*}
+
+\paragraph{Does the choice of clause matter?}
+The oracle corrected \HoneOracleTwo{}\%,
+\HoneOracleFour{}\%, and \HoneOracleSix{}\% of matched
+errors at the three ratios. The constraint placebo
+corrected \HoneConstraintTwo{}\%,
+\HoneConstraintFour{}\%, and \HoneConstraintSix{}\%, and
+the non-gold placebo corrected \HoneNongoldTwo{}\%,
+\HoneNongoldFour{}\%, and \HoneNongoldSix{}\%. Exploratory
+paired comparisons show that the oracle corrected
+\HoneDiffConstraintTwo{} percentage points more than the
+constraint placebo at $r=0.2$ (95\% interval
+\HoneDiffConstraintTwoLo{}--\HoneDiffConstraintTwoHi{}).
+The difference was \HoneDiffConstraintFour{} points at
+$r=0.4$
+(\HoneDiffConstraintFourLo{}--\HoneDiffConstraintFourHi{})
+and \HoneDiffConstraintSix{} points at $r=0.6$
+(\HoneDiffConstraintSixLo{}--\HoneDiffConstraintSixHi{}).
+These intervals did not determine the verdict. The
+placebos also corrected some errors, so not all recovery
+depends on restoring a critical clause.
+
+ABSP caused fewer errors than random compression by
+\HoneDiffRandomTwo{} percentage points at $r=0.2$
+(exploratory 95\% interval
+\HoneDiffRandomTwoLo{}--\HoneDiffRandomTwoHi{}) and
+\HoneDiffRandomFour{} points at $r=0.4$
+(\HoneDiffRandomFourLo{}--\HoneDiffRandomFourHi{}). At
+$r=0.6$, the difference was \HoneDiffRandomSix{} points,
+and its interval
+($[\HoneDiffRandomSixLo{}, \HoneDiffRandomSixHi{}]$)
+includes zero.
+
+\paragraph{A case like the running example.}
+The running example is illustrative, so
+Table~\ref{tab:example} shows a benchmark case with the
+same structure. A fixed rule, written after the results
+were known, selected the first of \CaseMatches{} cases
+that met all of these conditions at $r=0.2$:
 \begin{itemize}[leftmargin=*]
-    \item \emph{Cost.} H1 does not establish a token saving.
-    On these short policies (median 254 words), ABSP
-    processed on average $548$, $613$, and $680$ tokens per
-    request at $r=0.2$, $0.4$, and $0.6$, including its
-    DistilGPT2 proxy, compared with $492$ for the full
-    context. The decision model alone processed $231$,
-    $295$, and $363$ tokens, including its prompt.
-    Proxy tokens are cheaper to process than
-    decision-model tokens, but Section~\ref{sec:problem}
-    counts all processed tokens.
-    \item \emph{Expected loss.} Always escalating had an
-    expected loss of $0.780$, compared with $1.143$ for the
-    cost-sensitive rule with the full context. Later
-    comparisons therefore include an always-escalate
-    baseline and report coverage alongside loss.
-    \item \emph{Missing information.} With the full context,
-    argmax was correct on only $5$ of $66$
-    insufficient-information cases and approved $54$.
-    \item \emph{Calibration.} The temperature was fitted on
-    a set without insufficient-information cases, because
-    the generator tied base case types to policy families.
-    Temperature does not change argmax decisions, so it
-    does not affect the registered argmax verdict. It does
-    affect the cost-sensitive results, including those for
-    the original criteria. The same flaw confounds family
-    with case type, so families cannot be compared.
+    \item the request is permitted, and its critical
+    clauses include an exception;
+    \item full context and the oracle are correct;
+    \item ABSP and both placebos are incorrect;
+    \item the constraint placebo restores as many spans
+    as the oracle.
 \end{itemize}
 
-% Phase 5 results go here once they exist (see PHASE5_PLAN.md). There are none yet.
-\todo{Add the controller results. Report both pre-specified
-per-request cost views: (a) total tokens, including
-DistilGPT2 every time (primary), and (b) amortized, with
-ABSP scoring cached per policy. State that view (b) was
-added after the re-test token table had been seen.}
+ABSP kept none of the exception, and the model denied a
+permitted request. The oracle restored both the base rule
+and the exception, and the decision became correct. This
+case therefore does not isolate the effect of the
+exception. It illustrates the failure; it does not show
+how often the failure occurs.
+
+\begin{table*}[t]
+\centering
+\caption{A case from the H1 re-test that mirrors the
+running example. Decisions use argmax. \oraclenote}
+\label{tab:example}
+\small
+\input{generated/tab_example}
+\end{table*}
+
+\paragraph{Limits of the decision model and the costs.}
+With the full context, argmax decisions were correct for
+only \HoneIRight{} of \HoneITotal{}
+insufficient-information cases and approved
+\HoneIApproved{} of them. Under the cost-sensitive rule,
+the full-context loss was \HoneLossFullCost{}, compared
+with \HoneLossEscalate{} for always escalating. This
+result uses a temperature of \OldTemperature{}, fitted
+without insufficient-information cases. Temperature does
+not change argmax decisions, but it affects these losses
+and the results under the original criteria.
+
+Counting the proxy, ABSP processed
+\HoneAllTokensTwo{}, \HoneAllTokensFour{}, and
+\HoneAllTokensSix{} tokens per request at the three
+ratios, compared with \HoneTokensFull{} for full context.
+The decision model alone processed
+\HoneDecTokensTwo{}, \HoneDecTokensFour{}, and
+\HoneDecTokensSix{} tokens. H1 therefore shows that
+restoring critical clauses can correct decisions, but it
+does not show a saving in total tokens.
+
+\paragraph{What H1 leaves open.}
+Restoring critical clauses can correct errors when gold
+labels identify those clauses. A deployed system does not
+have these labels. H2 therefore asks whether a controller
+can decide when to recover evidence, using only
+information available at inference time.
+
+\subsection{H2: Learned Acquisition}
+\label{subsec:results_h2}
+
+Does learned acquisition improve decisions when the
+controller does not know which clause is missing?
+
+\paragraph{Training and calibration.}
+The temperature was \Temperature{}, fitted on
+\CalN{} balanced calibration cases. The utility models
+were trained on \TrainRows{} rows. The realized loss did
+not change in \TargetZero{}\% of them. Gradient-boosted
+trees had a development error of \DevMseTrees{}, compared
+with \DevMseRidge{} for ridge regression and
+\DevMseZero{} for always predicting zero. The trees were
+selected, although this improvement was small.
+
+\paragraph{Primary test.}
+H2 requires all three conditions in
+Table~\ref{tab:h2_checks}. For each condition, the 95\%
+interval for the difference between P2 and its comparator
+must lie entirely below zero. H2 was \HtwoVerdict{}. P2
+had a lower loss than always escalating. At 50\%
+coverage, however, the intervals for the comparisons with
+P1 and relevance acquisition included zero. They do not
+show a benefit from either acquisition or learned
+selection, nor do they show that the methods are
+equivalent.
+
+\begin{table*}[t]
+\centering
+\caption{H2 conditions on \HtwoN{} test cases
+(\HtwoClusters{} clusters, $r=0.2$). Negative differences
+favor P2. All three conditions are required.}
+\label{tab:h2_checks}
+\small
+\input{generated/tab_h2_checks}
+\end{table*}
+
+\paragraph{What did the controller do?}
+P2 made \HtwoAcquisitions{} acquisitions in
+\AcqCases{} cases (\AcqCasesPct{}\%):
+\AcqRetrieve{} retrieval actions and \AcqFull{}
+full-context action. In an exploratory comparison with
+P1, it changed \ChangedCases{} decisions:
+\ChangedBetter{} became correct, \ChangedWorse{} became
+incorrect, and \ChangedOther{} were incorrect under both
+methods. These counts help explain the small differences
+but do not change the H2 verdict.
+
+\paragraph{Loss and coverage.}
+Table~\ref{tab:outcomes} reports all baselines. P1 and P2
+had losses of \LossPOne{} and \LossPTwo{}, compared with
+\LossFull{} for full context and \LossEscalate{} for
+always escalating. P2 decided \CovPTwo{}\% of cases
+without escalation, compared with \CovFull{}\% for full
+context. Its unsafe approval rate was \UnsafePTwo{}\%. At
+50\% coverage, full context had the lowest observed loss
+in the table (\HalfFull{}, compared with \HalfPOne{} for
+P1 and \HalfPTwo{} for P2). These comparisons with full
+context were not H2 tests.
+
+\begin{table*}[t]
+\centering
+\caption{H2 test results with the default costs at
+$r=0.2$ (\HtwoN{} cases: \HtwoLabelA{} $A$,
+\HtwoLabelD{} $D$, and \HtwoLabelI{} $I$). Coverage is
+the share of cases decided without escalation, and unsafe
+is the unsafe approval rate. The last three columns show
+loss at matched coverage $c$, which is not defined for
+always escalating. Intervals are descriptive.}
+\label{tab:outcomes}
+\small
+\input{generated/tab_outcomes}
+\end{table*}
+
+Figure~\ref{fig:risk_coverage} shows how loss changes with
+coverage. Panel~(a) includes all cases and escalates those
+that are not decided automatically. Panel~(b) includes
+only cases decided automatically. A method can therefore
+look better in one panel than in the other. Neither panel
+changes the verdict.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_risk_coverage}
+\caption{Risk and coverage in the H2 test at $r=0.2$ with
+the default costs. (a)~Loss over all cases, with the rest
+escalated. (b)~Loss on cases decided automatically.
+Markers and descriptive 95\% cluster bootstrap intervals
+show $c=0.3$, $0.5$, and $0.7$. Markers and bars are
+shifted slightly for readability. The cases selected at
+each coverage are fixed before resampling. The horizontal
+line in (a) shows always escalating, which has zero
+coverage.}
+\label{fig:risk_coverage}
+\end{figure*}
+
+\paragraph{How many tokens did it use?}
+P2 did not save tokens in either view. At $r=0.2$, it used
+\HtwoExtraA{} more tokens per request than full context
+in view~(a) (95\% interval
+\HtwoExtraALo{}--\HtwoExtraAHi{}). In view~(b), it used
+\HtwoExtraB{} more
+(\HtwoExtraBLo{}--\HtwoExtraBHi{}). View~(b) does not
+change the primary result in view~(a).
+
+Figure~\ref{fig:frontier} shows loss against token use,
+and Table~\ref{tab:cost} in the appendix lists each cost.
+At $r=0.2$, the encoder processed \EncoderTokens{} tokens
+per request, and the proxy processed \ProxyTokens{}. In
+view~(b), ABSP alone used \TokBAbsp{} tokens, compared
+with \TokBFull{} for full context, but its observed loss
+was \LossAbsp{}, compared with \LossFull{}. Its mean cost
+was below that of full context once at least
+\BreakEvenAbspTwo{}, \BreakEvenAbspFour{}, and
+\BreakEvenAbspSix{} requests shared a policy at the three
+ratios. P1 and P2 had no such break-even point at any
+ratio. The benchmark does not measure how often policies
+are reused, so the number of requests per policy is an
+assumption.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_frontier}
+\caption{Expected loss and mean tokens per request in the
+H2 test. Each curve connects results for one method at
+$r=0.2$, $0.4$, and $0.6$. Full context does not depend
+on $r$, so it is shown as a star. (a)~All processed tokens
+are counted for every request (primary). (b)~ABSP scores
+are already cached; this is a best case. View~(b) was
+added after the H1 re-test token table had been seen.
+Bars, and the gray band for always escalating, show
+descriptive 95\% cluster bootstrap intervals for loss.
+Always escalating uses no tokens.}
+\label{fig:frontier}
+\end{figure*}
+
+\paragraph{Ablations and sensitivity.}
+Table~\ref{tab:ablations} reports the ablations at
+$r=0.2$. In the random and relevance variants, the number
+of steps is matched to P2 for each case, as far as
+feasible. The variant without dependency edges had the
+lowest observed loss in this table (\LossNoEdges{}), so
+the ablation does not show a benefit from predicted
+edges. Its utility model used the same rollouts as P2,
+which were generated with edges, so it does not isolate
+the effect of edges during training. Without escalation,
+coverage was \CovNoEsc{}\%, but the loss was
+\LossNoEsc{} and the unsafe approval rate was
+\UnsafeNoEsc{}\%.
+
+\begin{table*}[t]
+\centering
+\caption{Ablations in the H2 test at $r=0.2$ with the
+default costs. The no-escalation variant allows only
+approval and denial. Intervals and comparisons are
+descriptive. Columns are the same as in
+Table~\ref{tab:outcomes}.}
+\label{tab:ablations}
+\small
+\input{generated/tab_ablations}
+\end{table*}
+
+Appendix~\ref{app:sensitivity} reports the other
+retention ratios, the four loss matrices, and the four
+values of $\lambda$. These secondary results cannot
+change the H2 verdict.
+
+\paragraph{What we now know.}
+With gold labels, restoring critical clauses corrected
+many compression errors. Without those labels, the
+controller did not show a clear improvement over the same
+compression without acquisition. It also used more tokens
+than full context. Section~\ref{sec:discussion} asks why
+these results differ and what they do not show.

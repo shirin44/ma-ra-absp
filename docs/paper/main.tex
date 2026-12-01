@@ -1,0 +1,40 @@
+\documentclass[10pt,twocolumn]{article}
+% Generic, anonymous layout. Replace with the course or venue class if one is required.
+\usepackage[letterpaper,margin=0.8in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,tabularx,enumitem,xcolor}
+\usepackage{algorithm,algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{placeins}
+\usepackage[hidelinks,pdfauthor={Anonymous},pdftitle={When Is More Context Worth It?}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\oraclenote}{$^{\dagger}$\,Diagnostic upper bound that uses gold labels; not a method.}
+\input{generated/numbers}
+\setlength{\emergencystretch}{2em}
+
+\title{When Is More Context Worth It?\\
+Risk-Sensitive Evidence Acquisition for\\
+Compressed LLM Decision Making}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+\input{00_abstract}
+\input{01_introduction}
+\input{02_related_work}
+\input{03_problem_formulation}
+\input{04_proposed_method}
+\input{05_results}
+\input{06_discussion}
+\input{07_conclusion}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{08_appendix}
+\end{document}

@@ -11,6 +11,17 @@
 %   \mathrm{cl}(\cdot)   dependency closure under \widehat{\mathcal{E}}
 %   k                    maximum number of candidate acquisition actions per step
 
+Section~\ref{sec:problem} left one question open: how
+can a system decide which omitted evidence to recover
+when it does not know the correct answer? This section
+builds the method in the order in which a request is
+processed. Compression selects the first evidence, a
+cost-sensitive rule turns it into a candidate action,
+and a learned utility model decides whether more
+evidence is worth its cost. The running example of
+Figure~\ref{fig:running_example} returns in
+Section~\ref{subsec:example}.
+
 \subsection{Method Overview}
 \label{subsec:method_overview}
 
@@ -43,6 +54,8 @@ ABSP~\cite{absp2026} in three ways:
     in which consulting a context-processing agent is
     treated as one acquisition action among others
     rather than as an unconditional processing stage.
+    This mechanism is part of the design but was not
+    implemented or evaluated.
 
 \end{enumerate}
 
@@ -72,7 +85,8 @@ retrieving an omitted span, consulting a worker agent
 that reads one chunk of the original context
 (Mechanism~3), or recovering the full context; the
 result is added to $E_t$. Otherwise, it returns a
-terminal action in $\{A,D,H\}$.}
+terminal action in $\{A,D,H\}$. Worker agents were not
+implemented in this study.}
 \label{fig:method_overview}
 \end{figure*}
 
@@ -192,9 +206,23 @@ $\mathcal{M}\subseteq\mathcal{S}$ contains the spans
 whose category is a constraint type and whose
 relevance exceeds a threshold $\rho_{\min}$.
 
-\todo{Report the embedding model, category
-prototypes, and $\rho_{\min}=0.4$; report extractor
-precision and recall on the held-out phrasings.}
+The implementation uses the all-MiniLM-L6-v2
+sentence encoder, a model in the Sentence-BERT
+family~\cite{reimers2019sentence}, with
+$\rho_{\min}=\RhoMin{}$.
+Both extractors and $\rho_{\min}$ were frozen before
+the held-out phrasings were written. On those phrasings,
+the semantic extractor separated constraint clauses from
+neutral clauses with recall \SemConstraintRecall{} and
+precision \SemConstraintPrecision{}. Its recall was lower
+for dependency edges (\SemEdgeRecall{}) and exceptions
+(\SemExceptionRecall{}), and it recovered no
+prerequisites (recall \SemPrereqRecall{}). The lexical
+baseline found constraint clauses with recall
+\LexConstraintRecall{}. Reverse links from clauses to
+their exceptions were added, without any tuning, after
+the first evaluation on these phrasings. The reported
+edge metric includes them.
 
 % ==========================================
 \subsection{Dependency-Aware Context Compression}
@@ -300,9 +328,16 @@ order to form $E_0$, and $U_0=\mathcal{S}\setminus E_0$
 is retained as an index of omitted spans with their
 offsets, categories, and dependency edges.
 
-\todo{Finalize $B_0$ (retention levels of 20\%, 40\%
-and 60\% are proposed), $\eta$, and the exact-solver
-comparison size.}
+The evaluation uses $B_0=\lfloor rn\rfloor$ words with
+$r\in\{0.2,0.4,0.6\}$ and $\eta=\SetEta{}$, which was not
+tuned. The exact comparison uses \GreedyN{} short
+policies and includes only those for which
+$\mathrm{cl}(\mathcal{M})$ fits the budget
+(\GreedyFitsTwo{}\%, \GreedyFitsFour{}\%, and
+\GreedyFitsSix{}\% of them at the three ratios). The
+mean gap to the exact optimum was \GreedyGapTwo{},
+\GreedyGapFour{}, and \GreedyGapSix{}, as a fraction of
+the optimal score.
 
 % ==========================================
 \subsection{Cost-Sensitive Decision Rule}
@@ -335,9 +370,11 @@ $d_t^{\star}=A$ only when
 $\widehat{p}_t(A)\geq
 1-\overline{c}_{\mathrm{UE}}/\underline{c}_{\mathrm{UA}}$.
 
-\todo{Confirm that the chosen downstream model
-exposes label log-probabilities; otherwise specify
-the fallback estimator.}
+The evaluated model exposes the required
+log-probabilities. The implementation checks that the
+three label strings begin with distinct tokens, so one
+forward pass scores all three labels. Temperature
+scaling follows Guo et al.~\cite{guo2017calibration}.
 
 % ==========================================
 \subsection{Value of Information and Its Limitation}
@@ -524,8 +561,16 @@ lookahead approximation to the objective in
 Eq.~\eqref{eq:objective}, not an optimal policy for
 the full sequential problem.
 
-\todo{Finalize trajectory sampling, training-set
-size, feature definitions, and $\epsilon$.}
+For each training policy and ratio, all candidates are
+executed at $t=0$. All candidates are then executed at
+$t=1$, after one uniformly sampled $t=0$ action. This
+gives \TrainRows{} training rows and \DevRows{}
+development rows. The evaluation fixes $J=\SetJ{}$,
+$k=\SetK{}$, $\epsilon=\SetEpsilon{}$, and
+$\lambda=1/\SetLambdaTokens{}$ loss units per token, so
+one unnecessary escalation costs as much as
+\SetLambdaTokens{} tokens. None of these values was
+tuned.
 
 % ==========================================
 \subsection{Selective Agent Consultation}
@@ -577,12 +622,9 @@ an upper bound on realized cost.
 Unlike the original sequential chain, workers are
 activated only when their estimated utility exceeds
 that of every alternative action, including direct
-retrieval. Standard sequential Chain of Agents is
-retained as an experimental baseline to isolate the
-effect of selective activation.
-
-\todo{Finalize chunk size, worker output cap, and
-the maximum number of worker calls.}
+retrieval. Because agent actions were not implemented,
+no Chain of Agents baseline was run, and this study
+makes no claim about the effect of selective activation.
 
 % ==========================================
 \subsection{Termination and Escalation}
@@ -660,10 +702,10 @@ evidence $E$
 \label{subsec:example}
 
 Consider the scenario of
-Figure~\ref{fig:problem_formulation} with a request
+Figure~\ref{fig:running_example}, a request
 to reimburse a \$750 emergency medical expense that
 has a valid receipt but no managerial authorization,
-so that $y^{*}=A$. Let
+so that $y^{*}=A$ because the exemption applies. Let
 $c^{D}_{\mathrm{UA}}=c^{I}_{\mathrm{UA}}=10$,
 $c_{\mathrm{IR}}=c_{\mathrm{UD}}=2$, and
 $c^{A}_{\mathrm{UE}}=c^{D}_{\mathrm{UE}}=1$.
@@ -675,7 +717,7 @@ $\widehat{p}_0=(0.25,0.70,0.05)$ over $(A,D,I)$.
 Then:
 
 \begin{equation*}
-R(A)=7.50,\quad R(D)=0.60,\quad R(H)=0.95,
+R(A)=\ExampleBeforeA{},\quad R(D)=\ExampleBeforeD{},\quad R(H)=\ExampleBeforeH{},
 \end{equation*}
 
 so $d_0^{\star}=D$, an incorrect rejection with
@@ -693,7 +735,7 @@ If the model then returns
 $\widehat{p}_1=(0.96,0.03,0.01)$:
 
 \begin{equation*}
-R(A)=0.40,\quad R(D)=1.94,\quad R(H)=0.99,
+R(A)=\ExampleAfterA{},\quad R(D)=\ExampleAfterD{},\quad R(H)=\ExampleAfterH{},
 \end{equation*}
 
 so $d_1^{\star}=A$, consistent with
@@ -772,5 +814,12 @@ Efficiency is therefore reported as total processed
 tokens, number of model calls, and end-to-end
 latency, including extraction and agent messages,
 rather than as the retention ratio alone. Offline
-training costs for $\widehat{V}_{\phi}$ are reported
-separately from inference costs.
+training costs for $\widehat{V}_{\phi}$ are excluded from
+the reported inference costs.
+
+The method now defines what is kept, how a decision is
+made, and when recovery is worth its cost. Two empirical
+questions remain: whether compression causes errors
+that targeted recovery can correct, and whether a
+learned controller improves decisions. Section~\ref{sec:results}
+tests both.

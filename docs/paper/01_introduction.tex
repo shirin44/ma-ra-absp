@@ -1,0 +1,105 @@
+\section{Introduction}
+\label{sec:introduction}
+
+When an organization asks a language model whether a
+request is permitted, how much of the policy does the
+model need to read? Reading everything increases cost,
+and long inputs can be used unreliably~\cite{liu2024lost}.
+Context compression offers a shorter
+input~\cite{jiang2023llmlingua,pan2024llmlingua2}. But a
+policy decision can depend on a single clause.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_running_example}
+\caption{The running example. (a)~The full policy permits
+the request, because the exemption $\sigma_3$ overrides
+the authorization rule $\sigma_2$. (b)~Compression omits
+$\sigma_3$, and the decision becomes an incorrect
+rejection. (c)~Retrieving that one clause restores the
+correct decision. The policy and decisions are
+illustrative, not experimental results. Losses use the
+default costs of Section~\ref{subsec:decision_cost}.}
+\label{fig:running_example}
+\end{figure*}
+
+\paragraph{One missing clause.}
+Figure~\ref{fig:running_example} shows the example used
+throughout this paper. An employee asks to be reimbursed
+for a \$750 emergency medical expense. The employee has a
+valid receipt but no managerial authorization. Claims
+above \$500 require that authorization, but emergency
+medical expenses are exempt, so the request is permitted.
+If compression keeps the rule and drops the exemption,
+the remaining text is fluent and consistent, and it
+supports the wrong decision.
+
+\paragraph{Why it matters.}
+This risk is not limited to our example. LLM-based
+compression of financial documents can alter downstream
+decisions while its output remains fluent and
+plausible~\cite{lee2026summaries}. In a controlled study
+motivated by a reported email-deletion incident, Wang et
+al.~\cite{wang2026compaction} told an agent not to act
+until instructed. The agent deleted emails without
+approval in 30 of 100 sessions after its context was
+compacted, and in none before. In 28 of those 30
+sessions, compaction had dropped the constraint.
+
+For intelligent decision making, the problem is more than
+missing text. Errors have different costs: approving a
+prohibited request can cost more than asking a person to
+review a valid one. Recovery also has a cost. A useful
+system must therefore decide \emph{whether} more evidence
+is worth acquiring as well as \emph{which} evidence to
+acquire.
+
+\paragraph{Research question.}
+When a policy has been compressed, can a cost-sensitive
+controller recover only the omitted evidence that matters,
+instead of reading the full context again? We divide this
+question into two hypotheses:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{H1.} Attention-based compression causes
+    decision errors, and restoring the omitted critical
+    clauses corrects them more often than restoring
+    other text.
+    \item \textbf{H2.} A learned acquisition controller
+    improves decisions compared with always escalating,
+    and, at matched coverage, compared with both no
+    acquisition and relevance-based acquisition.
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{A problem formulation} that connects
+    omitted evidence, asymmetric decision costs, and the
+    cost of recovery
+    (Section~\ref{sec:problem}).
+    \item \textbf{Evidence for H1} from a re-test
+    registered before it was run, with two placebo
+    controls. Restoring the critical clauses serves as a
+    diagnostic upper bound, not as a method
+    (Section~\ref{subsec:results_h1}).
+    \item \textbf{A cost-sensitive acquisition method}
+    that combines dependency-aware compression with a
+    utility model trained on realized loss reductions
+    (Section~\ref{sec:method}).
+    \item \textbf{A negative result for H2} from one
+    frozen test. The controller met only one of its three
+    pre-specified conditions and used more tokens than
+    full context (Section~\ref{subsec:results_h2}).
+\end{enumerate}
+
+\paragraph{Outline.}
+Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:problem} formulates the problem, and
+Section~\ref{sec:method} presents the method.
+Section~\ref{sec:results} reports the results,
+Section~\ref{sec:discussion} discusses them, and
+Section~\ref{sec:conclusion} concludes. The appendix
+contains secondary results and the history of the
+evaluation protocol. The running example shows that a
+shorter context can read well and still support the wrong
+decision. The next section asks how existing methods
+choose context, and what that choice leaves open.

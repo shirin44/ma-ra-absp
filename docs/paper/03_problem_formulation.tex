@@ -9,6 +9,25 @@
 % (s_i/e_i remain reserved for ABSP subword start/end indices,
 %  and T for the ABSP attention-window length.)
 
+This section asks what it means for a compressed
+policy to lose information that matters, and when
+recovering that information is worth its cost. It
+answers in three steps. It first defines the decision
+and the evidence that the decision depends on. It then
+defines the errors that compression can introduce and
+their unequal costs. Finally, it treats recovery as a
+sequence of decisions under uncertainty.
+
+\paragraph{Running example.}
+Figure~\ref{fig:running_example} shows a request to
+reimburse a \$750 emergency medical expense. Claims
+above \$500 require managerial authorization, which the
+request does not have, but emergency medical expenses
+are exempt. The request is therefore permitted. If
+compression keeps the authorization rule and drops the
+exemption, the remaining policy supports a denial. The
+definitions below make this failure precise.
+
 \subsection{Task Definition and Assumptions}
 \label{subsec:task_definition}
 
@@ -355,7 +374,7 @@ decisions while producing fluent and plausible
 compressed contexts \cite{lee2026summaries}, and
 context compaction in LLM systems can silently
 drop user-issued constraints, leading to later
-violations \cite{zhang2026compaction}.
+violations \cite{wang2026compaction}.
 
 Let $d^{*}(y)$ denote the reference terminal
 action for policy status $y$:
@@ -551,11 +570,14 @@ that $\pi$ selects for the instance.
 
 The loss weights represent configurable
 decision preferences rather than empirically
-established financial or clinical costs.
-
-\todo{Finalize the loss matrix and
-predefine alternative cost configurations
-for sensitivity analysis.}
+established financial or clinical costs. The default
+configuration sets
+$c^{D}_{\mathrm{UA}}=c^{I}_{\mathrm{UA}}=\CostUA{}$,
+$c_{\mathrm{IR}}=c_{\mathrm{UD}}=\CostIR{}$, and
+$c^{A}_{\mathrm{UE}}=c^{D}_{\mathrm{UE}}=\CostUE{}$.
+Three alternative configurations were fixed before the
+evaluation and are reported in
+Appendix~\ref{app:sensitivity}.
 
 \subsection{Sequential Decision Problem}
 \label{subsec:sequential_problem}
@@ -659,7 +681,7 @@ C_{\mathrm{total}}(\pi;C,q)=
 where $C_{\mathrm{init}}$ covers initial
 compression, evidence indexing, and the initial
 decision inference; $C_{\mathrm{acq}}$ covers
-retrieval, reasoning, verification, communication,
+retrieval, reasoning, communication,
 and state updates for each acquisition; and
 $C_{\mathrm{term}}$ covers any remaining terminal
 processing. Evidence indexing is included in
@@ -721,6 +743,16 @@ established statistical guarantee; the
 effectiveness of any learned policy is assessed
 empirically on held-out decision tasks.
 
-\todo{Finalize the primary computational
-cost unit, budget definition, and
-risk--cost evaluation settings.}
+The primary cost unit is the total number of processed
+tokens, including those of the proxy model and the
+sentence encoder. The acquisition budget $b_0$ is
+\SetBudget{} times the number of tokens in the
+full-context prompt. Section~\ref{sec:results} reports
+this cost together with loss and coverage, the share of
+requests that are decided without escalation.
+
+The formulation states what must be recovered, what an
+error costs, and what recovery costs. It does not state
+how to choose what to recover when the true policy
+status is unknown. Section~\ref{sec:method} addresses
+that question.

@@ -1,0 +1,34 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+When is more context worth its cost? This paper asked
+whether a controller could recover only the omitted
+evidence that matters after a policy is compressed. Our
+answer has two parts.
+
+First, omitted clauses can matter. In a registered
+re-test on synthetic policies, attention-based compression
+caused decision errors. Restoring the critical clauses
+corrected more of these errors than either placebo. This
+diagnostic uses gold labels, so it shows the potential
+value of the right evidence, not a method for finding it.
+
+Second, learned acquisition did not support H2. It had a
+lower loss than always escalating. At 50\% coverage, we
+found no clear improvement over dependency-aware
+compression without acquisition or over relevance-based
+acquisition. It also used more tokens than full context,
+both when every token was counted and when ABSP scores
+were cached. ABSP alone used fewer tokens when its scores
+were cached, but its observed loss was higher than that of
+full context.
+
+In the running example, the missing exemption is easy to
+recognize once it is pointed out. The harder task is to
+decide, without being told, that it is missing and worth
+retrieving. Future work should test that decision with
+more reliable extraction, real and longer policies, and
+new evaluation plans written before results are seen.
+Until then, coverage, decision costs, and all processing
+costs should be reported together. A shorter context is
+not necessarily a cheaper or safer decision.
