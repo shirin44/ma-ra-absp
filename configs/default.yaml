@@ -3,6 +3,7 @@ seed: 20261130
 benchmark:
   n_pilot: 50
   n_main: 1200
+  n_confirm: 300           # pre-registered H1 re-test sample, see PREREGISTRATION.md
   n_extractor: 300         # extractor_dev (and later, the fresh extractor test set)
   distractors: {short: 4, medium: 14, long: 30}
 

@@ -218,6 +218,22 @@ def generate(n, families_by_split, seed, n_distract, prefix, pset=None):
     return out
 
 
+def select_confirm(main_set, n, seed):
+    """Pre-registered H1 re-test sample (PREREGISTRATION.md): every dev instance, then whole train
+    clusters (a counterfactual pair, or a single instance) in a seeded random order, up to n in total."""
+    out = [x for x in main_set if x["split"] == "dev"]
+    clusters = {}
+    for x in main_set:
+        if x["split"] == "train":
+            clusters.setdefault(x["pair_id"] or x["id"], []).append(x)
+    keys = sorted(clusters)
+    random.Random(seed).shuffle(keys)
+    for k in keys:
+        if len(out) + len(clusters[k]) <= n:
+            out += clusters[k]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/default.yaml")
@@ -230,7 +246,8 @@ def main():
     ext = generate(b["n_extractor"], {k: SPLITS[k] for k in ("train", "dev")}, seed + 2, b["distractors"], "extdev", "dev2")
     # Fresh extractor test set: test2 phrasings, test families only.
     ext_test = generate(b["n_extractor"], {"test": SPLITS["test"]}, seed + 3, b["distractors"], "exttest")
-    for name, rows in (("pilot", pilot), ("main", main_set), ("extractor_dev", ext), ("extractor_test", ext_test)):
+    confirm = select_confirm(main_set, b["n_confirm"], seed + 10)
+    for name, rows in (("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))

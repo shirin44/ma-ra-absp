@@ -115,3 +115,17 @@ def test_articles(data):
     import re
     for x in data:
         assert not re.search(r"\b[Aa] [aeiouAEIOU]", x["context"] + " " + x["query"])
+
+
+def test_confirm_sample_follows_the_preregistration():
+    from collections import Counter
+
+    from maraabsp.benchmark.build import select_confirm
+    main_set = generate(1200, SPLITS, 11, DIST, "c")
+    s = select_confirm(main_set, 300, 1)
+    assert [x["id"] for x in s] == [x["id"] for x in select_confirm(main_set, 300, 1)]
+    assert len({x["id"] for x in s}) == len(s) <= 300 and len(s) >= 299
+    assert {x["split"] for x in s} <= {"train", "dev"}
+    assert {x["id"] for x in main_set if x["split"] == "dev"} <= {x["id"] for x in s}
+    in_main, in_s = Counter(x["pair_id"] for x in main_set), Counter(x["pair_id"] for x in s)
+    assert all(in_s[p] == in_main[p] for p in in_s if p)       # pairs are never split

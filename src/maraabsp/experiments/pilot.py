@@ -1,4 +1,4 @@
-"""Pilot for H1. Usage: python -m maraabsp.experiments.pilot [--model dev|main] --tag NAME
+"""Pilot for H1. Usage: python -m maraabsp.experiments.pilot [--model dev|main] [--data pilot|confirm] --tag NAME
 Writes {raw,calibration}.jsonl and meta.json to results/pilot/NAME/. Refuses to overwrite a finished run.
 Then build the tables: python -m maraabsp.experiments.pilot_report --tag NAME
 
@@ -35,6 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["dev", "main"], default="dev")
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--data", choices=["pilot", "confirm"], default="pilot")
     args = ap.parse_args()
     out = pathlib.Path("results/pilot") / args.tag
     if (out / "meta.json").exists():
@@ -43,7 +44,7 @@ def main():
     seed, comp, dec = cfg["seed"], cfg["compression"], cfg["decision"]
     model = DecisionModel(dec[args.model + "_model"], dec["labels"], dec["max_input_tokens"])
     print("label first-token ids:", dict(zip(Y, model.first)), "device:", model.device, flush=True)
-    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "git": git_rev(), "config": cfg, "model": model.model_id, "device": model.device,
+    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "git": git_rev(), "config": cfg, "model": model.model_id, "data": args.data, "device": model.device,
             "label_first_tokens": dict(zip(Y, model.first)), "torch": torch.__version__,
             "transformers": transformers.__version__, "python": sys.version.split()[0],
             "model_commit": getattr(model.model.config, "_commit_hash", None)}
@@ -63,7 +64,7 @@ def main():
         return len(model.tok.encode(text, add_special_tokens=False))
 
     absp, rows = ABSP(comp["proxy_model"], comp["window"]), []
-    for k, x in enumerate(tqdm(load_data("pilot"), desc="pilot", mininterval=20)):
+    for k, x in enumerate(tqdm(load_data(args.data), desc="pilot", mininterval=20)):
         crit, gmin = set(x["gold_critical"]), set(x["gold_minimal"])
 
         def record(compressor, ratio, variant, masks, restored, proxy_tokens):
