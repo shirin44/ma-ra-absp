@@ -3,7 +3,7 @@
 > ## 7B PILOT: H1 SUPPORTED (current criteria). PHASE 5 IS ON HOLD UNTIL THE 300-CASE RE-TEST
 > Qwen2.5-7B, n = 50, raw argmax: B0 accuracy is 0.70 against a 0.50 majority rate, and all the checks pass at every r.
 > **Under the original criteria (cost-sensitive rule), H1 is UNTESTABLE:** B0 accuracy is exactly 0.50, not above the majority rate.
-> Phase 5 depends only on the re-test in `PREREGISTRATION.md`. **The re-test has not been run, and needs approval for another start.**
+> Phase 5 depends only on the re-test in `PREREGISTRATION.md`. **The re-test is running (session 6, approved). No results have been seen.**
 > The 1.5B model could not test H1 (B0 argmax accuracy 0.34).
 
 ## Status
@@ -154,6 +154,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
 | 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
 | 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | confirmed at 03:32:27 (AWS gave no stop time; already stopping at 03:29) | **OK:** the 7B pilot finished at 03:17, git `f884bfb`. Results were copied before shutdown. The first SSH rule, and every rule added as the Mac's IP changed (approved, single addresses only), were removed (checked; the 5 original rules remain) | stopped (checked) | at most $0.45 |
+| 6 (`STORAGE=nvme`, `DATA=confirm`, runs without the Mac) | 2026-12-01 05:47:54 (no capacity at 05:42; the second try worked) | in progress | **Pre-registered 300-case re-test**, tag `qwen7b_confirm`, git `4eddc4f`. Job confirmed running at 05:52; automatic shutdown and the backup timer (07:21 UTC) checked on the instance. Because the Mac's IP keeps switching, a helper allows one address at a time and replaces the rule when the IP changes (approved) | running at 05:52 | not known yet |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
@@ -200,6 +201,6 @@ setup, run, copy and start errors). The other 3 were refused before any start. B
 - The .tex citation key is `absp2026` in this repo, without a name in it. The .bib file needs the same key.
 
 ## Next steps
-1. Run the pre-registered 300-case re-test on AWS (`DATA=confirm`, tag `qwen7b_confirm`), once the author approves another start.
+1. Collect the 300-case re-test (session 6), confirm that the instance has stopped and the temporary SSH rules are gone, then report the result whatever it is.
 2. Start Phase 5 only if the re-test is SUPPORTED. First, vary the training phrasings. If it is not, Phase 5 stays on hold.
 3. Make the anonymous copy for submission, without the git history, names or AWS details.
