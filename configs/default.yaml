@@ -31,13 +31,13 @@ extractor:
   # still recovers at least min_critical_recall of the gold-critical spans with a constraint category.
   # If none qualifies, use the smallest. The same rule is applied to each extractor separately.
   # History: the rule was fixed before any dev2 result, but first searched all of rho_grid and chose 0.2.
-  # Shirin asked for rho_min to be RAISED from 0.3, so after dev2 was seen the search was limited to rho_select.
+  # The author asked for rho_min to be RAISED from 0.3, so after dev2 was seen the search was limited to rho_select.
   rho_grid: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]   # values shown in the tables
   rho_select: [0.4, 0.5, 0.6, 0.7]           # values that can be chosen
   min_critical_recall: 0.80
   eta: 1.0                 # weight on rho_i in omega_i + eta * rho_i (not tuned)
 
-# Current criteria, requested by Shirin: H1 is about decision flips, so both the full-context check and
+# Current criteria, requested by the author: H1 is about decision flips, so both the full-context check and
 # the error counts use raw argmax. Changed AFTER the 1.5B results were seen (its argmax B0 was 0.34 against
 # a 0.50 majority rate, so that run fails this check too) and BEFORE any 7B run. Thresholds are unchanged.
 h1_criteria:

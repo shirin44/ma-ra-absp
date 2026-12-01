@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Runs ON the instance as the systemd service "maraabsp", so it doesn't need the Mac or an SSH connection.
+# Usage: remote_job.sh ROOT BACKUP TAG
+# Runs setup and the experiments, saves the results to BACKUP (main disk, which survives a stop), waits up to
+# 10 minutes for the Mac to collect them, then shuts the instance down. The service's ExecStopPost also shuts
+# it down if this script dies, and a separate timer is a third backup.
+set -uo pipefail
+ROOT=$1; BACKUP=$2; TAG=$3
+trap 'sudo shutdown -h now' EXIT
+exec >>"$BACKUP/job.log" 2>&1
+echo "job started $(date -u +%FT%TZ)"
+export HF_HOME=$ROOT/hf PIP_CACHE_DIR=$ROOT/pip TMPDIR=$ROOT/tmp
+cd "$ROOT/repo" || exit 1
+timeout --kill-after=30s "${JOB_MAX:-70m}" bash -c 'bash scripts/setup_aws.sh && bash scripts/run_main.sh "$1"' _ "$TAG"
+rc=$?
+echo "job finished $(date -u +%FT%TZ) rc=$rc"
+free -g | sed -n '1,2p' || true
+cp "results/logs/$TAG.log" "$BACKUP/" 2>/dev/null
+if [ -d "results/pilot/$TAG" ]; then cp -r "results/pilot/$TAG" "$BACKUP/" || rc=90; elif [ "$rc" = 0 ]; then rc=91; fi
+sync
+echo "$rc" > "$BACKUP/DONE.tmp" && mv "$BACKUP/DONE.tmp" "$BACKUP/DONE" && sync
+for _ in $(seq 1 "${PICKUP_TRIES:-60}"); do [ -e "$BACKUP/PICKED_UP" ] && break; sleep 10; done
+echo "shutting down $(date -u +%FT%TZ)"

@@ -13,3 +13,7 @@ __pycache__/
 data/*.jsonl
 # model score cache, regenerable
 results/cache/
+# state of the current AWS session (local only)
+.aws_session
+.aws_session.*
+.aws_fetch/

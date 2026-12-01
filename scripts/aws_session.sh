@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Run ON THE MAC. STARTS A BILLED INSTANCE: run it only after Shirin has said go.
+# Run ON THE MAC. STARTS A BILLED INSTANCE: run it only after the author has said go.
 #   AWS_PROFILE=AISI STORAGE=nvme scripts/aws_session.sh i-0123456789abcdef0 --go [TAG]
 # STORAGE=nvme puts code, packages, caches and models on the instance's temporary disk (wiped on stop).
 # STORAGE=home (the default) uses the home folder on the main disk.
-# Starts the given instance, copies this repo's HEAD over SSH, runs setup and run_main.sh, copies
-# results back, then ALWAYS stops the instance and checks that it is stopped. It doesn't use S3.
+# Starts the instance, sends this repo's HEAD over SSH and launches scripts/remote_job.sh there as a service.
+# If anything fails BEFORE the job is confirmed running, the instance is stopped. AFTER that, the Mac can be
+# turned off: the instance shuts itself down. Collect the results later with scripts/aws_collect.sh.
+# Optional: SG=<security group> and SSH_CIDR=<your IP>/32 add a temporary SSH rule. It is removed after a
+# confirmed stop (by this script if the launch fails, otherwise by aws_collect.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ID=${1:?instance ID required}
@@ -29,10 +32,13 @@ behaviour=$(aws ec2 describe-instance-attribute --instance-id "$ID" --attribute 
   --query 'InstanceInitiatedShutdownBehavior.Value' --output text)
 [ "$behaviour" = stop ] || { echo "Shutdown behaviour is '$behaviour', not 'stop'. The safety timer could terminate it, so it was not started"; exit 2; }
 
-T0=$(date +%s); RESULT=failed
+T0=$(date +%s); RESULT=failed; LAUNCHED=0; RULE=
+STATE_FILE=.aws_session              # local and not in git; read by aws_collect.sh
+[ ! -e "$STATE_FILE" ] || { echo "An earlier session has not been collected: run scripts/aws_collect.sh"; exit 2; }
 finish() {
   trap - EXIT INT TERM HUP
   set +e
+  if [ "$LAUNCHED" = 1 ]; then exit 0; fi      # the instance is now responsible for its own shutdown
   echo "Stopping $ID ..."
   # Keep trying until AWS confirms the stop, in case the Mac has lost its connection (about 20 minutes by default).
   final=unknown
@@ -49,11 +55,21 @@ finish() {
   if [ -n "$at" ] && e=$(date -u -j -f '%Y-%m-%d %H:%M:%S' "$at" +%s 2>/dev/null) && [ "$e" -ge "$T0" ] && [ "$e" -le "$T1" ]; then T1=$e; fi
   cost=$(awk -v s=$((T1 - T0)) -v r="$RATE" 'BEGIN {printf "%.2f", s / 3600 * r}')
   echo "$ID start=$(date -u -r "$T0" +%FT%TZ) stop=$(date -u -r "$T1" +%FT%TZ) final_state=$final result=$RESULT tag=$TAG est_cost_usd=$cost (compute only, at \$$RATE/h; not from a bill)" | tee -a "$LOG"
-  [ "$final" = stopped ] || { echo "!!! INSTANCE IS NOT STOPPED (state: $final). Stop it in the AWS console NOW !!!"; exit 3; }
+  if [ "$final" = stopped ] && [ -n "$RULE" ]; then
+    aws ec2 revoke-security-group-ingress --group-id "$SG" --security-group-rule-ids "$RULE" >/dev/null && echo "removed SSH rule $RULE" \
+      || echo "WARNING: could not remove SSH rule $RULE"
+  fi
+  [ "$final" = stopped ] || { echo "SSH rule kept: ${RULE:-none}"; echo "!!! INSTANCE IS NOT STOPPED (state: $final). Stop it in the AWS console NOW !!!"; exit 3; }
   [ "$RESULT" = ok ] || exit 1
 }
 trap finish EXIT
 trap 'exit 130' INT TERM HUP
+if [ -n "${SG:-}" ] && [ -n "${SSH_CIDR:-}" ]; then
+  RULE=$(aws ec2 authorize-security-group-ingress --group-id "$SG" \
+    --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$SSH_CIDR,Description=ma-ra-absp-temporary}]" \
+    --query 'SecurityGroupRules[0].SecurityGroupRuleId' --output text)
+  echo "added SSH rule $RULE"
+fi
 # Retry only when AWS has no capacity; any other error ends the session.
 START_TRIES=${START_TRIES:-12}; START_WAIT=${START_WAIT:-300}
 for try in $(seq 1 "$START_TRIES"); do
@@ -79,23 +95,22 @@ if [ "$STORAGE" = nvme ]; then
 fi
 ROOT=$BASE/$NAME                    # everything from this session goes in this new folder
 DIR=$ROOT/repo
-ENVS="export HF_HOME=$ROOT/hf PIP_CACHE_DIR=$ROOT/pip TMPDIR=$ROOT/tmp"
 echo "storage: $STORAGE, remote folder: $ROOT"
 ssh "${OPTS[@]}" "$HOST" "mkdir $ROOT $ROOT/hf $ROOT/pip $ROOT/tmp"
 scp "${OPTS[@]}" "$BUNDLE" "$HOST:$ROOT/repo.bundle"
-ssh "${OPTS[@]}" "$HOST" "$ENVS; git clone -q $ROOT/repo.bundle $DIR && cd $DIR && bash scripts/setup_aws.sh"
-run_ok=1
-ssh "${OPTS[@]}" "$HOST" "$ENVS; cd $DIR && bash scripts/run_main.sh $TAG" || run_ok=0
-# Keep a small copy on the main disk, which survives a stop, in case copying to the Mac fails.
 BACKUP=/home/ubuntu/$NAME-results
-ssh "${OPTS[@]}" "$HOST" "mkdir $BACKUP && cp -r $DIR/results/pilot/$TAG $DIR/results/logs/$TAG.log $BACKUP/" \
-  && echo "backup on the instance's main disk: $BACKUP" || echo "WARNING: the backup on the main disk is missing or incomplete"
-copy_back() {
-  for n in 1 2 3; do scp "${OPTS[@]}" -r "$HOST:$1" "$2" && return 0; echo "copy attempt $n of $1 failed"; sleep "${COPY_WAIT:-10}"; done
-  return 1
-}
-mkdir -p "results/pilot/$TAG"
-copy_back "$DIR/results/logs/$TAG.log" results/logs/ || run_ok=0
-copy_back "$DIR/results/pilot/$TAG/." "results/pilot/$TAG/" || run_ok=0
-[ "$run_ok" = 1 ] && RESULT=ok
+ssh "${OPTS[@]}" "$HOST" "mkdir $BACKUP && git clone -q $ROOT/repo.bundle $DIR"
+# Save this first, so a session can always be collected.
+printf 'ID=%s\nIP=%s\nBACKUP=%s\nTAG=%s\nT0=%s\nRATE=%s\nSG=%s\nRULE=%s\n' \
+  "$ID" "$IP" "$BACKUP" "$TAG" "$T0" "$RATE" "${SG:-}" "$RULE" > "$STATE_FILE.tmp"
+# OOMPolicy=continue: if a Python process runs out of memory, the job can still save its log.
+# ExecStopPost=+...: systemd shuts the instance down (as root) however the job ends.
+ssh "${OPTS[@]}" "$HOST" "sudo systemd-run --unit=maraabsp --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu \
+  -p OOMPolicy=continue -p 'ExecStopPost=+/usr/sbin/shutdown -h now' \
+  /bin/bash $DIR/scripts/remote_job.sh $ROOT $BACKUP $TAG"
+ssh "${OPTS[@]}" "$HOST" "sleep 5; systemctl is-active maraabsp && grep 'job started' $BACKUP/job.log"
+mv "$STATE_FILE.tmp" "$STATE_FILE"
+LAUNCHED=1
+echo "LAUNCHED: the Mac can now be turned off. Safety timer: $MAX_MIN minutes from when SSH connected."
+echo "Later, run: AWS_PROFILE=${AWS_PROFILE:-} scripts/aws_collect.sh"
 exit 0

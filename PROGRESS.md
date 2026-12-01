@@ -21,7 +21,7 @@
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
-The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to the **private** repo https://github.com/shirin44/ma-ra-absp. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
+The project is its own git repo at `~/Desktop/ma-ra-absp`, pushed to a **private** GitHub repo. Before making it public, review the AWS instance and security group IDs and the unpublished .tex files: they are in the git history. `~/Desktop/ABSP` was only read.
 
 ## Checked against the papers (Sections 3 and 4, and `~/Downloads/ABSP__JCDL.pdf`)
 - **Original ABSP:** normalised score (Eq. 5), **DistilGPT2**, and 480-token chunks cut only at word boundaries. My
@@ -68,14 +68,14 @@ those errors and the placebo fixes 0. These don't count as support, because the 
 Recovered spans were **already** restored in their source positions in the first pilot (now tested), so position does not explain
 finding 3. The gold label still chooses which span to restore, and the placebo does not control for that.
 
-**Update: second placebo** (requested by Shirin; `results/pilot/qwen1.5b_v3/`, git `3980c8a`). `placebo_constraint` restores non-critical
+**Update: second placebo** (requested by the author; `results/pilot/qwen1.5b_v3/`, git `3980c8a`). `placebo_constraint` restores non-critical
 constraint clauses in their source positions: clauses whose removal alone does not change the label. They may be in the strict minimal
 set, which often contains nearly every clause when y = A. There can be too few of them, so the comparison with the oracle uses only
 errors where both restore the same number of spans. Beating this placebo was added to the current H1 criteria **before any 7B result**;
 with no matched errors, the check is not met. v1 is unchanged.
 1.5B, argmax: at r=0.2, it fixes 0.43 of 7 matched errors (oracle 0.71); at 0.4, 0 of 5 (oracle 0.60); at 0.6, 0 of 6 (oracle 0.33).
 So at r=0.2, some recovery comes from restoring any policy clause. Very few errors, and H1 is still **untestable** (B0 0.34).
-**Oracle results are a diagnostic upper bound, not a method** (Shirin's decision); the reports now say so.
+**Oracle results are a diagnostic upper bound, not a method** (the author's decision); the reports now say so.
 
 ## Extractor audit trail
 - `dev` phrasings: source of the lexical cues. `test` phrasings: seen and unedited; no longer generated (reproduce at 98f7c77).
@@ -83,24 +83,24 @@ So at r=0.2, some recovery comes from restoring any policy clause. Very few erro
 - The extractors and rho_min were frozen in `b98d70e`. `test2` phrasings and distractors were written **after** that, and
   evaluated **once** (`0026491`). Nothing has been tuned on them since. Don't tune on them.
 - **rho_min:** my rule was fixed before the dev2 results: the largest value with at least 0.80 recall on critical spans. It chose 0.2
-  for both extractors (for the lexical one, only as the fallback). Because Shirin asked for rho_min to be **raised**, I limited
+  for both extractors (for the lexical one, only as the fallback). Because the author asked for rho_min to be **raised**, I limited
   the choice to values above 0.3 **after seeing dev2**. That gave 0.4 by the fallback; neither extractor reaches 0.80 there on dev2.
 - **Limitation:** one author (Claude) wrote the benchmark, every phrase set and the extractors. This reduces
   circularity but doesn't remove it. The train, dev and calibration families still use `dev` phrasings, so
   Phase 5 training would see a better lexical extractor than the test data does. Fix this before Phase 5.
 
 ## Decisions needing review
-1. **Settled by Shirin: use the stricter minimal set** (now `gold_minimal`). The wording in Section 3.3 is kept as
+1. **Settled by the author: use the stricter minimal set** (now `gold_minimal`). The wording in Section 3.3 is kept as
    `gold_minimal_literal` for comparison. The update was applied after the `qwen1.5b` pilot, where it is called `gold_certifying`.
-2. **Settled by Shirin: add the link from the modified clause to its exception.** The links now go both ways, in the gold edges and in
+2. **Settled by the author: add the link from the modified clause to its exception.** The links now go both ways, in the gold edges and in
    both extractors (a mechanical change made after test2 had been seen; nothing was tuned and rho_min stayed at 0.4).
    For the semantic extractor, the overrun rate at r=0.2 / 0.4 / 0.6 changed on test2 from 0.357 / 0.047 / 0 to 0.377 / 0.053 / 0, and on
    dev2 from 0.350 / 0.060 / 0 to 0.397 / 0.100 / 0. Edge recall on test2 went from 0.425 to 0.379 (the gold edges changed too).
    See `results/extractor/{dev2,test2}_v2.md`; the files without `_v2` use the old edges.
-3. **Settled by Shirin: keep Section 4.4's rule.** The budget grows, and the overrun is logged, reported and charged in actual tokens.
+3. **Settled by the author: keep Section 4.4's rule.** The budget grows, and the overrun is logged, reported and charged in actual tokens.
    Only the selection code exists so far; Phase 5 must charge the actual tokens.
 4. **rho_min = 0.4** lowers critical recall (finding 6). `eta = 1.0` is a default and has not been tuned.
-5. **H1 criteria changed at Shirin's request:** the full-context check and error counts now use raw argmax. This was changed
+5. **H1 criteria changed at the author's request:** the full-context check and error counts now use raw argmax. This was changed
    **after** the 1.5B results were seen (argmax B0 was already known to be 0.34) and **before** any 7B run. The original criteria
    (`h1_criteria_v1`) are always reported too. The thresholds are unchanged, and are my choices, as is the 50% threshold for an "omitted" span.
 6. The base rule clause has its own category, `rule`, which isn't in the paper's taxonomy.
@@ -121,8 +121,8 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 
 ## AWS
 - Instance: **`i-04cffd5de92e867bc`** (`AISI-gpu-training`), g5.xlarge, Deep Learning PyTorch 2.13 AMI (Ubuntu 26.04), 200 GB gp3,
-  stops (doesn't terminate) on shutdown. Profile `AISI`, us-east-1. Shirin approved the 7B pilot on 2026-11-30.
-- SSH: Shirin's IP was not in security group `sg-0c62ef291d7800ca7`. Shirin approved a temporary rule for that IP (/32, port 22).
+  stops (doesn't terminate) on shutdown. Profile `AISI`, us-east-1. The author approved the 7B pilot on 2026-11-30.
+- SSH: The author's IP was not in security group `sg-0c62ef291d7800ca7`. The author approved a temporary rule for that IP (/32, port 22).
   It is removed once the instance is confirmed stopped. The five existing rules are not changed.
 - Nothing has been written to S3. Pilot results fit in git; never use the AISI bucket.
 - `results/logs/aws_sessions.log` has one line per session that ends normally or with an error.
@@ -159,20 +159,20 @@ disk (AWS lists one 250 GB SSD for g5.xlarge). `scripts/find_nvme.sh` only accep
 and has at least 60 GB free. It never formats, mounts or deletes anything; if there is no such disk, the session fails and the instance is stopped.
 The disk is wiped on stop, so a small copy of the results is also saved to the main disk after a finished run, and copying them to the
 Mac is tried 3 times. If the safety timer fires first, anything only on that disk is lost.
-The alternative is to enlarge the 200 GB EBS volume, which adds an ongoing charge and cannot be shrunk. **Ask Shirin before another start.**
+The alternative is to enlarge the 200 GB EBS volume, which adds an ongoing charge and cannot be shrunk. **Ask the author before another start.**
 
 **Checked on 2026-12-01 (nothing was started):** every package in `requirements.lock` has a Linux x86-64 wheel for Python 3.12, 3.13 and
 3.14 (this does not cover the extra CUDA packages that torch needs on Linux). `aws_session.sh` was run in throwaway clones with stand-ins for
 aws, ssh and scp, in 10 cases. In all 7 with a start attempt, it sent a stop and ended stopped (success on each disk, no NVMe disk, and
 setup, run, copy and start errors). The other 3 were refused before any start. Both `find_nvme.sh` and most of the Linux setup have since run in session 3.
 
-**Fallback (Shirin's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
-(L4, 24 GB) in the same zone, **but only after asking Shirin**. It has not been changed.
+**Fallback (the author's decision):** if all 12 g5 attempts fail, the first option is to change this same stopped instance to g6.xlarge
+(L4, 24 GB) in the same zone, **but only after asking the author**. It has not been changed.
 
-## Open questions for Shirin
+## Open questions for the author
 - Sections 3.3 and 4.3 of the .tex files need updating to match decisions 1 and 2 (the files have not been edited).
 
 ## Next steps
-1. Run the 7B session again with `STORAGE=nvme`, once Shirin approves another start.
+1. Run the 7B session again with `STORAGE=nvme`, once the author approves another start.
 2. Run the 7B smoke test and pilot: same instances, current criteria, with the original criteria also reported.
 3. Start Phase 5 only if H1 is supported. Before that, vary the training phrasings.

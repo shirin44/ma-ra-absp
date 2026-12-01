@@ -110,7 +110,7 @@ def minimal_literal(policy, req):
 
 
 def minimal_sufficient(policy, req):
-    """The definition in use (Shirin's decision): the smallest slot set that fixes the label whatever
+    """The definition in use (the author's decision): the smallest slot set that fixes the label whatever
     the omitted clauses say (ties: first in slot order)."""
     names = list(policy["slots"])
     for k in range(len(names) + 1):

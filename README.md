@@ -42,7 +42,7 @@ A cached row keeps the latency measured when it was first computed.
 ## Running on AWS
 
 The target is the existing `g5.xlarge` (A10G, 24 GB) in `us-east-1`, with Qwen2.5-7B-Instruct at fp16.
-**Starting it costs money (about $1/hour), so get Shirin's go-ahead first.** See PROGRESS.md for past sessions.
+**Starting it costs money (about $1/hour), so get the author's go-ahead first.** See PROGRESS.md for past sessions.
 Your current IP must be allowed in the instance's security group. The device is chosen automatically (cuda, then mps, then cpu), but the 7B run refuses to start without CUDA.
 
 1. **Sign in on the Mac:** `aws sso login --profile AISI`. Never use or store access keys.
