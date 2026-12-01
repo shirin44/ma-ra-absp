@@ -61,10 +61,10 @@ h1_criteria_v1:
   min_oracle_fix_rate: 0.50
   oracle_must_beat_placebo: true
 
-# Phase 5 settings, fixed in PHASE5_PLAN.md (414c72a). Not tuned.
+# Phase 5 settings, fixed in PHASE5_PLAN.md (414c72a) as changed by Amendment 1. Not tuned.
 phase5:
   ratios: [0.2, 0.4, 0.6]
-  primary_ratio: 0.4
+  primary_ratio: 0.2       # Amendment 1 (was 0.4)
   J: 2
   k: 8
   eta: 1.0

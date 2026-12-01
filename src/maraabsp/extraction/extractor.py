@@ -37,6 +37,7 @@ class Extraction:
     tokens: int      # encoder tokens processed (part of C_init)
     latency: float
     query_tokens: int = 0   # the part of `tokens` spent on the query
+    sim: object = None      # cosine similarity between spans (n x n), from the same embeddings as rho
 
 
 def categorize(text):
@@ -81,7 +82,7 @@ class Extractor:
         n_tok = int(sum(per_text))
         # "rule" is not one of the taxonomy's constraint types (Sections 3.4 and 4.3)
         M = [i for i in range(len(texts)) if kappa[i] not in ("neutral", "rule") and rho[i] > self.rho_min]
-        return Extraction(kappa, rho, predict_edges(texts, kappa), M, n_tok, time.perf_counter() - t0, per_text[-1])
+        return Extraction(kappa, rho, predict_edges(texts, kappa), M, n_tok, time.perf_counter() - t0, per_text[-1], E[:-1] @ E[:-1].T)
 
 
 def prf(tp, fp, fn):

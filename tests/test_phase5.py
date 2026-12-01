@@ -31,7 +31,10 @@ def make_env(x, r=0.4, use_edges=True, cfg=CFG):
     kappa, rng = [categorize(t) for t in texts], random.Random(x["id"])
     rho = [rng.random() for _ in texts]
     M = [i for i, k in enumerate(kappa) if k not in ("neutral", "rule") and rho[i] > 0.7]
-    ext = Extraction(kappa, rho, predict_edges(texts, kappa), M, 300, 0.01, 40)
+    v = np.random.default_rng(len(x["context"])).normal(size=(len(texts), 8))
+    v /= np.linalg.norm(v, axis=1, keepdims=True)
+    sim = v @ v.T
+    ext = Extraction(kappa, rho, predict_edges(texts, kappa), M, 300, 0.01, 40, sim)
     return Env(x, r, ext, [rng.random() / 10 for _ in texts], 200, FakeModel(), cfg, use_edges)
 
 
@@ -85,11 +88,43 @@ def test_learned_chooser_stops_unless_utility_exceeds_epsilon(data):
     assert ctl.run(env, ctl.learned(Const(0.1), L, 1.0, 0.0), 1.0, L).steps == 0      # the cost outweighs the gain
 
 
-def test_failed_verification_escalates_unless_disabled(data):
+def test_verification_is_diagnostic_only(data):
+    for x in data[:10]:
+        a, b = make_env(x), make_env(x)
+        b.verify = lambda E: False
+        for choose in (ctl.never, ctl.fixed_steps(2, ctl.by_relevance)):
+            ra, rb = ctl.run(a, choose, 1.0, L), ctl.run(b, choose, 1.0, L)
+            assert (ra.d, ra.E, ra.actions) == (rb.d, rb.E, rb.actions)      # the check changes nothing
+            assert ra.verified and not rb.verified                          # but its result is recorded
+
+
+def test_no_escalation_never_returns_h(data):
+    assert all(ctl.run(make_env(x), ctl.never, 1.0, L, escalate=False).d in "AD" for x in data[:10])
+
+
+def test_verification_and_hard_links_are_vacuous_under_closure_selection(data):
+    for x in data:
+        env = make_env(x)
+        E = frozenset(env.sel.ids)
+        assert env.verify(E)
+        for a in env.candidates(E, set(), env.budget):
+            assert env.verify(E | a.add)
+
+
+def test_soft_link_is_the_highest_similarity_to_a_retained_span(data):
     env = make_env(data[0])
-    env.verify = lambda E: False
-    assert ctl.run(env, ctl.never, 1.0, L).d == "H"
-    assert ctl.run(env, ctl.never, 1.0, L, escalate=False).d in ("A", "D")
+    E = frozenset(env.sel.ids)
+    cands = env.candidates(E, set(), env.budget)
+    for a in cands:
+        f = env.features(E, a)
+        want = 0.0 if a.kind == "full" else max(env.ext.sim[a.seed][j] for j in E)
+        assert f["soft_link"] == pytest.approx(want) and "last_v" not in f
+    assert {a.kind for a in cands} == {"retrieve", "full"}
+    assert env.soft_link(0, frozenset()) == 0.0
+    i = next(a for a in cands if a.kind == "retrieve")
+    p, f = dict(A=.2, D=.3, I=.5), env.features(E, i)
+    for use_edges in (True, False):     # kept in the no-edges ablation, because it uses no predicted edges
+        assert not np.array_equal(vector(p, L, f, use_edges), vector(p, L, {**f, "soft_link": 9.0}, use_edges))
 
 
 def test_step_matched_ablations_never_take_more_steps_or_use_full_context(data):
@@ -111,7 +146,7 @@ def test_rollout_targets_and_utility_models(data, tmp_path):
     assert {r["t"] for r in rows} == {0, 1}
     X, t = dataset(rows, 1.0, L)
     assert len(X) == len(rows) and (t < 0).any() and (t > 0).any()      # harmful acquisitions are kept
-    assert X.shape[1] - dataset(rows, 1.0, L, use_edges=False)[0].shape[1] == 3
+    assert X.shape[1] - dataset(rows, 1.0, L, use_edges=False)[0].shape[1] == 2
     # the features do not depend on the label
     flipped = [{**r, "y": "A" if r["y"] != "A" else "D"} for r in rows]
     assert np.array_equal(X, dataset(flipped, 1.0, L)[0])
@@ -140,14 +175,15 @@ def test_tree_walker_matches_lightgbm():
     assert np.allclose(const.predict(Xn[:5]), 0.3)
 
 
-def test_matched_coverage_uses_exactly_c_and_puts_unverified_cases_last():
+def test_matched_coverage_uses_exactly_c_and_ignores_verification():
     from maraabsp.experiments.phase5_report import matched_losses
-    sure_d = np.log([.01, .98, .01]).tolist()
-    sure_a = np.log([.98, .01, .01]).tolist()
-    rows = [dict(y="D", logp=sure_d, verified=True), dict(y="D", logp=sure_a, verified=False),
-            dict(y="A", logp=sure_a, verified=True), dict(y="I", logp=np.log([.3, .3, .4]).tolist(), verified=True)]
-    assert matched_losses(rows, 0.5, 1.0, L).tolist() == [0, 1, 0, 0]
-    assert matched_losses(rows, 1.0, 1.0, L).tolist()[1] == 10      # the unverified one is taken last
+    sure_d, sure_a = np.log([.01, .98, .01]).tolist(), np.log([.99, .005, .005]).tolist()
+    unsure = np.log([.3, .3, .4]).tolist()
+    rows = [dict(y="D", logp=sure_d, verified=True), dict(y="A", logp=unsure, verified=True),
+            dict(y="A", logp=sure_a, verified=False), dict(y="I", logp=unsure, verified=True)]
+    got = matched_losses(rows, 0.5, 1.0, L)
+    assert got.tolist() == [0, 1, 0, 0]       # the two most certain are taken; the rest are escalated
+    assert got.tolist() == matched_losses([{**r, "verified": True} for r in rows], 0.5, 1.0, L).tolist()
     assert matched_losses([dict(y="A", logp=None, verified=True)], 0.5, 1.0, L) is None
 
 

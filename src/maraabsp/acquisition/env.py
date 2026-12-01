@@ -84,7 +84,12 @@ class Env:
         return sum(1 for a, b in self.edges if a in E and b not in E)
 
     def verify(self, E):
+        """Diagnostic only (Amendment 1): reported to show that it never fails. Nothing uses its result."""
         return self.unresolved(E) == 0
+
+    def soft_link(self, i, E):
+        """Amendment 1: highest embedding similarity between omitted span i and any retained span."""
+        return max((float(self.ext.sim[i][j]) for j in E), default=0.0)
 
     def linked(self, i, E):
         return any((a == i and b in E) or (b == i and a in E) for a, b in self.edges)
@@ -108,14 +113,15 @@ class Env:
             out.append(Action("full", -1, frozenset(U), self.full_tokens))
         return out
 
-    def features(self, E, action, last_v):
+    def features(self, E, action):
         """Observable features that do not depend on the decision model's probabilities."""
         full = action.kind == "full"
         i = action.seed
         return {"omega": 0.0 if full else self.omega[i], "rho": 0.0 if full else self.ext.rho[i],
                 "category": "none" if full else self.ext.kappa[i],
                 "linked": 0 if full else int(self.linked(i, set(E))),
-                "unresolved": self.unresolved(set(E)), "last_v": last_v,
+                "unresolved": self.unresolved(set(E)),
+                "soft_link": 0.0 if full else self.soft_link(i, E),
                 "cost": action.cost, "is_full": int(full)}
 
 
@@ -124,7 +130,7 @@ class Result:
     d: str
     E: frozenset
     logp: list
-    verified: bool
+    verified: bool       # diagnostic: True only if the check passed in every state visited; never used
     cost: Cost
     actions: list = field(default_factory=list)
     steps: int = 0

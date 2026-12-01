@@ -30,9 +30,9 @@ def matched_losses(rows, c, T, L):
     for pos, r in enumerate(rows):
         k = risks(probs(r["logp"], T), L)
         d = min(("D", "A"), key=lambda a: k[a])
-        ranked.append((not r["verified"], k[d], pos, d))
+        ranked.append((k[d], pos, d))
     ranked.sort()
-    take = {pos: d for _, _, pos, d in ranked[:math.ceil(c * len(rows) - 1e-9)]}
+    take = {pos: d for _, pos, d in ranked[:math.ceil(c * len(rows) - 1e-9)]}
     return np.array([L[r["y"]][take.get(pos, "H")] for pos, r in enumerate(rows)], float)
 
 
@@ -146,7 +146,7 @@ def main():
         v = by[("default", P1, rr)]
         o = [x["budget_used"] / x["B0"] for x in v if x["overrun"]]
         over.append({"r": rr, "overrun rate": len(o) / len(v), "mean budget / B0 when overrun": float(np.mean(o)) if o else None,
-                     "verification failures (P2)": sum(not x["verified"] for x in by[("default", P2, rr)]),
+                     "P2 cases where the diagnostic verification check failed (not used)": sum(not x["verified"] for x in by[("default", P2, rr)]),
                      "P2 acquisitions per request": float(np.mean([x["steps"] for x in by[("default", P2, rr)]]))})
     summary["overruns"] = over
     evidence = args.split == "test"

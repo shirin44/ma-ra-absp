@@ -1,4 +1,4 @@
-"""Utility model V_phi(s_t, a): ridge or LightGBM on Section 4.7's features. Targets are realised Delta L
+"""Utility model V_phi(s_t, a): ridge or LightGBM on Section 4.7's features, as changed by Amendment 1. Targets are realised Delta L
 (negative values included). Saved as plain JSON, so the frozen models can be committed and reviewed.
 
 LightGBM is used only for fitting. Predictions walk the saved trees in Python, because loading LightGBM and
@@ -13,13 +13,13 @@ from ..decision.model import probs
 
 CATEGORIES = ("none", "neutral", "rule", "threshold", "exception", "prerequisite", "authorization",
               "temporal", "negation", "conjunctive")
-EDGE_FEATURES = ("linked", "unresolved", "last_v")
+EDGE_FEATURES = ("linked", "unresolved")
 SEED = 20261201
 
 
 def vector(p, L, f, use_edges=True):
     r = min(risks(p, L).values())
-    x = [p[y] for y in Y] + [r, f["omega"], f["rho"], f["cost"] / 1000, f["is_full"]]
+    x = [p[y] for y in Y] + [r, f["omega"], f["rho"], f["soft_link"], f["cost"] / 1000, f["is_full"]]
     x += [float(f["category"] == c) for c in CATEGORIES]
     if use_edges:
         x += [f[k] for k in EDGE_FEATURES]

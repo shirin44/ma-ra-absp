@@ -122,7 +122,8 @@ def cmd_fit(args, cfg, out):
         Utility.fit(kind, Xn, tn).save(fz / f"utility_{name}.json")
     Xe, te = dataset(train, T, D["default"], use_edges=False)
     Utility.fit(kind, Xe, te, use_edges=False).save(fz / "utility_default_noedges.json")
-    s = {"temperature": T, "calibration_n": len(cal), "calibration_labels": {y: ys.count(y) for y in "ADI"},
+    ver = [r[k] for r in train + dev for k in ("verify_before", "verify_after")]
+    s = {"verification_diagnostic": {"checks": len(ver), "failures": len(ver) - sum(ver)}, "temperature": T, "calibration_n": len(cal), "calibration_labels": {y: ys.count(y) for y in "ADI"},
          "calibration_nll_T1": nll(lps, ys, 1.0), "calibration_nll": nll(lps, ys, T),
          "selected": kind, "dev_mse": mse, "dev_mse_predict_zero": float(np.mean(td ** 2)),
          "dev_mse_train_mean": float(np.mean((td - t.mean()) ** 2)),

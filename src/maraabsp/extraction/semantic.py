@@ -59,7 +59,7 @@ class SemanticExtractor(Extractor):
                                                        max_length=self.enc.max_seq_length)["input_ids"]]
         n_tok = int(sum(per_text))
         M = [i for i in range(len(texts)) if kappa[i] not in ("neutral", "rule") and rho[i] > self.rho_min]
-        return Extraction(kappa, rho, self._edges(texts, kappa, S), M, n_tok, time.perf_counter() - t0, per_text[-1])
+        return Extraction(kappa, rho, self._edges(texts, kappa, S), M, n_tok, time.perf_counter() - t0, per_text[-1], S @ S.T)
 
     @staticmethod
     def _edges(texts, kappa, S):
