@@ -17,7 +17,7 @@
 | 1 Setup | Done |
 | 2 Benchmark | Done; labels are reproduced by f* in the tests |
 | 3 Core components | Built and tested (28 tests pass). The extractor is weak (see below) |
-| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: session 4 was killed while loading the model; a fix is ready but untested on a GPU (see AWS)** |
+| 4 Pilot | Run with the 1.5B model: untestable. **The 7B run has not happened yet: session 5 is running without the Mac; no results yet (see AWS)** |
 | 5 Controller | **Not started** (blocked by the H1 check). `acquisition/` and `agents/` are empty |
 
 Hardware: Apple M1 Pro, 16 GB unified memory, MPS, no NVIDIA GPU. Python 3.12 venv. 7B at fp16 does not fit, so it needs AWS.
@@ -135,6 +135,14 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 2 | 2026-11-30 15:58:10 (attempts at 15:48 and 15:53 had no capacity; the third worked) | 2026-11-30 16:06:21 | **Failed in setup: 10 GB free, 40 GB needed.** Nothing was installed and no model was downloaded or run; git `945be52` was copied and cloned in the home folder. SSH rule `sgr-0bb5ec9ddb386dff0` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.14 |
 | 3 (`STORAGE=nvme`) | 2026-12-01 00:44:26 | 2026-12-01 01:00:47 | **Failed in setup: the DistilGPT2 download returned 404.** NVMe disk found (216 GB free), CUDA PyTorch 2.15.0+cu132 installed on Python 3.14, 7B model downloaded; **no model was run**. git `7d64014`. SSH rule `sgr-0d106efad48ed494e` added, then removed (checked; the 5 original rules remain) | stopped (checked) | $0.27 |
 | 4 (`STORAGE=nvme`) | 2026-12-01 01:15:27 | 2026-12-01 01:24:36 (AWS's record) | **Failed: the smoke test was killed while loading the 7B model**, so there are no results. Setup and 27 tests passed. git `07b6dd1`. SSH rule `sgr-04e840032a087c2ef` removed at 02:52 (checked; the 5 original rules remain) | stopped (confirmed at 02:52) | $0.15 |
+| 5 (`STORAGE=nvme`, runs without the Mac) | 2026-12-01 03:05:28 | in progress at 03:19 | Job confirmed running at 03:08, git `f884bfb`. **No results seen yet.** SSH rule `sgr-04786bb0946107ab0` is still in place | running at 03:19 | not known yet |
+
+**Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
+(`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
+`ExecStopPost` and a separate timer (about 04:38 UTC) are backups; both were checked on the instance. The Mac's IP changed
+during the run, so the temporary rule now blocks SSH (the instance passed AWS's health checks at 03:19). If the results are not
+collected before it stops, they should still be on the main disk, and getting them needs another approved start.
+`scripts/aws_collect.sh` never starts an instance; it confirms the stop, removes the rule and logs the session.
 
 **Session 4:** the process was `Killed` (`results/logs/qwen7b_session4_failed.log`). The likely cause, not confirmed on the instance, is
 running out of normal memory: the code loaded about 15 GB there before moving it to the GPU, and a g5.xlarge has 16 GB. The model now loads straight

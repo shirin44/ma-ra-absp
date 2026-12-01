@@ -62,12 +62,17 @@ Your current IP must be allowed in the instance's security group. The device is 
 
    It only continues if the instance is `stopped` and set to *stop* (not terminate) on shutdown. It then:
    - starts the instance (retrying every 5 minutes, up to 12 times, only if AWS has no capacity), looks up its new public IP, and sets a shutdown timer on it (`MAX_MIN`, 120 minutes by default)
-   - runs `scripts/setup_aws.sh`, which needs Python 3.12 and 40 GB of free disk, installs `requirements.lock` and downloads the models
-   - runs `scripts/run_main.sh qwen7b`: builds the data, runs the tests that need no models, smoke-tests 3 pilot instances, then runs the pilot and builds its tables
-   - saves a small copy of the results on the main disk if the run finished (`~/ma-ra-absp-…-results`), then copies them back to `results/`, trying 3 times
-   - **stops the instance whether the run succeeds or fails, waits, and checks that it is `stopped`.** If it isn't, it prints a
-     warning: stop it in the AWS console straight away. The timer is a backup in case the Mac disconnects, but it's only
-     set once SSH works, so check the instance state if the script is killed before that.
+   - launches `scripts/remote_job.sh` on the instance as a service, which runs `scripts/setup_aws.sh` and `scripts/run_main.sh`.
+     **Once it prints `LAUNCHED`, you can turn the Mac off.** If the launch fails, the script stops the instance.
+   - when the job ends, even with an error, the service shuts the instance down. Results are saved to its main disk first, and it
+     waits up to 10 minutes for them to be collected. The timer is a backup.
+
+   Set `SG=<security group>` and `SSH_CIDR=<your IP>/32` to add a temporary SSH rule. Then collect the results:
+   ```bash
+   AWS_PROFILE=AISI scripts/aws_collect.sh
+   ```
+   This never starts an instance. It copies the results, confirms that the instance has stopped, and removes the rule. If the
+   instance stopped before the results were copied, they should still be on its main disk. Getting them needs another start, so ask first.
 5. **Record the session:** copy its line from `results/logs/aws_sessions.log` into PROGRESS.md, then commit the results. The
    cost there is an estimate (compute only, at an assumed $1.006/hour; set `RATE` to change it).
 
