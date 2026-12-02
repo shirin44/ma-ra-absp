@@ -24,6 +24,171 @@
   "text": "22{,}063",
   "value": 22063
  },
+ "ArgCovAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "39.7",
+  "value": 0.3972602739726027
+ },
+ "ArgCovChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "72.1",
+  "value": 0.7214611872146118
+ },
+ "ArgCovDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "98.2",
+  "value": 0.9817351598173516
+ },
+ "ArgCovEsc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.0",
+  "value": 0.0
+ },
+ "ArgCovFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "95.4",
+  "value": 0.954337899543379
+ },
+ "ArgCovOracle": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "86.3",
+  "value": 0.863013698630137
+ },
+ "ArgCovPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "98.6",
+  "value": 0.9863013698630136
+ },
+ "ArgDiffAbspOracle": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.717",
+  "value": 0.7168949771689498
+ },
+ "ArgDiffAbspOracleHi": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.991",
+  "value": 0.9906976744186047
+ },
+ "ArgDiffAbspOracleLo": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.452",
+  "value": 0.4520547945205479
+ },
+ "ArgDiffDcAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.502",
+  "value": 0.502283105022831
+ },
+ "ArgDiffDcAbspHi": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1.078",
+  "value": 1.0783410138248848
+ },
+ "ArgDiffDcAbspLo": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "-0.049",
+  "value": -0.048677974434611596
+ },
+ "ArgDiffDcChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "-0.854",
+  "value": -0.8538812785388128
+ },
+ "ArgDiffDcChainHi": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "-0.224",
+  "value": -0.2237442922374429
+ },
+ "ArgDiffDcChainLo": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "-1.486",
+  "value": -1.4858523628989597
+ },
+ "ArgDiffDcPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.005",
+  "value": 0.0045662100456621
+ },
+ "ArgDiffDcPOneHi": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.014",
+  "value": 0.014150943396226415
+ },
+ "ArgDiffDcPOneLo": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.000",
+  "value": 0.0
+ },
+ "ArgLossAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1.530",
+  "value": 1.5296803652968036
+ },
+ "ArgLossChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.886",
+  "value": 2.8858447488584473
+ },
+ "ArgLossDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.032",
+  "value": 2.0319634703196345
+ },
+ "ArgLossEsc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.863",
+  "value": 0.863013698630137
+ },
+ "ArgLossFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.329",
+  "value": 2.328767123287671
+ },
+ "ArgLossOracle": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.813",
+  "value": 0.8127853881278538
+ },
+ "ArgLossPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.027",
+  "value": 2.0273972602739727
+ },
+ "ArgUnsafeAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "7.8",
+  "value": 0.0776255707762557
+ },
+ "ArgUnsafeChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "24.7",
+  "value": 0.2465753424657534
+ },
+ "ArgUnsafeDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "16.9",
+  "value": 0.1689497716894977
+ },
+ "ArgUnsafeEsc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.0",
+  "value": 0.0
+ },
+ "ArgUnsafeFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "20.1",
+  "value": 0.2009132420091324
+ },
+ "ArgUnsafeOracle": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "5.0",
+  "value": 0.0502283105022831
+ },
+ "ArgUnsafePOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "16.9",
+  "value": 0.1689497716894977
+ },
  "BreakEvenAbspFour": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "2",
@@ -39,15 +204,45 @@
   "text": "2",
   "value": 2
  },
+ "CalArgmaxFull": {
+  "source": "results/phase6/qwen7b_p6/calibration.jsonl",
+  "text": "0.467",
+  "value": 0.4666666666666667
+ },
+ "CalEscalatedChain": {
+  "source": "results/phase6/qwen7b_p6/calibration.jsonl",
+  "text": "60",
+  "value": 60
+ },
+ "CalEscalatedFull": {
+  "source": "results/phase6/qwen7b_p6/calibration.jsonl",
+  "text": "60",
+  "value": 60
+ },
  "CalN": {
   "source": "results/phase5/qwen7b_p5/frozen/summary.json",
   "text": "266",
   "value": 266
  },
+ "CalTempChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "42.81",
+  "value": 42.806742007873005
+ },
+ "CalTempFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "15.06",
+  "value": 15.056019177611523
+ },
  "CaseMatches": {
   "source": "results/pilot/qwen7b_confirm/raw.jsonl",
   "text": "6",
   "value": 6
+ },
+ "ChPerCase": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.61",
+  "value": 2.6073059360730593
  },
  "ChangedBetter": {
   "source": "results/phase5/qwen7b_p5/eval_test.jsonl",
@@ -669,6 +864,36 @@
   "text": "492",
   "value": 491.9
  },
+ "HthreeClusters": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "120",
+  "value": 120
+ },
+ "HthreeLoss": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.863",
+  "value": 0.863013698630137
+ },
+ "HthreeLossHi": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.905",
+  "value": 0.9054054054054054
+ },
+ "HthreeLossLo": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.819",
+  "value": 0.8186046511627907
+ },
+ "HthreeN": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "219",
+  "value": 219
+ },
+ "HthreeVerdict": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "not supported",
+  "value": "not supported"
+ },
  "HtwoAcquisitions": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "52",
@@ -889,6 +1114,11 @@
   "text": "0.743",
   "value": 0.7425742574257426
  },
+ "NotesCapped": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "87.9",
+  "value": 0.8787878787878788
+ },
  "OldTemperature": {
   "source": "results/pilot/qwen7b_confirm/meta.json",
   "text": "3.92",
@@ -979,6 +1209,26 @@
   "text": "2",
   "value": 2
  },
+ "SetChainWords": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "500",
+  "value": 500
+ },
+ "SetChallengerIds": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "5",
+  "value": 5
+ },
+ "SetChallengerTokens": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "32",
+  "value": 32
+ },
+ "SetChunkWords": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "400",
+  "value": 400
+ },
  "SetEpsilon": {
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
   "text": "0",
@@ -988,6 +1238,11 @@
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
   "text": "1",
   "value": 1.0
+ },
+ "SetGapPct": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "50",
+  "value": 50.0
  },
  "SetJ": {
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
@@ -1014,6 +1269,11 @@
   "text": "50",
   "value": 50.0
  },
+ "SetNoteTokens": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json (config)",
+  "text": "256",
+  "value": 256
+ },
  "SetRetrievals": {
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
   "text": "7",
@@ -1023,6 +1283,156 @@
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
   "text": "480",
   "value": 480
+ },
+ "SixCalN": {
+  "source": "results/phase6/qwen7b_p6/calibration.jsonl",
+  "text": "60",
+  "value": 60
+ },
+ "SixCallsAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1.00",
+  "value": 1.0
+ },
+ "SixCallsChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "5.67",
+  "value": 5.671232876712328
+ },
+ "SixCallsDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "3.62",
+  "value": 3.616438356164384
+ },
+ "SixCallsFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1.00",
+  "value": 1.0
+ },
+ "SixCallsPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1.00",
+  "value": 1.0
+ },
+ "SixChallengers": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "571",
+  "value": 571
+ },
+ "SixDisputed": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1",
+  "value": 1
+ },
+ "SixFlagCases": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "1",
+  "value": 1
+ },
+ "SixFlags": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "3",
+  "value": 3
+ },
+ "SixFlagsCritical": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0",
+  "value": 0
+ },
+ "SixLostCritical": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "4",
+  "value": 4
+ },
+ "SixLostSeen": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "4",
+  "value": 4
+ },
+ "SixMaxWords": {
+  "source": "data/p6_test.jsonl",
+  "text": "2{,}917",
+  "value": 2917
+ },
+ "SixMinWords": {
+  "source": "data/p6_test.jsonl",
+  "text": "1{,}101",
+  "value": 1101
+ },
+ "SixSecAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.06",
+  "value": 2.063554215036535
+ },
+ "SixSecChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "41.95",
+  "value": 41.952061714963506
+ },
+ "SixSecDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "3.27",
+  "value": 3.2729531843972635
+ },
+ "SixSecFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "0.64",
+  "value": 0.6359776589634099
+ },
+ "SixSecPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2.72",
+  "value": 2.718306297479435
+ },
+ "SixTokAAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2871",
+  "value": 2870.8264840182646
+ },
+ "SixTokAChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "5552",
+  "value": 5552.1506849315065
+ },
+ "SixTokADc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "6963",
+  "value": 6963.1506849315065
+ },
+ "SixTokAFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2483",
+  "value": 2482.981735159817
+ },
+ "SixTokAPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "5409",
+  "value": 5408.534246575343
+ },
+ "SixTokBAbsp": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "628",
+  "value": 628.2054794520548
+ },
+ "SixTokBChain": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "5552",
+  "value": 5552.1506849315065
+ },
+ "SixTokBDc": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "4721",
+  "value": 4720.529680365296
+ },
+ "SixTokBFull": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "2483",
+  "value": 2482.981735159817
+ },
+ "SixTokBPOne": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "3166",
+  "value": 3165.9132420091323
  },
  "SizeCal": {
   "source": "data/p5_cal.jsonl",
@@ -1263,5 +1673,10 @@
   "source": "results/phase5/qwen7b_p5/frozen/summary.json",
   "text": "0",
   "value": 0
+ },
+ "WorkersPerCase": {
+  "source": "results/phase6/qwen7b_p6/report/summary.json",
+  "text": "4.67",
+  "value": 4.671232876712328
  }
 }

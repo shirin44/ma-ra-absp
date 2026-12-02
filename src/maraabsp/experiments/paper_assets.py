@@ -352,6 +352,72 @@ def h2(N, D):
     return tabs
 
 
+# ------------------------------------------------------------------ H3 (Phase 6)
+P6 = pathlib.Path("results/phase6/qwen7b_p6")
+
+
+def h3_assets(N):
+    import shutil
+    from .phase6 import ABSP as A6, B6, DC, ESC as E6, FULL as F6, ORACLE as O6, P1 as Q1
+    src = str(P6 / "report" / "summary.json")
+    s = json.load(open(src))
+    c6, out = s["meta"]["config"]["phase6"], {o["method"]: o for o in s["outcomes"]}
+    cost = {c["method"]: c for c in s["costs"]}
+    N.add("HthreeVerdict", s["H3"]["verdict"].lower(), None, src)
+    N.add("HthreeN", s["n"], i0, src)
+    N.add("HthreeClusters", s["clusters"], i0, src)
+    N.add("HthreeLoss", out[DC]["loss"], f3, src)
+    N.add("HthreeLossLo", out[DC]["ci_low"], f3, src)
+    N.add("HthreeLossHi", out[DC]["ci_high"], f3, src)
+    assert len({round(o["loss"], 9) for o in s["outcomes"]}) == 1 and all(o["coverage"] == 0 for o in s["outcomes"])
+    for k, v in (("ChunkWords", c6["challenger_chunk_words"]), ("ChallengerTokens", c6["challenger_max_tokens"]),
+                 ("ChallengerIds", c6["challenger_max_ids"]), ("ChainWords", c6["chain_chunk_words"]),
+                 ("NoteTokens", c6["chain_note_tokens"]), ("GapPct", 100 * c6["gap_fraction"])):
+        N.add("Set" + k, v, i0, src + " (config)")
+    for nm, k in (("Full", "full"), ("Chain", "b6")):
+        N.add("CalTemp" + nm, s["temperatures"][k]["temperature"], f2, src)
+    cal = jl(P6 / "calibration.jsonl")
+    N.add("SixCalN", len(cal), i0, str(P6 / "calibration.jsonl"))
+    L = loss_matrix(**s["meta"]["config"]["loss"]["default"])
+    from ..decision.loss import decide
+    for nm, k, T in (("Full", "logp_full", s["temperatures"]["full"]["temperature"]), ("Chain", "logp_b6", s["temperatures"]["b6"]["temperature"])):
+        N.add("CalEscalated" + nm, sum(decide(probs(r[k], T), L) == "H" for r in cal), i0, str(P6 / "calibration.jsonl"))
+    N.add("CalArgmaxFull", np.mean([max("ADI", key=lambda y: probs(r["logp_full"])[y]) == CORRECT[r["y"]].replace("H", "I") for r in cal]), f3,
+          str(P6 / "calibration.jsonl"))
+    words = [len(x["context"].split()) for x in map(json.loads, open("data/p6_test.jsonl"))]
+    N.add("SixMinWords", min(words), comma, "data/p6_test.jsonl")
+    N.add("SixMaxWords", max(words), comma, "data/p6_test.jsonl")
+    g, b6 = s["challengers"], s["b6"]
+    cnt = g["counts"]
+    for k, v in (("ChPerCase", g["challengers per case"]), ("NotesCapped", b6["notes that reached the cap"]), ("WorkersPerCase", b6["workers per case"])):
+        N.add(k, v, pc if k == "NotesCapped" else f2, src)
+    for k, v in (("Challengers", cnt["challengers"]), ("FlagCases", cnt["case_flag"]), ("Flags", cnt["flags"]), ("FlagsCritical", cnt["flags_crit"]),
+                 ("LostCritical", cnt["lost"]), ("LostSeen", cnt["lost_seen"]), ("Disputed", cnt["disputed"])):
+        N.add("Six" + k, v, i0, src)
+    for nm, m in (("Dc", DC), ("Chain", B6), ("Full", F6), ("Absp", A6), ("POne", Q1)):
+        N.add("SixTokA" + nm, cost[m]["(a) total"], i0, src)
+        N.add("SixTokB" + nm, cost[m]["(b) cache hit"], i0, src)
+        N.add("SixSec" + nm, cost[m]["latency s"], f2, src)
+        N.add("SixCalls" + nm, cost[m]["decision calls"] + cost[m]["agent calls"], f2, src)
+    am = {o["method"]: o for o in s["exploratory_argmax"]["outcomes"]}
+    for nm, m in (("Dc", DC), ("Chain", B6), ("Full", F6), ("Absp", A6), ("POne", Q1), ("Oracle", O6), ("Esc", E6)):
+        N.add("ArgLoss" + nm, am[m]["loss"], f3, src)
+        N.add("ArgCov" + nm, am[m]["coverage"], pc, src)
+        N.add("ArgUnsafe" + nm, am[m]["unsafe approval"], pc, src)
+    for d in s["exploratory_argmax"]["differences"]:
+        key = {"DC - P1": "DcPOne", "DC - ABSP": "DcAbsp", "DC - B6": "DcChain", "ABSP - oracle": "AbspOracle"}[d["comparison"]]
+        for part, f in (("", "diff"), ("Lo", "ci_low"), ("Hi", "ci_high")):
+            N.add("ArgDiff" + key + part, d[f], f3, src)
+    rows = [[m.replace(" (gold labels)", "$^{\\dagger}$").replace(" (no challengers)", "").replace(" (frozen from H2)", ""),
+             f3(out[m]["loss"]), pc(out[m]["coverage"]), i0(cost[m]["(a) total"]), i0(cost[m]["(b) cache hit"]),
+             f2(cost[m]["decision calls"] + cost[m]["agent calls"]), f2(cost[m]["latency s"]), f3(am[m]["loss"]), pc(am[m]["coverage"]),
+             pc(am[m]["unsafe approval"])] for m in [E6, F6, A6, Q1, B6, DC, O6]]
+    for name in ("fig_phase6_frontier",):
+        for ext in ("pdf", "png"):
+            shutil.copyfile(P6 / "report" / f"{name}.{ext}", FIG / f"{name}.{ext}")
+    return {"tab_h3": table("@{}lccrrrrccc@{}", ["Method", "Loss", "Cov.\\ (\\%)", "(a)", "(b)", "Calls", "Sec.", "Loss", "Cov.\\ (\\%)", "Unsafe (\\%)"], rows)}
+
+
 # ------------------------------------------------------------------ setup, extractor and diagnostics
 def setup(N, D):
     cfgsrc = str(P5 / "eval_test_meta.json") + " (config)"
@@ -589,7 +655,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     N, D = Numbers(), P5Data()
-    tabs = {**h1(N), **h2(N, D), **setup(N, D)}
+    tabs = {**h1(N), **h2(N, D), **setup(N, D), **h3_assets(N)}
     out = {GEN / "numbers.tex": N.tex(),
            GEN / "numbers.json": json.dumps(N.d, indent=1, sort_keys=True) + "\n",
            **{GEN / f"{k}.tex": v for k, v in tabs.items()}, P5 / "REPORT.md": report(N, D)}

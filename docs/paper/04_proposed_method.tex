@@ -622,9 +622,52 @@ an upper bound on realized cost.
 Unlike the original sequential chain, workers are
 activated only when their estimated utility exceeds
 that of every alternative action, including direct
-retrieval. Because agent actions were not implemented,
-no Chain of Agents baseline was run, and this study
-makes no claim about the effect of selective activation.
+retrieval. These selective worker actions inside the
+controller were not implemented, so this study makes no
+claim about selective activation within the controller.
+Section~\ref{subsec:decide_challenge} describes the
+multi-agent component that was built and evaluated
+instead.
+
+\subsection{Decide--Challenge Agents}
+\label{subsec:decide_challenge}
+
+Can agents that read only what compression omitted
+recover a clause such as the exemption in
+Figure~\ref{fig:running_example}? Decide--Challenge
+(DC) tests this idea with three roles, all served by the
+downstream model.
+
+\paragraph{Decider.} The decider proposes $d_0$ from
+the initial evidence $E_0$ of dependency-aware
+compression, using the cost-sensitive rule of
+Section~\ref{subsec:decision_rule}.
+
+\paragraph{Challengers.} The omitted spans whose
+predicted category is exception, prerequisite, negation,
+threshold, authorization, or temporal are divided in
+source order into chunks of at most \SetChunkWords{}
+words. Each challenger reads one chunk, the request, and
+$d_0$, and returns the identifiers of spans that would
+change $d_0$ or show that information is missing.
+Outputs are limited to \SetChallengerTokens{} tokens, and
+only identifiers from the challenger's own chunk count,
+up to \SetChallengerIds{} per challenger. A challenger
+cannot add text that is not in the source.
+
+\paragraph{Negotiation.} If no challenger flags a span,
+$d_0$ is final. Otherwise, the flagged spans and their
+dependency closure are restored, and the decider decides
+again. Each challenger that raised a span then answers
+whether it agrees with the new decision. If any challenger
+objects, the request is escalated. Negotiation has only
+one round.
+
+Unlike Chain of Agents~\cite{zhang2024chain}, which reads
+the whole input sequentially, DC reads only omitted
+constraint spans, and it can stop early when no span is
+flagged. Section~\ref{subsec:results_h3} evaluates DC
+against Chain of Agents on long policies.
 
 % ==========================================
 \subsection{Termination and Escalation}

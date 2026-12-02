@@ -458,6 +458,119 @@ retention ratios, the four loss matrices, and the four
 values of $\lambda$. These secondary results cannot
 change the H2 verdict.
 
+\subsection{H3: Decide--Challenge on Long Policies}
+\label{subsec:results_h3}
+
+Can challengers that read only omitted constraint spans
+improve the decision, especially when the policy is too
+long to read cheaply? H3 was registered before any model
+was run on its data. It required DC to have a lower loss
+than both ABSP and Chain of Agents, and to close at least
+\SetGapPct{}\% of the loss gap between ABSP and the
+oracle.
+
+\paragraph{Setup.}
+The test used \HthreeN{} new cases in \HthreeClusters{}
+clusters, from two policy families and phrasings not used
+before. Each policy contained between \SixMinWords{} and
+\SixMaxWords{} words. The decision model, retention ratio
+($r=0.2$), and costs were the same as in H2. Chain of
+Agents split the full policy into chunks of at most
+\SetChainWords{} words and passed notes of up to
+\SetNoteTokens{} tokens to a manager, which used the same
+labels and decision rule. DC, Chain of Agents, and the
+other methods were evaluated in one run. Temperatures were
+fitted beforehand on \SixCalN{} separate long-policy cases
+and then frozen.
+
+\paragraph{The decision rule escalated every case.}
+The fitted temperatures were \CalTempFull{} for full
+context and \CalTempChain{} for Chain of Agents. With
+these temperatures, all \SixCalN{} calibration cases were
+escalated under both methods. We recorded this before the
+test and did not change the plan. In the test, every
+method escalated all \HthreeN{} cases. Each method had a
+loss of \HthreeLoss{} (95\% interval
+\HthreeLossLo{}--\HthreeLossHi{}), the same as always
+escalating. Every difference was zero, and so was the
+ABSP-to-oracle gap, so H3 was \HthreeVerdict{}
+(Table~\ref{tab:h3}). Because no method decided any case
+automatically, \emph{this test does not tell us whether
+challengers help}.
+
+\begin{table*}[t]
+\centering
+\caption{H3 test on long policies (\HthreeN{} cases).
+Left: the registered cost-sensitive decisions, with
+tokens per request in views~(a) and~(b), model calls,
+and measured seconds. Right: an exploratory argmax
+analysis, added after the calibration results had been
+seen and before the test. It does not change the verdict,
+and its DC challengers still responded to the
+cost-sensitive proposal. \oraclenote}
+\label{tab:h3}
+\small
+\input{generated/tab_h3}
+\end{table*}
+
+\paragraph{What the challengers did.}
+The decider proposed escalation in every case, so each
+challenger was asked whether an omitted span should
+change that proposal. Across \SixChallengers{}
+challengers, a span was flagged in only \SixFlagCases{}
+case (\SixFlags{} spans, \SixFlagsCritical{} of them
+gold-critical). The challenger then objected to the new
+decision, so the case was escalated. Few critical clauses
+were available to recover: dependency-aware compression
+omitted only \SixLostCritical{} gold-critical spans
+across the test set, and challengers saw
+\SixLostSeen{} of them.
+
+\paragraph{Cost.}
+Even though no case was decided automatically, the
+methods differed in cost. DC used \SixTokADc{} tokens per
+request in view~(a) and \SixTokBDc{} in view~(b), compared
+with \SixTokAChain{} for Chain of Agents and
+\SixTokAFull{} for full context. In both views, DC used
+more tokens than full context. DC used fewer tokens than
+Chain of Agents only in view~(b). Measured time was
+\SixSecDc{} seconds per request for DC and
+\SixSecChain{} for Chain of Agents, whose notes reached
+the cap in \NotesCapped{}\% of worker calls
+(Figure~\ref{fig:phase6_frontier}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_phase6_frontier}
+\caption{Loss and mean tokens per request in the H3
+test. Every method escalated every case, so all losses are
+equal. Only the token costs differ. (a)~All processed
+tokens are counted (primary). (b)~ABSP scores are cached;
+this view was added after the H1 re-test token table had
+been seen. Bars show descriptive 95\% cluster bootstrap
+intervals.}
+\label{fig:phase6_frontier}
+\end{figure*}
+
+\paragraph{Exploratory: argmax decisions.}
+With argmax decisions on the same results, full context
+had a loss of \ArgLossFull{}, compared with \ArgLossEsc{}
+for always escalating, mainly because of unsafe approvals
+(\ArgUnsafeFull{}\% of cases). DC had a loss
+of \ArgLossDc{}, compared with \ArgLossPOne{} for the
+same compression without challengers (difference
+$\ArgDiffDcPOne{}$, 95\% interval
+$[\ArgDiffDcPOneLo{}, \ArgDiffDcPOneHi{}]$) and
+\ArgLossChain{} for Chain of Agents (difference
+$\ArgDiffDcChain{}$,
+$[\ArgDiffDcChainLo{}, \ArgDiffDcChainHi{}]$). Chain
+of Agents' notes often reached the cap, so this comparison
+may favor DC. The oracle had a loss of
+\ArgLossOracle{}. These results show that a recovered
+critical clause can matter on long policies. They do not
+show that DC, or an argmax version of it, would find that
+clause.
+
 \paragraph{What we now know.}
 With gold labels, restoring critical clauses corrected
 many compression errors. Without those labels, the
