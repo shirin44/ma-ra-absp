@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The single command for the 7B experiments. Picks the device automatically, but requires CUDA by default
 # (set ALLOW_NO_CUDA=1 to override). Logs to results/logs/.
-# Usage: run_main.sh TAG pilot|confirm|p5_rollouts|p5_test|p6_prep|p6_test   (P5_LIMIT and P5_MODEL are for rehearsals only)
+# Usage: run_main.sh TAG pilot|confirm|p5_rollouts|p5_test|p6_prep|p6_test|p6b_prep|p6b_test   (P5_LIMIT and P5_MODEL are for rehearsals only)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG=${1:-qwen7b}
@@ -12,7 +12,9 @@ case "$DATA" in
   p5_test) OUT=results/phase5/$TAG; DONE_FILE=eval_test.jsonl ;;      # one run only, see PHASE5_PLAN.md
   p6_prep) OUT=results/phase6/$TAG; DONE_FILE=devcheck.json ;;         # temperatures and technical checks
   p6_test) OUT=results/phase6/$TAG; DONE_FILE=test.jsonl ;;            # one run only, see PHASE6_PLAN.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep or p6_test"; exit 2 ;;
+  p6b_prep) OUT=results/phase6b/$TAG; DONE_FILE=devcheck.json ;;       # B6 note limit and technical checks
+  p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep or p6b_test"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -38,6 +40,11 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.phase6 devcheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
     p6_test)      # the report is generated later, after the raw results have been committed
       $PY -m maraabsp.experiments.phase6 test --model main --tag "$TAG" ;;
+    p6b_prep)
+      $PY -m maraabsp.experiments.phase6b notecheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"}
+      $PY -m maraabsp.experiments.phase6b devcheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
+    p6b_test)     # the report is generated later, after the raw results have been committed
+      $PY -m maraabsp.experiments.phase6b test --model main --tag "$TAG" ;;
   esac
   [ -s "$OUT/$DONE_FILE" ]
   echo "end $(date -u +%FT%TZ)"

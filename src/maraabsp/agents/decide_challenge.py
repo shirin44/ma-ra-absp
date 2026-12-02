@@ -76,8 +76,10 @@ class DCResult:
     cost: object = None
 
 
-def run(env, model, T, L, cfg):
+def run(env, model, T, L, cfg, rule=None):
+    """rule(logp) -> action. By default, the cost-sensitive rule at temperature T (Phase 6); H3b passes argmax."""
     cost, q = env.new_cost(), env.x["query"]
+    rule = rule or (lambda lp: decide(probs(lp, T), L))
     texts = [s["text"] for s in env.x["spans"]]
 
     def decide_on(E):
@@ -85,7 +87,7 @@ def run(env, model, T, L, cfg):
         cost.decision_tokens += s["tokens"]
         cost.calls += 1
         cost.decision_latency += s["latency"]
-        return s["logp"], decide(probs(s["logp"], T), L)
+        return s["logp"], rule(s["logp"])
 
     def clauses(ids):
         return "\n".join(f"[{i}] {texts[i]}" for i in ids)

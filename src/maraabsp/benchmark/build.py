@@ -321,7 +321,9 @@ def main():
                                               ("dev", SPLITS["dev"], "dev2", b["p6_dev_reps"], 63, False))}
     extra = {**p6, "x1_long": x1_long, "x1_short": x1_short,
              "x3_new": generate_crossed(new, ("test3",), b["x3_reps"], seed + 43, b["distractors"], "x3", "x3"),
-             "x4_test": generate_crossed(new, ("test3",), b["x4_reps"], seed + 44, b["distractors"], "x4", "x4")}
+             "x4_test": generate_crossed(new, ("test3",), b["x4_reps"], seed + 44, b["distractors"], "x4", "x4"),
+             # H3b (PHASE6B_PLAN.md): the H2 test's generator and settings, with a new seed
+             "h3b_test": generate_crossed(SPLITS["test"], ("test2",), b["h3b_test_reps"], seed + 71, b["distractors"], "h3b", "test")}
     for name, rows in (*extra.items(), *p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder

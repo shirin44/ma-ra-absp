@@ -15,6 +15,7 @@ benchmark:
   p6_dev_reps: 1
   x3_reps: 8
   x4_reps: 8
+  h3b_test_reps: 6                 # H3b (PHASE6B_PLAN.md): as the H2 test, new seed
 
 compression:
   proxy_model: distilbert/distilgpt2  # the proxy reported in the published ABSP paper
@@ -98,3 +99,14 @@ phase6:
   gap_fraction: 0.5        # X in H3
   bootstrap: 10000
   seed: 20261202
+
+phase6b:                   # PHASE6B_PLAN.md: short policies, argmax decisions
+  ratio: 0.2
+  note_grid: [256, 384, 512, 768, 1024]
+  note_check_max: 1024
+  note_check_n: 60         # first cases of p5_dev
+  max_truncation: 0.10     # the limit is the smallest grid value with a truncation rate below this
+  devcheck_n: 12
+  gap_fraction: 0.3        # H3b condition 3
+  bootstrap: 10000
+  seed: 20261203
