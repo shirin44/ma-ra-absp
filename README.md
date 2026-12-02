@@ -53,6 +53,7 @@ A cached row keeps the latency measured when it was first computed.
 | Fill or check the numbers in the slide outline and overview | `.venv/bin/python scripts/build_presentation.py [--check]` |
 | Recompute the structural diagnostics (no decision model) | `.venv/bin/python -m maraabsp.experiments.phase5_diagnostics` |
 | Local demo (see `docs/presentation/demo_guide.md`) | `.venv/bin/python scripts/demo.py [--part 1 or 2]` |
+| Anonymous submission copy (no git history; AWS details and working notes removed; fails if an identifying string remains) | `bash scripts/make_submission.sh` |
 
 Result numbers in the paper come from `docs/paper/generated/`; don't type them by hand. The checker allows other typed numbers
 only if they are listed with a reason in `scripts/check_paper.py`.
@@ -117,7 +118,7 @@ project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are bloc
 - `metrics/`: error metrics and cost accounting
 - `experiments/`: the runners listed above
 - `acquisition/`: the controller (Algorithm 1), costs, training rollouts and utility model (see PHASE5_PLAN.md)
-- `agents/`: empty (P3 and B6 are out of scope)
+- `agents/`: Decide-Challenge and Chain of Agents (B6), Phase 6. P3 (selective workers inside the controller) was not built
 
 ## How the benchmark works
 
