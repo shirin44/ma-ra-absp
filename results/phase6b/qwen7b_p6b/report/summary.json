@@ -1,0 +1,717 @@
+{
+ "n": 405,
+ "posthoc_dc_vs_p1": [
+  {
+   "how DC differs from P1": "escalated after an objection",
+   "cases": 137,
+   "loss change per request": -0.5481481481481477,
+   "unsafe approvals removed": 33,
+   "now correct": 13,
+   "no longer correct": 96
+  },
+  {
+   "how DC differs from P1": "changed by the second decision",
+   "cases": 7,
+   "loss change per request": 0.11358024691358024,
+   "unsafe approvals removed": -5,
+   "now correct": 2,
+   "no longer correct": 5
+  }
+ ],
+ "methods_not_below_escalate": [
+  "Full context (B0)",
+  "ABSP (B2)",
+  "P1 (no challengers)",
+  "Chain of Agents (B6)",
+  "Decide-Challenge",
+  "Oracle (gold labels)"
+ ],
+ "clusters": 216,
+ "labels": {
+  "A": 144,
+  "D": 207,
+  "I": 54
+ },
+ "meta": {
+  "git": "880ace8cb9917cc51b491ae608e622fbd1ead26d",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "config": {
+   "seed": 20261130,
+   "benchmark": {
+    "n_pilot": 50,
+    "n_main": 1200,
+    "n_confirm": 300,
+    "n_extractor": 300,
+    "distractors": {
+     "short": 4,
+     "medium": 14,
+     "long": 30
+    },
+    "x1_targets": [
+     1100,
+     2000,
+     2900
+    ],
+    "x1_reps": 4,
+    "x1_short": 14,
+    "p6_test_reps": 5,
+    "p6_cal_reps": 5,
+    "p6_dev_reps": 1,
+    "x3_reps": 8,
+    "x4_reps": 8,
+    "h3b_test_reps": 6
+   },
+   "compression": {
+    "proxy_model": "distilbert/distilgpt2",
+    "window": 480,
+    "score_norm": "normalized",
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "omitted_threshold": 0.5
+   },
+   "decision": {
+    "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "main_model": "Qwen/Qwen2.5-7B-Instruct",
+    "labels": [
+     "PERMITTED",
+     "FORBIDDEN",
+     "UNKNOWN"
+    ],
+    "max_input_tokens": 6000
+   },
+   "loss": {
+    "default": {
+     "c_UA": 10,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "symmetric": {
+     "c_UA": 1,
+     "c_IR": 1,
+     "c_UD": 1,
+     "c_UE": 1
+    },
+    "moderate": {
+     "c_UA": 5,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "severe": {
+     "c_UA": 20,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    }
+   },
+   "extractor": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "rho_grid": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "rho_select": [
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "min_critical_recall": 0.8,
+    "eta": 1.0
+   },
+   "h1_criteria": {
+    "compressor": "absp_normalized",
+    "decision_rule": "argmax",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true,
+    "oracle_must_beat_constraint_placebo": true
+   },
+   "h1_criteria_v1": {
+    "compressor": "absp_normalized",
+    "decision_rule": "cost_sensitive",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true
+   },
+   "phase5": {
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "primary_ratio": 0.2,
+    "J": 2,
+    "k": 8,
+    "eta": 1.0,
+    "epsilon": 0.0,
+    "lambda": 0.0005,
+    "lambda_sensitivity": [
+     0.0,
+     0.0001,
+     0.001
+    ],
+    "budget_factor": 2,
+    "coverages": [
+     0.5,
+     0.3,
+     0.7
+    ],
+    "cache_K": [
+     10,
+     100
+    ],
+    "bootstrap": 10000,
+    "seed": 20261201
+   },
+   "phase6": {
+    "ratio": 0.2,
+    "challenger_types": [
+     "exception",
+     "prerequisite",
+     "negation",
+     "threshold",
+     "authorization",
+     "temporal"
+    ],
+    "challenger_chunk_words": 400,
+    "challenger_max_tokens": 32,
+    "challenger_max_ids": 5,
+    "chain_chunk_words": 500,
+    "chain_note_tokens": 256,
+    "gap_fraction": 0.5,
+    "bootstrap": 10000,
+    "seed": 20261202
+   },
+   "phase6b": {
+    "ratio": 0.2,
+    "note_grid": [
+     256,
+     384,
+     512,
+     768,
+     1024
+    ],
+    "note_check_max": 1024,
+    "note_check_n": 60,
+    "max_truncation": 0.1,
+    "devcheck_n": 12,
+    "gap_fraction": 0.3,
+    "bootstrap": 10000,
+    "seed": 20261203
+   }
+  },
+  "model_commit": null,
+  "torch": "2.15.0+cu132",
+  "limit": null,
+  "time": "2026-12-02 05:58:40",
+  "note_limit": 512,
+  "finished": "2026-12-02 07:32:05"
+ },
+ "X": 0.3,
+ "note_check": {
+  "limit": 512,
+  "rule_met": true,
+  "truncation_rates": {
+   "256": 0.6833333333333333,
+   "384": 0.25,
+   "512": 0.06666666666666667,
+   "768": 0.016666666666666666,
+   "1024": 0.016666666666666666
+  },
+  "n": 60,
+  "multi_chunk_cases": 0
+ },
+ "H3b": {
+  "loss": {
+   "ABSP (B2)": {
+    "diff": 0.07654320987654321,
+    "ci_low": -0.3658657329147549,
+    "ci_high": 0.5208063144466883
+   },
+   "P1 (no challengers)": {
+    "diff": -0.4345679012345679,
+    "ci_low": -0.7207054893630122,
+    "ci_high": -0.16461760955431845
+   },
+   "Chain of Agents (B6)": {
+    "diff": -0.5530864197530864,
+    "ci_low": -0.9633318596149738,
+    "ci_high": -0.14924447242694727
+   }
+  },
+  "unsafe": {
+   "ABSP (B2)": {
+    "diff": 0.02962962962962963,
+    "ci_low": -0.019656019656019656,
+    "ci_high": 0.0784313725490196
+   },
+   "P1 (no challengers)": {
+    "diff": -0.0691358024691358,
+    "ci_low": -0.09975077513030077,
+    "ci_high": -0.03980099502487562
+   },
+   "Chain of Agents (B6)": {
+    "diff": -0.08395061728395062,
+    "ci_low": -0.12814070351758794,
+    "ci_high": -0.0407098849149456
+   }
+  },
+  "gap": {
+   "diff": 1.1679012345679012,
+   "ci_low": 0.8722864389890389,
+   "ci_high": 1.4767822347436483
+  },
+  "c1": false,
+  "c2": false,
+  "gap_clear": true,
+  "fraction_closed": -0.06553911205073996,
+  "c3": false,
+  "challengers_credited": true,
+  "verdict": "NOT SUPPORTED"
+ },
+ "outcomes": [
+  {
+   "method": "Always escalate",
+   "loss": 0.8666666666666667,
+   "ci_low": 0.8345679012345679,
+   "ci_high": 0.896389696717906,
+   "accuracy": 0.13333333333333333,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "ua_low": 0.0,
+   "ua_high": 0.0,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.8666666666666667
+  },
+  {
+   "method": "Full context (B0)",
+   "loss": 3.1012345679012348,
+   "ci_low": 2.694171134618171,
+   "ci_high": 3.5245220588235293,
+   "accuracy": 0.5876543209876544,
+   "coverage": 0.9604938271604938,
+   "unsafe approval": 0.28888888888888886,
+   "ua_low": 0.24630541871921183,
+   "ua_high": 0.3333333333333333,
+   "IR": 0.07654320987654321,
+   "UD": 0.012345679012345678,
+   "UE": 0.0345679012345679
+  },
+  {
+   "method": "ABSP (B2)",
+   "loss": 2.096296296296296,
+   "ci_low": 1.7756022282445048,
+   "ci_high": 2.4425427872860634,
+   "accuracy": 0.3135802469135803,
+   "coverage": 0.48148148148148145,
+   "unsafe approval": 0.145679012345679,
+   "ua_low": 0.11,
+   "ua_high": 0.18427518427518427,
+   "IR": 0.08641975308641975,
+   "UD": 0.012345679012345678,
+   "UE": 0.4419753086419753
+  },
+  {
+   "method": "P1 (no challengers)",
+   "loss": 2.6074074074074076,
+   "ci_low": 2.2388869772046753,
+   "ci_high": 2.9876550811895637,
+   "accuracy": 0.6469135802469136,
+   "coverage": 0.928395061728395,
+   "unsafe approval": 0.24444444444444444,
+   "ua_low": 0.20595533498759305,
+   "ua_high": 0.2839506172839506,
+   "IR": 0.04691358024691358,
+   "UD": 0.007407407407407408,
+   "UE": 0.05432098765432099
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "loss": 2.725925925925926,
+   "ci_low": 2.328430464778504,
+   "ci_high": 3.144278606965174,
+   "accuracy": 0.671604938271605,
+   "coverage": 0.9950617283950617,
+   "unsafe approval": 0.25925925925925924,
+   "ua_low": 0.21844660194174756,
+   "ua_high": 0.3022113022113022,
+   "IR": 0.05432098765432099,
+   "UD": 0.009876543209876543,
+   "UE": 0.0049382716049382715
+  },
+  {
+   "method": "Decide-Challenge",
+   "loss": 2.1728395061728394,
+   "ci_low": 1.8471177944862156,
+   "ci_high": 2.5175021984924624,
+   "accuracy": 0.4345679012345679,
+   "coverage": 0.5925925925925926,
+   "unsafe approval": 0.17530864197530865,
+   "ua_low": 0.14039408866995073,
+   "ua_high": 0.21250150966183573,
+   "IR": 0.022222222222222223,
+   "UD": 0.007407407407407408,
+   "UE": 0.36049382716049383
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "loss": 0.928395061728395,
+   "ci_low": 0.687960687960688,
+   "ci_high": 1.1834222290110603,
+   "accuracy": 0.7950617283950617,
+   "coverage": 0.8740740740740741,
+   "unsafe approval": 0.07407407407407407,
+   "ua_low": 0.04950495049504951,
+   "ua_high": 0.10025062656641603,
+   "IR": 0.0345679012345679,
+   "UD": 0.022222222222222223,
+   "UE": 0.07407407407407407
+  }
+ ],
+ "costs": [
+  {
+   "method": "Always escalate",
+   "(a) total": 0.0,
+   "(b) cache hit": 0.0,
+   "decision calls": 0.0,
+   "agent calls": 0.0,
+   "agent tokens": 0.0,
+   "latency s": 0.0
+  },
+  {
+   "method": "Full context (B0)",
+   "(a) total": 456.8740740740741,
+   "(b) cache hit": 456.8740740740741,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "agent tokens": 0.0,
+   "latency s": 0.15035942588643272
+  },
+  {
+   "method": "ABSP (B2)",
+   "(a) total": 506.53333333333336,
+   "(b) cache hit": 225.40493827160495,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "agent tokens": 0.0,
+   "latency s": 0.306059998765428
+  },
+  {
+   "method": "P1 (no challengers)",
+   "(a) total": 881.3753086419753,
+   "(b) cache hit": 600.2469135802469,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "agent tokens": 0.0,
+   "latency s": 0.5033621745234198
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "(a) total": 1357.1037037037038,
+   "(b) cache hit": 1357.1037037037038,
+   "decision calls": 1.0,
+   "agent calls": 1.0,
+   "agent tokens": 801.1555555555556,
+   "latency s": 12.819385096518547
+  },
+  {
+   "method": "Decide-Challenge",
+   "(a) total": 1303.027160493827,
+   "(b) cache hit": 1021.8987654320988,
+   "decision calls": 1.4567901234567902,
+   "agent calls": 1.3703703703703705,
+   "agent tokens": 306.3777777777778,
+   "latency s": 0.7177841080616933
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "(a) total": 520.5308641975308,
+   "(b) cache hit": 239.40246913580248,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "agent tokens": 0.0,
+   "latency s": 0.31007142167408075
+  }
+ ],
+ "secondary_loss_differences": [
+  {
+   "comparison": "DC - Full context (B0)",
+   "diff": -0.928395061728395,
+   "ci_low": -1.3350420854271356,
+   "ci_high": -0.5291186096308734
+  },
+  {
+   "comparison": "DC - Always escalate",
+   "diff": 1.306172839506173,
+   "ci_low": 0.9708011393982553,
+   "ci_high": 1.6658622112211217
+  },
+  {
+   "comparison": "DC - Oracle (gold labels)",
+   "diff": 1.2444444444444445,
+   "ci_low": 0.8907706093189964,
+   "ci_high": 1.6074074074074074
+  }
+ ],
+ "token_differences": [
+  {
+   "comparison": "DC - full context",
+   "view": "(a), primary",
+   "diff": 846.1530864197531,
+   "ci_low": 798.988942068468,
+   "ci_high": 893.0809034624182
+  },
+  {
+   "comparison": "DC - full context",
+   "view": "(b)",
+   "diff": 565.0246913580247,
+   "ci_low": 526.7606876574307,
+   "ci_high": 602.6737068965516
+  },
+  {
+   "comparison": "DC - B6",
+   "view": "(a), primary",
+   "diff": -54.07654320987654,
+   "ci_low": -99.17517284372124,
+   "ci_high": -9.497125000000041
+  },
+  {
+   "comparison": "DC - B6",
+   "view": "(b)",
+   "diff": -335.20493827160493,
+   "ci_low": -373.7495002178886,
+   "ci_high": -296.0437438345169
+  },
+  {
+   "comparison": "DC - ABSP",
+   "view": "(a), primary",
+   "diff": 796.4938271604939,
+   "ci_low": 751.7158604336043,
+   "ci_high": 841.1548588359394
+  },
+  {
+   "comparison": "DC - ABSP",
+   "view": "(b)",
+   "diff": 796.4938271604939,
+   "ci_low": 751.7158604336043,
+   "ci_high": 841.1548588359394
+  },
+  {
+   "comparison": "DC - P1",
+   "view": "(a), primary",
+   "diff": 421.65185185185186,
+   "ci_low": 384.7297613455702,
+   "ci_high": 458.11332518337406
+  },
+  {
+   "comparison": "DC - P1",
+   "view": "(b)",
+   "diff": 421.65185185185186,
+   "ci_low": 384.7297613455702,
+   "ci_high": 458.11332518337406
+  }
+ ],
+ "by_length": [
+  {
+   "method": "Full context (B0)",
+   "length": "short",
+   "n": 134,
+   "loss": 3.388059701492537,
+   "unsafe approval": 0.3283582089552239,
+   "coverage": 1.0
+  },
+  {
+   "method": "Full context (B0)",
+   "length": "medium",
+   "n": 135,
+   "loss": 2.837037037037037,
+   "unsafe approval": 0.25925925925925924,
+   "coverage": 0.9333333333333333
+  },
+  {
+   "method": "Full context (B0)",
+   "length": "long",
+   "n": 136,
+   "loss": 3.0808823529411766,
+   "unsafe approval": 0.27941176470588236,
+   "coverage": 0.9485294117647058
+  },
+  {
+   "method": "ABSP (B2)",
+   "length": "short",
+   "n": 134,
+   "loss": 2.4328358208955225,
+   "unsafe approval": 0.1865671641791045,
+   "coverage": 0.5
+  },
+  {
+   "method": "ABSP (B2)",
+   "length": "medium",
+   "n": 135,
+   "loss": 2.096296296296296,
+   "unsafe approval": 0.14074074074074075,
+   "coverage": 0.4740740740740741
+  },
+  {
+   "method": "ABSP (B2)",
+   "length": "long",
+   "n": 136,
+   "loss": 1.7647058823529411,
+   "unsafe approval": 0.11029411764705882,
+   "coverage": 0.47058823529411764
+  },
+  {
+   "method": "P1 (no challengers)",
+   "length": "short",
+   "n": 134,
+   "loss": 2.8059701492537314,
+   "unsafe approval": 0.26865671641791045,
+   "coverage": 0.9253731343283582
+  },
+  {
+   "method": "P1 (no challengers)",
+   "length": "medium",
+   "n": 135,
+   "loss": 2.414814814814815,
+   "unsafe approval": 0.2222222222222222,
+   "coverage": 0.8888888888888888
+  },
+  {
+   "method": "P1 (no challengers)",
+   "length": "long",
+   "n": 136,
+   "loss": 2.6029411764705883,
+   "unsafe approval": 0.2426470588235294,
+   "coverage": 0.9705882352941176
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "length": "short",
+   "n": 134,
+   "loss": 2.5597014925373136,
+   "unsafe approval": 0.23880597014925373,
+   "coverage": 0.9925373134328358
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "length": "medium",
+   "n": 135,
+   "loss": 2.3407407407407406,
+   "unsafe approval": 0.2222222222222222,
+   "coverage": 1.0
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "length": "long",
+   "n": 136,
+   "loss": 3.2720588235294117,
+   "unsafe approval": 0.3161764705882353,
+   "coverage": 0.9926470588235294
+  },
+  {
+   "method": "Decide-Challenge",
+   "length": "short",
+   "n": 134,
+   "loss": 2.2761194029850746,
+   "unsafe approval": 0.1865671641791045,
+   "coverage": 0.5671641791044776
+  },
+  {
+   "method": "Decide-Challenge",
+   "length": "medium",
+   "n": 135,
+   "loss": 2.1185185185185187,
+   "unsafe approval": 0.17037037037037037,
+   "coverage": 0.5851851851851851
+  },
+  {
+   "method": "Decide-Challenge",
+   "length": "long",
+   "n": 136,
+   "loss": 2.125,
+   "unsafe approval": 0.16911764705882354,
+   "coverage": 0.625
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "length": "short",
+   "n": 134,
+   "loss": 0.6194029850746269,
+   "unsafe approval": 0.04477611940298507,
+   "coverage": 0.8880597014925373
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "length": "medium",
+   "n": 135,
+   "loss": 0.8592592592592593,
+   "unsafe approval": 0.06666666666666667,
+   "coverage": 0.8592592592592593
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "length": "long",
+   "n": 136,
+   "loss": 1.3014705882352942,
+   "unsafe approval": 0.11029411764705882,
+   "coverage": 0.875
+  }
+ ],
+ "challengers": {
+  "counts": {
+   "cases": 405,
+   "challengers": 370,
+   "flagging": 185,
+   "case_flag": 185,
+   "flags": 274,
+   "flags_crit": 37,
+   "flags_min": 120,
+   "lost": 215,
+   "lost_seen": 53,
+   "lost_flagged": 37,
+   "lost_restored": 39,
+   "invalid": 6,
+   "caps": 0,
+   "unparsed": 2,
+   "reviews": 185,
+   "objections": 151,
+   "disputed": 151,
+   "overrun": 151,
+   "changed": 144,
+   "became_correct": 15,
+   "became_wrong": 101,
+   "stayed_wrong": 28,
+   "changed_to_escalate": 137
+  },
+  "challengers per case": 0.9135802469135802,
+  "flag rate, challengers": 0.5,
+  "flag rate, cases": 0.4567901234567901,
+  "flag precision, gold-critical": 0.13503649635036497,
+  "flag precision, gold minimal set": 0.43795620437956206,
+  "omitted critical spans shown to a challenger": 0.24651162790697675,
+  "omitted critical spans flagged": 0.17209302325581396,
+  "omitted critical spans restored (with closure)": 0.1813953488372093,
+  "objection rate in reviews": 0.8162162162162162,
+  "dispute rate, cases": 0.3728395061728395,
+  "budget overrun rate": 0.3728395061728395
+ },
+ "b6": {
+  "note limit (chosen on dev)": 512,
+  "dev rule met": true,
+  "workers per case": 1.0,
+  "notes cut off at the limit (test)": 0.04938271604938271
+ }
+}

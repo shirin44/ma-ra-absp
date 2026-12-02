@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 import numpy as np
 import pandas as pd
 
-from ..decision.loss import loss_matrix
+from ..decision.loss import CORRECT, loss_matrix
 from ..metrics.errors import summarize
 from .phase5_report import Boot
 from .phase6_report import diagnostics, fmt, rate
@@ -77,7 +77,22 @@ def main():
     nnotes = sum(len(r["notes"]) for r in by[B6])
     b6 = {"note limit (chosen on dev)": notes["limit"], "dev rule met": notes["rule_met"], "workers per case": nnotes / len(ids),
           "notes cut off at the limit (test)": rate(sum(r["capped"] for r in by[B6]), nnotes)}
-    S = {"n": len(ids), "clusters": boot.m, "labels": dict(Counter(r["y"] for r in by[DC])), "meta": meta, "X": c["gap_fraction"],
+    # EXPLORATORY, added after the H3b results had been seen: where DC's difference from P1 comes from.
+    p1 = {r["id"]: r for r in by[P1]}
+    split = {}
+    for r in by[DC]:
+        assert r["d0"] == p1[r["id"]]["d"]
+        if r["d"] != r["d0"]:
+            k = "escalated after an objection" if r["disputed"] else "changed by the second decision"
+            e = split.setdefault(k, {"cases": 0, "loss change per request": 0.0, "unsafe approvals removed": 0, "now correct": 0, "no longer correct": 0})
+            e["cases"] += 1
+            e["loss change per request"] += (L[r["y"]][r["d"]] - L[r["y"]][r["d0"]]) / len(ids)
+            e["unsafe approvals removed"] += int(r["d0"] == "A" and r["y"] != "A") - int(r["d"] == "A" and r["y"] != "A")
+            e["now correct"] += int(r["d"] == CORRECT[r["y"]])
+            e["no longer correct"] += int(r["d0"] == CORRECT[r["y"]])
+    posthoc = [{"how DC differs from P1": k, **v} for k, v in split.items()]
+    below = [m for m in METHODS if m != ESC and loss[m].mean() >= loss[ESC].mean()]
+    S = {"n": len(ids), "posthoc_dc_vs_p1": posthoc, "methods_not_below_escalate": below, "clusters": boot.m, "labels": dict(Counter(r["y"] for r in by[DC])), "meta": meta, "X": c["gap_fraction"],
          "note_check": {k: v for k, v in notes.items() if k != "meta"}, "H3b": H, "outcomes": outcomes, "costs": costs,
          "secondary_loss_differences": secondary, "token_differences": tok, "by_length": by_len, "challengers": diag, "b6": b6}
     json.dump(S, open(out / "summary.json", "w"), indent=1)
@@ -109,11 +124,16 @@ def main():
              "- The oracle uses gold labels. It is a diagnostic upper bound, not a method. The gap fraction is a point estimate, not a measure of challenger quality.",
              "- Conjunctive clauses and the base rule are never shown to a challenger.",
              "- \"Not clearly better\" is not the same as \"equal\". No token claim is part of H3b.", "",
+             f"- Under the default costs, **no method has a lower loss than always escalating ({loss[ESC].mean():.3f})**: "
+             + ", ".join(f"{m} {loss[m].mean():.3f}" for m in below) + ".", "",
              "## Outcomes (argmax decisions)", "", md(outcomes), "", "## Other loss differences (descriptive)", "", md(secondary), "",
              "## Costs per request", "", B_NOTE + " Agent tokens include prompts and generated tokens. Latency adds measured call times.", "", md(costs), "",
              "## Token differences (descriptive)", "", md(tok), "", "## By policy length (descriptive)", "", md(by_len), "",
              "## Challenger diagnostics (gold labels are used only for this analysis)", "",
              md([{"measure": k, "value": v} for k, v in diag.items() if k != "counts"]), "", "Counts:", "", f"`{json.dumps(diag['counts'])}`", "",
+             "## EXPLORATORY (post-hoc): where DC's difference from P1 comes from", "",
+             "Added after the H3b results had been seen. DC's first proposal is P1's decision, so every difference comes from cases DC changed. "
+             "Loss changes are DC minus P1, summed over these cases and divided by all requests.", "", md(posthoc), "",
              "## B6", "", md([{"measure": k, "value": v} for k, v in b6.items()]), "",
              "Truncation rates on dev (60 cases, 1,024-token check): " + ", ".join(f"{k}: {v:.1%}" for k, v in notes["truncation_rates"].items()), ""]
     (out / "REPORT.md").write_text("\n".join(parts))
