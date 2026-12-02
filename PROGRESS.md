@@ -128,6 +128,10 @@ temperature as the pilot. **Verdict: SUPPORTED** (`h1_criteria`, raw argmax). **
 bootstrap resamples shared by all bars, with pairs kept together. `h1_retest_differences.csv` has the exploratory differences. The author's
 updated `make_h1_figure.py` was not found, so the requested changes were made in the repo copy. `h1_preview.csv` is pilot data and is not used.
 
+## Paused (author's decision, 2 December 2026)
+Exploratory studies X1 to X4 (long policies, Mistral-7B, new families, soft-link shortlist) are **paused**. Their data generators are committed, but their
+plans are not written. No model has run on their data. If they resume, they must say that X3 and X4 share families with Phase 6.
+
 ## Phase 6: Decide-Challenge (H3)
 Plan: `PHASE6_PLAN.md`, pushed before any language model ran on Phase 6 data (`a7c40f0`). The method code and its stand-in tests had already been written; the plan says so.
 Session 1 fitted the temperatures: **15.06 (full context) and 42.81 (B6)**. At these values, all 60 calibration cases are escalated with both methods.

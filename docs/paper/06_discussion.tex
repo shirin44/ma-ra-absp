@@ -59,6 +59,26 @@ lower observed loss than the controller
 this difference, but it gives no support for a benefit
 from predicted edges in this setting.
 
+\paragraph{Why H3 is uninformative.}
+H3 tested Decide--Challenge on long policies, but it
+cannot answer its question. With the frozen temperatures,
+every method escalated all \HthreeN{} cases, including full
+context. All losses were therefore equal, and the
+ABSP-to-oracle gap was zero. We recorded this risk from
+the calibration cases before the test. Two further
+features of the run limit what it can show. First, the
+decider proposed escalation in every case, and
+challengers flagged spans in only \SixFlagCases{} case.
+Second, dependency-aware compression omitted only
+\SixLostCritical{} gold-critical spans across the test,
+so the challengers had almost nothing critical to
+recover. H3 is therefore not evidence for or against
+challengers. Its clearest result is cost: DC used more
+tokens per request than full context in both views. The
+exploratory argmax analysis suggests that a recovered
+critical clause can matter on long policies, but it does
+not test an argmax version of DC.
+
 \paragraph{What the costs mean.}
 Being safer than always escalating is a useful check, but
 a limited one. The controller decided \CovPTwo{}\% of
@@ -156,6 +176,10 @@ any 7B run of the controller and report it only as a diagnostic.
     gold-critical omissions in training and development
     data. Appendix~\ref{app:history} records these
     changes and when they were made.
+    \item \emph{Long policies.} The 7B model performed
+    poorly on long policies, even with the full context.
+    Its calibrated temperatures were high enough that the
+    cost-sensitive rule escalated every case.
     \item \emph{Scope.} We evaluated one 7B decision model
     and one set of learned utility models for H2. We did
     not implement agents or the opposing-constraint
