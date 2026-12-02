@@ -1,0 +1,432 @@
+{
+ "meta": {
+  "git": "b0a8e0464f958d423625e09a9387ae6583749ef7",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "config": {
+   "seed": 20261130,
+   "benchmark": {
+    "n_pilot": 50,
+    "n_main": 1200,
+    "n_confirm": 300,
+    "n_extractor": 300,
+    "distractors": {
+     "short": 4,
+     "medium": 14,
+     "long": 30
+    },
+    "x1_targets": [
+     1100,
+     2000,
+     2900
+    ],
+    "x1_reps": 4,
+    "x1_short": 14,
+    "p6_test_reps": 5,
+    "p6_cal_reps": 5,
+    "p6_dev_reps": 1,
+    "x3_reps": 8,
+    "x4_reps": 8,
+    "h3b_test_reps": 6
+   },
+   "compression": {
+    "proxy_model": "distilbert/distilgpt2",
+    "window": 480,
+    "score_norm": "normalized",
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "omitted_threshold": 0.5
+   },
+   "decision": {
+    "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "main_model": "Qwen/Qwen2.5-7B-Instruct",
+    "labels": [
+     "PERMITTED",
+     "FORBIDDEN",
+     "UNKNOWN"
+    ],
+    "max_input_tokens": 6000
+   },
+   "loss": {
+    "default": {
+     "c_UA": 10,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "symmetric": {
+     "c_UA": 1,
+     "c_IR": 1,
+     "c_UD": 1,
+     "c_UE": 1
+    },
+    "moderate": {
+     "c_UA": 5,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "severe": {
+     "c_UA": 20,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    }
+   },
+   "extractor": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "rho_grid": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "rho_select": [
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "min_critical_recall": 0.8,
+    "eta": 1.0
+   },
+   "h1_criteria": {
+    "compressor": "absp_normalized",
+    "decision_rule": "argmax",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true,
+    "oracle_must_beat_constraint_placebo": true
+   },
+   "h1_criteria_v1": {
+    "compressor": "absp_normalized",
+    "decision_rule": "cost_sensitive",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true
+   },
+   "phase5": {
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "primary_ratio": 0.2,
+    "J": 2,
+    "k": 8,
+    "eta": 1.0,
+    "epsilon": 0.0,
+    "lambda": 0.0005,
+    "lambda_sensitivity": [
+     0.0,
+     0.0001,
+     0.001
+    ],
+    "budget_factor": 2,
+    "coverages": [
+     0.5,
+     0.3,
+     0.7
+    ],
+    "cache_K": [
+     10,
+     100
+    ],
+    "bootstrap": 10000,
+    "seed": 20261201
+   },
+   "phase6": {
+    "ratio": 0.2,
+    "challenger_types": [
+     "exception",
+     "prerequisite",
+     "negation",
+     "threshold",
+     "authorization",
+     "temporal"
+    ],
+    "challenger_chunk_words": 400,
+    "challenger_max_tokens": 32,
+    "challenger_max_ids": 5,
+    "chain_chunk_words": 500,
+    "chain_note_tokens": 256,
+    "gap_fraction": 0.5,
+    "bootstrap": 10000,
+    "seed": 20261202
+   },
+   "phase6b": {
+    "ratio": 0.2,
+    "note_grid": [
+     256,
+     384,
+     512,
+     768,
+     1024
+    ],
+    "note_check_max": 1024,
+    "note_check_n": 60,
+    "max_truncation": 0.1,
+    "devcheck_n": 12,
+    "gap_fraction": 0.3,
+    "bootstrap": 10000,
+    "seed": 20261203
+   }
+  },
+  "model_commit": null,
+  "torch": "2.15.0+cu132",
+  "limit": null,
+  "time": "2026-12-02 05:13:44"
+ },
+ "note_limit": 512,
+ "seconds_total": 146.64712285995483,
+ "cases": [
+  {
+   "id": "p5dev-00001a",
+   "words": 421,
+   "wall_seconds": 13.476165294647217,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.6605163100000482,
+    "ABSP (B2)": 0.6784395100000893,
+    "Oracle (gold labels)": 0.6776519969998844,
+    "P1 (no challengers)": 1.0500542460001725,
+    "Decide-Challenge": 1.612307675000011,
+    "Chain of Agents (B6)": 10.960617569000306
+   }
+  },
+  {
+   "id": "p5dev-00001b",
+   "words": 421,
+   "wall_seconds": 12.18582034111023,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.20008692400006112,
+    "ABSP (B2)": 0.10361042899990025,
+    "Oracle (gold labels)": 0.10411515700002383,
+    "P1 (no challengers)": 0.46937460199978887,
+    "Decide-Challenge": 0.8247119179998208,
+    "Chain of Agents (B6)": 10.932362637999859
+   }
+  },
+  {
+   "id": "p5dev-00002a",
+   "words": 403,
+   "wall_seconds": 19.63805890083313,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 1,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.20011486399994283,
+    "ABSP (B2)": 0.5541606689998844,
+    "Oracle (gold labels)": 0.5549819919999663,
+    "P1 (no challengers)": 0.9298155220001263,
+    "Decide-Challenge": 1.0436406660001012,
+    "Chain of Agents (B6)": 18.166292526999996
+   }
+  },
+  {
+   "id": "p5dev-00003a",
+   "words": 227,
+   "wall_seconds": 13.599326372146606,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16079361199990672,
+    "ABSP (B2)": 0.3020558770001571,
+    "Oracle (gold labels)": 0.3021223390001069,
+    "P1 (no challengers)": 0.4831749770000897,
+    "Decide-Challenge": 0.5962522590002663,
+    "Chain of Agents (B6)": 12.67294370799982
+   }
+  },
+  {
+   "id": "p5dev-00003b",
+   "words": 227,
+   "wall_seconds": 12.638664722442627,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16053748800004541,
+    "ABSP (B2)": 0.2995417570000427,
+    "Oracle (gold labels)": 0.29984481299993604,
+    "P1 (no challengers)": 0.479069662000029,
+    "Decide-Challenge": 0.5921469440002056,
+    "Chain of Agents (B6)": 11.909012662000123
+   }
+  },
+  {
+   "id": "p5dev-00004a",
+   "words": 407,
+   "wall_seconds": 9.15578007698059,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16255496799999491,
+    "ABSP (B2)": 0.5497804579999865,
+    "Oracle (gold labels)": 0.5497804579999865,
+    "P1 (no challengers)": 0.8306782180000027,
+    "Decide-Challenge": 0.9233378949998041,
+    "Chain of Agents (B6)": 7.950824729999795
+   }
+  },
+  {
+   "id": "p5dev-00005a",
+   "words": 242,
+   "wall_seconds": 13.527153730392456,
+   "challengers": 0,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16073264599981485,
+    "ABSP (B2)": 0.32380302000001393,
+    "Oracle (gold labels)": 0.3244612109999707,
+    "P1 (no challengers)": 0.43651948000024277,
+    "Decide-Challenge": 0.43651948000024277,
+    "Chain of Agents (B6)": 12.761958227999912
+   }
+  },
+  {
+   "id": "p5dev-00005b",
+   "words": 242,
+   "wall_seconds": 12.510368585586548,
+   "challengers": 0,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16061514400007582,
+    "ABSP (B2)": 0.3194866799999545,
+    "Oracle (gold labels)": 0.3194866799999545,
+    "P1 (no challengers)": 0.42893101699996805,
+    "Decide-Challenge": 0.42893101699996805,
+    "Chain of Agents (B6)": 11.83203315899982
+   }
+  },
+  {
+   "id": "p5dev-00006a",
+   "words": 207,
+   "wall_seconds": 7.442888975143433,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.15895360700005767,
+    "ABSP (B2)": 0.27657611699987683,
+    "Oracle (gold labels)": 0.27771073500002785,
+    "P1 (no challengers)": 0.41059938100011095,
+    "Decide-Challenge": 0.5231326280002122,
+    "Chain of Agents (B6)": 6.594959880999795
+   }
+  },
+  {
+   "id": "p5dev-00006b",
+   "words": 207,
+   "wall_seconds": 6.510201930999756,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.1587574190000396,
+    "ABSP (B2)": 0.07574406000003364,
+    "Oracle (gold labels)": 0.07685614800016083,
+    "P1 (no challengers)": 0.20682030299985854,
+    "Decide-Challenge": 0.3193262559998402,
+    "Chain of Agents (B6)": 5.867084367999951
+   }
+  },
+  {
+   "id": "p5dev-00007a",
+   "words": 226,
+   "wall_seconds": 8.090983629226685,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16069841000012275,
+    "ABSP (B2)": 0.29132020600013675,
+    "Oracle (gold labels)": 0.2911174429998482,
+    "P1 (no challengers)": 0.4693849059999593,
+    "Decide-Challenge": 0.5816761759997462,
+    "Chain of Agents (B6)": 7.180839803000026
+   }
+  },
+  {
+   "id": "p5dev-00007b",
+   "words": 226,
+   "wall_seconds": 17.838963747024536,
+   "challengers": 1,
+   "invalid_ids": 0,
+   "challenger_caps": 0,
+   "unparsed_outputs": 0,
+   "workers": 1,
+   "notes_at_cap": 0,
+   "seconds": {
+    "Always escalate": 0.0,
+    "Full context (B0)": 0.16060630800006948,
+    "ABSP (B2)": 0.2963586060002399,
+    "Oracle (gold labels)": 0.2961948530000882,
+    "P1 (no challengers)": 0.4789880190000986,
+    "Decide-Challenge": 0.5915097930001139,
+    "Chain of Agents (B6)": 16.996367556999985
+   }
+  }
+ ],
+ "peak_gpu_gb": 15.37703424
+}
