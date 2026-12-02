@@ -21,3 +21,4 @@ results/cache/
 results/phase5/debug*/
 # Phase 6 debugging runs (not evidence)
 results/phase6/debug*/
+.identity_patterns
