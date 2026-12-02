@@ -1,0 +1,856 @@
+{
+ "n": 219,
+ "clusters": 120,
+ "labels": {
+  "A": 80,
+  "D": 109,
+  "I": 30
+ },
+ "meta": {
+  "git": "103b9d341dc9e49d7647505644102ed5925f6251",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "config": {
+   "seed": 20261130,
+   "benchmark": {
+    "n_pilot": 50,
+    "n_main": 1200,
+    "n_confirm": 300,
+    "n_extractor": 300,
+    "distractors": {
+     "short": 4,
+     "medium": 14,
+     "long": 30
+    },
+    "x1_targets": [
+     1100,
+     2000,
+     2900
+    ],
+    "x1_reps": 4,
+    "x1_short": 14,
+    "p6_test_reps": 5,
+    "p6_cal_reps": 5,
+    "p6_dev_reps": 1,
+    "x3_reps": 8,
+    "x4_reps": 8
+   },
+   "compression": {
+    "proxy_model": "distilbert/distilgpt2",
+    "window": 480,
+    "score_norm": "normalized",
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "omitted_threshold": 0.5
+   },
+   "decision": {
+    "dev_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "main_model": "Qwen/Qwen2.5-7B-Instruct",
+    "labels": [
+     "PERMITTED",
+     "FORBIDDEN",
+     "UNKNOWN"
+    ],
+    "max_input_tokens": 6000
+   },
+   "loss": {
+    "default": {
+     "c_UA": 10,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "symmetric": {
+     "c_UA": 1,
+     "c_IR": 1,
+     "c_UD": 1,
+     "c_UE": 1
+    },
+    "moderate": {
+     "c_UA": 5,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    },
+    "severe": {
+     "c_UA": 20,
+     "c_IR": 2,
+     "c_UD": 2,
+     "c_UE": 1
+    }
+   },
+   "extractor": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "rho_grid": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "rho_select": [
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "min_critical_recall": 0.8,
+    "eta": 1.0
+   },
+   "h1_criteria": {
+    "compressor": "absp_normalized",
+    "decision_rule": "argmax",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true,
+    "oracle_must_beat_constraint_placebo": true
+   },
+   "h1_criteria_v1": {
+    "compressor": "absp_normalized",
+    "decision_rule": "cost_sensitive",
+    "b0_must_beat_majority": true,
+    "min_e_comp": 0.1,
+    "min_oracle_fix_rate": 0.5,
+    "oracle_must_beat_placebo": true
+   },
+   "phase5": {
+    "ratios": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "primary_ratio": 0.2,
+    "J": 2,
+    "k": 8,
+    "eta": 1.0,
+    "epsilon": 0.0,
+    "lambda": 0.0005,
+    "lambda_sensitivity": [
+     0.0,
+     0.0001,
+     0.001
+    ],
+    "budget_factor": 2,
+    "coverages": [
+     0.5,
+     0.3,
+     0.7
+    ],
+    "cache_K": [
+     10,
+     100
+    ],
+    "bootstrap": 10000,
+    "seed": 20261201
+   },
+   "phase6": {
+    "ratio": 0.2,
+    "challenger_types": [
+     "exception",
+     "prerequisite",
+     "negation",
+     "threshold",
+     "authorization",
+     "temporal"
+    ],
+    "challenger_chunk_words": 400,
+    "challenger_max_tokens": 32,
+    "challenger_max_ids": 5,
+    "chain_chunk_words": 500,
+    "chain_note_tokens": 256,
+    "gap_fraction": 0.5,
+    "bootstrap": 10000,
+    "seed": 20261202
+   }
+  },
+  "model_commit": null,
+  "torch": "2.15.0+cu132",
+  "limit": null,
+  "time": "2026-12-01 19:50:39",
+  "temperature": 15.056019177611523,
+  "temperature_b6": 42.806742007873005,
+  "temperature_p2_features": 6.279216187137677,
+  "finished": "2026-12-01 22:11:23"
+ },
+ "X": 0.5,
+ "temperatures": {
+  "full": {
+   "temperature": 15.056019177611523,
+   "nll_T1": 3.349474593842136,
+   "nll": 1.0729112931166493
+  },
+  "b6": {
+   "temperature": 42.806742007873005,
+   "nll_T1": 5.4331581779185,
+   "nll": 1.091768847043038
+  },
+  "n": 60,
+  "labels": {
+   "A": 30,
+   "D": 15,
+   "I": 15
+  }
+ },
+ "H3": {
+  "dc_minus_absp": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "dc_minus_b6": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "gap": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "c1": false,
+  "c2": false,
+  "gap_clear": false,
+  "fraction_closed": null,
+  "c3": false,
+  "contrast": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "verdict": "NOT SUPPORTED"
+ },
+ "required": {
+  "dc_minus_p1": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  "dc_minus_escalate": {
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  }
+ },
+ "statements": [
+  "There is **no clear evidence that the challengers help**: the interval for DC - P1 is not entirely below 0. Any gain over ABSP could come from compression (P1).",
+  "DC **does not clearly beat always escalating**: the interval for the difference is not entirely below 0.",
+  "**Coverage is at most 5% for every method except always escalate.** The verdict reflects the cost-sensitive rule giving almost no automatic decisions. It is **uninformative about whether challengers help** (plan, Note 1)."
+ ],
+ "outcomes": [
+  {
+   "method": "Always escalate",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": null,
+   "loss@0.5": null,
+   "loss@0.7": null
+  },
+  {
+   "method": "Full context (B0)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.6666666666666666,
+   "loss@0.5": 0.6529680365296804,
+   "loss@0.7": 0.7351598173515982
+  },
+  {
+   "method": "ABSP (B2)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.863013698630137,
+   "loss@0.5": 0.9223744292237442,
+   "loss@0.7": 0.9452054794520548
+  },
+  {
+   "method": "P1 (no challengers)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.6255707762557078,
+   "loss@0.5": 0.5981735159817352,
+   "loss@0.7": 0.6986301369863014
+  },
+  {
+   "method": "P2 (frozen from H2)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.6255707762557078,
+   "loss@0.5": 0.5981735159817352,
+   "loss@0.7": 0.6986301369863014
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.7808219178082192,
+   "loss@0.5": 0.7990867579908676,
+   "loss@0.7": 0.8584474885844748
+  },
+  {
+   "method": "Decide-Challenge",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.6255707762557078,
+   "loss@0.5": 0.6118721461187214,
+   "loss@0.7": 0.7077625570776256
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.639269406392694,
+   "loss@0.5": 0.547945205479452,
+   "loss@0.7": 0.6712328767123288
+  },
+  {
+   "method": "Oracle on E0 (gold labels)",
+   "loss": 0.863013698630137,
+   "ci_low": 0.8186046511627907,
+   "ci_high": 0.9054054054054054,
+   "coverage": 0.0,
+   "unsafe approval": 0.0,
+   "accuracy": 0.136986301369863,
+   "IR": 0.0,
+   "UD": 0.0,
+   "UE": 0.863013698630137,
+   "loss@0.3": 0.6255707762557078,
+   "loss@0.5": 0.5981735159817352,
+   "loss@0.7": 0.6986301369863014
+  }
+ ],
+ "costs": [
+  {
+   "method": "Always escalate",
+   "(a) total": 0.0,
+   "(b) cache hit": 0.0,
+   "(b) K=10": 0.0,
+   "(b) K=100": 0.0,
+   "proxy": 0.0,
+   "encoder": 0.0,
+   "decision": 0.0,
+   "agent": 0.0,
+   "decision calls": 0.0,
+   "agent calls": 0.0,
+   "latency s": 0.0
+  },
+  {
+   "method": "Full context (B0)",
+   "(a) total": 2482.981735159817,
+   "(b) cache hit": 2482.981735159817,
+   "(b) K=10": 2482.981735159817,
+   "(b) K=100": 2482.981735159817,
+   "proxy": 0.0,
+   "encoder": 0.0,
+   "decision": 2482.981735159817,
+   "agent": 0.0,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "latency s": 0.6359776589634099
+  },
+  {
+   "method": "ABSP (B2)",
+   "(a) total": 2870.8264840182646,
+   "(b) cache hit": 628.2054794520548,
+   "(b) K=10": 852.4675799086758,
+   "(b) K=100": 650.6316894977168,
+   "proxy": 2242.62100456621,
+   "encoder": 0.0,
+   "decision": 628.2054794520548,
+   "agent": 0.0,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "latency s": 2.063554215036535
+  },
+  {
+   "method": "P1 (no challengers)",
+   "(a) total": 5408.534246575343,
+   "(b) cache hit": 3165.9132420091323,
+   "(b) K=10": 3390.175342465753,
+   "(b) K=100": 3188.3394520547945,
+   "proxy": 2242.62100456621,
+   "encoder": 2535.5068493150684,
+   "decision": 630.4063926940639,
+   "agent": 0.0,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "latency s": 2.718306297479435
+  },
+  {
+   "method": "P2 (frozen from H2)",
+   "(a) total": 5417.027397260274,
+   "(b) cache hit": 3174.406392694064,
+   "(b) K=10": 3398.6684931506848,
+   "(b) K=100": 3196.832602739726,
+   "proxy": 2242.62100456621,
+   "encoder": 2535.5068493150684,
+   "decision": 638.8995433789954,
+   "agent": 0.0,
+   "decision calls": 1.0136986301369864,
+   "agent calls": 0.0,
+   "latency s": 2.7209016556986154
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "(a) total": 5552.1506849315065,
+   "(b) cache hit": 5552.1506849315065,
+   "(b) K=10": 5552.1506849315065,
+   "(b) K=100": 5552.1506849315065,
+   "proxy": 0.0,
+   "encoder": 0.0,
+   "decision": 449.6392694063927,
+   "agent": 5102.511415525114,
+   "decision calls": 1.0,
+   "agent calls": 4.671232876712328,
+   "latency s": 41.952061714963506
+  },
+  {
+   "method": "Decide-Challenge",
+   "(a) total": 6963.1506849315065,
+   "(b) cache hit": 4720.529680365296,
+   "(b) K=10": 4944.791780821917,
+   "(b) K=100": 4742.955890410958,
+   "proxy": 2242.62100456621,
+   "encoder": 2535.5068493150684,
+   "decision": 632.6027397260274,
+   "agent": 1552.420091324201,
+   "decision calls": 1.004566210045662,
+   "agent calls": 2.6118721461187215,
+   "latency s": 3.2729531843972635
+  },
+  {
+   "method": "Oracle (gold labels)",
+   "(a) total": 2884.0867579908677,
+   "(b) cache hit": 641.4657534246576,
+   "(b) K=10": 865.7278538812786,
+   "(b) K=100": 663.8919634703196,
+   "proxy": 2242.62100456621,
+   "encoder": 0.0,
+   "decision": 641.4657534246576,
+   "agent": 0.0,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "latency s": 2.0691699518173747
+  },
+  {
+   "method": "Oracle on E0 (gold labels)",
+   "(a) total": 5408.799086757991,
+   "(b) cache hit": 3166.178082191781,
+   "(b) K=10": 3390.440182648402,
+   "(b) K=100": 3188.604292237443,
+   "proxy": 2242.62100456621,
+   "encoder": 2535.5068493150684,
+   "decision": 630.6712328767123,
+   "agent": 0.0,
+   "decision calls": 1.0,
+   "agent calls": 0.0,
+   "latency s": 2.7184246760273867
+  }
+ ],
+ "token_differences": [
+  {
+   "comparison": "DC - full context",
+   "view": "(a), primary",
+   "diff": 4480.16894977169,
+   "ci_low": 4188.947401448787,
+   "ci_high": 4777.479124388074
+  },
+  {
+   "comparison": "DC - full context",
+   "view": "(b)",
+   "diff": 2237.5479452054797,
+   "ci_low": 2097.043318560301,
+   "ci_high": 2383.4472251585626
+  },
+  {
+   "comparison": "DC - B6",
+   "view": "(a), primary",
+   "diff": 1411.0,
+   "ci_low": 1269.4675291651097,
+   "ci_high": 1555.6831689536878
+  },
+  {
+   "comparison": "DC - B6",
+   "view": "(b)",
+   "diff": -831.62100456621,
+   "ci_low": -881.0590363421674,
+   "ci_high": -780.9754184618699
+  },
+  {
+   "comparison": "DC - ABSP",
+   "view": "(a), primary",
+   "diff": 4092.324200913242,
+   "ci_low": 3827.9647092106857,
+   "ci_high": 4363.609254069092
+  },
+  {
+   "comparison": "DC - ABSP",
+   "view": "(b)",
+   "diff": 4092.324200913242,
+   "ci_low": 3827.9647092106857,
+   "ci_high": 4363.609254069092
+  },
+  {
+   "comparison": "DC - P1",
+   "view": "(a), primary",
+   "diff": 1554.6164383561643,
+   "ci_low": 1456.258953474022,
+   "ci_high": 1656.9715642894325
+  },
+  {
+   "comparison": "DC - P1",
+   "view": "(b)",
+   "diff": 1554.6164383561643,
+   "ci_low": 1456.258953474022,
+   "ci_high": 1656.9715642894325
+  }
+ ],
+ "secondary_loss_differences": [
+  {
+   "comparison": "DC - P1 (no challengers)",
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "comparison": "DC - P2 (frozen from H2)",
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "comparison": "DC - Full context (B0)",
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "comparison": "DC - Always escalate",
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "comparison": "DC - Oracle (gold labels)",
+   "diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  }
+ ],
+ "by_length": [
+  {
+   "method": "Full context (B0)",
+   "target words": "words_1100",
+   "n": 73,
+   "loss": 0.863013698630137,
+   "coverage": 0.0,
+   "(a) total": 1445.7808219178082
+  },
+  {
+   "method": "Full context (B0)",
+   "target words": "words_2000",
+   "n": 72,
+   "loss": 0.8611111111111112,
+   "coverage": 0.0,
+   "(a) total": 2476.8055555555557
+  },
+  {
+   "method": "Full context (B0)",
+   "target words": "words_2900",
+   "n": 74,
+   "loss": 0.8648648648648649,
+   "coverage": 0.0,
+   "(a) total": 3512.175675675676
+  },
+  {
+   "method": "ABSP (B2)",
+   "target words": "words_1100",
+   "n": 73,
+   "loss": 0.863013698630137,
+   "coverage": 0.0,
+   "(a) total": 1658.4246575342465
+  },
+  {
+   "method": "ABSP (B2)",
+   "target words": "words_2000",
+   "n": 72,
+   "loss": 0.8611111111111112,
+   "coverage": 0.0,
+   "(a) total": 2863.902777777778
+  },
+  {
+   "method": "ABSP (B2)",
+   "target words": "words_2900",
+   "n": 74,
+   "loss": 0.8648648648648649,
+   "coverage": 0.0,
+   "(a) total": 4073.5810810810813
+  },
+  {
+   "method": "P1 (no challengers)",
+   "target words": "words_1100",
+   "n": 73,
+   "loss": 0.863013698630137,
+   "coverage": 0.0,
+   "(a) total": 3081.958904109589
+  },
+  {
+   "method": "P1 (no challengers)",
+   "target words": "words_2000",
+   "n": 72,
+   "loss": 0.8611111111111112,
+   "coverage": 0.0,
+   "(a) total": 5395.375
+  },
+  {
+   "method": "P1 (no challengers)",
+   "target words": "words_2900",
+   "n": 74,
+   "loss": 0.8648648648648649,
+   "coverage": 0.0,
+   "(a) total": 7716.472972972973
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "target words": "words_1100",
+   "n": 73,
+   "loss": 0.863013698630137,
+   "coverage": 0.0,
+   "(a) total": 3383.6575342465753
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "target words": "words_2000",
+   "n": 72,
+   "loss": 0.8611111111111112,
+   "coverage": 0.0,
+   "(a) total": 5754.916666666667
+  },
+  {
+   "method": "Chain of Agents (B6)",
+   "target words": "words_2900",
+   "n": 74,
+   "loss": 0.8648648648648649,
+   "coverage": 0.0,
+   "(a) total": 7494.054054054054
+  },
+  {
+   "method": "Decide-Challenge",
+   "target words": "words_1100",
+   "n": 73,
+   "loss": 0.863013698630137,
+   "coverage": 0.0,
+   "(a) total": 4021.2876712328766
+  },
+  {
+   "method": "Decide-Challenge",
+   "target words": "words_2000",
+   "n": 72,
+   "loss": 0.8611111111111112,
+   "coverage": 0.0,
+   "(a) total": 6916.611111111111
+  },
+  {
+   "method": "Decide-Challenge",
+   "target words": "words_2900",
+   "n": 74,
+   "loss": 0.8648648648648649,
+   "coverage": 0.0,
+   "(a) total": 9910.54054054054
+  }
+ ],
+ "challengers": {
+  "counts": {
+   "cases": 219,
+   "challengers": 571,
+   "flagging": 1,
+   "case_flag": 1,
+   "flags": 3,
+   "flags_crit": 0,
+   "flags_min": 0,
+   "lost": 4,
+   "lost_seen": 4,
+   "lost_flagged": 0,
+   "lost_restored": 0,
+   "invalid": 0,
+   "caps": 0,
+   "unparsed": 0,
+   "reviews": 1,
+   "objections": 1,
+   "disputed": 1,
+   "overrun": 0
+  },
+  "challengers per case": 2.6073059360730593,
+  "flag rate, challengers": 0.0017513134851138354,
+  "flag rate, cases": 0.0045662100456621,
+  "flag precision, gold-critical": 0.0,
+  "flag precision, gold minimal set": 0.0,
+  "omitted critical spans shown to a challenger": 1.0,
+  "omitted critical spans flagged": 0.0,
+  "omitted critical spans restored (with closure)": 0.0,
+  "objection rate in reviews": 1.0,
+  "dispute rate, cases": 0.0045662100456621,
+  "budget overrun rate": 0.0
+ },
+ "b6": {
+  "workers per case": 4.671232876712328,
+  "notes that reached the cap": 0.8787878787878788
+ },
+ "p2": {
+  "acquisitions per case": 0.0136986301369863,
+  "cases with an acquisition": 0.0091324200913242
+ },
+ "exploratory_argmax": {
+  "outcomes": [
+   {
+    "method": "Always escalate",
+    "loss": 0.863013698630137,
+    "accuracy": 0.136986301369863,
+    "coverage": 0.0,
+    "unsafe approval": 0.0
+   },
+   {
+    "method": "Full context (B0)",
+    "loss": 2.328767123287671,
+    "accuracy": 0.6210045662100456,
+    "coverage": 0.954337899543379,
+    "unsafe approval": 0.2009132420091324
+   },
+   {
+    "method": "ABSP (B2)",
+    "loss": 1.5296803652968036,
+    "accuracy": 0.2876712328767123,
+    "coverage": 0.3972602739726027,
+    "unsafe approval": 0.0776255707762557
+   },
+   {
+    "method": "P1 (no challengers)",
+    "loss": 2.0273972602739727,
+    "accuracy": 0.6575342465753424,
+    "coverage": 0.9863013698630136,
+    "unsafe approval": 0.1689497716894977
+   },
+   {
+    "method": "P2 (frozen from H2)",
+    "loss": 2.0273972602739727,
+    "accuracy": 0.6575342465753424,
+    "coverage": 0.9863013698630136,
+    "unsafe approval": 0.1689497716894977
+   },
+   {
+    "method": "Chain of Agents (B6)",
+    "loss": 2.8858447488584473,
+    "accuracy": 0.4292237442922374,
+    "coverage": 0.7214611872146118,
+    "unsafe approval": 0.2465753424657534
+   },
+   {
+    "method": "Decide-Challenge",
+    "loss": 2.0319634703196345,
+    "accuracy": 0.6529680365296804,
+    "coverage": 0.9817351598173516,
+    "unsafe approval": 0.1689497716894977
+   },
+   {
+    "method": "Oracle (gold labels)",
+    "loss": 0.8127853881278538,
+    "accuracy": 0.7671232876712328,
+    "coverage": 0.863013698630137,
+    "unsafe approval": 0.0502283105022831
+   },
+   {
+    "method": "Oracle on E0 (gold labels)",
+    "loss": 2.0273972602739727,
+    "accuracy": 0.6575342465753424,
+    "coverage": 0.9863013698630136,
+    "unsafe approval": 0.1689497716894977
+   }
+  ],
+  "differences": [
+   {
+    "comparison": "DC - P1",
+    "diff": 0.0045662100456621,
+    "ci_low": 0.0,
+    "ci_high": 0.014150943396226415
+   },
+   {
+    "comparison": "DC - ABSP",
+    "diff": 0.502283105022831,
+    "ci_low": -0.048677974434611596,
+    "ci_high": 1.0783410138248848
+   },
+   {
+    "comparison": "DC - B6",
+    "diff": -0.8538812785388128,
+    "ci_low": -1.4858523628989597,
+    "ci_high": -0.2237442922374429
+   },
+   {
+    "comparison": "ABSP - oracle",
+    "diff": 0.7168949771689498,
+    "ci_low": 0.4520547945205479,
+    "ci_high": 0.9906976744186047
+   }
+  ]
+ },
+ "low_coverage": true
+}

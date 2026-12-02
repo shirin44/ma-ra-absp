@@ -1,0 +1,157 @@
+start 2026-12-01T19:49:00Z  git 103b9d341dc9e49d7647505644102ed5925f6251  tag qwen7b_p6  data p6_test
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+..................................................................       [100%]
+66 passed, 1 deselected in 20.95s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:02<12:37,  2.24s/it]Loading weights:  22%|██▏       | 76/339 [00:03<00:08, 32.24it/s]Loading weights:  33%|███▎      | 113/339 [00:03<00:04, 50.83it/s]Loading weights:  38%|███▊      | 130/339 [00:04<00:06, 31.60it/s]Loading weights:  42%|████▏     | 141/339 [00:06<00:09, 20.00it/s]Loading weights:  44%|████▎     | 148/339 [00:06<00:10, 17.66it/s]Loading weights:  47%|████▋     | 160/339 [00:07<00:11, 15.66it/s]Loading weights:  48%|████▊     | 164/339 [00:08<00:12, 13.83it/s]Loading weights:  51%|█████     | 172/339 [00:09<00:12, 13.30it/s]Loading weights:  52%|█████▏    | 175/339 [00:09<00:14, 11.18it/s]Loading weights:  54%|█████▍    | 184/339 [00:10<00:15, 10.20it/s]Loading weights:  58%|█████▊    | 196/339 [00:11<00:13, 10.24it/s]Loading weights:  58%|█████▊    | 198/339 [00:12<00:14, 10.01it/s]Loading weights:  62%|██████▏   | 209/339 [00:12<00:09, 13.10it/s]Loading weights:  62%|██████▏   | 211/339 [00:13<00:14,  8.88it/s]Loading weights:  65%|██████▍   | 220/339 [00:13<00:10, 11.19it/s]Loading weights:  65%|██████▌   | 222/339 [00:14<00:10, 11.19it/s]Loading weights:  68%|██████▊   | 232/339 [00:15<00:11,  9.65it/s]Loading weights:  72%|███████▏  | 244/339 [00:16<00:09, 10.43it/s]Loading weights:  73%|███████▎  | 246/339 [00:16<00:10,  8.68it/s]Loading weights:  76%|███████▌  | 256/339 [00:17<00:08,  9.96it/s]Loading weights:  76%|███████▌  | 258/339 [00:18<00:08,  9.17it/s]Loading weights:  79%|███████▉  | 268/339 [00:19<00:08,  8.34it/s]Loading weights:  80%|███████▉  | 270/339 [00:19<00:07,  8.73it/s]Loading weights:  83%|████████▎ | 280/339 [00:20<00:06,  9.66it/s]Loading weights:  83%|████████▎ | 282/339 [00:21<00:07,  7.88it/s]Loading weights:  86%|████████▌ | 292/339 [00:22<00:05,  9.07it/s]Loading weights:  86%|████████▋ | 293/339 [00:22<00:05,  8.96it/s]Loading weights:  87%|████████▋ | 294/339 [00:22<00:06,  6.67it/s]Loading weights:  90%|████████▉ | 304/339 [00:23<00:04,  8.72it/s]Loading weights:  90%|█████████ | 306/339 [00:23<00:03,  8.82it/s]Loading weights:  93%|█████████▎| 316/339 [00:25<00:02,  7.96it/s]Loading weights:  94%|█████████▍| 318/339 [00:25<00:02,  8.42it/s]Loading weights:  97%|█████████▋| 328/339 [00:26<00:01,  9.54it/s]Loading weights:  97%|█████████▋| 330/339 [00:26<00:00,  9.01it/s]Loading weights: 100%|██████████| 339/339 [00:26<00:00, 12.77it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.69s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.11s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.989, 'I': 0.011} label mass 1.0 tokens 267 0.10s
+SMOKE OK
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-p0aod86b'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-p0aod86b': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<10:24,  1.85s/it]Loading weights:  22%|██▏       | 76/339 [00:03<00:08, 29.60it/s]Loading weights:  26%|██▌       | 88/339 [00:03<00:08, 28.89it/s]Loading weights:  27%|██▋       | 92/339 [00:04<00:13, 17.82it/s]Loading weights:  29%|██▉       | 100/339 [00:05<00:13, 17.26it/s]Loading weights:  30%|███       | 102/339 [00:06<00:20, 11.68it/s]Loading weights:  33%|███▎      | 112/339 [00:06<00:16, 13.51it/s]Loading weights:  37%|███▋      | 124/339 [00:07<00:12, 16.85it/s]Loading weights:  40%|████      | 136/339 [00:08<00:15, 12.87it/s]Loading weights:  41%|████      | 138/339 [00:08<00:15, 12.83it/s]Loading weights:  44%|████▎     | 148/339 [00:09<00:15, 12.56it/s]Loading weights:  44%|████▍     | 150/339 [00:09<00:17, 10.92it/s]Loading weights:  47%|████▋     | 160/339 [00:10<00:13, 13.45it/s]Loading weights:  48%|████▊     | 162/339 [00:11<00:21,  8.13it/s]Loading weights:  51%|█████     | 172/339 [00:12<00:15, 10.83it/s]Loading weights:  51%|█████▏    | 174/339 [00:12<00:15, 10.59it/s]Loading weights:  54%|█████▍    | 184/339 [00:13<00:17,  8.70it/s]Loading weights:  55%|█████▍    | 186/339 [00:13<00:17,  8.89it/s]Loading weights:  58%|█████▊    | 196/339 [00:14<00:13, 10.70it/s]Loading weights:  58%|█████▊    | 198/339 [00:15<00:15,  8.91it/s]Loading weights:  62%|██████▏   | 209/339 [00:15<00:09, 13.09it/s]Loading weights:  62%|██████▏   | 211/339 [00:16<00:13,  9.80it/s]Loading weights:  65%|██████▍   | 220/339 [00:17<00:12,  9.35it/s]Loading weights:  68%|██████▊   | 232/339 [00:18<00:11,  9.09it/s]Loading weights:  69%|██████▉   | 234/339 [00:18<00:12,  8.71it/s]Loading weights:  72%|███████▏  | 244/339 [00:19<00:09, 10.13it/s]Loading weights:  73%|███████▎  | 246/339 [00:20<00:12,  7.46it/s]Loading weights:  76%|███████▌  | 256/339 [00:21<00:09,  9.15it/s]Loading weights:  76%|███████▌  | 258/339 [00:21<00:10,  7.52it/s]Loading weights:  79%|███████▉  | 268/339 [00:22<00:07,  9.15it/s]Loading weights:  79%|███████▉  | 269/339 [00:22<00:07,  9.06it/s]Loading weights:  83%|████████▎ | 280/339 [00:23<00:06,  9.19it/s]Loading weights:  83%|████████▎ | 281/339 [00:24<00:06,  9.16it/s]Loading weights:  83%|████████▎ | 282/339 [00:24<00:06,  8.33it/s]Loading weights:  86%|████████▌ | 292/339 [00:25<00:04, 10.56it/s]Loading weights:  86%|████████▋ | 293/339 [00:25<00:05,  8.16it/s]Loading weights:  90%|████████▉ | 304/339 [00:26<00:03,  9.74it/s]Loading weights:  90%|█████████ | 306/339 [00:26<00:04,  8.16it/s]Loading weights:  93%|█████████▎| 316/339 [00:27<00:02,  9.42it/s]Loading weights:  94%|█████████▎| 317/339 [00:27<00:02,  9.33it/s]Loading weights:  97%|█████████▋| 328/339 [00:29<00:01,  9.64it/s]Loading weights:  97%|█████████▋| 330/339 [00:29<00:00, 10.14it/s]Loading weights: 100%|██████████| 339/339 [00:29<00:00, 11.60it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2497.48it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2794.02it/s]
+test:   0%|          | 0/219 [00:00<?, ?it/s]test:   0%|          | 1/219 [00:51<3:07:06, 51.50s/it]test:   1%|▏         | 3/219 [02:06<2:27:47, 41.05s/it]test:   2%|▏         | 5/219 [03:11<2:10:51, 36.69s/it]test:   3%|▎         | 7/219 [04:04<1:54:10, 32.31s/it]test:   3%|▎         | 7/219 [04:18<1:54:10, 32.31s/it]test:   4%|▍         | 9/219 [05:03<1:49:44, 31.36s/it]test:   4%|▍         | 9/219 [05:18<1:49:44, 31.36s/it]test:   5%|▌         | 11/219 [06:25<2:00:30, 34.76s/it]test:   6%|▌         | 13/219 [07:24<1:53:24, 33.03s/it]test:   6%|▌         | 13/219 [07:38<1:53:24, 33.03s/it]test:   6%|▋         | 14/219 [08:14<2:03:46, 36.23s/it]test:   7%|▋         | 16/219 [09:28<2:03:42, 36.56s/it]test:   8%|▊         | 18/219 [10:13<1:46:18, 31.73s/it]test:   8%|▊         | 18/219 [10:28<1:46:18, 31.73s/it]test:   9%|▉         | 20/219 [11:44<1:59:57, 36.17s/it]test:  10%|▉         | 21/219 [12:45<2:15:10, 40.96s/it]test:  10%|█         | 22/219 [13:36<2:21:02, 42.95s/it]test:  11%|█         | 23/219 [14:16<2:18:39, 42.45s/it]test:  11%|█         | 24/219 [14:47<2:08:08, 39.43s/it]test:  12%|█▏        | 26/219 [15:47<1:54:25, 35.57s/it]test:  13%|█▎        | 28/219 [16:25<1:33:44, 29.45s/it]test:  13%|█▎        | 28/219 [16:38<1:33:44, 29.45s/it]test:  14%|█▎        | 30/219 [17:41<1:41:59, 32.38s/it]test:  14%|█▍        | 31/219 [18:32<1:52:43, 35.97s/it]test:  15%|█▍        | 32/219 [19:20<2:00:41, 38.72s/it]test:  15%|█▌        | 33/219 [20:07<2:06:27, 40.79s/it]test:  16%|█▌        | 34/219 [20:38<1:57:31, 38.11s/it]test:  16%|█▋        | 36/219 [22:08<2:05:27, 41.13s/it]test:  17%|█▋        | 37/219 [22:41<1:59:13, 39.31s/it]test:  17%|█▋        | 38/219 [23:32<2:06:50, 42.05s/it]test:  18%|█▊        | 39/219 [24:20<2:11:03, 43.68s/it]test:  18%|█▊        | 40/219 [25:10<2:15:47, 45.52s/it]test:  19%|█▉        | 42/219 [26:23<2:02:24, 41.49s/it]test:  20%|█▉        | 43/219 [27:11<2:05:56, 42.93s/it]test:  20%|██        | 44/219 [27:42<1:56:48, 40.05s/it]test:  21%|██        | 45/219 [28:30<2:02:02, 42.08s/it]test:  21%|██        | 46/219 [29:08<1:58:28, 41.09s/it]test:  22%|██▏       | 48/219 [29:56<1:35:09, 33.39s/it]test:  22%|██▏       | 48/219 [30:08<1:35:09, 33.39s/it]test:  22%|██▏       | 49/219 [30:26<1:32:28, 32.64s/it]test:  23%|██▎       | 51/219 [31:52<1:43:20, 36.91s/it]test:  24%|██▎       | 52/219 [32:25<1:40:24, 36.07s/it]test:  24%|██▍       | 53/219 [33:27<1:56:52, 42.24s/it]test:  25%|██▍       | 54/219 [34:00<1:49:27, 39.81s/it]test:  25%|██▌       | 55/219 [34:50<1:56:33, 42.64s/it]test:  26%|██▌       | 56/219 [35:40<2:01:31, 44.74s/it]test:  26%|██▌       | 57/219 [36:30<2:04:37, 46.16s/it]test:  27%|██▋       | 59/219 [37:26<1:41:28, 38.05s/it]test:  27%|██▋       | 59/219 [37:38<1:41:28, 38.05s/it]test:  27%|██▋       | 60/219 [38:15<1:48:09, 40.82s/it]test:  28%|██▊       | 62/219 [39:10<1:32:27, 35.33s/it]test:  28%|██▊       | 62/219 [39:28<1:32:27, 35.33s/it]test:  29%|██▉       | 64/219 [40:42<1:41:11, 39.17s/it]test:  30%|██▉       | 65/219 [41:24<1:42:19, 39.87s/it]test:  30%|███       | 66/219 [42:26<1:54:23, 44.86s/it]test:  31%|███       | 67/219 [42:59<1:46:23, 42.00s/it]test:  31%|███       | 68/219 [44:01<1:58:26, 47.06s/it]test:  32%|███▏      | 69/219 [44:59<2:05:14, 50.10s/it]test:  32%|███▏      | 70/219 [46:00<2:12:19, 53.28s/it]test:  33%|███▎      | 72/219 [47:15<1:52:57, 46.10s/it]test:  33%|███▎      | 73/219 [48:00<1:51:37, 45.88s/it]test:  34%|███▍      | 74/219 [49:00<1:59:38, 49.51s/it]test:  35%|███▍      | 76/219 [49:45<1:30:54, 38.14s/it]test:  35%|███▍      | 76/219 [49:58<1:30:54, 38.14s/it]test:  36%|███▌      | 78/219 [51:07<1:32:17, 39.27s/it]test:  37%|███▋      | 80/219 [51:50<1:16:20, 32.95s/it]test:  37%|███▋      | 80/219 [52:08<1:16:20, 32.95s/it]test:  37%|███▋      | 82/219 [53:07<1:19:35, 34.86s/it]test:  38%|███▊      | 84/219 [53:53<1:09:40, 30.96s/it]test:  38%|███▊      | 84/219 [54:08<1:09:40, 30.96s/it]test:  39%|███▉      | 86/219 [55:19<1:17:17, 34.87s/it]test:  40%|████      | 88/219 [56:01<1:06:40, 30.54s/it]test:  40%|████      | 88/219 [56:18<1:06:40, 30.54s/it]test:  41%|████      | 90/219 [57:17<1:10:24, 32.75s/it]test:  42%|████▏     | 91/219 [58:06<1:16:21, 35.79s/it]test:  42%|████▏     | 92/219 [58:57<1:22:08, 38.81s/it]test:  42%|████▏     | 93/219 [59:28<1:17:59, 37.14s/it]test:  43%|████▎     | 95/219 [1:00:52<1:20:44, 39.07s/it]test:  44%|████▍     | 96/219 [1:01:35<1:21:34, 39.80s/it]test:  45%|████▍     | 98/219 [1:02:25<1:08:43, 34.08s/it]test:  45%|████▍     | 98/219 [1:02:38<1:08:43, 34.08s/it]test:  45%|████▌     | 99/219 [1:03:15<1:15:06, 37.56s/it]test:  46%|████▌     | 100/219 [1:04:03<1:19:31, 40.10s/it]test:  47%|████▋     | 102/219 [1:04:58<1:08:13, 34.99s/it]test:  47%|████▋     | 102/219 [1:05:08<1:08:13, 34.99s/it]test:  47%|████▋     | 103/219 [1:05:59<1:19:02, 40.88s/it]test:  47%|████▋     | 104/219 [1:06:58<1:26:31, 45.14s/it]test:  48%|████▊     | 105/219 [1:07:28<1:18:24, 41.27s/it]test:  49%|████▉     | 107/219 [1:08:57<1:19:42, 42.70s/it]test:  50%|████▉     | 109/219 [1:10:01<1:10:56, 38.69s/it]test:  51%|█████     | 111/219 [1:11:03<1:04:44, 35.97s/it]test:  51%|█████     | 112/219 [1:11:41<1:04:52, 36.38s/it]test:  52%|█████▏    | 113/219 [1:12:42<1:14:00, 41.89s/it]test:  52%|█████▏    | 114/219 [1:13:42<1:20:39, 46.09s/it]test:  53%|█████▎    | 115/219 [1:14:12<1:12:51, 42.04s/it]test:  53%|█████▎    | 117/219 [1:15:09<1:01:45, 36.33s/it]test:  53%|█████▎    | 117/219 [1:15:28<1:01:45, 36.33s/it]test:  54%|█████▍    | 118/219 [1:15:39<58:50, 34.96s/it]  test:  55%|█████▍    | 120/219 [1:16:22<48:33, 29.43s/it]test:  55%|█████▍    | 120/219 [1:16:38<48:33, 29.43s/it]test:  55%|█████▌    | 121/219 [1:17:09<54:38, 33.46s/it]test:  56%|█████▌    | 123/219 [1:18:10<51:41, 32.30s/it]test:  57%|█████▋    | 124/219 [1:19:12<1:01:09, 38.62s/it]test:  58%|█████▊    | 126/219 [1:19:54<49:28, 31.92s/it]  test:  58%|█████▊    | 126/219 [1:20:08<49:28, 31.92s/it]test:  58%|█████▊    | 128/219 [1:21:23<55:05, 36.33s/it]test:  59%|█████▉    | 130/219 [1:22:06<46:37, 31.44s/it]test:  59%|█████▉    | 130/219 [1:22:18<46:37, 31.44s/it]test:  60%|██████    | 132/219 [1:22:53<41:52, 28.88s/it]test:  60%|██████    | 132/219 [1:23:08<41:52, 28.88s/it]test:  61%|██████    | 134/219 [1:23:46<39:45, 28.06s/it]test:  61%|██████    | 134/219 [1:23:58<39:45, 28.06s/it]test:  62%|██████▏   | 136/219 [1:25:16<46:04, 33.31s/it]test:  63%|██████▎   | 137/219 [1:25:46<44:48, 32.78s/it]test:  63%|██████▎   | 139/219 [1:26:59<45:27, 34.10s/it]test:  64%|██████▍   | 140/219 [1:27:33<44:41, 33.94s/it]test:  64%|██████▍   | 141/219 [1:28:23<48:48, 37.54s/it]test:  65%|██████▌   | 143/219 [1:29:04<39:14, 30.98s/it]test:  65%|██████▌   | 143/219 [1:29:18<39:14, 30.98s/it]test:  66%|██████▌   | 145/219 [1:30:03<37:29, 30.40s/it]test:  66%|██████▌   | 145/219 [1:30:18<37:29, 30.40s/it]test:  67%|██████▋   | 146/219 [1:30:51<41:18, 33.95s/it]test:  67%|██████▋   | 147/219 [1:31:52<48:11, 40.17s/it]test:  68%|██████▊   | 148/219 [1:32:51<52:50, 44.65s/it]test:  68%|██████▊   | 149/219 [1:33:51<56:44, 48.64s/it]test:  69%|██████▉   | 151/219 [1:34:36<42:34, 37.56s/it]test:  69%|██████▉   | 151/219 [1:34:48<42:34, 37.56s/it]test:  70%|██████▉   | 153/219 [1:35:27<36:19, 33.03s/it]test:  70%|██████▉   | 153/219 [1:35:38<36:19, 33.03s/it]test:  70%|███████   | 154/219 [1:35:58<35:10, 32.47s/it]test:  71%|███████   | 156/219 [1:37:24<38:23, 36.57s/it]test:  72%|███████▏  | 157/219 [1:38:21<42:13, 40.86s/it]test:  72%|███████▏  | 158/219 [1:39:20<45:44, 45.00s/it]test:  73%|███████▎  | 159/219 [1:39:50<41:20, 41.35s/it]test:  74%|███████▎  | 161/219 [1:41:10<39:28, 40.84s/it]test:  74%|███████▍  | 163/219 [1:41:53<31:24, 33.66s/it]test:  74%|███████▍  | 163/219 [1:42:08<31:24, 33.66s/it]test:  75%|███████▍  | 164/219 [1:42:44<34:03, 37.15s/it]test:  75%|███████▌  | 165/219 [1:43:43<38:06, 42.35s/it]test:  76%|███████▌  | 166/219 [1:44:35<39:22, 44.58s/it]test:  76%|███████▋  | 167/219 [1:45:23<39:31, 45.60s/it]test:  77%|███████▋  | 168/219 [1:45:54<35:26, 41.69s/it]test:  77%|███████▋  | 169/219 [1:46:42<36:06, 43.34s/it]test:  78%|███████▊  | 170/219 [1:47:42<39:16, 48.09s/it]test:  78%|███████▊  | 171/219 [1:48:34<39:18, 49.14s/it]test:  79%|███████▊  | 172/219 [1:49:19<37:44, 48.19s/it]test:  79%|███████▉  | 173/219 [1:50:05<36:17, 47.35s/it]test:  79%|███████▉  | 174/219 [1:51:06<38:38, 51.52s/it]test:  80%|████████  | 176/219 [1:52:22<32:29, 45.35s/it]test:  81%|████████  | 177/219 [1:53:22<34:12, 48.87s/it]test:  81%|████████▏ | 178/219 [1:54:23<35:34, 52.07s/it]test:  82%|████████▏ | 179/219 [1:55:13<34:24, 51.61s/it]test:  83%|████████▎ | 181/219 [1:56:06<25:38, 40.50s/it]test:  83%|████████▎ | 181/219 [1:56:18<25:38, 40.50s/it]test:  84%|████████▎ | 183/219 [1:57:04<21:40, 36.13s/it]test:  84%|████████▎ | 183/219 [1:57:18<21:40, 36.13s/it]test:  84%|████████▍ | 185/219 [1:58:33<22:08, 39.09s/it]test:  85%|████████▌ | 187/219 [1:59:49<20:37, 38.68s/it]test:  86%|████████▌ | 188/219 [2:00:49<22:10, 42.90s/it]test:  87%|████████▋ | 190/219 [2:01:42<17:55, 37.10s/it]test:  87%|████████▋ | 190/219 [2:01:58<17:55, 37.10s/it]test:  87%|████████▋ | 191/219 [2:02:44<19:37, 42.05s/it]test:  88%|████████▊ | 193/219 [2:03:49<16:42, 38.57s/it]test:  89%|████████▊ | 194/219 [2:04:30<16:14, 38.97s/it]test:  89%|████████▉ | 195/219 [2:05:00<14:48, 37.01s/it]test:  90%|████████▉ | 197/219 [2:06:02<12:42, 34.64s/it]test:  91%|█████████ | 199/219 [2:07:23<12:15, 36.77s/it]test:  92%|█████████▏| 201/219 [2:08:24<10:22, 34.56s/it]test:  92%|█████████▏| 202/219 [2:09:12<10:33, 37.28s/it]test:  93%|█████████▎| 203/219 [2:10:00<10:33, 39.61s/it]test:  93%|█████████▎| 204/219 [2:10:40<09:54, 39.65s/it]test:  94%|█████████▎| 205/219 [2:11:41<10:31, 45.14s/it]test:  95%|█████████▍| 207/219 [2:12:57<08:26, 42.17s/it]test:  95%|█████████▌| 209/219 [2:14:13<06:46, 40.61s/it]test:  96%|█████████▋| 211/219 [2:15:19<05:02, 37.84s/it]test:  97%|█████████▋| 212/219 [2:15:59<04:28, 38.42s/it]test:  98%|█████████▊| 214/219 [2:17:19<03:14, 38.86s/it]test:  99%|█████████▊| 216/219 [2:18:33<01:55, 38.33s/it]test:  99%|█████████▉| 217/219 [2:19:32<01:24, 42.24s/it]test: 100%|█████████▉| 218/219 [2:20:22<00:44, 44.03s/it]test: 100%|██████████| 219/219 [2:20:43<00:00, 38.56s/it]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+1971 test rows
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-_afz0nwc'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-_afz0nwc': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-01T22:11:25Z

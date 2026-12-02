@@ -4,7 +4,7 @@
 - **Your AWS sign-in expired at about 22:05 UTC**, during the H3 test (session 2). From then on, my scripts couldn't confirm the shutdown, copy the results or remove the SSH rule.
 - **The instance has probably stopped, but this isn't confirmed.** If it worked as set up, the job ended by 23:25 UTC (220-minute limit), and then the service shut the instance down.
   The backup timer was set for 23:44:52 UTC. These settings were checked on the instance at launch. At 00:31 UTC, SSH to its last address timed out, which fits a stopped instance.
-- **A temporary SSH rule probably remains:** `sgr-066aaadad1c0a4651` (your IP, 27.65.159.182/32, port 22). The helper script is still running. Once you sign in, it should
+- **A temporary SSH rule probably remains:** `sgr-066aaadad1c0a4651` (your IP only, port 22). The helper script is still running. Once you sign in, it should
   see that the instance is stopped and remove the rule. I'll check both, or you can check the EC2 console.
 - **Cost:** session 1 at most $1.13; session 2 not known. It started at 19:41 UTC, so it cost at most about $4.03 if the backup timer had to stop it, or about $3.0–$3.6 if it
   finished as expected. Tonight: **at most about $5.16**, under your $10 cap. All sessions so far: at most about $8.40. These are compute-only estimates.
