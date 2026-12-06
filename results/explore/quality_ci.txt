@@ -1,0 +1,6 @@
+EXPLORATORY (check 4, QuALITY dev, 169 questions in 12 articles; article-level bootstrap, 10,000 resamples)
+  auction - absp_plain: +0.107 [+0.056, +0.158]
+  auction - bm25: +0.053 [+0.000, +0.111]
+  auction - absp_question: +0.053 [+0.010, +0.090]
+  absp_question - absp_plain: +0.053 [-0.006, +0.110]
+  full - auction: +0.095 [+0.029, +0.164]

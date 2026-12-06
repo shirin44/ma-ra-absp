@@ -35,3 +35,18 @@ A direction is worth a plan only if Q1 and Q2 hold. Q3 tells us whether the "cer
 
 ## Amendment 1 (2026-12-06, before any QuALITY result)
 The first run (session 16) crashed while loading the data: `splitlines()` split JSON lines at a Unicode line separator inside an article. The loader now splits on newlines only. Nothing else changed.
+
+## Result (generated from `results/feasibility_45/feasibility_quality/summary.json`)
+
+169 questions from 12 articles.
+
+- full: {'accuracy': 0.704, 'agrees with full': 1.0, 'decider tokens': 6063.68, 'kept words': 4441.627, 'agent tokens': 0.0}
+- absp_plain: {'accuracy': 0.503, 'agrees with full': 0.651, 'decider tokens': 1299.136, 'kept words': 887.97, 'agent tokens': 0.0}
+- absp_question: {'accuracy': 0.556, 'agrees with full': 0.716, 'decider tokens': 1390.846, 'kept words': 887.97, 'agent tokens': 0.0}
+- auction: {'accuracy': 0.609, 'agrees with full': 0.71, 'decider tokens': 1371.497, 'kept words': 887.97, 'agent tokens': 7152.314}
+- extractive_chain: {'accuracy': 0.473, 'agrees with full': 0.533, 'decider tokens': 163.408, 'kept words': 37.87, 'agent tokens': 9565.811}
+- bm25: {'accuracy': 0.556, 'agrees with full': 0.74, 'decider tokens': 1264.876, 'kept words': 887.964, 'agent tokens': 0.0}
+
+Criteria: {'Q1': True, 'Q2': True, 'Q3': False} (Q3 AUROC 0.606; best multi-agent method: auction). **Q1 and Q2 hold: the direction is worth a plan.**
+Exploratory article-level bootstrap intervals are in `results/explore/quality_ci.txt`. The extractive chain kept far fewer words than the budget
+(its agents chose few sentences), so it was not a fair use of the budget.

@@ -24,3 +24,24 @@ calibration run; ShARC: the same direct reading as in check 2).
 - **V2 (synthetic):** approves at least 25% of valid requests, and its loss under the default costs is below always escalating.
 - **V3 (ShARC):** unsafe-approval rate at most half of the 7B decider's.
 - **V4 (ShARC):** approves at least 40% of Yes cases, and its loss is below always escalating.
+
+## Result (generated from `results/feasibility_45/feasibility_veto/summary.json`)
+
+- **synthetic** (226 cases; rule-finder failures 37):
+  - always escalate: {'valid approved': 0.0, 'missing escalated': 1.0, 'unsafe approvals': 0.0, 'loss': 0.872}
+  - decider alone: {'valid approved': 0.753, 'missing escalated': 0.0, 'unsafe approvals': 0.177, 'loss': 2.009}
+  - veto k=1 (found units): {'valid approved': 0.37, 'missing escalated': 0.276, 'unsafe approvals': 0.088, 'loss': 1.314}
+  - veto k=2 (found units): {'valid approved': 0.617, 'missing escalated': 0.138, 'unsafe approvals': 0.119, 'loss': 1.522}
+  - veto k=3 (found units): {'valid approved': 0.704, 'missing escalated': 0.103, 'unsafe approvals': 0.15, 'loss': 1.774}
+  - veto k=1 (oracle units): {'valid approved': 0.074, 'missing escalated': 0.793, 'unsafe approvals': 0.0, 'loss': 0.558}
+  - veto k=2 (oracle units): {'valid approved': 0.148, 'missing escalated': 0.793, 'unsafe approvals': 0.0, 'loss': 0.531}
+  - veto k=3 (oracle units): {'valid approved': 0.284, 'missing escalated': 0.69, 'unsafe approvals': 0.013, 'loss': 0.615}
+- **sharc** (150 cases; rule-finder failures 0):
+  - always escalate: {'valid approved': 0.0, 'missing escalated': 1.0, 'unsafe approvals': 0.0, 'loss': 0.733}
+  - decider alone: {'valid approved': 0.683, 'missing escalated': 0.575, 'unsafe approvals': 0.113, 'loss': 1.453}
+  - veto k=1 (found units): {'valid approved': 0.302, 'missing escalated': 0.725, 'unsafe approvals': 0.047, 'loss': 0.973}
+  - veto k=2 (found units): {'valid approved': 0.54, 'missing escalated': 0.6, 'unsafe approvals': 0.1, 'loss': 1.387}
+  - veto k=3 (found units): {'valid approved': 0.651, 'missing escalated': 0.6, 'unsafe approvals': 0.1, 'loss': 1.34}
+- Criteria: {'V1': False, 'V2': False, 'V3': False, 'V4': False}. **Verdict: NO-GO.**
+- With rules found by the 7B (instead of the generator's annotations), the veto lost most of its effect; with oracle rules and the third (Mistral) checker, it
+  blocked so often that few valid requests were approved.
