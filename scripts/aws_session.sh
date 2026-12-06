@@ -30,7 +30,8 @@ case "$DATA" in
   feas_fal) OUT=results/feasibility_falsifier; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_FALSIFIER.md
   feas_34) OUT=results/feasibility_34; DONE_FILE=done ;;  # checks 3 and 4 in one session
   feas_veto) OUT=results/feasibility_veto; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_VETO.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal, feas_34 or feas_veto"; exit 2 ;;
+  feas_45) OUT=results/feasibility_45; DONE_FILE=done ;;  # checks 4 and 5 in one session
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal, feas_34, feas_veto or feas_45"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

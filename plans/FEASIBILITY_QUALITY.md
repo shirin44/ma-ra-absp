@@ -32,3 +32,6 @@ Accuracy; agreement with the full-article answer; decider tokens; small-model to
 - **Q2:** it is no more than 2 points less accurate than BM25.
 - **Q3:** agreement between the two multi-agent methods predicts agreement with the full-article answer with AUROC of at least 0.75.
 A direction is worth a plan only if Q1 and Q2 hold. Q3 tells us whether the "certified compression" idea is worth pursuing.
+
+## Amendment 1 (2026-12-06, before any QuALITY result)
+The first run (session 16) crashed while loading the data: `splitlines()` split JSON lines at a Unicode line separator inside an article. The loader now splits on newlines only. Nothing else changed.

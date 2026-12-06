@@ -61,7 +61,7 @@ def fetch(split):
     raw = urllib.request.urlopen(BASE + split, timeout=180).read()
     if hashlib.sha256(raw).hexdigest() != SHA[split]:
         raise RuntimeError(f"QuALITY {split} does not match the recorded SHA-256")
-    return [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
+    return [json.loads(line) for line in raw.decode().split("\n") if line.strip()]   # not splitlines(): articles contain U+2028
 
 
 def sentences(text):
