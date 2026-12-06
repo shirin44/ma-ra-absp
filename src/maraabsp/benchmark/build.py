@@ -325,7 +325,9 @@ def main():
              # H3b (PHASE6B_PLAN.md): the H2 test's generator and settings, with a new seed
              "h3b_test": generate_crossed(SPLITS["test"], ("test2",), b["h3b_test_reps"], seed + 71, b["distractors"], "h3b", "test"),
              # MA-ABSP final study (plans/MA_ABSP_STUDY.md): long policies, test families, a new seed
-             "mab_policy": generate_long(SPLITS["test"], "test2", b["x1_targets"], b["mab_policy_reps"], seed + 81, b["x1_short"], "mab")[0]}
+             "mab_policy": generate_long(SPLITS["test"], "test2", b["x1_targets"], b["mab_policy_reps"], seed + 81, b["x1_short"], "mab")[0],
+             # MA-ABSP study 2 (plans/MA_ABSP_STUDY2.md): the same generator and settings, a new seed
+             "mab_policy2": generate_long(SPLITS["test"], "test2", b["x1_targets"], b["mab_policy_reps"], seed + 91, b["x1_short"], "mab2")[0]}
     for name, rows in (*extra.items(), *p5.items(), ("pilot", pilot), ("main", main_set), ("confirm", confirm), ("extractor_dev", ext), ("extractor_test", ext_test)):
         path = pathlib.Path("data") / f"{name}.jsonl"
         path.parent.mkdir(exist_ok=True)      # git does not keep the empty data/ folder
