@@ -1,0 +1,319 @@
+job started 2026-12-06T15:27:19Z
+NVIDIA L40S, 46068 MiB, 595.91.07
+torch 2.15.0+cu132 cuda 13.2
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  64%|██████▎   | 7/11 [00:00<00:00, 63.98it/s]Fetching 11 files:  64%|██████▎   | 7/11 [00:20<00:00, 63.98it/s]Fetching 11 files:  73%|███████▎  | 8/11 [01:02<00:31, 10.60s/it]Fetching 11 files:  82%|████████▏ | 9/11 [01:19<00:23, 11.78s/it]Fetching 11 files:  91%|█████████ | 10/11 [01:25<00:10, 10.54s/it]Fetching 11 files: 100%|██████████| 11/11 [01:26<00:00,  7.88s/it]
+Qwen/Qwen2.5-7B-Instruct /opt/dlami/nvme/ma-ra-absp-6620537-1796570820/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:01<00:00,  5.31it/s]Fetching 9 files: 100%|██████████| 9/9 [00:01<00:00,  5.30it/s]
+distilbert/distilgpt2 /opt/dlami/nvme/ma-ra-absp-6620537-1796570820/hf/hub/models--distilbert--distilgpt2/snapshots/2290a62682d06624634c1f46a6ad5be0f47f38aa
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 26.55it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 26.51it/s]
+sentence-transformers/all-MiniLM-L6-v2 /opt/dlami/nvme/ma-ra-absp-6620537-1796570820/hf/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+SETUP OK
+start 2026-12-06T15:30:19Z  git 6620537d20808a90c8cf0f580d360eff2538beb8  tag feasibility_auction2  data feas_auc
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed, 1 deselected in 15.59s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<07:12,  1.28s/it]Loading weights:  15%|█▌        | 52/339 [00:01<00:06, 45.73it/s]Loading weights:  19%|█▉        | 65/339 [00:01<00:05, 52.50it/s]Loading weights:  23%|██▎       | 77/339 [00:01<00:04, 61.08it/s]Loading weights:  26%|██▋       | 89/339 [00:01<00:04, 60.23it/s]Loading weights:  30%|███       | 102/339 [00:02<00:03, 64.55it/s]Loading weights:  33%|███▎      | 112/339 [00:02<00:03, 65.00it/s]Loading weights:  37%|███▋      | 125/339 [00:02<00:02, 73.88it/s]Loading weights:  40%|████      | 137/339 [00:02<00:02, 78.53it/s]Loading weights:  44%|████▎     | 148/339 [00:02<00:02, 70.35it/s]Loading weights:  47%|████▋     | 161/339 [00:02<00:02, 68.30it/s]Loading weights:  51%|█████▏    | 174/339 [00:03<00:02, 76.23it/s]Loading weights:  54%|█████▍    | 184/339 [00:03<00:02, 76.71it/s]Loading weights:  58%|█████▊    | 197/339 [00:03<00:01, 82.29it/s]Loading weights:  61%|██████▏   | 208/339 [00:03<00:01, 78.21it/s]Loading weights:  65%|██████▍   | 220/339 [00:03<00:01, 76.10it/s]Loading weights:  69%|██████▊   | 233/339 [00:03<00:01, 83.58it/s]Loading weights:  72%|███████▏  | 244/339 [00:03<00:01, 80.13it/s]Loading weights:  76%|███████▌  | 256/339 [00:04<00:00, 86.00it/s]Loading weights:  79%|███████▉  | 268/339 [00:04<00:00, 83.78it/s]Loading weights:  83%|████████▎ | 280/339 [00:04<00:00, 83.04it/s]Loading weights:  86%|████████▌ | 292/339 [00:04<00:00, 76.47it/s]Loading weights:  90%|████████▉ | 304/339 [00:04<00:00, 77.85it/s]Loading weights:  93%|█████████▎| 316/339 [00:04<00:00, 83.62it/s]Loading weights:  96%|█████████▌| 325/339 [00:04<00:00, 84.83it/s]Loading weights:  99%|█████████▊| 334/339 [00:05<00:00, 84.87it/s]Loading weights: 100%|██████████| 339/339 [00:05<00:00, 67.71it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.32s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<07:12,  1.28s/it]Loading weights:  12%|█▏        | 40/339 [00:01<00:07, 37.59it/s]Loading weights:  16%|█▌        | 55/339 [00:01<00:06, 45.38it/s]Loading weights:  20%|█▉        | 67/339 [00:01<00:05, 51.57it/s]Loading weights:  23%|██▎       | 77/339 [00:01<00:04, 55.11it/s]Loading weights:  26%|██▋       | 89/339 [00:02<00:03, 65.17it/s]Loading weights:  29%|██▉       | 100/339 [00:02<00:03, 66.33it/s]Loading weights:  33%|███▎      | 112/339 [00:02<00:03, 68.95it/s]Loading weights:  37%|███▋      | 124/339 [00:02<00:02, 78.21it/s]Loading weights:  40%|████      | 136/339 [00:02<00:03, 66.95it/s]Loading weights:  44%|████▍     | 149/339 [00:02<00:02, 77.29it/s]Loading weights:  47%|████▋     | 160/339 [00:02<00:02, 74.79it/s]Loading weights:  51%|█████     | 173/339 [00:03<00:02, 73.65it/s]Loading weights:  55%|█████▍    | 186/339 [00:03<00:01, 78.37it/s]Loading weights:  58%|█████▊    | 196/339 [00:03<00:01, 75.55it/s]Loading weights:  61%|██████▏   | 208/339 [00:03<00:01, 84.61it/s]Loading weights:  65%|██████▍   | 220/339 [00:03<00:01, 76.23it/s]Loading weights:  68%|██████▊   | 232/339 [00:03<00:01, 80.63it/s]Loading weights:  71%|███████   | 241/339 [00:03<00:01, 82.14it/s]Loading weights:  74%|███████▎  | 250/339 [00:04<00:01, 82.32it/s]Loading weights:  76%|███████▋  | 259/339 [00:04<00:01, 73.19it/s]Loading weights:  79%|███████▉  | 269/339 [00:04<00:00, 75.81it/s]Loading weights:  82%|████████▏ | 277/339 [00:04<00:00, 75.81it/s]Loading weights:  86%|████████▌ | 292/339 [00:04<00:00, 64.70it/s]Loading weights:  90%|█████████ | 306/339 [00:04<00:00, 72.64it/s]Loading weights:  93%|█████████▎| 316/339 [00:05<00:00, 78.18it/s]Loading weights:  97%|█████████▋| 328/339 [00:05<00:00, 84.16it/s]Loading weights: 100%|██████████| 339/339 [00:05<00:00, 65.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:22<00:22, 22.75s/it]Fetching 2 files: 100%|██████████| 2/2 [00:33<00:00, 15.60s/it]Fetching 2 files: 100%|██████████| 2/2 [00:33<00:00, 16.67s/it]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<04:21,  1.66it/s]Loading weights:  26%|██▌       | 111/434 [00:00<00:01, 199.87it/s]Loading weights:  37%|███▋      | 161/434 [00:00<00:01, 200.14it/s]Loading weights:  46%|████▌     | 198/434 [00:01<00:01, 217.00it/s]Loading weights:  53%|█████▎    | 231/434 [00:01<00:00, 214.72it/s]Loading weights:  62%|██████▏   | 267/434 [00:01<00:00, 230.43it/s]Loading weights:  68%|██████▊   | 296/434 [00:01<00:00, 225.22it/s]Loading weights:  74%|███████▍  | 322/434 [00:01<00:00, 222.84it/s]Loading weights:  80%|███████▉  | 347/434 [00:01<00:00, 227.19it/s]Loading weights:  86%|████████▋ | 375/434 [00:01<00:00, 215.91it/s]Loading weights:  92%|█████████▏| 401/434 [00:02<00:00, 225.44it/s]Loading weights: 100%|██████████| 434/434 [00:02<00:00, 205.63it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5654.41it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5750.18it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+{
+ "sanity": {
+  "questions": 5,
+  "articles": 1,
+  "full": {
+   "accuracy": 0.8,
+   "kept words": 4800.0,
+   "decider tokens": 6262.2,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.4,
+   "kept words": 960.0,
+   "decider tokens": 1354.2,
+   "agent tokens": 0.0
+  },
+  "bm25": {
+   "accuracy": 0.8,
+   "kept words": 960.0,
+   "decider tokens": 1304.0,
+   "agent tokens": 0.0
+  },
+  "one_round": {
+   "accuracy": 0.6,
+   "kept words": 960.0,
+   "decider tokens": 1441.8,
+   "agent tokens": 7839.4
+  },
+  "two_round": {
+   "accuracy": 0.4,
+   "kept words": 960.0,
+   "decider tokens": 2228.2,
+   "agent tokens": 24050.8
+  },
+  "two_round_no_evidence": {
+   "accuracy": 0.6,
+   "kept words": 960.0,
+   "decider tokens": 2233.8,
+   "agent tokens": 15379.8
+  },
+  "differences": {
+   "two_round - one_round": [
+    -0.2,
+    -0.2,
+    -0.2
+   ],
+   "two_round - two_round_no_evidence": [
+    -0.2,
+    -0.2,
+    -0.2
+   ],
+   "two_round - absp_plain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "one_round - absp_plain": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "two_round - bm25": [
+    -0.4,
+    -0.4,
+    -0.4
+   ],
+   "full - two_round": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "criteria": {
+   "M1": false,
+   "M2": false
+  }
+ },
+ "eval": {
+  "questions": 169,
+  "articles": 12,
+  "full": {
+   "accuracy": 0.7514792899408284,
+   "kept words": 4388.213017751479,
+   "decider tokens": 6092.372781065089,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.6568047337278107,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1305.207100591716,
+   "agent tokens": 0.0
+  },
+  "bm25": {
+   "accuracy": 0.650887573964497,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1270.4201183431953,
+   "agent tokens": 0.0
+  },
+  "one_round": {
+   "accuracy": 0.6804733727810651,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1387.378698224852,
+   "agent tokens": 7251.869822485207
+  },
+  "two_round": {
+   "accuracy": 0.7041420118343196,
+   "kept words": 877.4201183431952,
+   "decider tokens": 2134.9112426035504,
+   "agent tokens": 22154.023668639053
+  },
+  "two_round_no_evidence": {
+   "accuracy": 0.7041420118343196,
+   "kept words": 877.4201183431952,
+   "decider tokens": 2143.9526627218934,
+   "agent tokens": 14386.792899408283
+  },
+  "differences": {
+   "two_round - one_round": [
+    0.023668639053254437,
+    -0.03184713375796178,
+    0.07262823768410358
+   ],
+   "two_round - two_round_no_evidence": [
+    0.0,
+    -0.047619047619047616,
+    0.05050646918624445
+   ],
+   "two_round - absp_plain": [
+    0.047337278106508875,
+    -0.007247699143129165,
+    0.10294340463458107
+   ],
+   "one_round - absp_plain": [
+    0.023668639053254437,
+    -0.03955269951734201,
+    0.08235294117647059
+   ],
+   "two_round - bm25": [
+    0.05325443786982249,
+    0.01714042207792208,
+    0.08982035928143713
+   ],
+   "full - two_round": [
+    0.047337278106508875,
+    0.0,
+    0.10135135135135136
+   ]
+  },
+  "criteria": {
+   "M1": false,
+   "M2": false
+  }
+ }
+}
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-bjozygcl'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-bjozygcl': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-06T15:53:29Z
+job finished 2026-12-06T15:53:29Z rc=0
+               total        used        free      shared  buff/cache   available
+Mem:              30           1           4           0          25          29

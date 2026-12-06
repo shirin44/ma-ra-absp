@@ -1,0 +1,154 @@
+{
+ "sanity": {
+  "questions": 5,
+  "articles": 1,
+  "full": {
+   "accuracy": 0.8,
+   "kept words": 4800.0,
+   "decider tokens": 6262.2,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.4,
+   "kept words": 960.0,
+   "decider tokens": 1354.2,
+   "agent tokens": 0.0
+  },
+  "bm25": {
+   "accuracy": 0.8,
+   "kept words": 960.0,
+   "decider tokens": 1304.0,
+   "agent tokens": 0.0
+  },
+  "one_round": {
+   "accuracy": 0.6,
+   "kept words": 960.0,
+   "decider tokens": 1441.8,
+   "agent tokens": 7839.4
+  },
+  "two_round": {
+   "accuracy": 0.4,
+   "kept words": 960.0,
+   "decider tokens": 2228.2,
+   "agent tokens": 24050.8
+  },
+  "two_round_no_evidence": {
+   "accuracy": 0.6,
+   "kept words": 960.0,
+   "decider tokens": 2233.8,
+   "agent tokens": 15379.8
+  },
+  "differences": {
+   "two_round - one_round": [
+    -0.2,
+    -0.2,
+    -0.2
+   ],
+   "two_round - two_round_no_evidence": [
+    -0.2,
+    -0.2,
+    -0.2
+   ],
+   "two_round - absp_plain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "one_round - absp_plain": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "two_round - bm25": [
+    -0.4,
+    -0.4,
+    -0.4
+   ],
+   "full - two_round": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "criteria": {
+   "M1": false,
+   "M2": false
+  }
+ },
+ "eval": {
+  "questions": 169,
+  "articles": 12,
+  "full": {
+   "accuracy": 0.7514792899408284,
+   "kept words": 4388.213017751479,
+   "decider tokens": 6092.372781065089,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.6568047337278107,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1305.207100591716,
+   "agent tokens": 0.0
+  },
+  "bm25": {
+   "accuracy": 0.650887573964497,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1270.4201183431953,
+   "agent tokens": 0.0
+  },
+  "one_round": {
+   "accuracy": 0.6804733727810651,
+   "kept words": 877.4201183431952,
+   "decider tokens": 1387.378698224852,
+   "agent tokens": 7251.869822485207
+  },
+  "two_round": {
+   "accuracy": 0.7041420118343196,
+   "kept words": 877.4201183431952,
+   "decider tokens": 2134.9112426035504,
+   "agent tokens": 22154.023668639053
+  },
+  "two_round_no_evidence": {
+   "accuracy": 0.7041420118343196,
+   "kept words": 877.4201183431952,
+   "decider tokens": 2143.9526627218934,
+   "agent tokens": 14386.792899408283
+  },
+  "differences": {
+   "two_round - one_round": [
+    0.023668639053254437,
+    -0.03184713375796178,
+    0.07262823768410358
+   ],
+   "two_round - two_round_no_evidence": [
+    0.0,
+    -0.047619047619047616,
+    0.05050646918624445
+   ],
+   "two_round - absp_plain": [
+    0.047337278106508875,
+    -0.007247699143129165,
+    0.10294340463458107
+   ],
+   "one_round - absp_plain": [
+    0.023668639053254437,
+    -0.03955269951734201,
+    0.08235294117647059
+   ],
+   "two_round - bm25": [
+    0.05325443786982249,
+    0.01714042207792208,
+    0.08982035928143713
+   ],
+   "full - two_round": [
+    0.047337278106508875,
+    0.0,
+    0.10135135135135136
+   ]
+  },
+  "criteria": {
+   "M1": false,
+   "M2": false
+  }
+ }
+}
