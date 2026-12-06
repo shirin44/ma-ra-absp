@@ -27,7 +27,8 @@ case "$DATA" in
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
   feas_q) OUT=results/feasibility_quality; DONE_FILE=summary.json ;;  # check 4, plans/FEASIBILITY_QUALITY.md
   feas_auc) OUT=results/feasibility_auction2; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_AUCTION2.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q or feas_auc"; exit 2 ;;
+  mabsp) OUT=results/mabsp_study; DONE_FILE=done ;;  # final study, plans/MA_ABSP_STUDY.md (resumes after a restart)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc or mabsp"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

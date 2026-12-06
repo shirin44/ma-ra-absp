@@ -16,7 +16,8 @@ case "$DATA" in
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
   feas_q) OUT=results/feasibility_quality; DONE_FILE=summary.json ;;  # check 4, plans/FEASIBILITY_QUALITY.md
   feas_auc) OUT=results/feasibility_auction2; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_AUCTION2.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q or feas_auc"; exit 2 ;;
+  mabsp) OUT=results/mabsp_study; DONE_FILE=done ;;  # final study, plans/MA_ABSP_STUDY.md (resumes after a restart)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc or mabsp"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -49,6 +50,8 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.feasibility_quality all ;;
     feas_auc)
       $PY -m maraabsp.experiments.feasibility_auction2 all ;;
+    mabsp)
+      $PY -m maraabsp.experiments.mabsp_study run ;;
     p6b_test)     # the report is generated later, after the raw results have been committed
       $PY -m maraabsp.experiments.phase6b test --model main --tag "$TAG" ;;
   esac
