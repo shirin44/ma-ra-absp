@@ -15,7 +15,8 @@ case "$DATA" in
   p6b_prep) OUT=results/phase6b/$TAG; DONE_FILE=devcheck.json ;;       # B6 note limit and technical checks
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
   feas_cert) OUT=results/feasibility_cert; DONE_FILE=summary.json ;;  # go/no-go check, plans/FEASIBILITY_CERT.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test or feas_cert"; exit 2 ;;
+  feas_re) OUT=results/feasibility_read_execute; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_READ_EXECUTE.md
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert or feas_re"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -46,6 +47,8 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.phase6b devcheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
     feas_cert)
       $PY -m maraabsp.experiments.feasibility_cert all ;;
+    feas_re)
+      $PY -m maraabsp.experiments.feasibility_read_execute all ;;
     p6b_test)     # the report is generated later, after the raw results have been committed
       $PY -m maraabsp.experiments.phase6b test --model main --tag "$TAG" ;;
   esac

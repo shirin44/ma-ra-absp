@@ -31,3 +31,9 @@ ShARC: **S1** escalates at least 50% of follow-up cases; **S2** unsafe-approval 
 baseline's; **S3** approves at least 50% of Yes cases.
 On synthetic data the executor's logic is the generator's labelling rule (circular), so F1 to F3 test only reading accuracy; S1 to S3 are the real test.
 Everything is reported whatever the outcome. If it fails, we stop and rethink with the author.
+
+## Amendment 1 (2026-12-06, before the AWS run; no 7B output on any case had been seen)
+A local crash test with the 1.5B model as reader and finder used the first 3 **eval** cases of each set, by mistake, and two of their traces
+were read (outputs deleted; 1.5B only). They showed three code bugs, now fixed: (1) a category test with no value is read as a yes/no question;
+(2) the auditor matches whole words only (before, "no" was found inside "not"); (3) a leading "A:" is stripped from answers.
+Debug runs now use only dev cases. The design, prompts, data and criteria are unchanged.
