@@ -1,0 +1,108 @@
+{
+ "sanity": {
+  "questions": 10,
+  "articles": 2,
+  "full": {
+   "accuracy": 0.9,
+   "agrees with full": 1.0,
+   "decider tokens": 6395.8,
+   "kept words": 4796.8,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.6,
+   "agrees with full": 0.7,
+   "decider tokens": 1373.6,
+   "kept words": 959.2,
+   "agent tokens": 0.0
+  },
+  "absp_question": {
+   "accuracy": 0.5,
+   "agrees with full": 0.6,
+   "decider tokens": 1496.6,
+   "kept words": 959.2,
+   "agent tokens": 0.0
+  },
+  "auction": {
+   "accuracy": 0.7,
+   "agrees with full": 0.8,
+   "decider tokens": 1448.1,
+   "kept words": 959.2,
+   "agent tokens": 7948.1
+  },
+  "extractive_chain": {
+   "accuracy": 0.5,
+   "agrees with full": 0.6,
+   "decider tokens": 279.2,
+   "kept words": 111.7,
+   "agent tokens": 10884.5
+  },
+  "bm25": {
+   "accuracy": 0.6,
+   "agrees with full": 0.7,
+   "decider tokens": 1346.4,
+   "kept words": 959.2,
+   "agent tokens": 0.0
+  },
+  "best multi-agent": "auction",
+  "criteria": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": false
+  },
+  "Q3 AUROC": 0.375
+ },
+ "eval": {
+  "questions": 169,
+  "articles": 12,
+  "full": {
+   "accuracy": 0.7041420118343196,
+   "agrees with full": 1.0,
+   "decider tokens": 6063.680473372781,
+   "kept words": 4441.627218934911,
+   "agent tokens": 0.0
+  },
+  "absp_plain": {
+   "accuracy": 0.5029585798816568,
+   "agrees with full": 0.650887573964497,
+   "decider tokens": 1299.1360946745563,
+   "kept words": 887.9704142011834,
+   "agent tokens": 0.0
+  },
+  "absp_question": {
+   "accuracy": 0.5562130177514792,
+   "agrees with full": 0.7159763313609467,
+   "decider tokens": 1390.8461538461538,
+   "kept words": 887.9704142011834,
+   "agent tokens": 0.0
+  },
+  "auction": {
+   "accuracy": 0.6094674556213018,
+   "agrees with full": 0.7100591715976331,
+   "decider tokens": 1371.4970414201184,
+   "kept words": 887.9704142011834,
+   "agent tokens": 7152.3136094674555
+  },
+  "extractive_chain": {
+   "accuracy": 0.47337278106508873,
+   "agrees with full": 0.5325443786982249,
+   "decider tokens": 163.40828402366864,
+   "kept words": 37.8698224852071,
+   "agent tokens": 9565.810650887574
+  },
+  "bm25": {
+   "accuracy": 0.5562130177514792,
+   "agrees with full": 0.7396449704142012,
+   "decider tokens": 1264.8757396449705,
+   "kept words": 887.9644970414201,
+   "agent tokens": 0.0
+  },
+  "best multi-agent": "auction",
+  "criteria": {
+   "Q1": true,
+   "Q2": true,
+   "Q3": false
+  },
+  "Q3 AUROC": 0.6061224489795919
+ }
+}
