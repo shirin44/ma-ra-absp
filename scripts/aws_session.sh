@@ -25,7 +25,8 @@ case "$DATA" in
   p6_test) OUT=results/phase6/$TAG; DONE_FILE=test.jsonl ;;            # one run only, see PHASE6_PLAN.md
   p6b_prep) OUT=results/phase6b/$TAG; DONE_FILE=devcheck.json ;;       # B6 note limit and technical checks
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep or p6b_test"; exit 2 ;;
+  feas_cert) OUT=results/feasibility_cert; DONE_FILE=summary.json ;;  # go/no-go check, plans/FEASIBILITY_CERT.md
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test or feas_cert"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

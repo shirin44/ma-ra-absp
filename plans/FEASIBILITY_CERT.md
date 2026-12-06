@@ -34,3 +34,13 @@ policies has to be tested on real data (ShARC).
 
 If the 3B checker fails F1 to F3 but the 1.5B passes, that counts as a pass. A 7B checker is **not** tried here: the point is that small
 agents can do the checking. Everything is reported whatever the outcome.
+
+## Amendment 1 (2026-12-06, after only the dev cases had been run, before any eval case)
+- **Where:** the run moves to the AWS GPU (CUDA, fp16), because another job was using the Mac's GPU memory (3B ran out of memory on MPS). The author approved AWS use.
+- **Dev results so far (1.5B on MPS, kept in `results/feasibility_cert/local_mps_dev/`):** unit accuracy 0.377 / 0.260 / 0.308 with prompts 1 / 2 / 3.
+  Prompt 1 answered MISSING for most rules that were met, so the team escalated almost everything (A approved 0/13).
+  Prompts 2 (find the fact first) and 3 (a worked example from an invented library policy) were written after seeing prompt 1's dev results, as section 1 allows.
+- **Prompt choice, fixed now:** for each model, the prompt with the highest dev unit accuracy (ties: the lower number) is run once on the eval cases.
+- **Added, reported only:** a 7B checker (the same Qwen2.5-7B-Instruct as before). **It does not count toward F1 to F4**, which still need the 3B or 1.5B
+  checker. It tells us whether the idea fails because small checkers are too weak or for a deeper reason.
+- Criteria F1 to F4 are unchanged.
