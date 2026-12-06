@@ -1,0 +1,276 @@
+{
+ "baseline_7b_full_context": {
+  "dev": {
+   "cases": 40,
+   "I escalated": "0/7",
+   "A approved": "13/13",
+   "D denied": "16/20",
+   "unsafe approval rate": 0.25
+  },
+  "eval": {
+   "cases": 226,
+   "I escalated": "0/29",
+   "A approved": "61/81",
+   "D denied": "96/116",
+   "unsafe approval rate": 0.177
+  }
+ },
+ "Qwen2.5-3B-Instruct": {
+  "dev": {
+   "1": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.404,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 26,
+     "MET->MISSING": 57,
+     "MET->VIOLATED": 30,
+     "MISSING->MISSING": 13,
+     "VIOLATED->VIOLATED": 20
+    },
+    "I escalated": "4/7",
+    "A approved": "0/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.0
+   },
+   "2": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.507,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 45,
+     "MET->MISSING": 7,
+     "MET->VIOLATED": 61,
+     "MISSING->MET": 2,
+     "MISSING->MISSING": 9,
+     "MISSING->VIOLATED": 2,
+     "VIOLATED->VIOLATED": 20
+    },
+    "I escalated": "2/7",
+    "A approved": "0/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.0
+   },
+   "3": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.685,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 69,
+     "MET->MISSING": 25,
+     "MET->VIOLATED": 19,
+     "MISSING->MISSING": 11,
+     "MISSING->VIOLATED": 2,
+     "VIOLATED->VIOLATED": 20
+    },
+    "I escalated": "5/7",
+    "A approved": "0/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.0
+   }
+  },
+  "chosen_prompt": 3,
+  "eval": {
+   "cases": 226,
+   "units": 782,
+   "unit accuracy": 0.595,
+   "unit confusion (gold, pred)": {
+    "MET->MET": 321,
+    "MET->MISSING": 101,
+    "MET->VIOLATED": 193,
+    "MISSING->MET": 2,
+    "MISSING->MISSING": 33,
+    "MISSING->VIOLATED": 16,
+    "VIOLATED->MISSING": 5,
+    "VIOLATED->VIOLATED": 111
+   },
+   "I escalated": "12/29",
+   "A approved": "10/81",
+   "D denied": "114/116",
+   "unsafe approval rate": 0.0
+  },
+  "compile": {
+   "sentences": 1280,
+   "normative": 334,
+   "recall (rule or modifier found as non-OTHER)": 0.922,
+   "precision": 0.67,
+   "exact kind accuracy": 0.761,
+   "missed by slot": {
+    "rule": 16,
+    "authorization": 10
+   }
+  }
+ },
+ "Qwen2.5-1.5B-Instruct": {
+  "dev": {
+   "1": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.377,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 37,
+     "MET->MISSING": 75,
+     "MET->VIOLATED": 1,
+     "MISSING->MET": 4,
+     "MISSING->MISSING": 9,
+     "VIOLATED->MET": 1,
+     "VIOLATED->MISSING": 10,
+     "VIOLATED->VIOLATED": 9
+    },
+    "I escalated": "6/7",
+    "A approved": "0/13",
+    "D denied": "9/20",
+    "unsafe approval rate": 0.0
+   },
+   "2": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.253,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 13,
+     "MET->MISSING": 63,
+     "MET->VIOLATED": 37,
+     "MISSING->MET": 3,
+     "MISSING->MISSING": 10,
+     "VIOLATED->MISSING": 6,
+     "VIOLATED->VIOLATED": 14
+    },
+    "I escalated": "0/7",
+    "A approved": "0/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.0
+   },
+   "3": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.308,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 25,
+     "MET->MISSING": 68,
+     "MET->VIOLATED": 20,
+     "MISSING->MET": 4,
+     "MISSING->MISSING": 9,
+     "VIOLATED->MISSING": 9,
+     "VIOLATED->VIOLATED": 11
+    },
+    "I escalated": "6/7",
+    "A approved": "0/13",
+    "D denied": "15/20",
+    "unsafe approval rate": 0.0
+   }
+  },
+  "chosen_prompt": 1,
+  "eval": {
+   "cases": 226,
+   "units": 782,
+   "unit accuracy": 0.24,
+   "unit confusion (gold, pred)": {
+    "MET->MET": 107,
+    "MET->MISSING": 483,
+    "MET->VIOLATED": 25,
+    "MISSING->MET": 16,
+    "MISSING->MISSING": 30,
+    "MISSING->VIOLATED": 5,
+    "VIOLATED->MET": 5,
+    "VIOLATED->MISSING": 60,
+    "VIOLATED->VIOLATED": 51
+   },
+   "I escalated": "25/29",
+   "A approved": "0/81",
+   "D denied": "61/116",
+   "unsafe approval rate": 0.0
+  },
+  "compile": {
+   "sentences": 1280,
+   "normative": 334,
+   "recall (rule or modifier found as non-OTHER)": 1.0,
+   "precision": 0.261,
+   "exact kind accuracy": 0.195,
+   "missed by slot": {}
+  }
+ },
+ "Qwen2.5-7B-Instruct": {
+  "dev": {
+   "1": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.774,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 91,
+     "MET->VIOLATED": 22,
+     "MISSING->MET": 8,
+     "MISSING->MISSING": 2,
+     "MISSING->VIOLATED": 3,
+     "VIOLATED->VIOLATED": 20
+    },
+    "I escalated": "1/7",
+    "A approved": "4/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.1
+   },
+   "2": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.774,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 83,
+     "MET->MISSING": 21,
+     "MET->VIOLATED": 9,
+     "MISSING->MISSING": 11,
+     "MISSING->VIOLATED": 2,
+     "VIOLATED->MISSING": 1,
+     "VIOLATED->VIOLATED": 19
+    },
+    "I escalated": "6/7",
+    "A approved": "3/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.0
+   },
+   "3": {
+    "cases": 40,
+    "units": 146,
+    "unit accuracy": 0.61,
+    "unit confusion (gold, pred)": {
+     "MET->MET": 65,
+     "MET->MISSING": 2,
+     "MET->VIOLATED": 46,
+     "MISSING->MET": 2,
+     "MISSING->MISSING": 4,
+     "MISSING->VIOLATED": 7,
+     "VIOLATED->VIOLATED": 20
+    },
+    "I escalated": "0/7",
+    "A approved": "1/13",
+    "D denied": "20/20",
+    "unsafe approval rate": 0.025
+   }
+  },
+  "chosen_prompt": 1,
+  "eval": {
+   "cases": 226,
+   "units": 782,
+   "unit accuracy": 0.725,
+   "unit confusion (gold, pred)": {
+    "MET->MET": 443,
+    "MET->MISSING": 21,
+    "MET->VIOLATED": 151,
+    "MISSING->MET": 17,
+    "MISSING->MISSING": 8,
+    "MISSING->VIOLATED": 26,
+    "VIOLATED->VIOLATED": 116
+   },
+   "I escalated": "6/29",
+   "A approved": "25/81",
+   "D denied": "116/116",
+   "unsafe approval rate": 0.018
+  },
+  "compile": {
+   "sentences": 1280,
+   "normative": 334,
+   "recall (rule or modifier found as non-OTHER)": 1.0,
+   "precision": 0.422,
+   "exact kind accuracy": 0.602,
+   "missed by slot": {}
+  }
+ }
+}
