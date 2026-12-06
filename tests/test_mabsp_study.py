@@ -75,3 +75,18 @@ def test_run_resumes(tmp_path, monkeypatch):
     ms.run(SimpleNamespace(limit=2), study())
     out = tmp_path / "results/mabsp_study_debug"
     assert sum(1 for _ in open(out / "policy.jsonl")) == 2 and (out / "done").exists()
+
+
+def test_report_runs_on_stand_in_rows(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(ms, "policy_items", lambda limit: [dict(item("policy"), id=f"p{i}", cluster=f"c{i % 3}") for i in range(6)])
+    monkeypatch.setattr(ms, "quality_items", lambda limit: [dict(item(), id=f"q{i}", cluster=f"a{i % 3}", y=i % 4) for i in range(6)])
+    monkeypatch.setattr(ms, "git_rev", lambda: "testgit")
+    ms.run(SimpleNamespace(limit=2), study())
+    import sys
+    from maraabsp.experiments import mabsp_report
+    monkeypatch.setattr(sys, "argv", ["x", "--dir", str(tmp_path / "results/mabsp_study_debug")])
+    mabsp_report.main()
+    s = json.load(open(tmp_path / "results/mabsp_study_debug/report/summary.json"))
+    assert set(s["tests"]) == {"H4", "H5", "H6", "credit_vs_question_absp"}
+    assert (tmp_path / "results/mabsp_study_debug/report/fig_mabsp_budgets.png").exists()
