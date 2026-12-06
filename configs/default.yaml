@@ -16,6 +16,7 @@ benchmark:
   x3_reps: 8
   x4_reps: 8
   h3b_test_reps: 6                 # H3b (PHASE6B_PLAN.md): as the H2 test, new seed
+  mab_policy_reps: 4               # MA-ABSP final study: long policies, new seed
 
 compression:
   proxy_model: distilbert/distilgpt2  # the proxy reported in the published ABSP paper
