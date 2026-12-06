@@ -44,3 +44,15 @@ agents can do the checking. Everything is reported whatever the outcome.
 - **Added, reported only:** a 7B checker (the same Qwen2.5-7B-Instruct as before). **It does not count toward F1 to F4**, which still need the 3B or 1.5B
   checker. It tells us whether the idea fails because small checkers are too weak or for a deeper reason.
 - Criteria F1 to F4 are unchanged.
+
+## Result (generated from `results/feasibility_cert/summary.json`; eval cases)
+
+- **Qwen2.5-3B-Instruct** (prompt 3): unit accuracy 0.595; I escalated 12/29 (F1 NOT met); unsafe approvals 0.000 vs 7B full context 0.177 (F2 met); A approved 10/81 (F3 NOT met); compile recall 0.922, precision 0.670 (F4 NOT met).
+- **Qwen2.5-1.5B-Instruct** (prompt 1): unit accuracy 0.240; I escalated 25/29 (F1 met); unsafe approvals 0.000 vs 7B full context 0.177 (F2 met); A approved 0/81 (F3 NOT met); compile recall 1.000, precision 0.261 (F4 NOT met).
+- **Qwen2.5-7B-Instruct** (prompt 1, reported only): unit accuracy 0.725; I escalated 6/29 (F1 NOT met); unsafe approvals 0.018 vs 7B full context 0.177 (F2 met); A approved 25/81 (F3 NOT met); compile recall 1.000, precision 0.422 (F4 NOT met).
+
+7B full context on the same cases: I escalated 0/29, A approved 61/81, D denied 96/116.
+
+**Verdict: NO-GO.** Neither small checker meets F1 to F4. The checkers mostly answer VIOLATED for rules that are met, so the team denies nearly
+everything (no unsafe approvals, but very few approvals). By rule type (exploratory, after the result), the worst are prohibitions written with
+negation and time limits; even the 7B checker is wrong on most met negation rules. As planned, we look for a new idea rather than tuning this one.
