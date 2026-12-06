@@ -257,6 +257,7 @@ Commit `da02ba7` had a failing ILP test; it was fixed in `98f7c77`.
 | 16 (checks 3 and 4, `DATA=feas_34`, g6e.xlarge) | 2026-12-06 13:55:29 | 2026-12-06 14:12:01 (checked) | Check 3 finished. **Check 4 crashed while loading QuALITY** (a JSON line split at a Unicode line separator; my loader bug). SSH rule removed (checked) | stopped (checked) | about $0.51 at the g6e rate |
 | 17 (checks 4 and 5, `DATA=feas_45`, g6e.xlarge) | 2026-12-06 14:19:13 | 2026-12-06 15:05:49 (checked) | **OK: checks 4 and 5** finished (job 14:22 to 14:58 UTC; the job log shows the setup step was terminated and restarted three times before the run, cause under investigation). SSH rule removed (checked) | stopped (checked) | about $1.45 at the g6e rate |
 | 18 (check 6, `DATA=feas_auc`, g6e.xlarge) | 2026-12-06 15:24:18 | 2026-12-06 16:00:15 (checked) | **OK: check 6** (two-round auction). SSH rule removed (checked) | stopped (checked) | about $1.12 at the g6e rate |
+| 19 (MA-ABSP final study, `DATA=mabsp`, g6e.xlarge, `JOB_MAX=420m MAX_MIN=440`) | 2026-12-06 16:19 | in progress | **Pre-registered final study** (`plans/MA_ABSP_STUDY.md`), git `241c61f`; unattended; rows saved per item | running | not known yet (estimate about $9 to $12) |
 
 **Session 5:** `scripts/remote_job.sh` runs as a systemd service on the instance. When it ends, it saves the results and logs to the main disk
 (`~/ma-ra-absp-f884bfb-1796094473-results`), waits up to 10 minutes for them to be collected, then shuts the instance down. The service's
