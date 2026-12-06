@@ -25,14 +25,9 @@ case "$DATA" in
   p6_test) OUT=results/phase6/$TAG; DONE_FILE=test.jsonl ;;            # one run only, see PHASE6_PLAN.md
   p6b_prep) OUT=results/phase6b/$TAG; DONE_FILE=devcheck.json ;;       # B6 note limit and technical checks
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
-  feas_cert) OUT=results/feasibility_cert; DONE_FILE=summary.json ;;  # go/no-go check, plans/FEASIBILITY_CERT.md
-  feas_re) OUT=results/feasibility_read_execute; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_READ_EXECUTE.md
-  feas_fal) OUT=results/feasibility_falsifier; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_FALSIFIER.md
-  feas_34) OUT=results/feasibility_34; DONE_FILE=done ;;  # checks 3 and 4 in one session
-  feas_veto) OUT=results/feasibility_veto; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_VETO.md
-  feas_45) OUT=results/feasibility_45; DONE_FILE=done ;;  # checks 4 and 5 in one session
+  feas_q) OUT=results/feasibility_quality; DONE_FILE=summary.json ;;  # check 4, plans/FEASIBILITY_QUALITY.md
   feas_auc) OUT=results/feasibility_auction2; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_AUCTION2.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal, feas_34, feas_veto, feas_45 or feas_auc"; exit 2 ;;
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q or feas_auc"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

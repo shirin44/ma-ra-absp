@@ -14,14 +14,9 @@ case "$DATA" in
   p6_test) OUT=results/phase6/$TAG; DONE_FILE=test.jsonl ;;            # one run only, see PHASE6_PLAN.md
   p6b_prep) OUT=results/phase6b/$TAG; DONE_FILE=devcheck.json ;;       # B6 note limit and technical checks
   p6b_test) OUT=results/phase6b/$TAG; DONE_FILE=test.jsonl ;;          # one run only, see PHASE6B_PLAN.md
-  feas_cert) OUT=results/feasibility_cert; DONE_FILE=summary.json ;;  # go/no-go check, plans/FEASIBILITY_CERT.md
-  feas_re) OUT=results/feasibility_read_execute; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_READ_EXECUTE.md
-  feas_fal) OUT=results/feasibility_falsifier; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_FALSIFIER.md
-  feas_34) OUT=results/feasibility_34; DONE_FILE=done ;;  # checks 3 and 4 in one session
-  feas_veto) OUT=results/feasibility_veto; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_VETO.md
-  feas_45) OUT=results/feasibility_45; DONE_FILE=done ;;  # checks 4 and 5 in one session
+  feas_q) OUT=results/feasibility_quality; DONE_FILE=summary.json ;;  # check 4, plans/FEASIBILITY_QUALITY.md
   feas_auc) OUT=results/feasibility_auction2; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_AUCTION2.md
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal, feas_34, feas_veto, feas_45 or feas_auc"; exit 2 ;;
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q or feas_auc"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -50,26 +45,8 @@ mkdir -p results/logs
     p6b_prep)
       $PY -m maraabsp.experiments.phase6b notecheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"}
       $PY -m maraabsp.experiments.phase6b devcheck --model "${P5_MODEL:-main}" --tag "$TAG" ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
-    feas_cert)
-      $PY -m maraabsp.experiments.feasibility_cert all ;;
-    feas_re)
-      $PY -m maraabsp.experiments.feasibility_read_execute all ;;
-    feas_fal)
-      $PY -m maraabsp.experiments.feasibility_falsifier all ;;
-    feas_34)      # each check runs even if the other fails; both result folders are copied into one
-      $PY -m maraabsp.experiments.feasibility_falsifier all || echo "CHECK 3 FAILED"
-      $PY -m maraabsp.experiments.feasibility_quality all || echo "CHECK 4 FAILED"
-      mkdir -p results/feasibility_34
-      for d in feasibility_falsifier feasibility_quality; do [ -d "results/$d" ] && cp -r "results/$d" results/feasibility_34/; done
-      date -u > results/feasibility_34/done ;;
-    feas_veto)
-      $PY -m maraabsp.experiments.feasibility_veto all ;;
-    feas_45)      # each check runs even if the other fails
-      $PY -m maraabsp.experiments.feasibility_veto all || echo "CHECK 5 FAILED"
-      $PY -m maraabsp.experiments.feasibility_quality all || echo "CHECK 4 FAILED"
-      mkdir -p results/feasibility_45
-      for d in feasibility_veto feasibility_quality; do [ -d "results/$d" ] && cp -r "results/$d" results/feasibility_45/; done
-      date -u > results/feasibility_45/done ;;
+    feas_q)
+      $PY -m maraabsp.experiments.feasibility_quality all ;;
     feas_auc)
       $PY -m maraabsp.experiments.feasibility_auction2 all ;;
     p6b_test)     # the report is generated later, after the raw results have been committed

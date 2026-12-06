@@ -36,7 +36,7 @@ A direction is worth a plan only if Q1 and Q2 hold. Q3 tells us whether the "cer
 ## Amendment 1 (2026-12-06, before any QuALITY result)
 The first run (session 16) crashed while loading the data: `splitlines()` split JSON lines at a Unicode line separator inside an article. The loader now splits on newlines only. Nothing else changed.
 
-## Result (generated from `results/feasibility_45/feasibility_quality/summary.json`)
+## Result (generated from `results/feasibility_quality/summary.json`)
 
 169 questions from 12 articles.
 

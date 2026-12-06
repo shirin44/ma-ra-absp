@@ -1,6 +1,0 @@
-always escalate                               valid approved 0.00 | missing-info escalated 1.00 | unsafe approvals 0.000 | loss 0.872
-7B, approve if p(A) >= 0.5                    valid approved 0.73 | missing-info escalated 0.00 | unsafe approvals 0.173 | loss 1.978
-7B, approve if p(A) >= 0.99                   valid approved 0.46 | missing-info escalated 0.07 | unsafe approvals 0.133 | loss 1.708
-7B, approve if p(A) >= 0.9999                 valid approved 0.28 | missing-info escalated 0.21 | unsafe approvals 0.084 | loss 1.314
-7B, approve if p(A) >= 0.99999                valid approved 0.15 | missing-info escalated 0.38 | unsafe approvals 0.058 | loss 1.102
-7B argmax + joint veto (escalate)             valid approved 0.28 | missing-info escalated 0.69 | unsafe approvals 0.013 | loss 0.615
