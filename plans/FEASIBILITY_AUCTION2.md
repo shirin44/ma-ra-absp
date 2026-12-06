@@ -41,3 +41,24 @@ If M1 fails, the multi-agent story rests on the one-round auction only, and that
 | Multi-agent coordination | agents with private local information, a shared scarce resource, an auctioneer and price-based clearing, two rounds with public announcements |
 | Formal model | budget-constrained maximisation, its Lagrangian, the clearing price as the multiplier, and the equilibrium condition |
 | Measurable improvement | accuracy at a fixed budget vs ABSP; the ablation isolates the effect of interaction |
+
+## Result (generated from `results/feasibility_auction2/summary.json`)
+
+169 new questions from 12 new articles.
+
+- full: accuracy 0.751; agent tokens 0
+- absp_plain: accuracy 0.657; agent tokens 0
+- bm25: accuracy 0.651; agent tokens 0
+- one_round: accuracy 0.680; agent tokens 7252
+- two_round: accuracy 0.704; agent tokens 22154
+- two_round_no_evidence: accuracy 0.704; agent tokens 14387
+
+- two_round - one_round: +0.024 [-0.032, +0.073]
+- two_round - two_round_no_evidence: +0.000 [-0.048, +0.051]
+- two_round - absp_plain: +0.047 [-0.007, +0.103]
+- one_round - absp_plain: +0.024 [-0.040, +0.082]
+- two_round - bm25: +0.053 [+0.017, +0.090]
+- full - two_round: +0.047 [+0.000, +0.101]
+
+Criteria: {'M1': False, 'M2': False}. **Neither holds.** On these articles ABSP was much stronger than in check 4 (65.7% vs 50.3%), so check 4's
+10.7-point gain did not replicate at that size. Sharing evidence between agents added nothing.
