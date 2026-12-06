@@ -18,7 +18,8 @@ case "$DATA" in
   feas_re) OUT=results/feasibility_read_execute; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_READ_EXECUTE.md
   feas_fal) OUT=results/feasibility_falsifier; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_FALSIFIER.md
   feas_34) OUT=results/feasibility_34; DONE_FILE=done ;;  # checks 3 and 4 in one session
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal or feas_34"; exit 2 ;;
+  feas_veto) OUT=results/feasibility_veto; DONE_FILE=summary.json ;;  # plans/FEASIBILITY_VETO.md
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_cert, feas_re, feas_fal, feas_34 or feas_veto"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -59,6 +60,8 @@ mkdir -p results/logs
       mkdir -p results/feasibility_34
       for d in feasibility_falsifier feasibility_quality; do [ -d "results/$d" ] && cp -r "results/$d" results/feasibility_34/; done
       date -u > results/feasibility_34/done ;;
+    feas_veto)
+      $PY -m maraabsp.experiments.feasibility_veto all ;;
     p6b_test)     # the report is generated later, after the raw results have been committed
       $PY -m maraabsp.experiments.phase6b test --model main --tag "$TAG" ;;
   esac
