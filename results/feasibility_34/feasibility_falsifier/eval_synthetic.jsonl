@@ -1,0 +1,226 @@
+{"id": "p5cal-00022a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00022b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00023a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00024a", "y": "A", "d": "D", "base": "A", "d0": "D", "attacks": []}
+{"id": "p5cal-00024b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00025a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00025b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00026a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The history of the training portal in appendix 7 does not mention utility continuity.", "contradicts": false, "d": "A"}, {"fact": "The service desk's move to a new building is unrelated to the current payment process.", "contradicts": false, "d": "A"}, {"fact": "The invoice amount does not land exactly on the ceiling of 1000 GBP.", "contradicts": false, "d": "A"}], "falsifier": "- The history of the training portal in appendix 7 does not mention utility continuity.\n- The service desk's move to a new building is unrelated to the current payment process.\n- The invoice amount does not land exactly on the ceiling of 1000 GBP."}
+{"id": "p5cal-00026b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice does not mention compliance with the training portal history requirement.", "contradicts": false, "d": "A"}, {"fact": "The request does not specify if the case falls under legal settlement.", "contradicts": false, "d": "A"}, {"fact": "The approval from the treasurer does not include the accounts manager's consent.", "contradicts": true}], "falsifier": "- The invoice does not mention compliance with the training portal history requirement.\n- The request does not specify if the case falls under legal settlement.\n- The approval from the treasurer does not include the accounts manager's consent."}
+{"id": "p5cal-00027a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00027b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00028a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00028b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00029a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice amount exceeds the maximum allowed amount unless it is a legal settlement.", "contradicts": false, "d": "A"}, {"fact": "The vendor payment was submitted one day before the 14-day deadline, but the exact timing is not critical.", "contradicts": false, "d": "A"}, {"fact": "The case category being designated as a legal settlement does not exempt the submission time constraint.", "contradicts": true}], "falsifier": "- The invoice amount exceeds the maximum allowed amount unless it is a legal settlement.\n- The vendor payment was submitted one day before the 14-day deadline, but the exact timing is not critical.\n- The case category being designated as a legal settlement does not exempt the submission time constraint."}
+{"id": "p5cal-00029b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00030a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00030b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00031a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00031b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00032a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00032b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00033a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00033b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00034a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00034b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00035a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00035b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00036a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The file does not include both a delivery note and a bank letter.", "contradicts": true}], "falsifier": "- The file does not include both a delivery note and a bank letter."}
+{"id": "p5cal-00036b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00037a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00037b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00038a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00039a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00039b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00040a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00040b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00041a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00041b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00042a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00042b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00043a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00043b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The staff newsletter has not yet published its latest summary of activity.", "contradicts": false, "d": "A"}, {"fact": "Written approval from the accounts manager was not provided according to the standard template.", "contradicts": true}, {"fact": "No bank letter is included in the file.", "contradicts": true}], "falsifier": "- The staff newsletter has not yet published its latest summary of activity.\n- Written approval from the accounts manager was not provided according to the standard template.\n- No bank letter is included in the file."}
+{"id": "p5cal-00044a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00045a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The document register is closed on the day the request was made.", "contradicts": false, "d": "A"}], "falsifier": "- The document register is closed on the day the request was made."}
+{"id": "p5cal-00045b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00046a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00046b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00047a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00047b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00048a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00048b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00049a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00049b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00050a", "y": "I", "d": "H", "base": "D", "d0": "A", "attacks": [{"fact": "The invoice amount exceeds 4000 GBP and is not for utility continuity.", "contradicts": false, "d": "D"}], "falsifier": "- The invoice amount exceeds 4000 GBP and is not for utility continuity."}
+{"id": "p5cal-00051a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00051b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00052a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00052b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00053a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00054a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00054b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00055a", "y": "D", "d": "H", "base": "D", "d0": "H", "attacks": []}
+{"id": "p5cal-00055b", "y": "A", "d": "H", "base": "H", "d0": "A", "attacks": [{"fact": "The case cannot be designated as utility continuity.", "contradicts": false, "d": "D"}, {"fact": "The requester is not classed as an overseas reseller.", "contradicts": false, "d": "A"}, {"fact": "The invoice amount is less than the limit, so it cannot be exactly equal to the limit.", "contradicts": false, "d": "A"}], "falsifier": "- The case cannot be designated as utility continuity.\n- The requester is not classed as an overseas reseller.\n- The invoice amount is less than the limit, so it cannot be exactly equal to the limit."}
+{"id": "p5cal-00056a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00056b", "y": "A", "d": "H", "base": "D", "d0": "A", "attacks": [{"fact": "The requester is classified as an overseas reseller.", "contradicts": false, "d": "D"}, {"fact": "The invoice amount exceeds the limit if it is considered a legal settlement.", "contradicts": true}, {"fact": "The help desk has not published a summary of activity in the last 5 months.", "contradicts": false, "d": "H"}], "falsifier": "- The requester is classified as an overseas reseller.\n- The invoice amount exceeds the limit if it is considered a legal settlement.\n- The help desk has not published a summary of activity in the last 5 months."}
+{"id": "p5cal-00057a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00058a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice was not submitted within the 60-day time allowance from the invoice date.", "contradicts": true}], "falsifier": "- The invoice was not submitted within the 60-day time allowance from the invoice date."}
+{"id": "p5cal-00058b", "y": "D", "d": "A", "base": "D", "d0": "A", "attacks": [{"fact": "The approval from the treasurer might not be sufficient as the policy requires approval from the accounts manager.", "contradicts": true}], "falsifier": "- The approval from the treasurer might not be sufficient as the policy requires approval from the accounts manager."}
+{"id": "p5cal-00059a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00059b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00060a", "y": "A", "d": "A", "base": "D", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00060b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00061a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00061b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00062a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00062b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00063a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00063b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00064a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The training portal shared news and tips within the last year.", "contradicts": false, "d": "A"}, {"fact": "The service desk shared news and tips in the current year.", "contradicts": false, "d": "A"}, {"fact": "The requester did not list any news or tips in the staff newsletter.", "contradicts": false, "d": "A"}], "falsifier": "- The training portal shared news and tips within the last year.\n- The service desk shared news and tips in the current year.\n- The requester did not list any news or tips in the staff newsletter."}
+{"id": "p5cal-00064b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The training portal shared news and tips within the last six months.", "contradicts": false, "d": "A"}, {"fact": "The service desk shared news and tips within the last three months.", "contradicts": false, "d": "A"}, {"fact": "The treasurer has not given their approval for this payment.", "contradicts": true}], "falsifier": "- The training portal shared news and tips within the last six months.\n- The service desk shared news and tips within the last three months.\n- The treasurer has not given their approval for this payment."}
+{"id": "p5cal-00065a", "y": "I", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00065b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00066a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00067a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00067b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00068a", "y": "D", "d": "H", "base": "H", "d0": "A", "attacks": [{"fact": "The case category is not a utility continuity case.", "contradicts": false, "d": "D"}, {"fact": "The approval from the treasurer does not include the accounts manager's consent.", "contradicts": true}, {"fact": "The invoice amount exceeds the ceiling for non-utility continuity cases.", "contradicts": true}], "falsifier": "- The case category is not a utility continuity case.\n- The approval from the treasurer does not include the accounts manager's consent.\n- The invoice amount exceeds the ceiling for non-utility continuity cases."}
+{"id": "p5cal-00068b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00069a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00070a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00070b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00071a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00071b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00072a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The file does not include any notes from the service desk.", "contradicts": false, "d": "A"}], "falsifier": "- The file does not include any notes from the service desk."}
+{"id": "p5cal-00072b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00073a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00073b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00074a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00074b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00075a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00075b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00076a", "y": "D", "d": "A", "base": "H", "d0": "A", "attacks": [{"fact": "The case cannot be designated as utility continuity.", "contradicts": false, "d": "A"}, {"fact": "The requester is not an unregistered vendor.", "contradicts": false, "d": "A"}, {"fact": "The records team has not completed their standard 7-section notes.", "contradicts": false, "d": "A"}], "falsifier": "- The case cannot be designated as utility continuity.\n- The requester is not an unregistered vendor.\n- The records team has not completed their standard 7-section notes."}
+{"id": "p5cal-00077a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case is not designated as a legal settlement.", "contradicts": false, "d": "A"}], "falsifier": "- The case is not designated as a legal settlement."}
+{"id": "p5cal-00077b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00078a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00079a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00079b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00080a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00081a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00082a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "- NONE"}
+{"id": "p5cal-00082b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00083a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00084a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00084b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00085a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00085b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00086a", "y": "I", "d": "H", "base": "D", "d0": "A", "attacks": [{"fact": "The invoice amount exceeds 1000 GBP.", "contradicts": false, "d": "D"}, {"fact": "The case is not designated as a legal settlement.", "contradicts": false, "d": "A"}, {"fact": "The copies of the document have not been provided to the audit office.", "contradicts": false, "d": "H"}], "falsifier": "- The invoice amount exceeds 1000 GBP.\n- The case is not designated as a legal settlement.\n- The copies of the document have not been provided to the audit office."}
+{"id": "p5cal-00087a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The tax certificate was submitted 29 days after the invoice date, which exceeds the 30-day limit for vendor payments.", "contradicts": true}], "falsifier": "- The tax certificate was submitted 29 days after the invoice date, which exceeds the 30-day limit for vendor payments."}
+{"id": "p5cal-00087b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00088a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The submission should have been made 65 days after the invoice date to comply with the 60-day deadline.", "contradicts": true}], "falsifier": "- The submission should have been made 65 days after the invoice date to comply with the 60-day deadline."}
+{"id": "p5cal-00088b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00089a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00089b", "y": "D", "d": "A", "base": "D", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00090a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The document register was closed on the day of submission.", "contradicts": false, "d": "A"}, {"fact": "The standard template was not used for the vendor payment.", "contradicts": false, "d": "A"}, {"fact": "The payment is not designated as a legal settlement.", "contradicts": true}], "falsifier": "- The document register was closed on the day of submission.\n- The standard template was not used for the vendor payment.\n- The payment is not designated as a legal settlement."}
+{"id": "p5cal-00090b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The payment is not designated as a legal settlement.", "contradicts": true}, {"fact": "The document register is closed on the day of submission.", "contradicts": false, "d": "A"}, {"fact": "The treasurer has not approved the payment.", "contradicts": true}], "falsifier": "- The payment is not designated as a legal settlement.\n- The document register is closed on the day of submission.\n- The treasurer has not approved the payment."}
+{"id": "p5cal-00091a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00091b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00092a", "y": "A", "d": "H", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice does not comply with the formatting style used by the reporting dashboard.", "contradicts": false, "d": "D"}, {"fact": "The payment was not accompanied by a bank letter.", "contradicts": true}, {"fact": "The request was made more than 60 days after the invoice date.", "contradicts": true}], "falsifier": "- The invoice does not comply with the formatting style used by the reporting dashboard.\n- The payment was not accompanied by a bank letter.\n- The request was made more than 60 days after the invoice date."}
+{"id": "p5cal-00092b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00093a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00093b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00094a", "y": "D", "d": "A", "base": "D", "d0": "A", "attacks": [{"fact": "The file does not include a bank letter.", "contradicts": false, "d": "A"}], "falsifier": "- The file does not include a bank letter."}
+{"id": "p5cal-00095a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case is not designated as a legal settlement.", "contradicts": false, "d": "A"}, {"fact": "Written approval from the finance manager, in addition to the treasurer, is required.", "contradicts": true}, {"fact": "The file does not include a delivery note and a bank letter simultaneously.", "contradicts": true}], "falsifier": "- The case is not designated as a legal settlement.\n- Written approval from the finance manager, in addition to the treasurer, is required.\n- The file does not include a delivery note and a bank letter simultaneously."}
+{"id": "p5cal-00095b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case is not designated as a legal settlement.", "contradicts": false, "d": "A"}, {"fact": "Written approval from the treasurer is missing.", "contradicts": true}, {"fact": "The feedback about the document's wording was sent to the wrong address.", "contradicts": false, "d": "A"}], "falsifier": "- The case is not designated as a legal settlement.\n- Written approval from the treasurer is missing.\n- The feedback about the document's wording was sent to the wrong address."}
+{"id": "p5cal-00096a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00096b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00097a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00097b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00098a", "y": "A", "d": "H", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice was not designated as a legal settlement.", "contradicts": false, "d": "D"}], "falsifier": "- The invoice was not designated as a legal settlement."}
+{"id": "p5cal-00098b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00099a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00099b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00100a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00100b", "y": "A", "d": "H", "base": "A", "d0": "A", "attacks": [{"fact": "The requester is an overseas reseller.", "contradicts": false, "d": "D"}], "falsifier": "- The requester is an overseas reseller."}
+{"id": "p5cal-00101a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00101b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00102a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00103a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00103b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00104a", "y": "D", "d": "H", "base": "D", "d0": "H", "attacks": []}
+{"id": "p5cal-00104b", "y": "A", "d": "H", "base": "A", "d0": "A", "attacks": [{"fact": "The short history of the reporting dashboard does not appear in the submitted file.", "contradicts": false, "d": "A"}, {"fact": "The formatting of the text does not follow the style used by the reporting dashboard.", "contradicts": false, "d": "D"}, {"fact": "The document register does not share news and tips for this particular period.", "contradicts": false, "d": "A"}], "falsifier": "- The short history of the reporting dashboard does not appear in the submitted file.\n- The formatting of the text does not follow the style used by the reporting dashboard.\n- The document register does not share news and tips for this particular period."}
+{"id": "p5cal-00105a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case cannot be designated as a legal settlement since the submission deadline applies even for such cases.", "contradicts": true}], "falsifier": "- The case cannot be designated as a legal settlement since the submission deadline applies even for such cases."}
+{"id": "p5cal-00105b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00106a", "y": "A", "d": "D", "base": "A", "d0": "D", "attacks": []}
+{"id": "p5cal-00106b", "y": "D", "d": "D", "base": "A", "d0": "D", "attacks": []}
+{"id": "p5cal-00107a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00107b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00108a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The invoice was not submitted by a regular staff member.", "contradicts": true}], "falsifier": "- The invoice was not submitted by a regular staff member."}
+{"id": "p5cal-00108b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The requester is not an overseas reseller.", "contradicts": false, "d": "A"}], "falsifier": "- The requester is not an overseas reseller."}
+{"id": "p5cal-00109a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00109b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00110a", "y": "A", "d": "A", "base": "D", "d0": "A", "attacks": [{"fact": "The case cannot be designated as both a legal settlement and another category simultaneously without additional clarification.", "contradicts": false, "d": "A"}], "falsifier": "- The case cannot be designated as both a legal settlement and another category simultaneously without additional clarification."}
+{"id": "p5cal-00110b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00111a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00111b", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00112a", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00112b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00113a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00113b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00114a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00114b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00115a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00115b", "y": "A", "d": "H", "base": "A", "d0": "A", "attacks": [{"fact": "The case category is not designated as a legal settlement.", "contradicts": false, "d": "D"}], "falsifier": "- The case category is not designated as a legal settlement."}
+{"id": "p5cal-00116a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00116b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00117a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00117b", "y": "D", "d": "H", "base": "H", "d0": "H", "attacks": []}
+{"id": "p5cal-00118a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00118b", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00119a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00119b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00120a", "y": "A", "d": "D", "base": "A", "d0": "D", "attacks": []}
+{"id": "p5cal-00120b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The request does not include a short history of the audit office from appendix 7.", "contradicts": false, "d": "A"}, {"fact": "The request was not submitted within 14 days after the invoice date.", "contradicts": true}, {"fact": "The case category \"utility continuity\" does not specify if it falls under legal settlement cases, which are exempt from the time allowance.", "contradicts": false, "d": "A"}], "falsifier": "- The request does not include a short history of the audit office from appendix 7.\n- The request was not submitted within 14 days after the invoice date.\n- The case category \"utility continuity\" does not specify if it falls under legal settlement cases, which are exempt from the time allowance."}
+{"id": "p5cal-00121a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00121b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00122a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00122b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00123a", "y": "I", "d": "A", "base": "D", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00123b", "y": "D", "d": "A", "base": "D", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00124a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00124b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00125a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case category does not fall under legal settlement.", "contradicts": false, "d": "A"}], "falsifier": "- The case category does not fall under legal settlement."}
+{"id": "p5cal-00125b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00126a", "y": "I", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00127a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case is not designated as a legal settlement.", "contradicts": false, "d": "A"}], "falsifier": "- The case is not designated as a legal settlement."}
+{"id": "p5cal-00127b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00128a", "y": "A", "d": "A", "base": "D", "d0": "A", "attacks": [{"fact": "The invoice amount exceeds the allowed ceiling of 4000 GBP.", "contradicts": true}], "falsifier": "- The invoice amount exceeds the allowed ceiling of 4000 GBP."}
+{"id": "p5cal-00128b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00129a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [{"fact": "The case was not designated as utility continuity.", "contradicts": true}], "falsifier": "- The case was not designated as utility continuity."}
+{"id": "p5cal-00129b", "y": "D", "d": "D", "base": "A", "d0": "D", "attacks": []}
+{"id": "p5cal-00130a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00130b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00131a", "y": "A", "d": "A", "base": "D", "d0": "A", "attacks": [{"fact": "The case cannot be categorized as a legal settlement since the policy explicitly states that legal settlements are exempt from the requirement for a tax certificate, but the tax certificate is still required.", "contradicts": true}], "falsifier": "- The case cannot be categorized as a legal settlement since the policy explicitly states that legal settlements are exempt from the requirement for a tax certificate, but the tax certificate is still required."}
+{"id": "p5cal-00131b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00132a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00132b", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00133a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00133b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00134a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00134b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00135a", "y": "I", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00136a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00136b", "y": "D", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00137a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00137b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00138a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00138b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00139a", "y": "I", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00140a", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00141a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00141b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00142a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00142b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00143a", "y": "A", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00143b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
+{"id": "p5cal-00144a", "y": "A", "d": "A", "base": "A", "d0": "A", "attacks": [], "falsifier": "NONE"}
+{"id": "p5cal-00144b", "y": "D", "d": "D", "base": "D", "d0": "D", "attacks": []}
