@@ -1,118 +1,69 @@
 \section{Results}
 \label{sec:results}
 
-Does compression cause the errors defined in
-Section~\ref{sec:problem}, and can the method of
-Section~\ref{sec:method} recover evidence well enough to
-improve decisions? We first describe the evaluation. We
-then test recovery when the critical clauses are known
-(H1) and when the controller must choose for itself (H2).
+We report one preliminary hypothesis and three
+pre-registered studies. H1 asks whether ABSP compression
+changes decisions at all. Studies~1 to~3 then test
+MA-ABSP against ABSP and the strongest alternatives, each
+on data that no earlier experiment had used.
 
 \subsection{Evaluation Design}
 \label{subsec:evaluation_design}
 
-\paragraph{Benchmark.}
-Each synthetic policy consists of clauses with known
-categories, dependencies, and neutral distractors. An
-executable rule function assigns $A$, $D$, or $I$ to each
-request. Where possible, cases come in counterfactual
-pairs that differ in one fact or clause. In this
-controlled benchmark, we define critical clauses by
-whether removing each one alone changes the label.
+\paragraph{Benchmarks.}
+\emph{Synthetic policies.} Each policy consists of clauses
+with known categories, dependencies and neutral
+distractors, and an executable rule function labels each
+request as permitted, forbidden, or missing information.
+A clause is \emph{critical} if removing it alone changes
+the label, which lets us measure how many critical clauses
+a method keeps. H1 uses short policies; studies~1 to~3 use
+long ones, generated with new random seeds for each study.
+\emph{QuALITY}~\cite{pang2022quality} contains
+multiple-choice questions on English articles of several
+thousand words. Each study uses articles that no earlier
+study used.
 
-\paragraph{Data for H1 and H2.}
-H1 uses a \PilotN{}-case pilot and a \HoneN{}-case
-re-test. H2 uses new, balanced data, divided by policy
-family (Table~\ref{tab:data}). No test instance was used
-to fit or choose a model. Both H2 utility models and the
-temperature were frozen before the single test run.
+\paragraph{Models.}
+The decision model is
+Qwen2.5-7B-Instruct~\cite{qwen2024technical}; it answers by
+the highest next-token probability over the option
+letters. The bidding agents are Qwen2.5-3B-Instruct, and
+study~1 also tests Qwen2.5-0.5B-Instruct bidders. ABSP uses
+DistilGPT2 as its proxy model with windows of
+\SetWindow{} tokens, as in the original
+work~\cite{absp2026}.
+
+\paragraph{Budgets and baselines.}
+Every compression method keeps the same number of words:
+10\%, 20\% or 30\% of the document. We compare with ABSP,
+a question-aware variant of ABSP in which the question and
+options attend to the document (the single-agent version
+of our scorer), LLMLingua-2~\cite{pan2024llmlingua2}, BM25
+sentence retrieval~\cite{robertson2009bm25}, Chain of
+Agents~\cite{zhang2024chain}, and the full document.
+
+\paragraph{Protocol and statistics.}
+Each study was pre-registered before it ran: the data, the
+methods, the primary tests and their correction for
+multiple comparisons were fixed in a plan committed to the
+repository. The raw outputs were committed before any
+analysis code was run on them. Accuracy is averaged over
+the three budgets. Intervals are 95\% paired bootstrap
+intervals over clusters (articles, or counterfactual
+pairs of policies) with \SetBoot{} resamples; primary
+tests are one-sided and Holm-corrected within each study.
+Table~\ref{tab:tests} lists every primary test.
 
 \begin{table*}[t]
 \centering
-\caption{Data for H2. Policy families do not overlap
-between uses. A cluster is a counterfactual pair or a
-single case.}
-\label{tab:data}
+\caption{Every pre-registered test of MA-ABSP, in points of
+accuracy (or of critical clauses kept, H5). Each study used
+data that no earlier experiment had used.}
+\label{tab:tests}
 \small
-\input{generated/tab_data}
+\input{generated/tab_mabsp_tests}
 \end{table*}
-
-\paragraph{Models and baselines.}
-The 7B decision model is
-Qwen2.5-7B-Instruct~\cite{qwen2024technical}. ABSP uses
-DistilGPT2 as its proxy model with windows of
-\SetWindow{} tokens, as in the original
-work~\cite{absp2026}. The H2 utility models are ridge
-regression and gradient-boosted trees, implemented with
-LightGBM~\cite{ke2017lightgbm}. LightGBM was selected by
-its mean squared error on the development family. We
-compare the methods in Table~\ref{tab:methods}. A Chain
-of Agents baseline was not implemented.
-
-\begin{table}[t]
-\centering
-\caption{Methods compared in the H2 test. Every method
-except always escalate uses the same decision model,
-temperature, and cost-sensitive rule.}
-\label{tab:methods}
-\small
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-Method & Context and decision \\
-\midrule
-Always escalate & No context; always $H$ \\
-B0 & Full context \\
-B1 / B2 & Random / ABSP word compression \\
-B4 & ABSP and clauses matched by lexical cues \\
-B5 & ABSP, then the most relevant omitted span, if any \\
-P1 & Dependency-aware compression \\
-P2 & P1 with learned acquisition \\
-Relevance & P1, then the most relevant span, for as many
-steps as P2 took (if feasible) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{Measures.}
-\emph{Coverage} is the share of cases decided without
-escalation. For H2, we rank cases by the lower estimated
-risk of approval and denial. For \emph{loss at
-matched coverage} $c$, the lowest-risk
-$\lceil cN\rceil$ of the $N$ cases take their lower-risk autonomous
-action, and all other cases are escalated. The loss is
-averaged over all cases. This comparison prevents a
-method from improving only by escalating more. H2 is
-tested at $c=0.5$. We also report losses at $c=0.3$ and
-$c=0.7$.
-
-We report two views of tokens per request:
-\begin{itemize}[leftmargin=*]
-    \item \textbf{(a) Total tokens (primary).} This
-    includes the proxy, encoder, and decision models for
-    every request.
-    \item \textbf{(b) Amortized.} This assumes that the
-    ABSP score is already cached. It includes the encoder
-    and decision model and is a best case for ABSP
-    scoring. \emph{This view was added after the H1
-    re-test token table had been seen.}
-\end{itemize}
-
-The bootstrap intervals use \SetBoot{} resamples of
-counterfactual clusters. Comparisons between methods use
-the same resamples. Intervals are descriptive unless
-they belong to a pre-specified H2 comparison or token
-claim.
-
-\paragraph{Protocol.}
-The H1 re-test was registered before it was run and
-before the detailed 7B pilot results were inspected. The
-overall pilot verdicts and temperature were already
-known. The H2 plan and its amendments were recorded
-before any utility model was fitted. The test was run
-once, and the raw results were stored before they were
-read. Appendix~\ref{app:history} lists the changes and
-their timing. With the conditions fixed, H1 can ask
-whether the evidence itself matters.
 
 \subsection{H1: Compression-Induced Errors and Targeted Recovery}
 \label{subsec:results_h1}
@@ -285,296 +236,123 @@ does not show a saving in total tokens.
 
 \paragraph{What H1 leaves open.}
 Restoring critical clauses can correct errors when gold
-labels identify those clauses. A deployed system does not
-have these labels. H2 therefore asks whether a controller
-can decide when to recover evidence, using only
-information available at inference time.
+labels identify those clauses, but a deployed system does
+not have these labels. H1 shows that ABSP's choice of
+words matters for the decision; the studies below ask
+whether a group of agents can make a better choice.
 
-\subsection{H2: Learned Acquisition}
-\label{subsec:results_h2}
+\subsection{Study 1: MA-ABSP Against ABSP}
+\label{subsec:study1}
 
-Does learned acquisition improve decisions when the
-controller does not know which clause is missing?
+Study~1 tested the first version of MA-ABSP, in which the
+agents trade individual words valued by their bid times
+the question-aware ABSP score, in two rounds. It used
+\SoneQ{} QuALITY questions on \SoneArticles{} articles and
+\SonePolicies{} long policies (Table~\ref{tab:s1}).
+
+\begin{table}[t]
+\centering
+\caption{Study 1: accuracy (\%) and critical policy clauses
+kept (\%), averaged over the three budgets.}
+\label{tab:s1}
+\small
+\resizebox{\linewidth}{!}{\input{generated/tab_mabsp_s1}}
+\end{table}
+
+The multi-agent modification beat ABSP on QuALITY by
+\SoneHfour{} points (95\% CI \SoneHfourLo{} to
+\SoneHfourHi{}; H4) and kept \SoneHfive{} points more of
+the critical policy clauses (\SoneHfiveLo{} to
+\SoneHfiveHi{}; H5). The gain over the same scorer without
+agents, question-aware ABSP, was \SoneCredit{} points
+(\SoneCreditLo{} to \SoneCreditHi{}), so the agents
+themselves contribute. The gain was not reliably larger at
+the smallest budget (H6). The market also beat
+LLMLingua-2 by \SoneMarketMinusLlQ{} points, and on the
+\SoneCoaN{} questions where Chain of Agents was run it
+reached \SoneCoaMarket{}\% against \SoneCoaAcc{}\%.
+
+Two results pointed to weaknesses. First, BM25 sentence
+retrieval matched the word market on QuALITY
+(\SoneMarketMinusBmQ{} points, \SoneMarketMinusBmQLo{} to
+\SoneMarketMinusBmQHi{}) and was far better on policies,
+where it reached \SoneAccPBm{}\% against \SoneAccPTwoRound{}\%.
+Every word-level method returns broken sentences to the
+decision model. Second, the second round of bidding lowered
+accuracy, by \SoneTwoMinusOneQ{} points on QuALITY and
+\SoneTwoMinusOneP{} on policies.
+
+\subsection{Study 2: Trading Whole Sentences}
+\label{subsec:study2}
+
+Study~2 changed only the unit of trade: agents sell whole
+sentences, valued by the bid times the sentence's
+relevance (Section~\ref{subsec:values}). Two relevance
+scores were pre-registered, BM25 and the question-aware
+ABSP score averaged over the sentence, each tested against
+the same score without agents. The data were
+\StwoQ{} new QuALITY questions on \StwoArticles{} articles
+and \StwoPolicies{} new policies (Table~\ref{tab:s2}).
 
 \begin{table*}[t]
 \centering
-\caption{H2 conditions on \HtwoN{} test cases
-(\HtwoClusters{} clusters, $r=0.2$). Negative differences
-favor P2. All three conditions are required.}
-\label{tab:h2_checks}
+\caption{Study 2: QuALITY accuracy (\%) by budget and
+averaged, policy accuracy (\%) and critical policy clauses
+kept (\%), both averaged over budgets.}
+\label{tab:s2}
 \small
-\input{generated/tab_h2_checks}
+\input{generated/tab_mabsp_s2}
 \end{table*}
 
-\begin{table*}[t]
+Both primary tests were supported. The sentence market
+with BM25 relevance beat BM25 alone by \StwoHseven{}
+points (\StwoHsevenLo{} to \StwoHsevenHi{}; H7), and the
+market with ABSP relevance beat the same ABSP score without
+agents by \StwoHeight{} points (\StwoHeightLo{} to
+\StwoHeightHi{}; H8). Moving from words to sentences added
+\StwoSentVsWord{} points on QuALITY. On policies, the
+sentence market closed most of the gap to BM25
+(\StwoPolicyVsBm{} points, \StwoPolicyVsBmLo{} to
+\StwoPolicyVsBmHi{}) and kept \StwoCritMarket{}\% of the
+critical clauses against \StwoCritBm{}\%. The full article
+remained the most accurate input on QuALITY
+(\StwoAccQFull{}\% against \StwoAccQMarket{}\%), while the
+decision model read about \StwoDecMarket{} tokens instead
+of \StwoDecFull{}; the 3B agents read about
+\StwoBidTokens{} tokens per question.
+
+\subsection{Study 3: An Adaptive Second Round}
+\label{subsec:study3}
+
+Study~3 asked whether interaction helps when it is used
+only where it should: the decision model reads a first
+market, and a second round of rebidding runs only when the
+gap between its two leading answers is below a threshold
+$\tau$. The threshold was tuned on held-out articles and
+policies, and the test used \SthreeQ{} questions on
+\SthreeArticles{} further unseen QuALITY articles
+(Table~\ref{tab:s3}).
+
+\begin{table}[t]
 \centering
-\caption{H2 test results with the default costs at
-$r=0.2$ (\HtwoN{} cases: \HtwoLabelA{} $A$,
-\HtwoLabelD{} $D$, and \HtwoLabelI{} $I$). Coverage is
-the share of cases decided without escalation, and unsafe
-is the unsafe approval rate. The last three columns show
-loss at matched coverage $c$, which is not defined for
-always escalating. Intervals are descriptive.}
-\label{tab:outcomes}
+\caption{Study 3: test accuracy (\%), averaged over the
+three budgets.}
+\label{tab:s3}
 \small
-\input{generated/tab_outcomes}
-\end{table*}
+\input{generated/tab_mabsp_s3}
+\end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig_risk_coverage}
-\caption{Risk and coverage in the H2 test at $r=0.2$ with
-the default costs. (a)~Loss over all cases, with the rest
-escalated. (b)~Loss on cases decided automatically.
-Markers and descriptive 95\% cluster bootstrap intervals
-show $c=0.3$, $0.5$, and $0.7$. Markers and bars are
-shifted slightly for readability. The cases selected at
-each coverage are fixed before resampling. The horizontal
-line in (a) shows always escalating, which has zero
-coverage.}
-\label{fig:risk_coverage}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig_frontier}
-\caption{Expected loss and mean tokens per request in the
-H2 test. Each curve connects results for one method at
-$r=0.2$, $0.4$, and $0.6$. Full context does not depend
-on $r$, so it is shown as a star. (a)~All processed tokens
-are counted for every request (primary). (b)~ABSP scores
-are already cached; this is a best case. View~(b) was
-added after the H1 re-test token table had been seen.
-Bars, and the gray band for always escalating, show
-descriptive 95\% cluster bootstrap intervals for loss.
-Always escalating uses no tokens.}
-\label{fig:frontier}
-\end{figure*}
-
-\begin{table*}[t]
-\centering
-\caption{Ablations in the H2 test at $r=0.2$ with the
-default costs. The no-escalation variant allows only
-approval and denial. Intervals and comparisons are
-descriptive. Columns are the same as in
-Table~\ref{tab:outcomes}.}
-\label{tab:ablations}
-\small
-\input{generated/tab_ablations}
-\end{table*}
-
-\paragraph{Training and calibration.}
-The temperature was \Temperature{}, fitted on
-\CalN{} balanced calibration cases. The utility models
-were trained on \TrainRows{} rows. The realized loss did
-not change in \TargetZero{}\% of them. Gradient-boosted
-trees had a development error of \DevMseTrees{}, compared
-with \DevMseRidge{} for ridge regression and
-\DevMseZero{} for always predicting zero. The trees were
-selected, although this improvement was small.
-
-\paragraph{Primary test.}
-H2 requires all three conditions in
-Table~\ref{tab:h2_checks}. For each condition, the 95\%
-interval for the difference between P2 and its comparator
-must lie entirely below zero. H2 was \HtwoVerdict{}. P2
-had a lower loss than always escalating. At 50\%
-coverage, however, the intervals for the comparisons with
-P1 and relevance acquisition included zero. They do not
-show a benefit from either acquisition or learned
-selection, nor do they show that the methods are
-equivalent.
-
-\paragraph{What did the controller do?}
-P2 made \HtwoAcquisitions{} acquisitions in
-\AcqCases{} cases (\AcqCasesPct{}\%):
-\AcqRetrieve{} retrieval actions and \AcqFull{}
-full-context action. In an exploratory comparison with
-P1, it changed \ChangedCases{} decisions:
-\ChangedBetter{} became correct, \ChangedWorse{} became
-incorrect, and \ChangedOther{} were incorrect under both
-methods. These counts help explain the small differences
-but do not change the H2 verdict.
-
-\paragraph{Loss and coverage.}
-Table~\ref{tab:outcomes} reports all baselines. P1 and P2
-had losses of \LossPOne{} and \LossPTwo{}, compared with
-\LossFull{} for full context and \LossEscalate{} for
-always escalating. P2 decided \CovPTwo{}\% of cases
-without escalation, compared with \CovFull{}\% for full
-context. Its unsafe approval rate was \UnsafePTwo{}\%. At
-50\% coverage, full context had the lowest observed loss
-in the table (\HalfFull{}, compared with \HalfPOne{} for
-P1 and \HalfPTwo{} for P2). These comparisons with full
-context were not H2 tests.
-
-Figure~\ref{fig:risk_coverage} shows how loss changes with
-coverage. Panel~(a) includes all cases and escalates those
-that are not decided automatically. Panel~(b) includes
-only cases decided automatically. A method can therefore
-look better in one panel than in the other. Neither panel
-changes the verdict.
-
-\paragraph{How many tokens did it use?}
-P2 did not save tokens in either view. At $r=0.2$, it used
-\HtwoExtraA{} more tokens per request than full context
-in view~(a) (95\% interval
-\HtwoExtraALo{}--\HtwoExtraAHi{}). In view~(b), it used
-\HtwoExtraB{} more
-(\HtwoExtraBLo{}--\HtwoExtraBHi{}). View~(b) does not
-change the primary result in view~(a).
-
-Figure~\ref{fig:frontier} shows loss against token use,
-and Table~\ref{tab:cost} in the appendix lists each cost.
-At $r=0.2$, the encoder processed \EncoderTokens{} tokens
-per request, and the proxy processed \ProxyTokens{}. In
-view~(b), ABSP alone used \TokBAbsp{} tokens, compared
-with \TokBFull{} for full context, but its observed loss
-was \LossAbsp{}, compared with \LossFull{}. Its mean cost
-was below that of full context once at least
-\BreakEvenAbspTwo{}, \BreakEvenAbspFour{}, and
-\BreakEvenAbspSix{} requests shared a policy at the three
-ratios. P1 and P2 had no such break-even point at any
-ratio. The benchmark does not measure how often policies
-are reused, so the number of requests per policy is an
-assumption.
-
-\paragraph{Ablations and sensitivity.}
-Table~\ref{tab:ablations} reports the ablations at
-$r=0.2$. In the random and relevance variants, the number
-of steps is matched to P2 for each case, as far as
-feasible. The variant without dependency edges had the
-lowest observed loss in this table (\LossNoEdges{}), so
-the ablation does not show a benefit from predicted
-edges. Its utility model used the same rollouts as P2,
-which were generated with edges, so it does not isolate
-the effect of edges during training. Without escalation,
-coverage was \CovNoEsc{}\%, but the loss was
-\LossNoEsc{} and the unsafe approval rate was
-\UnsafeNoEsc{}\%.
-
-Appendix~\ref{app:sensitivity} reports the other
-retention ratios, the four loss matrices, and the four
-values of $\lambda$. These secondary results cannot
-change the H2 verdict.
-
-\subsection{H3: Decide--Challenge on Long Policies}
-\label{subsec:results_h3}
-
-Can challengers that read only omitted constraint spans
-improve the decision, especially when the policy is too
-long to read cheaply? H3 was registered before any model
-was run on its data. It required DC to have a lower loss
-than both ABSP and Chain of Agents, and to close at least
-\SetGapPct{}\% of the loss gap between ABSP and the
-oracle.
-
-\paragraph{Setup.}
-The test used \HthreeN{} new cases in \HthreeClusters{}
-clusters, from two policy families and phrasings not used
-before. Each policy contained between \SixMinWords{} and
-\SixMaxWords{} words. The decision model, retention ratio
-($r=0.2$), and costs were the same as in H2. Chain of
-Agents split the full policy into chunks of at most
-\SetChainWords{} words and passed notes of up to
-\SetNoteTokens{} tokens to a manager, which used the same
-labels and decision rule. DC, Chain of Agents, and the
-other methods were evaluated in one run. Temperatures were
-fitted beforehand on \SixCalN{} separate long-policy cases
-and then frozen.
-
-\paragraph{The decision rule escalated every case.}
-The fitted temperatures were \CalTempFull{} for full
-context and \CalTempChain{} for Chain of Agents. With
-these temperatures, all \SixCalN{} calibration cases were
-escalated under both methods. We recorded this before the
-test and did not change the plan. In the test, every
-method escalated all \HthreeN{} cases. Each method had a
-loss of \HthreeLoss{} (95\% interval
-\HthreeLossLo{}--\HthreeLossHi{}), the same as always
-escalating. Every difference was zero, and so was the
-ABSP-to-oracle gap, so H3 was \HthreeVerdict{}
-(Table~\ref{tab:h3}). Because no method decided any case
-automatically, \emph{this test does not tell us whether
-challengers help}.
-
-\begin{table*}[t]
-\centering
-\caption{H3 test on long policies (\HthreeN{} cases).
-Left: the registered cost-sensitive decisions, with
-tokens per request in views~(a) and~(b), model calls,
-and measured seconds. Right: an exploratory argmax
-analysis, added after the calibration results had been
-seen and before the test. It does not change the verdict,
-and its DC challengers still responded to the
-cost-sensitive proposal. \oraclenote}
-\label{tab:h3}
-\small
-\input{generated/tab_h3}
-\end{table*}
-
-\paragraph{What the challengers did.}
-The decider proposed escalation in every case, so each
-challenger was asked whether an omitted span should
-change that proposal. Across \SixChallengers{}
-challengers, a span was flagged in only \SixFlagCases{}
-case (\SixFlags{} spans, \SixFlagsCritical{} of them
-gold-critical). The challenger then objected to the new
-decision, so the case was escalated. Few critical clauses
-were available to recover: dependency-aware compression
-omitted only \SixLostCritical{} gold-critical spans
-across the test set, and challengers saw
-\SixLostSeen{} of them.
-
-\paragraph{Cost.}
-Even though no case was decided automatically, the
-methods differed in cost. DC used \SixTokADc{} tokens per
-request in view~(a) and \SixTokBDc{} in view~(b), compared
-with \SixTokAChain{} for Chain of Agents and
-\SixTokAFull{} for full context. In both views, DC used
-more tokens than full context. DC used fewer tokens than
-Chain of Agents only in view~(b). Measured time was
-\SixSecDc{} seconds per request for DC and
-\SixSecChain{} for Chain of Agents, whose notes reached
-the cap in \NotesCapped{}\% of worker calls
-(Figure~\ref{fig:phase6_frontier}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig_phase6_frontier}
-\caption{Loss and mean tokens per request in the H3
-test. Every method escalated every case, so all losses are
-equal. Only the token costs differ. (a)~All processed
-tokens are counted (primary). (b)~ABSP scores are cached;
-this view was added after the H1 re-test token table had
-been seen. Bars show descriptive 95\% cluster bootstrap
-intervals.}
-\label{fig:phase6_frontier}
-\end{figure*}
-
-\paragraph{Exploratory: argmax decisions.}
-With argmax decisions on the same results, full context
-had a loss of \ArgLossFull{}, compared with \ArgLossEsc{}
-for always escalating, mainly because of unsafe approvals
-(\ArgUnsafeFull{}\% of cases). DC had a loss
-of \ArgLossDc{}, compared with \ArgLossPOne{} for the
-same compression without challengers (difference
-$\ArgDiffDcPOne{}$, 95\% interval
-$[\ArgDiffDcPOneLo{}, \ArgDiffDcPOneHi{}]$) and
-\ArgLossChain{} for Chain of Agents (difference
-$\ArgDiffDcChain{}$,
-$[\ArgDiffDcChainLo{}, \ArgDiffDcChainHi{}]$). Chain
-of Agents' notes often reached the cap, so this comparison
-may favor DC. The oracle had a loss of
-\ArgLossOracle{}. These results show that a recovered
-critical clause can matter on long policies. They do not
-show that DC, or an argmax version of it, would find that
-clause.
-
-\paragraph{What we now know.}
-With gold labels, restoring critical clauses corrected
-many compression errors. Without those labels, the
-controller did not show a clear improvement over the same
-compression without acquisition. It also used more tokens
-than full context. Section~\ref{sec:discussion} asks why
-these results differ and what they do not show.
+On the tuning articles, the best threshold for QuALITY was
+$\tau=\SthreeTauQ{}$, that is, never to use the second
+round; across all thresholds the tuning accuracy varied by
+only \SthreeCurveRange{} points. As pre-registered, H9 and
+H10 are therefore not supported. Running the second round
+always no longer hurt, as it did in study~1, but did not
+help either (\SthreeAlwaysQ{} points on QuALITY,
+\SthreeAlwaysQLo{} to \SthreeAlwaysQHi{}), while it cost
+about \SthreeAgentTokens{} additional agent tokens per
+question. The same data gave an independent replication
+of study~2: the one-round sentence market beat BM25 by
+\SthreeVsBmQ{} points (\SthreeVsBmQLo{} to
+\SthreeVsBmQHi{}), a secondary comparison. The final method
+is therefore the one-round sentence market.

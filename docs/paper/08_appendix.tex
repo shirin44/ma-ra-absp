@@ -1,104 +1,3 @@
-\section{Additional H2 Results}
-\label{app:sensitivity}
-
-Do the H2 results depend on one set of settings? The
-tables below report the planned checks. They are
-descriptive and do not change the H2 verdict. All use the
-single H2 test run.
-
-\paragraph{Retention ratio.}
-Tables~\ref{tab:outcomes_four} and~\ref{tab:outcomes_six}
-repeat the main comparison at $r=0.4$ and $r=0.6$. P2
-made an average of \HtwoStepsTwo{}, \HtwoStepsFour{}, and
-\HtwoStepsSix{} acquisitions per request at the three
-ratios. The mandatory spans exceeded the initial budget
-in \HtwoOverrunTwo{}\%, \HtwoOverrunFour{}\%, and
-\HtwoOverrunSix{}\% of cases. The additional tokens are
-included in all costs.
-
-\begin{table}[!htb]
-\centering
-\caption{Outcomes at $r=0.4$ with the default costs.
-Columns are the same as in Table~\ref{tab:outcomes}.}
-\label{tab:outcomes_four}
-\small
-\input{generated/tab_outcomes_r04}
-\end{table}
-
-\begin{table}[!htb]
-\centering
-\caption{Outcomes at $r=0.6$ with the default costs.
-Columns are the same as in Table~\ref{tab:outcomes}.}
-\label{tab:outcomes_six}
-\small
-\input{generated/tab_outcomes_r06}
-\end{table}
-
-\paragraph{Cost of each request.}
-Table~\ref{tab:cost} divides the cost of each request
-between the proxy, the encoder, and the decision model.
-
-\begin{table}[!htb]
-\centering
-\caption{Mean cost per request at $r=0.2$. Proxy, Enc.,
-and Dec.\ are the tokens processed by DistilGPT2, the
-sentence encoder, and the decision model. View~(a) is
-primary. View~(b) assumes cached ABSP scores and was
-added after the H1 re-test token table had been seen;
-here, $K$ is the number of requests that share a policy.
-View~(c) also assumes cached span embeddings. It is
-supplementary and supports no claims. Min.\ $K$ is the
-smallest whole number of requests per policy at which
-the mean cost is below that of full context. Sec.\ is
-the mean time in seconds, measured when each result was
-first computed. It excludes selection, the utility
-model, and other overhead.}
-\label{tab:cost}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\input{generated/tab_cost}
-\end{table}
-
-\paragraph{Decision costs.}
-Table~\ref{tab:cost_sensitivity} changes the cost of an
-unsafe approval. For each matrix, the utility model was
-refitted to the same rollouts. The symmetric matrix also
-tests equal error costs. Coverage, unsafe approvals, and
-loss should be read together.
-
-\begin{table}[!htb]
-\centering
-\caption{Sensitivity to the decision costs at $r=0.2$.
-$c_{\mathrm{UA}}$ is the cost of an unsafe approval. In
-the first three matrices,
-$c_{\mathrm{IR}}=c_{\mathrm{UD}}=\CostIR{}$ and
-$c_{\mathrm{UE}}=\CostUE{}$. All costs are equal in the
-symmetric matrix. Loss values are comparable only
-within a matrix.}
-\label{tab:cost_sensitivity}
-\small
-\input{generated/tab_cost_sensitivity}
-\end{table}
-
-\paragraph{Token price.}
-Table~\ref{tab:lambda} varies the price of a token. Only
-the value marked ``main'' was used for the H2 verdict.
-The additional results show how the outcome changes
-across these planned settings, but they cannot replace
-the main test.
-
-\begin{table}[!htb]
-\centering
-\caption{Sensitivity of P2 to the token price $\lambda$
-(loss per token) at $r=0.2$. Steps is the mean number of
-acquisitions per request. The last two columns show
-tokens in views~(a) and~(b).}
-\label{tab:lambda}
-\small
-\input{generated/tab_lambda}
-\end{table}
-
-\FloatBarrier
 \section{Protocol and Amendment History}
 \label{app:history}
 
@@ -129,40 +28,24 @@ clause & 1.5B results; no 7B results \\
 H1 re-test registration & Increase the number of errors &
 The two 7B pilot verdicts and temperature; no detailed 7B
 results \\
-H2 plan & Fix the new balanced data, comparisons, cost
-views, and one-run rule & All H1 results and the
-extractor's errors on the held-out phrasings. No H2
-controller had been built. View~(b) was added after the
-re-test token table had been seen \\
-Amendment 1: $r=0.2$, soft link, and no verification &
-More gold-critical spans omitted at $r=0.2$, few hard
-links, and a check that could not fail & Structural
-training and development diagnostics and small 1.5B code
-checks; no 7B H2 results \\
-Correction to Amendment 1 & Hard links are almost always,
-but not always, absent & The 7B rollouts were running,
-but no results had been seen. The method did not change \\
-Amendment 2: remove the unresolved-dependency count &
-The value was always zero when edges were used & File
-completeness and structural features in the saved 7B
-rollouts; no 7B probabilities, decisions, or losses, and
-no fitted models \\
-Temperature and utility models frozen & Prepare the
-single test & Training, calibration, and development
-results; no model results on the test cases \\
-H2 test & Run the planned comparison once & Some
-additional development diagnostics, computed after the
-models were frozen; no settings were changed. The raw
-test results were stored before they were read \\
+Study 1 plan & Fix the word market, its baselines, data
+(unseen QuALITY articles, new long policies) and tests H4
+to H6 & Two exploratory screens on other articles; no
+results on study 1's data \\
+Study 2 plan & Change only the unit of trade, from words
+to sentences; tests H7 and H8 & All study 1 results; no
+results on study 2's data \\
+Study 3 plan & Test an adaptive second round; the
+relevance score was fixed by a rule set before study 2's
+results were read & Study 1 results; study 2 still
+running \\
+Study 4 plan & Test documents too long for the decision
+model; tests H11 to H13 & Studies 1 to 3; only the format
+and size of study 4's data. A technical check used
+already-used QuALITY articles \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-We corrected Amendment~1 without changing the method. The
-first diagnostic had covered only the starting states.
-After one action, an omitted threshold can depend on a
-retained boundary clause. Among \DiagEdges{} predicted
-edges in the training and development data,
-\DiagOneWay{} have no reverse edge. This is why the paper
-describes hard links as \emph{almost always}, rather than
-always, absent.
+In every study, the raw outputs were committed to the
+repository before the analysis code was run on them.

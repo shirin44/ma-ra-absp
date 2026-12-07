@@ -37,6 +37,10 @@ ALLOWED = [
     ("04*", "7", "7B model name"),
     ("04*", "400", "chunk size in words (CHUNK_WORDS in feasibility_quality.py)"),
     ("02*", "100{,}000", "InfiniteBench: contexts over 100K tokens (its title)"),
+    ("05*", "10", "evidence budget in % of words (BUDGETS in mabsp_study.py)"),
+    ("0[1-8]*", "4", "study number (studies 1 to 4)"),
+    ("05*", "20", "evidence budget in % of words (BUDGETS in mabsp_study.py)"),
+    ("05*", "30", "evidence budget in % of words (BUDGETS in mabsp_study.py)"),
     ("04*", "0.5", "chunk cap share (MAX_SHARE in mabsp_study.py)"),
     ("05*", "3", "hypothesis name H3"), ("04*", "3", "hypothesis name H3"),
 ] + [("04*", n, "worked example: illustrative probability") for n in ("0.25", "0.70", "0.05", "0.96", "0.03", "0.01")]
