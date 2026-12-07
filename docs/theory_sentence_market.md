@@ -69,4 +69,4 @@ Let:
 - In study 4, κ is the smaller of the budget (at least 2,000 words) and the chunk cap (200 words).
   - The guarantee is strongest when chunks are large relative to the longest sentence.
   - Raising the cap or the chunk size tightens the bound.
-- The empirical gap between v(G) and LP*(B, K) can be measured directly on the study data, since the bids are stored in the rows.
+- **Measured gap** (post-hoc, descriptive; `python -m maraabsp.experiments.market_gap` → `results/market_gap/summary.json`): on study 3's 1,667 QuALITY test questions, at all three budgets, the market reaches on average 99.3% of the LP optimum (5th percentile 97.7%, minimum 80.9%). The LP optimum is an upper bound on OPT, so the market is at least this close to the true optimum.

@@ -1,0 +1,23 @@
+{
+ "note": "post-hoc, descriptive; study 3 QuALITY test rows; bids as stored (4 decimals)",
+ "items": 1667,
+ "mean_ratio": 0.992799627972223,
+ "min_ratio": 0.8094070303055919,
+ "p05_ratio": 0.9774359994303338,
+ "share_at_least_99": 0.7780443911217756,
+ "by_budget": {
+  "0.1": {
+   "mean": 0.9934161037579089,
+   "min": 0.8094070303055919
+  },
+  "0.2": {
+   "mean": 0.9932420733804661,
+   "min": 0.8160354298695496
+  },
+  "0.3": {
+   "mean": 0.9917407067782937,
+   "min": 0.8160840148647724
+  }
+ },
+ "longest_sentence_median": 49.0
+}

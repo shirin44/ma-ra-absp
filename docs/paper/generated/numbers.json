@@ -484,6 +484,26 @@
   "text": "74",
   "value": 74
  },
+ "GapFive": {
+  "source": "results/market_gap/summary.json",
+  "text": "97.7",
+  "value": 0.9774359994303338
+ },
+ "GapItems": {
+  "source": "results/market_gap/summary.json",
+  "text": "1{,}667",
+  "value": 1667
+ },
+ "GapMean": {
+  "source": "results/market_gap/summary.json",
+  "text": "99.3",
+  "value": 0.992799627972223
+ },
+ "GapMin": {
+  "source": "results/market_gap/summary.json",
+  "text": "80.9",
+  "value": 0.8094070303055919
+ },
  "GreedyFitsFour": {
   "source": "results/extractor/test2_v2.json",
   "text": "85",

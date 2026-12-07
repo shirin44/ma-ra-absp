@@ -168,8 +168,19 @@ def study4(N, S, tests):
     return {"tab_mabsp_s4": table("l" + "c" * (len(budgets) + 1), ["Method"] + [f"{int(b):,}".replace(",", "{,}") for b in budgets] + ["Pooled"], rows)}
 
 
+def gap(N):
+    p = R / "market_gap/summary.json"
+    if p.exists():
+        S, src = json.load(open(p)), str(p)
+        N.add("GapMean", S["mean_ratio"], pc, src)
+        N.add("GapFive", S["p05_ratio"], pc, src)
+        N.add("GapMin", S["min_ratio"], pc, src)
+        N.add("GapItems", S["items"], comma, src)
+
+
 def mabsp(N):
     tabs, tests = {}, []
+    gap(N)
     for name, fn in (("mabsp_study", study1), ("mabsp_study2", study2), ("mabsp_study3", study3), ("mabsp_study4", study4)):
         S = load(name)
         if S is not None:
