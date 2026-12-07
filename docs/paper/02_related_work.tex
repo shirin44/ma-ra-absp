@@ -1,82 +1,71 @@
 \section{Related Work}
 \label{sec:related}
 
-Which parts of this problem have already been addressed?
-Four lines of work each cover part of it: shortening the
-context, acquiring more context, measuring what
-compression loses, and deciding when not to act.
+MA-ABSP sits where four lines of work meet: compressing
+the context a model reads, retrieving evidence from long
+inputs, processing long inputs with several agents, and
+coordinating agents through prices.
 
 \paragraph{Context compression.}
+Models do not use all positions of a long context
+equally~\cite{liu2024lost}, and compression shortens the
+input before the model reads it. LLMLingua removes tokens
+that a smaller language model finds
+uninformative~\cite{jiang2023llmlingua}; LLMLingua-2 treats
+compression as token classification~\cite{pan2024llmlingua2};
+LongLLMLingua makes compression question-aware and adds a
+budget controller for long
+inputs~\cite{jiang2024longllmlingua}. AttentionRAG prunes
+retrieved context with attention~\cite{fang2025attentionrag}.
+ABSP~\cite{absp2026}, the method we modify, keeps the words
+that receive the most attention in a separate proxy model,
+without using the query. All of these use a single scorer
+that must read the whole input. Compression can also change
+what a model decides: fluent summaries of financial
+documents can alter downstream
+decisions~\cite{lee2026summaries}, and context compaction can
+drop user constraints~\cite{wang2026compaction}. We measure
+this effect for ABSP before proposing the modification.
+
+\paragraph{Retrieval from long inputs.}
 Retrieval-augmented generation conditions a model on
-external documents~\cite{lewis2020rag}, but models do not
-use all positions in a long context
-equally~\cite{liu2024lost}. Compression shortens the
-input. LLMLingua uses a smaller language model to remove
-less informative tokens~\cite{jiang2023llmlingua}, while
-LLMLingua-2 treats compression as token
-classification~\cite{pan2024llmlingua2}. AttentionRAG
-uses attention to prune retrieved
-context~\cite{fang2025attentionrag}. The method we build
-on, ABSP~\cite{absp2026}, instead scores words using the
-attention of a separate proxy model, without using the
-query. We keep its scoring unchanged and ask what a
-\emph{decision} loses when words are dropped.
+passages selected from a larger
+collection~\cite{lewis2020rag}. Lexical retrieval with
+BM25~\cite{robertson2009bm25} and dense retrieval with
+learned embeddings such as BGE~\cite{xiao2024cpack} are the
+standard ways to select passages. Applied inside one long
+document, they rank its parts by similarity to the
+question. They are strong baselines for our setting, and
+we compare against both: MA-ABSP uses BM25 to rank
+sentences within a chunk, and adds the agents' judgement of
+whether each chunk matters.
 
-\paragraph{Information loss and its consequences.}
-Lee et al.~\cite{lee2026summaries} show that fluent
-compressions of financial documents can change downstream
-decisions. One pattern they identify is
-decontextualization, in which salient evidence is kept
-but separated from its caveats. Wang et
-al.~\cite{wang2026compaction} show that context
-compaction can drop user constraints, and they store
-extracted constraints outside the summary. These studies
-establish that the risk exists. We study a narrower
-setting with executable labels, which lets us restore a
-known critical clause and compare the effect with placebo
-restorations. $\tau$-bench~\cite{yao2024taubench}
-evaluates agents that must follow domain policies while
-interacting with users. Our benchmark is simpler, but it
-controls exactly which clause determines the outcome.
+\paragraph{Multiple agents for long inputs.}
+Chain of Agents splits a long input among worker agents
+that read it in sequence and pass notes forward, and a
+manager answers from the last note~\cite{zhang2024chain}.
+It needs no budget, but the workers run one after another
+and the answer depends on what survives in the notes.
+MA-ABSP's agents work in parallel and never write text: each
+sends a single number, and the decision model reads the
+original sentences that the market buys. Long-input
+benchmarks such as QuALITY~\cite{pang2022quality}, with
+articles of a few thousand words, and
+InfiniteBench~\cite{zhang2024infinitebench}, with novels
+over 100{,}000 tokens, make it possible to test both
+regimes.
 
-\paragraph{Acquiring context when it is needed.}
-FLARE retrieves during generation when the predicted
-continuation contains low-confidence
-tokens~\cite{jiang2023active}. Self-RAG trains a model to
-decide when to retrieve and to critique retrieved
-passages~\cite{asai2023selfrag}. Adaptive-RAG chooses a
-retrieval strategy based on the complexity of the
-question~\cite{jeong2024adaptive}. Chain of Agents passes
-information between agents that read successive parts of
-a long input~\cite{zhang2024chain}. These methods acquire
-or process context to improve generation. Our controller
-instead estimates the reduction in \emph{decision loss}
-and compares it with the token cost. Agent consultation is
-part of our design, but we did not implement or evaluate
-it.
-
-\paragraph{Costs, abstention, and the value of information.}
-Chow~\cite{chow1970optimum} analyzes the trade-off between
-errors and rejections. Selective classification extends
-this idea to the trade-off between risk and
-coverage~\cite{elyaniv2010foundations}, including for deep
-neural networks~\cite{geifman2017selective}. Abstention
-has also been surveyed for language
-models~\cite{wen2024know}. Abstention depends on
-confidence, and modern neural networks can be poorly
-calibrated~\cite{guo2017calibration}. Information value
-theory asks how much information is worth before a
-decision is made~\cite{howard1966information}. We combine
-these ideas: escalation is an action with its own cost,
-and evidence is acquired only when its estimated benefit
-exceeds its token cost.
-
-\paragraph{What remains open.}
-These four lines of work suggest that compression can
-remove important evidence, that systems can acquire more
-context, and that decisions should reflect unequal costs.
-They leave open whether recovering an omitted policy
-clause reduces decision loss enough to justify its cost.
-Answering that question requires precise definitions of a
-critical clause, an error caused by compression, and the
-cost of recovery, which the next section provides.
+\paragraph{Markets and prices for coordination.}
+The Contract Net Protocol allocates tasks among agents
+through announcements and bids~\cite{smith1980contract}, and
+market-oriented programming uses prices to coordinate
+agents that each hold private information~\cite{wellman1993market}.
+Selecting evidence under a budget is a knapsack problem,
+for which ordering items by value per unit of weight is
+the classic greedy rule~\cite{kellerer2004knapsack}. MA-ABSP
+applies these ideas to context compression: each agent's
+private information is how useful its part of the document
+is, and one clearing price allocates the budget. With
+per-agent caps the allocation problem is a polymatroid,
+which is why the price-based rule is optimal for divisible
+evidence (Section~\ref{subsec:properties}).
