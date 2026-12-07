@@ -1,0 +1,33 @@
+{
+ "git": "644521746db0caac48f52c87c8cc92594e7abb1f",
+ "start": "2026-12-07 08:28:11",
+ "device": "cuda",
+ "limit": 2,
+ "data_sha": "d2e646822a3d40dc329e57894d81cf9c527503e963ba06567c3eaaccf78f87fe",
+ "models": {
+  "decider": "Qwen/Qwen2.5-14B-Instruct",
+  "agent": "Qwen/Qwen2.5-3B-Instruct",
+  "small": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dense": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+ },
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "excluded": [],
+ "coa": {
+  "chunk_words": 6000,
+  "note_tokens": 256,
+  "max": 30,
+  "deadline_min": 380,
+  "planned_ids": [
+   "52995_I3M5VUMM_1"
+  ]
+ },
+ "end": "2026-12-07 08:34:00",
+ "counts": {
+  "main": 2,
+  "coa": 1
+ }
+}
