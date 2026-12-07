@@ -35,6 +35,8 @@ SHORT = {ESC: "Always escalate", FULL: "B0: full context", "B1 random": "B1: ran
 BASE = [ESC, FULL, "B1 random", "B2 ABSP", "B4 ABSP + keywords", "B5 ABSP + relevance recovery", P1, P2]
 ABL = [P2, "P2 random acquisition", REL, "P2 no dependency edges", "P2 no escalation"]
 
+from .paper_mabsp import mabsp
+
 
 def jl(p):
     return [json.loads(x) for x in open(p)]
@@ -655,7 +657,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     N, D = Numbers(), P5Data()
-    tabs = {**h1(N), **h2(N, D), **setup(N, D), **h3_assets(N)}
+    tabs = {**h1(N), **h2(N, D), **setup(N, D), **h3_assets(N), **mabsp(N)}
     out = {GEN / "numbers.tex": N.tex(),
            GEN / "numbers.json": json.dumps(N.d, indent=1, sort_keys=True) + "\n",
            **{GEN / f"{k}.tex": v for k, v in tabs.items()}, P5 / "REPORT.md": report(N, D)}
