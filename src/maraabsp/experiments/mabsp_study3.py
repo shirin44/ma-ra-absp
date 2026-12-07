@@ -20,7 +20,7 @@ from .mabsp_study import AGENT, BUDGETS, DECIDER, DEVICE, LABELS3, MAX_SHARE, PO
 from .mabsp_study2 import sentence_means
 
 OUT = "results/mabsp_study3"
-SCORER = "bm25"        # set from study 2's result before this study runs (plans/MA_ABSP_STUDY3.md, section 2); "bm25" or "qabsp"
+SCORER = "bm25"        # fixed by study 2's result (plans/MA_ABSP_STUDY3.md, section 2): market_sent_bm25 68.7 > market_sent_qabsp 66.1 pooled QuALITY accuracy
 RHO = 0.7              # share of the budget spent in round 1
 POLICY3_SHA = "64a99d9e7f4ecc321db963db2f8e7c070142305c258f9a0023024471ad04e97f"   # plans/MA_ABSP_STUDY3.md
 
