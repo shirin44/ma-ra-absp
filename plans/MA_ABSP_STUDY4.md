@@ -99,3 +99,9 @@ reach significance. This is stated now, so that a non-significant result is not 
 - **Which questions it affects:** only the four questions of that one novel; it is the only novel with a sentence over 400 words. For the 165 finished questions the inputs are identical (checked: same sentences and chunks), so those rows stand, and the run resumes from question 166 under the rule in section 6 ("a restart skips finished items"). The meta file records the code version of the resumed part.
 - **Chain of Agents subset:** unchanged (the same planned IDs; the affected novel is in it). The 380-minute limit counts from the start of the resumed run; at about 4.5 minutes per item it does not bind.
 - **Nothing else changes:** data, models, methods, budgets, hypotheses and tests are as pre-registered.
+
+## 9. Amendment 2 (2026-12-07, after the main rows were analysed; concerns only the secondary Chain of Agents subset)
+- **What happened:** the resumed run finished all 229 questions, then stopped at Chain of Agents item 21 of 30: one 6,000-word worker prompt was 12,073 tokens, over the 12,000-token guard on the 3B and 0.5B models. The guard only refuses over-long prompts; it does not change any output. All rows were committed unread (session 25).
+- **Change:** the guard on the 3B and 0.5B models is raised to 16,000 tokens (both models accept 32,768). No finished row changes, because every finished prompt was under 12,000 tokens.
+- **What runs:** only the remaining Chain of Agents items (21 to 30 of the planned IDs, in the planned order); the main rows are complete and are skipped. H11 to H13 do not involve Chain of Agents, and their analysis (already run) is unaffected.
+- **Why it is not a deadline stop:** section 6 sets the subset's size by the 380-minute limit, which was not reached (the subset stopped at about 85 minutes). Completing the planned 30 keeps to that rule.

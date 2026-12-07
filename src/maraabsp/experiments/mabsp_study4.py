@@ -192,7 +192,7 @@ def run(a, study=None, items=None):
         m.setdefault("resumed", []).append({"git": git_rev(), "time": time.strftime("%Y-%m-%d %H:%M:%S")})
         json.dump(m, open(meta, "w"), indent=1)
     st = study or Study4(DecisionModel(DECIDER, LABELS3, max_input_tokens=16000, dtype=torch.bfloat16),
-                         DecisionModel(AGENT, LABELS3, max_input_tokens=12000), DecisionModel(SMALL, LABELS3, max_input_tokens=12000), Dense())
+                         DecisionModel(AGENT, LABELS3, max_input_tokens=16000), DecisionModel(SMALL, LABELS3, max_input_tokens=16000), Dense())
     for name, xs, fn in (("main", items, st.item), ("coa", coa, st.coa)):
         path = out / f"{name}.jsonl"
         done = {json.loads(s)["id"] for s in open(path)} if path.exists() else set()
