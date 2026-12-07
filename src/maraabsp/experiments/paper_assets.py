@@ -488,8 +488,8 @@ def running_example(plt, save):
              (r"$\sigma_2$", "Claims above \\$500 require\nmanagerial authorization."),
              (r"$\sigma_3$", "Emergency medical expenses\nare exempt from $\\sigma_2$.")]
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.75))
-    titles = ("(a) Full policy", "(b) After compression", "(c) After one retrieval")
-    foot = ("Correct: Approve", f"Wrong: {outs[0]} (loss {L['A']['D']})", f"Correct: {outs[1]} (loss {L['A']['A']})")
+    titles = ("(a) Full policy", "(b) After compression", "(c) Critical clause restored")
+    foot = ("Correct: Approve", f"Wrong: {outs[0]}", f"Correct: {outs[1]}")
     for k, ax in enumerate(axes):
         ax.set_xlim(0, 10)
         ax.set_ylim(0, 10)
