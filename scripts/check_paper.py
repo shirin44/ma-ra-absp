@@ -35,6 +35,8 @@ ALLOWED = [
     ("04*", "6", "all-MiniLM-L6-v2 model name"),
     ("04*", "1{,}000", "feature scaling used in the code"),
     ("04*", "7", "7B model name"),
+    ("04*", "400", "chunk size in words (CHUNK_WORDS in feasibility_quality.py)"),
+    ("04*", "0.5", "chunk cap share (MAX_SHARE in mabsp_study.py)"),
     ("05*", "3", "hypothesis name H3"), ("04*", "3", "hypothesis name H3"),
 ] + [("04*", n, "worked example: illustrative probability") for n in ("0.25", "0.70", "0.05", "0.96", "0.03", "0.01")]
 
