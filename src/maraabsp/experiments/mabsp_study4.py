@@ -17,7 +17,7 @@ import torch
 from ..compression.baselines_long import chain_of_agents_mc
 from ..decision.model import DecisionModel
 from .feasibility_auction2 import p_yes
-from .feasibility_quality import ANSWER, ANSWER_SYSTEM, BID, LETTERS, chunks, fetch, keep_words, sentences
+from .feasibility_quality import ANSWER, ANSWER_SYSTEM, BID, CHUNK_WORDS, LETTERS, chunks, fetch, keep_words, sentences
 from .mabsp_study import AGENT, DEVICE, LABELS3, SMALL, bm25_scores, git_rev, top_sentences
 from .mabsp_study2 import sentence_market
 
@@ -41,6 +41,16 @@ def fetch_infbench(path=None):
     return [json.loads(line) for line in raw.decode().split("\n") if line.strip()]
 
 
+def split_long(sents, words=CHUNK_WORDS):
+    """Amendment 1 (plan section 8): a "sentence" longer than one chunk (unpunctuated text) is split into consecutive pieces of
+    at most `words` words, so every chunk fits its agent. Sentences of at most `words` words are unchanged."""
+    out = []
+    for s in sents:
+        w = s.split()
+        out.extend([s] if len(w) <= words else [" ".join(w[k:k + words]) for k in range(0, len(w), words)])
+    return out
+
+
 def to_items(rows):
     """Rows whose answer is exactly one option; the cluster is the novel (SHA-256 of its text). Returns (items, excluded ids)."""
     items, bad, cache = [], [], {}
@@ -51,7 +61,7 @@ def to_items(rows):
             continue
         h = hashlib.sha256(r["context"].encode()).hexdigest()
         if h not in cache:
-            cache = {h: sentences(r["context"])}             # rows of one novel are consecutive; keep one novel in memory
+            cache = {h: split_long(sentences(r["context"]))}             # rows of one novel are consecutive; keep one novel in memory
         items.append({"id": str(r["id"]), "cluster": h[:16], "sents": cache[h], "question": r["input"], "options": r["options"],
                       "qtext": r["input"] + " " + " ".join(r["options"]), "y": r["options"].index(ans)})
     return items, bad
@@ -177,6 +187,10 @@ def run(a, study=None, items=None):
                    "models": {"decider": DECIDER, "agent": AGENT, "small": SMALL, "dense": f"{DENSE}@{DENSE_REV}"}, "budgets": BUDGETS4,
                    "excluded": bad, "coa": {"chunk_words": COA_CHUNK, "note_tokens": COA_NOTE, "max": COA_MAX, "deadline_min": COA_DEADLINE_MIN,
                                             "planned_ids": [x["id"] for x in coa]}}, open(meta, "w"), indent=1)
+    else:                                                      # a restart: record which code finished the run
+        m = json.load(open(meta))
+        m.setdefault("resumed", []).append({"git": git_rev(), "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+        json.dump(m, open(meta, "w"), indent=1)
     st = study or Study4(DecisionModel(DECIDER, LABELS3, max_input_tokens=16000, dtype=torch.bfloat16),
                          DecisionModel(AGENT, LABELS3, max_input_tokens=12000), DecisionModel(SMALL, LABELS3, max_input_tokens=12000), Dense())
     for name, xs, fn in (("main", items, st.item), ("coa", coa, st.coa)):

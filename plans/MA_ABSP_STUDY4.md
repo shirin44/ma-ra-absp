@@ -92,3 +92,10 @@ reach significance. This is stated now, so that a non-significant result is not 
 ## 7. What would count as success
 - **H11 and H12 supported:** the multi-agent market is the best way tested to fit a novel into a small decider budget, beyond lexical retrieval.
 - **H11 supported but not H12:** compression by selection works, but the agents add nothing over BM25 at this length. This is reported as such.
+
+## 8. Amendment 1 (2026-12-07, before any study 4 row was read)
+- **What happened:** session 24 stopped at question 166 of 229. That novel's text contains a "sentence" of 12,913 words (unpunctuated text that the sentence splitter could not divide), so a 400-word chunk could not be formed and the 3B bidder's prompt was 12,299 tokens, over its limit. The code refuses to truncate silently, so the run stopped. The 165 finished rows were committed unread (`results/mabsp_study4_crashed/`, with the log).
+- **Change:** a sentence longer than one chunk (400 words) is split into consecutive pieces of at most 400 words (`split_long`, tested). Only the sentence splitter's output changes, for every method alike.
+- **Which questions it affects:** only the four questions of that one novel; it is the only novel with a sentence over 400 words. For the 165 finished questions the inputs are identical (checked: same sentences and chunks), so those rows stand, and the run resumes from question 166 under the rule in section 6 ("a restart skips finished items"). The meta file records the code version of the resumed part.
+- **Chain of Agents subset:** unchanged (the same planned IDs; the affected novel is in it). The 380-minute limit counts from the start of the resumed run; at about 4.5 minutes per item it does not bind.
+- **Nothing else changes:** data, models, methods, budgets, hypotheses and tests are as pre-registered.

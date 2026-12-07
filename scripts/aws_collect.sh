@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 . ./.aws_session
 export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=
 aws sts get-caller-identity >/dev/null 2>&1 || { echo "AWS sign-in has expired: run aws sso login --profile ${AWS_PROFILE:-AISI}"; exit 2; }
-OPTS=(-i "$HOME/.ssh/aisi-gpu-key.pem" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=15 -o ConnectionAttempts=3)
+OPTS=(-i "$HOME/.ssh/aisi-gpu-key.pem" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts_maraabsp" -o ConnectTimeout=15 -o ConnectionAttempts=3 -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
 HOST=ubuntu@$IP
 FETCH=.aws_fetch/$(basename "$BACKUP")
 state() { aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].State.Name' --output text 2>/dev/null || echo unknown; }

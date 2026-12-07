@@ -71,3 +71,11 @@ def test_run_and_report(tmp_path, monkeypatch):
     mabsp4_report.main()
     s = json.load(open(out / "report/summary.json"))
     assert set(s["tests"]) == {"H11", "H12", "H13"} and s["novels"] == 4 and np.isfinite(s["cost"]["proxy_market"])
+
+
+def test_split_long_only_touches_overlong_sentences():
+    short = ["one two three", " ".join(["w"] * 400)]
+    assert m4.split_long(short) == short
+    out = m4.split_long(["a b", " ".join(str(k) for k in range(950))])
+    assert out[0] == "a b" and [len(x.split()) for x in out[1:]] == [400, 400, 150]
+    assert " ".join(out[1:]).split() == [str(k) for k in range(950)]
