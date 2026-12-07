@@ -311,4 +311,4 @@ re-test case that meets the fixed rule in `real_case()`.
 
 ## Next steps
 See `MORNING_REPORT.md` for the results, open decisions and anything that could not be done.
-| 21 (MA-ABSP study 2, sentence market, `DATA=mabsp2`, g6e.xlarge, `JOB_MAX=150m MAX_MIN=170`) | 2026-12-06 (UTC) | in progress | **Pre-registered study 2** (`plans/MA_ABSP_STUDY2.md`); unattended; rows saved per item | running | not known yet (estimate about $2.5) |
+| 21 (MA-ABSP study 2, sentence market, `DATA=mabsp2`, g6e.xlarge, `JOB_MAX=150m MAX_MIN=170`) | not launched yet | | **Pre-registered study 2** (`plans/MA_ABSP_STUDY2.md`); waiting for the AWS sign-in (expired at about 6:50 am local) | stopped (not started) | estimate about $2.5 |
