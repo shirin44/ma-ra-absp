@@ -30,7 +30,7 @@ PASSAGE_WORDS = 100                         # dense retrieval unit (sentence-ali
 COA_CHUNK, COA_NOTE, COA_MAX, COA_DEADLINE_MIN = 6000, 256, 30, 380
 INF_URL = ("https://huggingface.co/datasets/xinrongzhang2022/InfiniteBench/resolve/"
            "90f0394333616266d9fe85824ceaf505093cbaa5/longbook_choice_eng.jsonl")
-INF_SHA = None                              # set in plans/MA_ABSP_STUDY4.md before the main session
+INF_SHA = "d2e646822a3d40dc329e57894d81cf9c527503e963ba06567c3eaaccf78f87fe"   # plans/MA_ABSP_STUDY4.md (Hugging Face LFS oid)
 MAIN_METHODS = ("market", "market_05b", "trunc_middle", "bm25", "dense", "bids_only")
 
 

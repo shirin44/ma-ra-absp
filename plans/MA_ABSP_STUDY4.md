@@ -13,19 +13,20 @@ bidders. There, every agent reads one part, no agent reads everything, and one p
 With hundreds of chunks, lexical matches spread across the whole book (character names recur everywhere). The agents' bids act as
 a chunk-level filter that BM25 alone does not have.
 
-**Question:** when the document is about 8 to 175 times longer than the evidence budget, does the sentence market beat the standard ways
+**Question:** when the document is about 7 to 280 times longer than the evidence budget, does the sentence market beat the standard ways
 of fitting a long document into a short context?
 
 ## 2. Data (never used before)
 - **InfiniteBench (∞Bench) En.MC** (`longbook_choice_eng.jsonl`, Zhang et al., ACL 2024; Apache-2.0)
-  - Hugging Face `xinrongzhang2022/InfiniteBench`, commit `90f0394333616266d9fe85824ceaf505093cbaa5`, SHA-256 `<filled in below>`.
+  - Hugging Face `xinrongzhang2022/InfiniteBench`, commit `90f0394333616266d9fe85824ceaf505093cbaa5`, SHA-256 `d2e646822a3d40dc329e57894d81cf9c527503e963ba06567c3eaaccf78f87fe` (equal to the file's Hugging Face LFS oid; checked).
   - 229 multiple-choice questions (four options) about long novels, averaging 184K tokens.
   - Character names in the novels are replaced (visible in the data).
 - **Items:**
   - Every row whose `answer` is exactly one of its `options` is used.
   - Rows that fail this are excluded and counted.
   - The gold label is the index of the answer in `options`.
-- **Cluster:** the novel, identified by the SHA-256 of `context`. There are about 4 questions per novel.
+- **Cluster:** the novel, identified by the SHA-256 of `context`.
+- **Format check (no model run):** 229 rows, none excluded, 58 novels; 55,395 to 560,303 words per novel (median 115,720) with the study's sentence splitter.
 
 The file is fetched at run time and checked against the SHA-256 above. It is not stored in the repository.
 
@@ -40,7 +41,7 @@ The file is fetched at run time and checked against the SHA-256 above. It is not
 The decider prompt is unchanged from studies 1 to 3: the QuALITY answer prompt, answering one letter, with option log-probabilities.
 
 ## 4. Methods
-**Evidence budgets B:** 2,000, 4,000 and 8,000 words (about 0.6% to 12% of a novel; the novels have about 66,000 to 350,000 words). Every method's evidence is rendered in source order.
+**Evidence budgets B:** 2,000, 4,000 and 8,000 words (about 0.4% to 14% of a novel). Every method's evidence is rendered in source order.
 
 | Name | What it does |
 |---|---|
@@ -59,7 +60,7 @@ The decider prompt is unchanged from studies 1 to 3: the QuALITY answer prompt, 
 - **H12:** `market` − `bm25` > 0. The agents' bids add to lexical retrieval when the document is very long.
 - **H13:** `market` − `dense` > 0. The market beats standard dense retrieval.
 
-**Power:** with about 58 novels, the smallest reliably detectable pooled difference is roughly 5 points. Smaller real effects may not
+**Power:** with 58 novels, the smallest reliably detectable pooled difference is roughly 5 points. Smaller real effects may not
 reach significance. This is stated now, so that a non-significant result is not read as evidence of no effect.
 
 **Secondary (no claims):**
