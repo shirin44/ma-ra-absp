@@ -1,6 +1,8 @@
 """Paper macros and tables for the MA-ABSP studies 1 to 4, read only from each study's report/summary.json.
 Called by paper_assets.main(); nothing here is typed by hand. Study 4 assets appear once its summary exists."""
 import json
+
+import numpy as np
 import pathlib
 
 R = pathlib.Path("results")
@@ -152,6 +154,11 @@ def study4(N, S, tests):
     src = "results/mabsp_study4/report/summary.json"
     N.add("SfourQ", S["questions"], comma, src)
     N.add("SfourNovels", S["novels"], comma, src)
+    rows4 = [json.loads(line) for line in open("results/mabsp_study4/main.jsonl")]
+    nov = {r["cluster"]: r for r in rows4}.values()             # one row per novel
+    N.add("SfourWordsMin", min(r["words"] for r in nov) / 1000, lambda x: f"{x:.0f}{{,}}000", "results/mabsp_study4/main.jsonl")
+    N.add("SfourWordsMax", max(r["words"] for r in nov) / 1000, lambda x: f"{x:.0f}{{,}}000", "results/mabsp_study4/main.jsonl")
+    N.add("SfourMedianAgents", float(np.median([r["chunks"] for r in nov])), comma, "results/mabsp_study4/main.jsonl")
     for h, nm in (("H11", "SfourHeleven"), ("H12", "SfourHtwelve"), ("H13", "SfourHthirteen")):
         diff(N, nm, S["tests"][h], src)
     A = S["accuracy"]
@@ -160,8 +167,35 @@ def study4(N, S, tests):
     budgets = sorted({k.split("@")[1] for k in A if "@" in k}, key=int)
     rows = [[lab] + [pc(A[f"{k}@{b}"]["est"]) for b in budgets] + [pc(A[k]["est"])] for k, lab in names]
     rows.append(["Question only (no text)"] + ["--"] * len(budgets) + [pc(A["none"]["est"])])
-    for k, nm in (("market", "Market"), ("trunc_middle", "Trunc"), ("bm25", "Bm"), ("dense", "Dense"), ("none", "None")):
+    for k, nm in (("market", "Market"), ("market_05b", "Small"), ("trunc_middle", "Trunc"), ("bm25", "Bm"), ("dense", "Dense"),
+                  ("bids_only", "Bids"), ("none", "None")):
         N.add("SfourAcc" + nm, A[k]["est"], pc, src)
+    sec = S["secondary"]
+    diff(N, "SfourBidsMinusMarket", sec["bids_only - market"], src)
+    diff(N, "SfourSmallMinusMarket", sec["market_05b - market"], src)
+    diff(N, "SfourSmallMinusBm", sec["market_05b - bm25"], src)
+    nw = S["none_wrong"]
+    N.add("SfourNoneWrongQ", nw["questions"], comma, src)
+    diff(N, "SfourNoneWrongBm", nw["market - bm25"], src)
+    diff(N, "SfourNoneWrongDense", nw["market - dense"], src)
+    pb = S["per_budget"]
+    diff(N, "SfourDenseAtEight", pb["market - dense @8000"], src)
+    t3 = S["length_thirds"]["third3"]
+    N.add("SfourLongQ", t3["questions"], comma, src)
+    N.add("SfourLongMin", S["length_thirds"]["third2"]["words_max"], comma, src)
+    for k, nm in (("market", "Market"), ("bm25", "Bm"), ("dense", "Dense"), ("trunc_middle", "Trunc")):
+        N.add("SfourLong" + nm, t3[k]["est"], pc, src)
+    C = S["chain_of_agents"]
+    N.add("SfourCoaQ", C["questions"], comma, src)
+    N.add("SfourCoaAcc", C["chain_of_agents"]["est"], pc, src)
+    N.add("SfourCoaMarket", C["market"]["est"], pc, src)
+    diff(N, "SfourCoaDiff", C["market - chain_of_agents"], src)
+    N.add("SfourCoaTokens", C["agent_tokens"], comma, src)
+    K = S["cost"]
+    N.add("SfourDeciderTokens", K["decider_tokens"]["market"], comma, src)
+    N.add("SfourBidTokens", K["bid_tokens_3b"], comma, src)
+    N.add("SfourComputeShare", K["proxy_market"] / K["proxy_decider_reads_all"], pc, src)
+    N.add("SfourComputeShareSmall", K["proxy_market_05b"] / K["proxy_decider_reads_all"], pc, src)
     tests += [("H11", "sentence market $-$ middle truncation (study 4)", S["tests"]["H11"]),
               ("H12", "sentence market $-$ BM25 sentences (study 4)", S["tests"]["H12"]),
               ("H13", "sentence market $-$ dense retrieval (study 4)", S["tests"]["H13"])]

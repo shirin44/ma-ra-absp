@@ -1304,6 +1304,291 @@
   "text": "480",
   "value": 480
  },
+ "SfourAccBids": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "80.6",
+  "value": 0.8064046579330423
+ },
+ "SfourAccBm": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "71.6",
+  "value": 0.7161572052401747
+ },
+ "SfourAccDense": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "74.4",
+  "value": 0.7438136826783114
+ },
+ "SfourAccMarket": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "78.2",
+  "value": 0.7816593886462883
+ },
+ "SfourAccNone": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "35.8",
+  "value": 0.35807860262008734
+ },
+ "SfourAccSmall": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "76.6",
+  "value": 0.7656477438136827
+ },
+ "SfourAccTrunc": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "51.2",
+  "value": 0.512372634643377
+ },
+ "SfourBidTokens": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "217{,}032",
+  "value": 217032.096069869
+ },
+ "SfourBidsMinusMarket": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+2.5}",
+  "value": 0.02474526928675401
+ },
+ "SfourBidsMinusMarketHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+5.4}",
+  "value": 0.054093567251462
+ },
+ "SfourBidsMinusMarketLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{-0.4}",
+  "value": -0.004347826086956519
+ },
+ "SfourCoaAcc": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "45.0",
+  "value": 0.45
+ },
+ "SfourCoaDiff": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+35.0}",
+  "value": 0.35
+ },
+ "SfourCoaDiffHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+53.3}",
+  "value": 0.5333333333333334
+ },
+ "SfourCoaDiffLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+16.7}",
+  "value": 0.16666666666666669
+ },
+ "SfourCoaMarket": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "80.0",
+  "value": 0.8
+ },
+ "SfourCoaQ": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "20",
+  "value": 20
+ },
+ "SfourCoaTokens": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "178{,}324",
+  "value": 178323.75
+ },
+ "SfourComputeShare": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "24.3",
+  "value": 0.24267710388357427
+ },
+ "SfourComputeShareSmall": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "6.4",
+  "value": 0.06418857881953212
+ },
+ "SfourDeciderTokens": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "6{,}162",
+  "value": 6161.842794759826
+ },
+ "SfourDenseAtEight": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+0.9}",
+  "value": 0.008733624454148471
+ },
+ "SfourDenseAtEightHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+3.9}",
+  "value": 0.0391304347826087
+ },
+ "SfourDenseAtEightLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{-2.2}",
+  "value": -0.021739130434782608
+ },
+ "SfourHeleven": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+26.9}",
+  "value": 0.26928675400291124
+ },
+ "SfourHelevenHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+32.8}",
+  "value": 0.32751091703056767
+ },
+ "SfourHelevenLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+21.0}",
+  "value": 0.21037037037037035
+ },
+ "SfourHthirteen": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+3.8}",
+  "value": 0.03784570596797671
+ },
+ "SfourHthirteenHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+6.9}",
+  "value": 0.06896551724137931
+ },
+ "SfourHthirteenLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+0.9}",
+  "value": 0.008732675147142583
+ },
+ "SfourHtwelve": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+6.6}",
+  "value": 0.06550218340611355
+ },
+ "SfourHtwelveHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+10.7}",
+  "value": 0.10719530102790015
+ },
+ "SfourHtwelveLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+2.6}",
+  "value": 0.02631578947368421
+ },
+ "SfourLongBm": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "65.8",
+  "value": 0.6578947368421053
+ },
+ "SfourLongDense": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "71.1",
+  "value": 0.7105263157894737
+ },
+ "SfourLongMarket": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "75.9",
+  "value": 0.7587719298245613
+ },
+ "SfourLongMin": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "156{,}823",
+  "value": 156823.0
+ },
+ "SfourLongQ": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "76",
+  "value": 76
+ },
+ "SfourLongTrunc": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "48.7",
+  "value": 0.4868421052631579
+ },
+ "SfourMedianAgents": {
+  "source": "results/mabsp_study4/main.jsonl",
+  "text": "307",
+  "value": 307.0
+ },
+ "SfourNoneWrongBm": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+7.0}",
+  "value": 0.07029478458049887
+ },
+ "SfourNoneWrongBmHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+12.1}",
+  "value": 0.12056737588652482
+ },
+ "SfourNoneWrongBmLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+1.9}",
+  "value": 0.018779342723004695
+ },
+ "SfourNoneWrongDense": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+2.5}",
+  "value": 0.024943310657596373
+ },
+ "SfourNoneWrongDenseHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+6.6}",
+  "value": 0.06578947368421052
+ },
+ "SfourNoneWrongDenseLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{-1.4}",
+  "value": -0.014184397163120565
+ },
+ "SfourNoneWrongQ": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "147",
+  "value": 147
+ },
+ "SfourNovels": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "58",
+  "value": 58
+ },
+ "SfourQ": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "229",
+  "value": 229
+ },
+ "SfourSmallMinusBm": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+4.9}",
+  "value": 0.049490538573508006
+ },
+ "SfourSmallMinusBmHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+8.3}",
+  "value": 0.08333333333333333
+ },
+ "SfourSmallMinusBmLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+1.9}",
+  "value": 0.018922852983988356
+ },
+ "SfourSmallMinusMarket": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{-1.6}",
+  "value": -0.01601164483260553
+ },
+ "SfourSmallMinusMarketHi": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{+1.4}",
+  "value": 0.014492753623188408
+ },
+ "SfourSmallMinusMarketLo": {
+  "source": "results/mabsp_study4/report/summary.json",
+  "text": "\\ensuremath{-4.6}",
+  "value": -0.046376811594202906
+ },
+ "SfourWordsMax": {
+  "source": "results/mabsp_study4/main.jsonl",
+  "text": "560{,}000",
+  "value": 560.303
+ },
+ "SfourWordsMin": {
+  "source": "results/mabsp_study4/main.jsonl",
+  "text": "55{,}000",
+  "value": 55.395
+ },
  "SixCalN": {
   "source": "results/phase6/qwen7b_p6/calibration.jsonl",
   "text": "60",

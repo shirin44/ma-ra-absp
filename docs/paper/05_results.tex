@@ -1,11 +1,13 @@
 \section{Results}
 \label{sec:results}
 
-We report one preliminary hypothesis and three
+We report one preliminary hypothesis and four
 pre-registered studies. H1 asks whether ABSP compression
 changes decisions at all. Studies~1 to~3 then test
-MA-ABSP against ABSP and the strongest alternatives, each
-on data that no earlier experiment had used.
+MA-ABSP against ABSP and the strongest alternatives on
+documents the decision model could read whole, and
+study~4 tests it on novels that it cannot. Each study
+used data that no earlier experiment had used.
 
 \subsection{Evaluation Design}
 \label{subsec:evaluation_design}
@@ -22,26 +24,33 @@ long ones, generated with new random seeds for each study.
 \emph{QuALITY}~\cite{pang2022quality} contains
 multiple-choice questions on English articles of several
 thousand words. Each study uses articles that no earlier
-study used.
+study used. \emph{InfiniteBench En.MC}~\cite{zhang2024infinitebench}
+(study~4) contains multiple-choice questions on novels of
+\SfourWordsMin{} to \SfourWordsMax{} words.
 
 \paragraph{Models.}
 The decision model is
 Qwen2.5-7B-Instruct~\cite{qwen2024technical}; it answers by
 the highest next-token probability over the option
 letters. The bidding agents are Qwen2.5-3B-Instruct, and
-study~1 also tests Qwen2.5-0.5B-Instruct bidders. ABSP uses
+studies~1 and~4 also test Qwen2.5-0.5B-Instruct bidders.
+In study~4 the decision model is Qwen2.5-14B-Instruct,
+because the novels require a stronger reader. ABSP uses
 DistilGPT2 as its proxy model with windows of
 \SetWindow{} tokens, as in the original
 work~\cite{absp2026}.
 
 \paragraph{Budgets and baselines.}
 Every compression method keeps the same number of words:
-10\%, 20\% or 30\% of the document. We compare with ABSP,
+10\%, 20\% or 30\% of the document in studies~1 to~3,
+and a fixed 2{,}000, 4{,}000 or 8{,}000 words in study~4. We compare with ABSP,
 a question-aware variant of ABSP in which the question and
 options attend to the document (the single-agent version
 of our scorer), LLMLingua-2~\cite{pan2024llmlingua2}, BM25
 sentence retrieval~\cite{robertson2009bm25}, Chain of
-Agents~\cite{zhang2024chain}, and the full document.
+Agents~\cite{zhang2024chain}, and the full document; study~4
+adds middle truncation and dense passage retrieval with
+BGE~\cite{xiao2024cpack}.
 
 \paragraph{Protocol and statistics.}
 Each study was pre-registered before it ran: the data, the
@@ -356,3 +365,74 @@ of study~2: the one-round sentence market beat BM25 by
 \SthreeVsBmQ{} points (\SthreeVsBmQLo{} to
 \SthreeVsBmQHi{}), a secondary comparison. The final method
 is therefore the one-round sentence market.
+
+\subsection{Study 4: Documents Too Long for the Decision Model}
+\label{subsec:study4}
+
+Studies~1 to~3 compressed articles that the decision model
+could also read whole. Study~4 tests the setting the
+multi-agent design is meant for: documents far longer
+than the decision model can read. It used all \SfourQ{}
+questions of InfiniteBench
+En.MC~\cite{zhang2024infinitebench}, multiple-choice
+questions on \SfourNovels{} novels of \SfourWordsMin{} to
+\SfourWordsMax{} words, with none excluded. The decision model
+was Qwen2.5-14B-Instruct, given at most 2{,}000, 4{,}000
+or 8{,}000 words of evidence. The 3B agents each held 400
+words, so a median novel had \SfourMedianAgents{} agents. The
+baselines were the three standard ways to fit a long
+document into a short context: keeping its beginning and
+end (middle truncation), BM25 sentence retrieval, and dense
+retrieval of 100-word passages with
+BGE~\cite{xiao2024cpack} (Table~\ref{tab:s4}).
+
+\begin{table}[t]
+\centering
+\caption{Study 4: accuracy (\%) on InfiniteBench En.MC by
+evidence budget (words) and pooled over budgets.}
+\label{tab:s4}
+\small
+\resizebox{\linewidth}{!}{\input{generated/tab_mabsp_s4}}
+\end{table}
+
+All three primary tests were supported. The sentence
+market beat middle truncation by \SfourHeleven{} points
+(\SfourHelevenLo{} to \SfourHelevenHi{}; H11), BM25 by
+\SfourHtwelve{} points (\SfourHtwelveLo{} to
+\SfourHtwelveHi{}; H12), and dense retrieval by
+\SfourHthirteen{} points (\SfourHthirteenLo{} to
+\SfourHthirteenHi{}; H13). Without any text the decision
+model answered \SfourAccNone{}\% correctly; with the
+market's evidence it answered \SfourAccMarket{}\%. On the
+\SfourLongQ{} questions about the longest third of the
+novels (over \SfourLongMin{} words), the market reached
+\SfourLongMarket{}\%, against \SfourLongDense{}\% for dense
+retrieval and \SfourLongBm{}\% for BM25.
+
+The secondary comparisons qualify these results in three
+ways. First, the advantage over dense retrieval was
+concentrated at the smaller budgets: at 8{,}000 words it
+was \SfourDenseAtEight{} points (\SfourDenseAtEightLo{} to
+\SfourDenseAtEightHi{}). Second, ranking sentences by the
+agents' bids alone, without BM25 within each chunk,
+reached \SfourAccBids{}\%, \SfourBidsMinusMarket{} points
+above the full market (\SfourBidsMinusMarketLo{} to
+\SfourBidsMinusMarketHi{}); on novels, the agents'
+judgement of which chunks matter carries most of the
+value. Third, 0.5B agents lost little
+(\SfourSmallMinusMarket{} points, \SfourSmallMinusMarketLo{}
+to \SfourSmallMinusMarketHi{}) and still beat BM25 by
+\SfourSmallMinusBm{} points (\SfourSmallMinusBmLo{} to
+\SfourSmallMinusBmHi{}). On the first question of each of
+\SfourCoaQ{} novels, Chain of Agents answered
+\SfourCoaAcc{}\% correctly against \SfourCoaMarket{}\% for
+the market on the same questions.
+
+Reading cost was modest. The decision model read about
+\SfourDeciderTokens{} tokens per question. The agents
+together read the novel once, about \SfourBidTokens{}
+tokens, but they are 3B models; counting compute as
+parameters times tokens, MA-ABSP used \SfourComputeShare{}\%
+of the compute that the 14B model would need to read each
+novel whole, and \SfourComputeShareSmall{}\% with 0.5B
+agents.
