@@ -1,26 +1,27 @@
 \begin{abstract}
-Large language models can decide whether a request
-complies with a written policy. Compressing that policy
-shortens the prompt, but it can remove a clause that
-determines the decision. We treat compressed decision
-making as a sequential problem: a controller either acts,
-possibly by escalating to a person, or pays to recover
-omitted evidence. Our method combines dependency-aware
-compression, asymmetric decision costs, and a learned
-estimate of when recovery helps. We evaluate it on
-synthetic policies with executable labels. In a registered
-re-test on \HoneN{} cases, attention-based compression
-caused errors in \HoneEcompSix{}--\HoneEcompTwo{}\% of cases.
-As a diagnostic, restoring the critical clauses corrected
-\HoneOracleTwo{}--\HoneOracleFour{}\% of matched errors,
-against \HoneConstraintSix{}--\HoneConstraintTwo{}\% for
-non-critical constraints. Our second hypothesis was not
-supported. In one frozen test on \HtwoN{} cases, learned
-acquisition beat always escalating, but not clearly the
-same compression without acquisition: at 50\% coverage,
-the loss difference was $\HtwoCheckTwo{}$ (95\% interval
-$[\HtwoCheckTwoLo{}, \HtwoCheckTwoHi{}]$). It used
-\HtwoExtraA{} more tokens per request than full context.
-The main limitation is that these policies are short and
-synthetic.
+A language model that decides from a long document often
+reads a compressed version of it, and compression can drop
+the one passage the decision depends on. We first show this
+for attention-based selective pruning (ABSP): on synthetic
+policies with executable labels, ABSP caused decision errors
+in \HoneEcompSix{}--\HoneEcompTwo{}\% of cases, and restoring
+the omitted critical clauses corrected more of them than
+restoring other text. We then propose MA-ABSP, which
+replaces ABSP's single scorer with a market. The document is
+divided among agents; each agent reads only its part and the
+question and submits one bid, and a clearing rule buys the
+most valuable sentences under a word budget, with a cap per
+agent. We prove that this rule solves the divisible
+selection problem exactly, with one price per word and a rent
+per agent, and that whole sentences lose at most a bounded
+factor; on real data it reached \GapMean{}\% of the optimum.
+In four pre-registered studies on unseen data, MA-ABSP beat
+ABSP by \SoneHfour{} points of accuracy on QuALITY, kept
+\SoneHfive{} points more of the critical policy clauses, and
+beat BM25 retrieval by \StwoHseven{} points. On novels of up
+to \SfourWordsMax{} words, given to a 14B model as at most
+8{,}000 words of evidence, it beat middle truncation, BM25
+and dense retrieval by \SfourHeleven{}, \SfourHtwelve{} and
+\SfourHthirteen{} points. A second round of bidding did not
+help.
 \end{abstract}

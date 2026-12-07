@@ -1,196 +1,116 @@
 \section{Discussion}
 \label{sec:discussion}
 
-Why can restoring a clause correct an error while a
-learned controller brings no clear improvement? The two
-experiments answer different questions. H1 asks whether
-the right clause helps when it is \emph{known}. H2 asks
-whether a system can decide, without that knowledge, when
-finding more evidence is worth its cost.
+The four studies support one claim and reject another.
+Dividing a document among agents that bid for a shared
+budget chooses better evidence than a single scorer or a
+retriever. Letting the agents interact further does not.
 
-\paragraph{What H1 shows.}
-The H1 errors are consistent with the running example:
-compression can remove a clause that the decision needs.
-At each ratio, the 95\% interval for the difference
-between the oracle and the constraint placebo lies above
-zero. That comparison controls for the possibility that
-any constraint clause would help equally. The oracle still
-uses gold labels to choose the clauses, so it is an upper
-bound for diagnosis. It does not show that a controller
-can find them.
+\paragraph{What the agents contribute.}
+Three comparisons isolate the agents from the relevance
+score they are combined with. In study~1, the word market
+beat question-aware ABSP, the same scorer without agents,
+by \SoneCredit{} points; in study~2, the sentence market
+beat its own ABSP relevance score by \StwoHeight{} points
+and its own BM25 score by \StwoHseven{}; and study~3
+replicated the BM25 comparison on new articles
+(\SthreeVsBmQ{} points). Each agent sees its chunk in full
+and judges it as a whole, which a sentence-level score
+cannot do: a chunk can be relevant because of an event,
+a character or a condition that no single sentence names
+in the question's words. On novels this judgement
+mattered most. Ranking sentences by the bids alone was
+\SfourBidsMinusMarket{} points above the full market
+(\SfourBidsMinusMarketLo{} to \SfourBidsMinusMarketHi{}),
+a secondary result that suggests the within-chunk BM25
+score adds little once hundreds of agents compete.
 
-\paragraph{Why acquisition was rare.}
-The learned controller acquired evidence in
-\AcqCasesPct{}\% of test cases. Three observations are
-consistent with this, although no experiment isolates
-their effects:
-\begin{enumerate}[leftmargin=*]
-    \item \emph{Few acquisitions changed the loss.} In
-    \TargetZero{}\% of the training examples, the realized
-    loss did not change. It improved in only
-    \TargetPositive{}\% and worsened in
-    \TargetNegative{}\%. The selected utility model
-    improved little on predicting zero: its development
-    error was \DevMseTrees{}, compared with \DevMseZero{}.
-    \item \emph{There was less to recover.} H2 starts from
-    dependency-aware compression, not from the word-level
-    ABSP used in H1. On \DiagN{} training and development
-    cases, this compression omitted \DiagDroppedTwo{},
-    \DiagDroppedFour{}, and \DiagDroppedSix{} gold-critical
-    spans at $r=0.2$, $0.4$, and $0.6$.
-    \item \emph{Each step had a cost.} An acquisition must
-    reduce the estimated loss by more than its token
-    cost. Reducing this cost, including setting $\lambda=0$,
-    was tested as a sensitivity check. It did not determine
-    the verdict.
-\end{enumerate}
+\paragraph{Why the market, and not a ranking.}
+Sorting sentences by density is the classic greedy rule
+for a knapsack~\cite{kellerer2004knapsack}. The cap per
+agent is what makes it a market: without it, a few
+confident agents would take the whole budget, and with it
+the problem becomes a polymatroid, for which the greedy
+rule is exact in the divisible case
+(Proposition~\ref{prop:lp}). The dual explains the
+mechanism: one price per word clears the budget, and a
+rent per agent prices its cap, so the agents never need to
+see each other's text. With whole sentences the loss is
+small in practice: the market reached \GapMean{}\% of the
+optimum of the relaxation on study~3's data. These
+guarantees concern the values the agents report, not
+accuracy; a bid that misjudges its chunk is allocated
+optimally but wrongly.
 
-When the controller did act, it sometimes helped. In an
-exploratory comparison with the same compression without
-acquisition, it changed \ChangedCases{} decisions:
-\ChangedBetter{} became correct and \ChangedWorse{} became
-incorrect. This count is too small, and was not planned,
-to support a claim of improvement. The difference in loss
-at 50\% coverage is $\HtwoCheckTwo{}$, and its interval
-includes zero. The ablation without dependency edges had a
-lower observed loss than the controller
-(\LossNoEdges{} compared with \LossPTwo{}). We did not test
-this difference, but it gives no support for a benefit
-from predicted edges in this setting.
+\paragraph{Why more interaction did not help.}
+Study~1's second round of bidding lowered accuracy, and
+study~3's adaptive second round was never selected on the
+QuALITY tuning articles. Running it always cost about
+\SthreeAgentTokens{} additional agent tokens per question
+and changed accuracy by \SthreeAlwaysQ{} points. A
+plausible reason is that the first round already uses the
+information that matters: each agent's bid is a
+judgement of its own chunk, and seeing the first market's
+outcome gives it little new information about that chunk.
+Interaction may help when agents hold complementary
+evidence that is useful only in combination, which our
+questions rarely required.
 
-\paragraph{Why H3 is uninformative.}
-H3 tested Decide--Challenge on long policies, but it
-cannot answer its question. With the frozen temperatures,
-every method escalated all \HthreeN{} cases, including full
-context. All losses were therefore equal, and the
-ABSP-to-oracle gap was zero. We recorded this risk from
-the calibration cases before the test. Two further
-features of the run limit what it can show. First, the
-decider proposed escalation in every case, and
-challengers flagged spans in only \SixFlagCases{} case.
-Second, dependency-aware compression omitted only
-\SixLostCritical{} gold-critical spans across the test,
-so the challengers had almost nothing critical to
-recover. H3 is therefore not evidence for or against
-challengers. Its clearest result is cost: DC used more
-tokens per request than full context in both views. The
-exploratory argmax analysis suggests that a recovered
-critical clause can matter on long policies, but it does
-not test an argmax version of DC.
-
-\paragraph{What the costs mean.}
-Being safer than always escalating is a useful check, but
-a limited one. The controller decided \CovPTwo{}\% of
-cases without escalation, and it made \PTwoDecidesD{}
-denials but only \PTwoDecidesA{} approvals. Most cases
-still required a person. This cost-sensitive rule can
-reduce loss largely by issuing low-risk denials, so loss
-must be read together with coverage.
-
-The controller also cost more than full context. At
-$r=0.2$, it processed \TokAPTwo{} tokens per request in
-view~(a), compared with \TokAFull{} for full context. In
-view~(b), which assumes that the ABSP score is already
-cached, it processed \TokBPTwo{}. Its sentence encoder
-alone processed \EncoderTokens{} tokens per request.
-
-ABSP without the encoder behaves differently. It used
-\TokBAbsp{} tokens in view~(b), fewer than full context.
-Its mean cost falls below full context once at least
-\BreakEvenAbspTwo{} requests share a policy. However, its
-observed loss was higher (\LossAbsp{} compared with
-\LossFull{}), so the lower token count alone does not show
-an overall benefit. The benchmark does not measure how
-often requests share a policy. View~(b) was added after
-the re-test token table had been seen and does not replace
-view~(a).
-
-\paragraph{A check that could not fail.}
-The original design escalated when the dependency check
-found a predicted dependency missing from the evidence.
-Under closure selection, every such dependency is kept, so
-the check always passes. It passed in all \VerifyChecks{}
-checks on the training and development rollouts. In the
-final test, it recorded no failures for the controller
-under the default costs at any ratio. This does not mean
-that the predicted dependencies are correct: the check
-cannot see a dependency that the extractor missed.
-Hard links between omitted and retained spans were also
-rare. None of \DiagStart{} actions available at the start
-had one, compared with \DiagNextLinked{} of \DiagNext{}
-actions available after one step. These diagnostics use
-approximate prompt lengths to decide which actions fit the
-budget. We removed the check from the controller before
-any 7B run of the controller and report it only as a diagnostic.
+\paragraph{When MA-ABSP is worth using.}
+When the decision model can read the whole document,
+reading it whole was still the most accurate choice in
+study~2 (\StwoAccQFull{}\% against \StwoAccQMarket{}\%);
+MA-ABSP then trades a few points of accuracy for a much
+shorter input. When the document is too long to read, the
+comparison is with other ways of shortening it, and there
+MA-ABSP was the most accurate method tested. Its advantage
+over dense retrieval was largest at small budgets and
+small at 8{,}000 words (\SfourDenseAtEight{} points), so it
+matters most when the evidence budget is tight. Its
+compute was \SfourComputeShare{}\% of what the 14B model
+would need to read each novel, and the agents run in
+parallel, unlike the sequential workers of Chain of
+Agents.
 
 \paragraph{Limitations.}
 \begin{itemize}[leftmargin=*]
-    \item \emph{Synthetic policies.} Labels come from
-    executable rules, and the clauses follow templates. The
-    benchmark, its phrasings, and the extractors were
-    developed by the same AI assistant under our
-    direction. Separating phrase sets and policy families
-    reduces circularity but does not remove it. Real
-    policies may be ambiguous, inconsistent, or
-    incomplete.
-    \item \emph{Family coverage.} The H1 re-test uses new
-    cases from the same four families and phrasings as its
-    pilot. The H2 test uses three held-out families, but
-    they share the same generator. Neither test
-    establishes performance on real policies.
-    \item \emph{Short policies.} The median H1 re-test
-    policy has \HoneMedianWords{} words. Longer policies
-    may change the cost comparison, but we did not test
-    them.
-    \item \emph{Benchmark flaw in H1.} The generator tied
-    base case types to policy families, and the
-    calibration set contained no insufficient-information
-    cases. Argmax decisions do not depend on temperature,
-    so this flaw does not affect calibration for the
-    registered argmax verdict. It still affects the mix
-    of cases and prevents comparisons between families.
-    All cost-sensitive H1 results, including the original
-    criteria, use the affected temperature. H2 uses new,
-    balanced data and a new calibration set.
-    \item \emph{Missed clauses.} On held-out phrasings,
-    the semantic extractor found no prerequisites (recall
-    \SemPrereqRecall{}) and had a recall of
-    \SemExceptionRecall{} for exceptions. At the selected
-    relevance threshold, its mandatory set contained a
-    fraction of \SemCriticalRecall{} of the critical
-    spans in constraint categories. Because the original
-    test phrasings had been seen, a second set was written
-    after the extractors were frozen.
-    \item \emph{Budget overruns.} At $r=0.2$, the
-    mandatory spans and their dependencies exceeded the
-    budget in \HtwoOverrunTwo{}\% of H2 test cases. In
-    those cases, the budget increased to an average of
-    \HtwoOverrunSizeTwo{} times its initial value. The
-    ratio $r=0.2$ is therefore a nominal setting, not the
-    fraction of the policy that is always kept.
-    \item \emph{Choices made during the study.} After
-    seeing the results of a smaller model, but before any
-    7B run, we changed the primary H1 criteria. We also
-    changed the primary ratio for H2 based on
-    gold-critical omissions in training and development
-    data. Appendix~\ref{app:history} records these
-    changes and when they were made.
-    \item \emph{Long policies.} The 7B model performed
-    poorly on long policies, even with the full context.
-    Its calibrated temperatures were high enough that the
-    cost-sensitive rule escalated every case.
-    \item \emph{Scope.} We evaluated one 7B decision model
-    and one set of learned utility models for H2. We did
-    not implement agents or the opposing-constraint
-    check, and we did not test the soft link separately.
-    H2 is a single test of one design, not evidence that
-    evidence acquisition cannot work.
+    \item \emph{Synthetic policies.} Policy labels come
+    from executable rules, and the clauses follow
+    templates. The benchmark and its phrasings were
+    developed with the help of an AI assistant under our
+    direction. Real policies may be ambiguous,
+    inconsistent or incomplete.
+    \item \emph{One model family.} Every decision model and
+    agent is a Qwen2.5 model. Other families may calibrate
+    their bids differently.
+    \item \emph{Multiple-choice reading.} QuALITY and
+    InfiniteBench ask multiple-choice questions, whose
+    options the agents also see. Open-ended questions give
+    the agents less to judge relevance by.
+    \item \emph{Baselines.} We compared with one dense
+    retriever and one passage size, and ran Chain of Agents
+    only on a subset of questions
+    (Section~\ref{subsec:study4}), so that comparison has
+    wide intervals.
+    \item \emph{Changes during the studies.} Each study was
+    pre-registered, and each change after registration is
+    recorded with its timing (Appendix~\ref{app:history}).
+    In study~4, one novel's text contained an unpunctuated
+    passage that formed a single ``sentence'' longer than a
+    chunk; such sentences were split into chunk-sized pieces, which
+    changed the input of that novel's questions only.
+    \item \emph{Secondary findings.} The results on chunk
+    bids alone, smaller agents and the length of the
+    novels were not pre-registered as tests; they suggest
+    hypotheses rather than establish them.
 \end{itemize}
 
-\paragraph{What we now know.}
-The results separate two claims that are easy to combine.
-An omitted clause can matter, but knowing this does not
-make it easy or economical to find. Better extraction,
-more varied policies, and longer contexts are natural
-next tests. Each would need its own evaluation plan. The
-conclusion returns to what the present evidence supports.
+\paragraph{Future work.}
+The bids-only result suggests a simpler market in which
+agents price their chunks and the decision model reads
+the most valuable chunks whole; it should be tested on
+its own plan. Letting agents bid on behalf of evidence
+that is useful only in combination is the natural test of
+interaction. Finally, the policy setting needs real
+policies, with their ambiguity, before the critical-clause
+results can be generalised.

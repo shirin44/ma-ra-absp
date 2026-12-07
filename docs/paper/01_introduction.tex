@@ -1,13 +1,32 @@
+\section{Research Statement}
+\label{sec:statement}
+
+Decisions made by language models increasingly depend on
+documents longer than the model can afford, or is able, to
+read. This paper studies how to choose the evidence such a
+model reads. We take attention-based selective pruning
+(ABSP)~\cite{absp2026}, a single-scorer compression
+algorithm, show that its compression causes decision
+errors, and modify it into a multi-agent algorithm,
+MA-ABSP, in which agents that each see only part of the
+document allocate a shared evidence budget through a
+market. We give the market a formal model, prove that its
+allocation is optimal for the values it is given, and test
+in four pre-registered studies whether it improves
+decisions over ABSP and over the standard ways of fitting
+long documents into short contexts.
+
 \section{Introduction}
 \label{sec:introduction}
 
-When an organization asks a language model whether a
-request is permitted, how much of the policy does the
-model need to read? Reading everything increases cost,
-and long inputs can be used unreliably~\cite{liu2024lost}.
-Context compression offers a shorter
-input~\cite{jiang2023llmlingua,pan2024llmlingua2}. But a
-policy decision can depend on a single clause.
+When a language model decides whether a request is
+permitted, or answers a question about a book, how much of
+the document does it need to read? Reading everything
+increases cost, long inputs are used
+unreliably~\cite{liu2024lost}, and some documents exceed
+the model's context altogether. Context compression offers
+a shorter input~\cite{jiang2023llmlingua,pan2024llmlingua2}.
+But a decision can depend on a single clause.
 
 \begin{figure*}[t]
 \centering
@@ -31,74 +50,87 @@ above \$500 require that authorization, but emergency
 medical expenses are exempt, so the request is permitted.
 If compression keeps the rule and drops the exemption,
 the remaining text is fluent and consistent, and it
-supports the wrong decision.
+supports the wrong decision. This risk is not limited to
+our example: compressing financial documents can alter
+downstream decisions~\cite{lee2026summaries}, and in a
+controlled study an agent deleted emails without approval
+in 30 of 100 sessions after its context was compacted,
+having lost the instruction not to act, and in none
+before~\cite{wang2026compaction}.
 
-\paragraph{Why it matters.}
-This risk is not limited to our example. LLM-based
-compression of financial documents can alter downstream
-decisions while its output remains fluent and
-plausible~\cite{lee2026summaries}. In a controlled study
-motivated by a reported email-deletion incident, Wang et
-al.~\cite{wang2026compaction} told an agent not to act
-until instructed. The agent deleted emails without
-approval in 30 of 100 sessions after its context was
-compacted, and in none before. In 28 of those 30
-sessions, compaction had dropped the constraint.
-
-For intelligent decision making, the problem is more than
-missing text. Errors have different costs: approving a
-prohibited request can cost more than asking a person to
-review a valid one. Recovery also has a cost. A useful
-system must therefore decide \emph{whether} more evidence
-is worth acquiring as well as \emph{which} evidence to
-acquire.
+\paragraph{From one scorer to many agents.}
+ABSP keeps the words that receive the most attention in a
+small proxy model. It reads the whole document with one
+scorer and does not use the question, so it cannot know
+which clause the decision needs. Our first experiment (H1)
+confirms that this matters: ABSP's omissions cause errors,
+and the omitted critical clauses are what corrects them.
+The obvious repair, a question-aware scorer, still needs one
+model to read and rank the whole document, which becomes
+impossible when the document is a novel. We therefore
+divide the document among agents. Each agent reads only
+its part, the question and the options, and reports a
+single number: how likely its part is to matter. This is a
+resource allocation problem with private
+information~\cite{wellman1993market}: the agents compete
+for a shared budget of words, and a market decides what
+the decision model reads.
 
 \paragraph{Research question.}
-When a policy has been compressed, can a cost-sensitive
-controller recover only the omitted evidence that matters,
-instead of reading the full context again? We divide this
-question into two hypotheses:
+Can a market of agents, each holding part of a document,
+choose better evidence for a decision under a fixed budget
+than a single scorer or a retriever? We answer it with one
+preliminary hypothesis and four pre-registered studies
+(Table~\ref{tab:tests}):
 \begin{itemize}[leftmargin=*]
-    \item \textbf{H1.} Attention-based compression causes
-    decision errors, and restoring the omitted critical
-    clauses corrects them more often than restoring
-    other text.
-    \item \textbf{H2.} A learned acquisition controller
-    improves decisions compared with always escalating,
-    and, at matched coverage, compared with both no
-    acquisition and relevance-based acquisition.
+    \item \textbf{H1} (preliminary). ABSP compression
+    causes decision errors, and restoring the omitted
+    critical clauses corrects them more often than
+    restoring other text.
+    \item \textbf{Study 1} (H4--H6). MA-ABSP is more
+    accurate than ABSP and keeps more critical clauses,
+    with a larger gain at small budgets.
+    \item \textbf{Study 2} (H7, H8). Trading whole
+    sentences, MA-ABSP beats the same relevance score
+    without agents.
+    \item \textbf{Study 3} (H9, H10). A second round of
+    bidding, used only when the decision is uncertain,
+    improves accuracy.
+    \item \textbf{Study 4} (H11--H13). On documents too long
+    for the decision model, MA-ABSP beats middle
+    truncation, BM25 and dense retrieval.
 \end{itemize}
 
 \paragraph{Contributions.}
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{A problem formulation} that connects
-    omitted evidence, asymmetric decision costs, and the
-    cost of recovery
-    (Section~\ref{sec:problem}).
-    \item \textbf{Evidence for H1} from a re-test
-    registered before it was run, with two placebo
-    controls. Restoring the critical clauses serves as a
-    diagnostic upper bound, not as a method
+    \item \textbf{Evidence that compression changes
+    decisions.} A registered re-test with two placebo
+    controls shows that ABSP's omissions cause errors that
+    the omitted critical clauses correct
     (Section~\ref{subsec:results_h1}).
-    \item \textbf{A cost-sensitive acquisition method}
-    that combines dependency-aware compression with a
-    utility model trained on realized loss reductions
+    \item \textbf{MA-ABSP}, a multi-agent modification of
+    ABSP in which agents bid for a shared evidence budget
+    and a clearing rule buys whole sentences
     (Section~\ref{sec:method}).
-    \item \textbf{A negative result for H2} from one
-    frozen test. The controller met only one of its three
-    pre-specified conditions and used more tokens than
-    full context.
+    \item \textbf{A formal model.} The selection problem is
+    a knapsack over a polymatroid; the market solves its
+    relaxation exactly and is within a bounded factor of
+    the optimum with whole sentences
+    (Section~\ref{subsec:properties}).
+    \item \textbf{Measured improvement} in four
+    pre-registered studies on unseen data: over ABSP, over
+    the same scores without agents, and, on novels of up
+    to \SfourWordsMax{} words, over truncation, BM25 and
+    dense retrieval (Section~\ref{sec:results}). Two
+    hypotheses about interaction were not supported, and
+    we report them.
 \end{enumerate}
 
 \paragraph{Outline.}
 Section~\ref{sec:related} reviews related work.
 Section~\ref{sec:problem} formulates the problem, and
-Section~\ref{sec:method} presents the method.
-Section~\ref{sec:results} reports the results,
+Section~\ref{sec:method} presents MA-ABSP and its formal
+properties. Section~\ref{sec:results} reports the results,
 Section~\ref{sec:discussion} discusses them, and
 Section~\ref{sec:conclusion} concludes. The appendix
-contains secondary results and the history of the
-evaluation protocol. The running example shows that a
-shorter context can read well and still support the wrong
-decision. The next section asks how existing methods
-choose context, and what that choice leaves open.
+records when each evaluation plan was written.
