@@ -33,7 +33,7 @@ def pick_device():
 
 
 class DecisionModel:
-    def __init__(self, model_id, labels, max_input_tokens=6000, cache_dir="results/cache"):
+    def __init__(self, model_id, labels, max_input_tokens=6000, cache_dir="results/cache", dtype=None):
         self.model_id, self.labels, self.max_input = model_id, dict(zip(Y, labels, strict=True)), max_input_tokens
         self.tok = AutoTokenizer.from_pretrained(model_id)
         firsts = {y: self.tok.encode(s, add_special_tokens=False)[0] for y, s in self.labels.items()}
@@ -41,7 +41,7 @@ class DecisionModel:
             raise ValueError(f"label strings share a first token: {firsts}")
         self.first = [firsts[y] for y in Y]
         self.device = pick_device()
-        dtype = torch.float32 if self.device == "cpu" else torch.float16
+        dtype = torch.float32 if self.device == "cpu" else (dtype or torch.float16)   # dtype: e.g. torch.bfloat16 (study 4 decider)
         # Load straight onto the device. Loading into CPU memory first needs about 15 GB for the 7B model at
         # fp16, and a g5.xlarge has only 16 GB of RAM. (device_map needs accelerate.)
         self.model = AutoModelForCausalLM.from_pretrained(

@@ -1,0 +1,93 @@
+# MA-ABSP study 4: documents too long for the decider (pre-registered)
+
+Written on 7 December 2026, after studies 1 to 3 were complete, and **before any model was run on the data named here**.
+Only the data's format and size were looked at (field names, number of rows, words per novel). No method has been applied to it.
+
+## 1. Why
+In studies 1 to 3 the whole QuALITY article (about 5,000 tokens) fits in the decider's context, and the full article was the most
+accurate option (77.2 in study 2, 73.2 in study 3). The sentence market (MA-ABSP-S) beat BM25 there (+2.8 and +1.3), but compression
+was not needed.
+
+The market's design targets a different setting: a document **far longer than the decider can read**, and a decider far more expensive than the
+bidders. There, every agent reads one part, no agent reads everything, and one price allocates a small budget across hundreds of parts.
+With hundreds of chunks, lexical matches spread across the whole book (character names recur everywhere). The agents' bids act as
+a chunk-level filter that BM25 alone does not have.
+
+**Question:** when the document is about 8 to 175 times longer than the evidence budget, does the sentence market beat the standard ways
+of fitting a long document into a short context?
+
+## 2. Data (never used before)
+- **InfiniteBench (∞Bench) En.MC** (`longbook_choice_eng.jsonl`, Zhang et al., ACL 2024; Apache-2.0)
+  - Hugging Face `xinrongzhang2022/InfiniteBench`, commit `90f0394333616266d9fe85824ceaf505093cbaa5`, SHA-256 `<filled in below>`.
+  - 229 multiple-choice questions (four options) about long novels, averaging 184K tokens.
+  - Character names in the novels are replaced (visible in the data).
+- **Items:**
+  - Every row whose `answer` is exactly one of its `options` is used.
+  - Rows that fail this are excluded and counted.
+  - The gold label is the index of the answer in `options`.
+- **Cluster:** the novel, identified by the SHA-256 of `context`. There are about 4 questions per novel.
+
+The file is fetched at run time and checked against the SHA-256 above. It is not stored in the repository.
+
+## 3. Models
+| Role | Model | Notes |
+|---|---|---|
+| Decider | Qwen2.5-14B-Instruct, bf16 | larger than in studies 1 to 3: the setting is an expensive decider |
+| Bidders (main) | Qwen2.5-3B-Instruct | as in studies 2 and 3 |
+| Bidders (cheap) | Qwen2.5-0.5B-Instruct | cost variant |
+| Dense retriever | BAAI/bge-base-en-v1.5 (MIT) | query instruction `Represent this sentence for searching relevant passages: `, from its model card |
+
+The decider prompt is unchanged from studies 1 to 3: the QuALITY answer prompt, answering one letter, with option log-probabilities.
+
+## 4. Methods
+**Evidence budgets B:** 2,000, 4,000 and 8,000 words (about 0.6% to 12% of a novel; the novels have about 66,000 to 350,000 words). Every method's evidence is rendered in source order.
+
+| Name | What it does |
+|---|---|
+| `market` (**the method**, MA-ABSP-S) | Study 2's sentence market, unchanged: 400-word chunk agents (3B) bid P(YES); sentence density = bid × BM25(question + options); greedy clearing with each chunk capped at 50% of its words |
+| `market_05b` | the same with 0.5B bidders |
+| `trunc_middle` | the first B/2 and the last B/2 words; the truncation ∞Bench uses for inputs over a model's context (`truncate_input(..., manner="middle")` in its code) |
+| `bm25` | the top sentences by BM25(question + options) until B (as in studies 1 to 3) |
+| `dense` | standard dense retrieval: sentence-aligned passages of about 100 words, ranked by bge cosine similarity to the question and options, until B |
+| `bids_only` | ablation: whole 400-word chunks in decreasing 3B bid, until B |
+| `none` | the question and options with no text: measures how much the decider knows the novel from memory |
+| `chain_of_agents` | Chain of Agents (Zhang et al., NeurIPS 2024), study 1's implementation, with 3B workers, 6,000-word chunks and 256-token notes. No budget: the decider reads the last note. **Subset only** (see 6) |
+
+## 5. Tests (paired cluster bootstrap by novel, 10,000 resamples, seed 20261209; accuracy pooled over the three budgets)
+**Primary family, Holm at α = 0.05, one-sided bootstrap p:**
+- **H11:** `market` − `trunc_middle` > 0. The market beats the standard truncation.
+- **H12:** `market` − `bm25` > 0. The agents' bids add to lexical retrieval when the document is very long.
+- **H13:** `market` − `dense` > 0. The market beats standard dense retrieval.
+
+**Power:** with about 58 novels, the smallest reliably detectable pooled difference is roughly 5 points. Smaller real effects may not
+reach significance. This is stated now, so that a non-significant result is not read as evidence of no effect.
+
+**Secondary (no claims):**
+- `market_05b` − `market` and `market_05b` − `bm25` (cheap bidders)
+- `bids_only` − `market` (does sentence scoring inside a chunk matter?)
+- `none` (memorisation level). The differences are also reported on the questions that `none` gets wrong.
+- per-budget results
+- results by novel length (thirds)
+- `chain_of_agents` against `market` on its subset
+- **costs:**
+  - tokens read by bidders and by the decider
+  - a compute proxy (parameters × tokens read) for each method, compared with a 14B decider reading the whole novel
+
+## 6. Run rules
+- **Debug session first (technical check only, stage `mabsp4dbg`):**
+  - It uses already-used QuALITY train articles, concatenated to about 60,000 words, and never touches ∞Bench questions.
+  - It checks memory, speed and finite log-probabilities.
+  - Its rows are written to `results/mabsp_study4_debug` and are not analysed.
+- **Main session:** stage `mabsp4` (`JOB_MAX=420m`, `MAX_MIN=440`).
+  - **Order:** all questions with the main methods (one row per question, saved as it finishes), then `chain_of_agents` on the subset.
+  - **The subset:** the first question (in file order) of each novel, in the order of the novels' SHA-256, **at most 30**. No new subset item starts after 380 minutes from the start of the run (`COA_DEADLINE_MIN`), so its size is whatever finishes by then. Both limits are fixed now and recorded in the meta.
+  - A restart skips finished items.
+- **Order of work:** the raw rows are committed before `python -m maraabsp.experiments.mabsp4_report` is run.
+- **Estimated cost:**
+  - main methods: about 65 s per question, so about 4 hours
+  - `chain_of_agents`: about 4.5 minutes per question, about 2 hours
+  - in total about 7 hours on g6e.xlarge, about $13, plus about $1.50 for the debug session
+
+## 7. What would count as success
+- **H11 and H12 supported:** the multi-agent market is the best way tested to fit a novel into a small decider budget, beyond lexical retrieval.
+- **H11 supported but not H12:** compression by selection works, but the agents add nothing over BM25 at this length. This is reported as such.

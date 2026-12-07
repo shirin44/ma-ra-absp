@@ -19,7 +19,9 @@ case "$DATA" in
   mabsp) OUT=results/mabsp_study; DONE_FILE=done ;;  # final study, plans/MA_ABSP_STUDY.md (resumes after a restart)
   mabsp2) OUT=results/mabsp_study2; DONE_FILE=done ;;  # study 2, plans/MA_ABSP_STUDY2.md (resumes after a restart)
   mabsp3) OUT=results/mabsp_study3; DONE_FILE=done ;;  # study 3, plans/MA_ABSP_STUDY3.md (resumes after a restart)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2 or mabsp3"; exit 2 ;;
+  mabsp4) OUT=results/mabsp_study4; DONE_FILE=done ;;  # study 4, plans/MA_ABSP_STUDY4.md (resumes after a restart)
+  mabsp4dbg) OUT=results/mabsp_study4_debug; DONE_FILE=done ;;  # study 4 technical check (QuALITY train, not analysed)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4 or mabsp4dbg"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -56,6 +58,10 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.mabsp_study run ;;
     mabsp3)
       $PY -m maraabsp.experiments.mabsp_study3 run ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
+    mabsp4)
+      $PY -m maraabsp.experiments.mabsp_study4 run ;;
+    mabsp4dbg)
+      $PY -m maraabsp.experiments.mabsp_study4 run --limit "${P5_LIMIT:-2}" ;;
     mabsp2)
       $PY -m maraabsp.experiments.mabsp_study2 run ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
     p6b_test)     # the report is generated later, after the raw results have been committed
