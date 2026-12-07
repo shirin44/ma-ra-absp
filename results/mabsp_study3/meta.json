@@ -1,0 +1,24 @@
+{
+ "git": "fa6d6b6afcb02ca8b840c371e24b4b7bc30421c1",
+ "start": "2026-12-07 04:30:14",
+ "device": "cuda",
+ "limit": null,
+ "scorer": "bm25",
+ "rho": 0.7,
+ "models": {
+  "decider": "Qwen/Qwen2.5-7B-Instruct",
+  "agent": "Qwen/Qwen2.5-3B-Instruct"
+ },
+ "budgets": [
+  0.1,
+  0.2,
+  0.3
+ ],
+ "end": "2026-12-07 07:43:00",
+ "counts": {
+  "quality_test": 1667,
+  "policy_test": 269,
+  "quality_tune": 856,
+  "policy_tune": 266
+ }
+}
