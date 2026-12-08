@@ -1,6 +1,6 @@
 """Build the H1 figure's CSV from a run's raw results.
 
-python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out docs/paper/figures/h1_retest.csv
+python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out assets/figures/h1_retest.csv
 
 Uses raw argmax and the published ABSP scoring (absp_normalized), like the registered verdict.
 Panel "comp": e_comp over all n instances.
@@ -112,7 +112,7 @@ def main():
     args = ap.parse_args()
     run, out = pathlib.Path("results/pilot") / args.tag, pathlib.Path(args.out)
     meta = json.load(open(run / "meta.json"))
-    if meta.get("data") != "confirm" and pathlib.Path("docs").resolve() in out.resolve().parents:
+    if meta.get("data") != "confirm" and pathlib.Path("assets").resolve() in out.resolve().parents:
         sys.exit("This run is not the re-test: it must not go into the paper's figure")
     raw = [json.loads(l) for l in open(run / "raw.jsonl")]
     bars, diffs, notes = build(raw, meta, json.load(open(run / "summary.json")))

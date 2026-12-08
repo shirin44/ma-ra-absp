@@ -1,4 +1,4 @@
-"""Method figure for MA-ABSP (one-round sentence market). Run: python docs/paper/figures/make_market_figure.py
+"""Method figure for MA-ABSP (one-round sentence market). Run: python assets/figures/make_market_figure.py
 Illustrative only: the bids and densities drawn here are made-up example values, not results."""
 import matplotlib
 matplotlib.use("Agg")
@@ -56,4 +56,4 @@ box(94, 19, 5.5, 6, "Answer", ("white", "0.3"), 7.8)
 arrow(91.4, 22, 93.6, 22)
 fig.tight_layout(pad=0.2)
 for ext in ("pdf", "png"):
-    fig.savefig(f"docs/paper/figures/fig_market.{ext}", dpi=300, **({"metadata": {"Creator": None, "Producer": None}} if ext == "pdf" else {}))
+    fig.savefig(f"assets/figures/fig_market.{ext}", dpi=300, **({"metadata": {"Creator": None, "Producer": None}} if ext == "pdf" else {}))

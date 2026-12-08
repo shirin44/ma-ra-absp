@@ -605,17 +605,17 @@
   "value": 548.24
  },
  "HoneConstraintFour": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "27",
   "value": 0.2736842105263158
  },
  "HoneConstraintSix": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "26",
   "value": 0.2564102564102564
  },
  "HoneConstraintTwo": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "29",
   "value": 0.2868217054263566
  },
@@ -635,92 +635,92 @@
   "value": 230.60666666666665
  },
  "HoneDiffConstraintFour": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "38.9",
   "value": 0.38947368421052625
  },
  "HoneDiffConstraintFourHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "52.2",
   "value": 0.5222222222222221
  },
  "HoneDiffConstraintFourLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "25.3",
   "value": 0.2530120481927711
  },
  "HoneDiffConstraintSix": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "38.5",
   "value": 0.3846153846153847
  },
  "HoneDiffConstraintSixHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "52.4",
   "value": 0.5238095238095237
  },
  "HoneDiffConstraintSixLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "23.7",
   "value": 0.2368238304093567
  },
  "HoneDiffConstraintTwo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "35.7",
   "value": 0.35658914728682173
  },
  "HoneDiffConstraintTwoHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "45.2",
   "value": 0.4516188769414575
  },
  "HoneDiffConstraintTwoLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "26.1",
   "value": 0.2605042016806723
  },
  "HoneDiffRandomFour": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "9.3",
   "value": 0.09333333333333338
  },
  "HoneDiffRandomFourHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "15.1",
   "value": 0.1508196721311475
  },
  "HoneDiffRandomFourLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "3.6",
   "value": 0.035683497536946246
  },
  "HoneDiffRandomSix": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "2.3",
   "value": 0.023333333333333317
  },
  "HoneDiffRandomSixHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "8.1",
   "value": 0.08053691275167787
  },
  "HoneDiffRandomSixLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "-3.4",
   "value": -0.03355987164711993
  },
  "HoneDiffRandomTwo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "11.7",
   "value": 0.1166666666666667
  },
  "HoneDiffRandomTwoHi": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "17.1",
   "value": 0.1710526315789474
  },
  "HoneDiffRandomTwoLo": {
-  "source": "docs/paper/figures/h1_retest_differences.csv",
+  "source": "assets/figures/h1_retest_differences.csv",
   "text": "6.3",
   "value": 0.06270627062706274
  },
@@ -835,32 +835,32 @@
   "value": 300
  },
  "HoneNongoldFour": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "15",
   "value": 0.14736842105263157
  },
  "HoneNongoldSix": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "9",
   "value": 0.08974358974358974
  },
  "HoneNongoldTwo": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "16",
   "value": 0.16279069767441862
  },
  "HoneOracleFour": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "66",
   "value": 0.6631578947368421
  },
  "HoneOracleSix": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "64",
   "value": 0.6410256410256411
  },
  "HoneOracleTwo": {
-  "source": "docs/paper/figures/h1_retest.csv",
+  "source": "assets/figures/h1_retest.csv",
   "text": "64",
   "value": 0.6434108527131783
  },

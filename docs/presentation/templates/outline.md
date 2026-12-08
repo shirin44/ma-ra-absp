@@ -2,7 +2,7 @@
 
 <!-- GENERATED from docs/presentation/templates/outline.md by scripts/build_presentation.py. Edit the template. -->
 
-One line of content and one visual per slide. Figures are in `docs/paper/figures/`. Table numbers refer to `docs/paper/main.pdf`.
+One line of content and one visual per slide. Figures are in `assets/figures/`. Table numbers refer to `the paper`.
 
 | # | Section | Content (one line) | Visual |
 |---|---|---|---|

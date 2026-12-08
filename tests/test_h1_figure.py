@@ -9,7 +9,7 @@ import pytest
 from maraabsp.experiments.h1_figure_data import DIFFS, build
 
 RUN = pathlib.Path("results/pilot/qwen7b")
-SCRIPT = "docs/paper/figures/make_h1_figure.py"
+SCRIPT = "assets/figures/make_h1_figure.py"
 
 
 @pytest.fixture(scope="module")
@@ -39,9 +39,9 @@ def test_a_value_that_disagrees_with_the_report_is_rejected():
 
 def test_pilot_data_cannot_go_into_the_paper_folder():
     r = subprocess.run([sys.executable, "-m", "maraabsp.experiments.h1_figure_data", "--tag", "qwen7b",
-                        "--out", "docs/paper/figures/should_not_exist.csv"], capture_output=True, text=True)
+                        "--out", "assets/figures/should_not_exist.csv"], capture_output=True, text=True)
     assert r.returncode != 0 and "not the re-test" in r.stderr
-    assert not pathlib.Path("docs/paper/figures/should_not_exist.csv").exists()
+    assert not pathlib.Path("assets/figures/should_not_exist.csv").exists()
 
 
 def test_figure_script_rejects_mixed_denominators(built, tmp_path):

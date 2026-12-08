@@ -28,11 +28,11 @@ Run everything from the repo root. Seeds and settings are in `configs/default.ya
 | Extractor on held-out test2 (don't tune on it) | `.venv/bin/python -m maraabsp.experiments.eval_extractor --data extractor_test --tag test2` | `results/extractor/test2.{md,json}` |
 | Pilot (H1), 1.5B | `.venv/bin/python -m maraabsp.experiments.pilot --model dev --tag NAME` (use a new name; finished runs are never overwritten) | `results/pilot/NAME/{raw,calibration}.jsonl`, `meta.json` |
 | Pilot tables | `.venv/bin/python -m maraabsp.experiments.pilot_report --tag qwen1.5b` | `results/pilot/qwen1.5b/{tables.md,summary.json}` |
-| H1 figure (re-test data only) | `.venv/bin/python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out docs/paper/figures/h1_retest.csv`, then `.venv/bin/python docs/paper/figures/make_h1_figure.py docs/paper/figures/h1_retest.csv docs/paper/figures/fig_h1_retest` | `docs/paper/figures/h1_retest*.csv`, `fig_h1_retest.{pdf,png}` |
+| H1 figure (re-test data only) | `.venv/bin/python -m maraabsp.experiments.h1_figure_data --tag qwen7b_confirm --out assets/figures/h1_retest.csv`, then `.venv/bin/python assets/figures/make_h1_figure.py assets/figures/h1_retest.csv assets/figures/fig_h1_retest` | `assets/figures/h1_retest*.csv`, `fig_h1_retest.{pdf,png}` |
 | Phase 5 training rollouts (7B, GPU) | `bash scripts/run_main.sh qwen7b_p5 p5_rollouts` | `results/phase5/qwen7b_p5/` |
 | Phase 5 fit, then **commit `frozen/`** | `.venv/bin/python -m maraabsp.experiments.phase5 fit --tag qwen7b_p5` | `results/phase5/qwen7b_p5/frozen/` |
 | Phase 5 test (7B, GPU; **runs once** and refuses unless the models are committed) | `bash scripts/run_main.sh qwen7b_p5 p5_test` | `eval_test.jsonl`, `report_test/` with tables and frontier plots |
-| Paper numbers, tables, Phase 5 figures and report | `.venv/bin/python -m maraabsp.experiments.paper_assets` (add `--check` to compare the text files without writing) | `docs/paper/generated/`, `docs/paper/figures/fig_{frontier,risk_coverage}.*`, `results/phase5/qwen7b_p5/REPORT.md` |
+| Paper numbers, tables, Phase 5 figures and report | `.venv/bin/python -m maraabsp.experiments.paper_assets` (add `--check` to compare the text files without writing) | `assets/generated/`, `assets/figures/fig_{frontier,risk_coverage}.*`, `results/phase5/qwen7b_p5/REPORT.md` |
 | 7B pilot (needs a GPU) | `bash scripts/run_main.sh qwen7b` | `results/pilot/qwen7b/`, `results/logs/qwen7b.log` |
 
 Oracle results in the pilot tables use gold labels: they are a diagnostic upper bound, not a method. The two placebos restore
@@ -48,15 +48,12 @@ A cached row keeps the latency measured when it was first computed.
 
 | Task | Command |
 |---|---|
-| Check the paper's numbers, references and citations, then build `docs/paper/main.pdf` (needs `brew install tectonic`) | `bash scripts/build_paper.sh` |
-| Run only the paper check (writes `results/paper_check.md`) | `.venv/bin/python scripts/check_paper.py` |
 | Fill or check the numbers in the slide outline and overview | `.venv/bin/python scripts/build_presentation.py [--check]` |
 | Recompute the structural diagnostics (no decision model) | `.venv/bin/python -m maraabsp.experiments.phase5_diagnostics` |
 | Local demo (see `docs/presentation/demo_guide.md`) | `.venv/bin/python scripts/demo.py [--part 1 or 2]` |
 | Anonymous submission copy (no git history; AWS details and working notes removed; fails if an identifying string remains) | `bash scripts/make_submission.sh` |
 
-Result numbers in the paper come from `docs/paper/generated/`; don't type them by hand. The checker allows other typed numbers
-only if they are listed with a reason in `scripts/check_paper.py`.
+Result numbers come from `assets/generated/` (numbers.json, numbers.tex, tab_*.tex); never type them by hand. The paper itself is written outside this repo.
 
 ## Running on AWS
 

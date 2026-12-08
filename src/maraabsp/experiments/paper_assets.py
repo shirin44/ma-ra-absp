@@ -3,7 +3,7 @@
   python -m maraabsp.experiments.paper_assets            (writes the files)
   python -m maraabsp.experiments.paper_assets --check    (writes nothing; fails if any text output differs)
 
-Outputs: docs/paper/generated/{numbers.tex,numbers.json,tab_*.tex}, docs/paper/figures/fig_{frontier,risk_coverage}.*,
+Outputs: assets/generated/{numbers.tex,numbers.json,tab_*.tex}, assets/figures/fig_{frontier,risk_coverage}.*,
 and results/phase5/qwen7b_p5/REPORT.md. The paper uses the macros in numbers.tex, so no result is typed by hand."""
 import argparse
 import json
@@ -23,7 +23,7 @@ from ..decision.model import probs
 from .phase5_report import AMORTIZED_NOTE, ESC, FULL, P1, P2, REL, Boot, matched_losses
 from .pilot_report import analyse, omission
 
-PAPER = pathlib.Path("docs/paper")
+PAPER = pathlib.Path("assets")
 GEN, FIG = PAPER / "generated", PAPER / "figures"
 P5 = pathlib.Path("results/phase5/qwen7b_p5")
 RN = {0.2: "Two", 0.4: "Four", 0.6: "Six"}
@@ -123,7 +123,7 @@ def h1(N):
         N.add("HoneMatched" + R, q["constraint placebo: matched errors"], i0, src)
         N.add("HoneDecTokens" + R, e["tokens"], i0, src)
         N.add("HoneAllTokens" + R, e["tokens"] + e["proxy_tokens"], i0, src)
-        fig = "docs/paper/figures/h1_retest.csv"
+        fig = "assets/figures/h1_retest.csv"
         for nm, cond in (("Oracle", "Oracle (upper bound)"), ("Constraint", "Constraint placebo"), ("Nongold", "Non-gold placebo")):
             N.add(f"Hone{nm}{R}", cell[("fix", r, cond)].value, p0, fig)
         for nm, d in (("DiffConstraint", "Oracle (upper bound) minus Constraint placebo"),
@@ -131,7 +131,7 @@ def h1(N):
             x = dif[(dif.r == r) & (dif.difference == d)].iloc[0]
             sg = -1 if nm == "DiffRandom" else 1      # reported as "fewer errors than random"
             lo, hi = sorted((sg * x.ci_low, sg * x.ci_high))
-            dsrc = "docs/paper/figures/h1_retest_differences.csv"
+            dsrc = "assets/figures/h1_retest_differences.csv"
             N.add(f"Hone{nm}{R}", sg * x.value, pc, dsrc)
             N.add(f"Hone{nm}{R}Lo", lo, pc, dsrc)
             N.add(f"Hone{nm}{R}Hi", hi, pc, dsrc)

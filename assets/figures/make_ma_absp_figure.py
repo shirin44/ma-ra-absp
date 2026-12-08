@@ -1,4 +1,4 @@
-"""Method overview figure for MA-ABSP (two-round budget auction). Run: python docs/paper/figures/make_ma_absp_figure.py"""
+"""Method overview figure for MA-ABSP (two-round budget auction). Run: python assets/figures/make_ma_absp_figure.py"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,4 +48,4 @@ ax.text(56, 43.3, "Round 2: \"it is B or D\" + evidence already bought; agents r
 ax.text(53.5, 13.5, "Round 1: half of $B$.   Round 2: the rest.", ha="center", fontsize=7.5, color="0.25")
 fig.tight_layout(pad=0.2)
 for ext in ("pdf", "png"):
-    fig.savefig(f"docs/paper/figures/fig_ma_absp.{ext}", dpi=300, **({"metadata": {"Creator": None, "Producer": None}} if ext == "pdf" else {}))
+    fig.savefig(f"assets/figures/fig_ma_absp.{ext}", dpi=300, **({"metadata": {"Creator": None, "Producer": None}} if ext == "pdf" else {}))

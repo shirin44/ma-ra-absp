@@ -16,7 +16,7 @@ ALLOWED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", 
 
 def main():
     check = "--check" in sys.argv
-    n = json.load(open("docs/paper/generated/numbers.json"))
+    n = json.load(open("assets/generated/numbers.json"))
     problems = []
     for t in sorted((D / "templates").glob("*.md")):
         s = t.read_text()
