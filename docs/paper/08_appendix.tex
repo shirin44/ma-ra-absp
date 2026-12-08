@@ -43,6 +43,16 @@ Study 4 plan & Test documents too long for the decision
 model; tests H11 to H13 & Studies 1 to 3; only the format
 and size of study 4's data. A technical check used
 already-used QuALITY articles \\
+Study 4 amendment 1 & One novel holds an unpunctuated
+``sentence'' longer than a chunk, over the agents' prompt
+limit; any sentence longer than a chunk is split into
+chunk-sized pieces & Rows finished before the stop were
+saved but not read; their inputs were checked to be
+unchanged by the split \\
+Study 4 amendment 2 & One Chain of Agents prompt was just
+over the prompt-length guard; the guard was raised, still
+within the models' context length & H11 to H13 results;
+no results on the remaining Chain of Agents questions \\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -1361,38 +1361,38 @@
  },
  "SfourCoaAcc": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "45.0",
-  "value": 0.45
+  "text": "36.7",
+  "value": 0.36666666666666664
  },
  "SfourCoaDiff": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "\\ensuremath{+35.0}",
-  "value": 0.35
+  "text": "\\ensuremath{+44.4}",
+  "value": 0.4444444444444444
  },
  "SfourCoaDiffHi": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "\\ensuremath{+53.3}",
-  "value": 0.5333333333333334
+  "text": "\\ensuremath{+61.1}",
+  "value": 0.6111111111111112
  },
  "SfourCoaDiffLo": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "\\ensuremath{+16.7}",
-  "value": 0.16666666666666669
+  "text": "\\ensuremath{+27.8}",
+  "value": 0.27777777777777773
  },
  "SfourCoaMarket": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "80.0",
-  "value": 0.8
+  "text": "81.1",
+  "value": 0.8111111111111112
  },
  "SfourCoaQ": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "20",
-  "value": 20
+  "text": "30",
+  "value": 30
  },
  "SfourCoaTokens": {
   "source": "results/mabsp_study4/report/summary.json",
-  "text": "178{,}324",
-  "value": 178323.75
+  "text": "197{,}551",
+  "value": 197550.86666666667
  },
  "SfourComputeShare": {
   "source": "results/mabsp_study4/report/summary.json",
