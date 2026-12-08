@@ -1,7 +1,9 @@
 # MA-ABSP study 5: what the market adds, against stronger baselines, on new data (DRAFT, not yet registered)
 
-**Status: DRAFT.** Written on 8 December 2026, after studies 1 to 4 were complete. It becomes the registration when the author approves it
-and the approval commit is tagged; nothing in section 9 runs before that.
+**Status:** written on 8 December 2026, after studies 1 to 4 were complete. **Scope approved by the author on 8 December 2026: the
+technical check, Part A and Part C.** Part B (second model family) is not approved and does not run unless the author approves it later.
+The technical check runs first, on already-used QuALITY articles. The plan is registered in the commit made after that check (any setting
+the check fixes is recorded here) and before any model is run on DetectiveQA.
 **What was looked at in the new data:** only format and size (file list, field names, question and novel counts, words per novel, the label
 distribution, one annotation record and the first lines of one novel). No method or model has been applied to it.
 
