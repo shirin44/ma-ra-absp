@@ -1,0 +1,546 @@
+start 2026-12-08T08:53:17Z  git ee27601f8117c693e56108381d5002348c38d6d5  tag mabsp5dbg  data mabsp5dbg
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/mab_policy.jsonl: 266 instances, 9.5 MB
+   split {'mab': 266}
+   label {'D': 139, 'A': 91, 'I': 36}
+   length {'words_1100': 89, 'words_2000': 87, 'words_2900': 90}
+   scenario {'D': 36, 'counterfactual': 122, 'I': 36, 'A_exception': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 52, 'exception': 29, 'negation': 4, 'authorization': 37}
+   context words min/median/max 1100 2008 2921
+data/mab_policy2.jsonl: 269 instances, 9.7 MB
+   split {'mab2': 269}
+   label {'A': 96, 'D': 137, 'I': 36}
+   length {'words_2000': 92, 'words_2900': 89, 'words_1100': 88}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'exception': 19, 'negation': 5, 'threshold': 66}
+   context words min/median/max 1100 2009 2920
+data/mab_policy3.jsonl: 269 instances, 9.7 MB
+   split {'mab3': 269}
+   label {'A': 95, 'D': 138, 'I': 36}
+   length {'words_2900': 93, 'words_2000': 86, 'words_1100': 90}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'threshold': 64, 'exception': 22, 'negation': 4}
+   context words min/median/max 1100 2006 2920
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 68%]
+.................................                                        [100%]
+105 passed, 1 deselected in 19.70s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:24,  1.65it/s]Loading weights:   6%|▌         | 19/339 [00:00<00:08, 35.73it/s]Loading weights:  12%|█▏        | 41/339 [00:00<00:04, 73.63it/s]Loading weights:  17%|█▋        | 56/339 [00:00<00:03, 89.85it/s]Loading weights:  22%|██▏       | 76/339 [00:01<00:02, 99.08it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:01, 124.03it/s]Loading weights:  34%|███▍      | 116/339 [00:01<00:01, 127.71it/s]Loading weights:  39%|███▊      | 131/339 [00:01<00:01, 123.17it/s]Loading weights:  44%|████▎     | 148/339 [00:01<00:01, 123.59it/s]Loading weights:  48%|████▊     | 162/339 [00:01<00:01, 121.57it/s]Loading weights:  54%|█████▍    | 184/339 [00:01<00:01, 132.26it/s]Loading weights:  58%|█████▊    | 198/339 [00:01<00:01, 126.57it/s]Loading weights:  65%|██████▍   | 220/339 [00:02<00:00, 127.86it/s]Loading weights:  69%|██████▉   | 234/339 [00:02<00:00, 122.89it/s]Loading weights:  76%|███████▌  | 256/339 [00:02<00:00, 136.97it/s]Loading weights:  80%|███████▉  | 270/339 [00:02<00:00, 130.08it/s]Loading weights:  86%|████████▌ | 292/339 [00:02<00:00, 133.75it/s]Loading weights:  90%|█████████ | 306/339 [00:02<00:00, 132.61it/s]Loading weights:  97%|█████████▋| 328/339 [00:02<00:00, 146.36it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 114.81it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.30s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+  error: subprocess-exited-with-error
+  
+  × Building wheel for tokenizers (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [382 lines of output]
+      Python reports SOABI: cpython-314-x86_64-linux-gnu
+      Computed rustc target triple: x86_64-unknown-linux-gnu
+      Installation directory: /home/ubuntu/.cache/puccinialin
+      Rustup already downloaded
+      Installing rust to /home/ubuntu/.cache/puccinialin/rustup
+      warn: it looks like you have an existing rustup settings file at:
+      warn: /home/ubuntu/.cache/puccinialin/rustup/settings.toml
+      info: profile set to minimal
+      info: setting default host tuple to x86_64-unknown-linux-gnu
+      warn: Updating existing toolchain, profile choice will be ignored
+      info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+      info: default toolchain set to stable-x86_64-unknown-linux-gnu
+      Checking if cargo is installed
+      cargo 1.100.1 (3acc79c0c 2026-11-05)
+      Rust not found, installing into a temporary directory
+      Running `maturin pep517 build-wheel -i /opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/repo/.venv_lll/bin/python3 --compatibility off`
+      ⚠️  Warning: `project.version` field is required in pyproject.toml unless it is present in the `project.dynamic` list
+      🍹 Building a mixed python/rust project
+      🐍 Found CPython 3.14 at /opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/repo/.venv_lll/bin/python3
+      🔗 Found pyo3 bindings
+      📡 Using build options features, bindings from pyproject.toml
+         Compiling proc-macro2 v1.0.89
+         Compiling unicode-ident v1.0.13
+         Compiling target-lexicon v0.12.16
+         Compiling autocfg v1.4.0
+         Compiling once_cell v1.20.2
+         Compiling libc v0.2.161
+         Compiling shlex v1.3.0
+         Compiling memchr v2.7.4
+         Compiling crossbeam-utils v0.8.20
+         Compiling cc v1.1.35
+         Compiling strsim v0.11.1
+         Compiling cfg-if v1.0.0
+         Compiling ident_case v1.0.1
+         Compiling fnv v1.0.7
+         Compiling num-traits v0.2.19
+         Compiling serde v1.0.214
+         Compiling matrixmultiply v0.3.9
+         Compiling pyo3-build-config v0.22.5
+         Compiling quote v1.0.37
+         Compiling aho-corasick v1.1.3
+         Compiling syn v2.0.87
+         Compiling crossbeam-epoch v0.9.18
+         Compiling either v1.13.0
+         Compiling rayon-core v1.12.1
+         Compiling byteorder v1.5.0
+         Compiling pkg-config v0.3.31
+         Compiling regex-syntax v0.8.5
+         Compiling crossbeam-deque v0.8.5
+         Compiling getrandom v0.2.15
+         Compiling memoffset v0.9.1
+         Compiling heck v0.5.0
+         Compiling portable-atomic v1.9.0
+         Compiling paste v1.0.15
+         Compiling onig_sys v69.8.1
+         Compiling rawpointer v0.2.1
+         Compiling rand_core v0.6.4
+         Compiling esaxx-rs v0.1.10
+         Compiling pyo3-ffi v0.22.5
+         Compiling pyo3-macros-backend v0.22.5
+         Compiling pyo3 v0.22.5
+         Compiling num-complex v0.4.6
+      error: failed to run custom build command for `pyo3-ffi v0.22.5`
+      
+      Caused by:
+        process didn't exit successfully: `/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/target/release/build/pyo3-ffi/dc23acedfa1c9006/out/build_script_build` (exit status: 1)
+        --- stdout
+        cargo:rustc-check-cfg=cfg(Py_LIMITED_API)
+        cargo:rustc-check-cfg=cfg(PyPy)
+        cargo:rustc-check-cfg=cfg(GraalPy)
+        cargo:rustc-check-cfg=cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))
+        cargo:rustc-check-cfg=cfg(invalid_from_utf8_lint)
+        cargo:rustc-check-cfg=cfg(pyo3_disable_reference_pool)
+        cargo:rustc-check-cfg=cfg(pyo3_leak_on_drop_without_reference_pool)
+        cargo:rustc-check-cfg=cfg(diagnostic_namespace)
+        cargo:rustc-check-cfg=cfg(c_str_lit)
+        cargo:rustc-check-cfg=cfg(Py_3_7)
+        cargo:rustc-check-cfg=cfg(Py_3_8)
+        cargo:rustc-check-cfg=cfg(Py_3_9)
+        cargo:rustc-check-cfg=cfg(Py_3_10)
+        cargo:rustc-check-cfg=cfg(Py_3_11)
+        cargo:rustc-check-cfg=cfg(Py_3_12)
+        cargo:rustc-check-cfg=cfg(Py_3_13)
+        cargo:rerun-if-env-changed=PYO3_CROSS
+        cargo:rerun-if-env-changed=PYO3_CROSS_LIB_DIR
+        cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_VERSION
+        cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_IMPLEMENTATION
+        cargo:rerun-if-env-changed=PYO3_PRINT_CONFIG
+        cargo:rerun-if-env-changed=PYO3_USE_ABI3_FORWARD_COMPATIBILITY
+      
+        --- stderr
+        error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported version (3.13)
+        = help: please check if an updated version of PyO3 is available. Current version: 0.22.5
+        = help: set PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 to suppress this check and build anyway using the stable ABI
+      warning: build failed, waiting for other jobs to finish...
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘onig_st_init_strend_table_with_size’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:588:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_str_end_key *, st_str_end_key *)’ [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   588 |     str_end_cmp,
+      warning: onig_sys@69.8.1:       |     ^~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:588:5: note: (near initialization for ‘hashType.compare’)
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:550:1: note: ‘str_end_cmp’ declared here
+      warning: onig_sys@69.8.1:   550 | str_end_cmp(st_str_end_key* x, st_str_end_key* y)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:589:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_str_end_key *)’ [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   589 |     str_end_hash,
+      warning: onig_sys@69.8.1:       |     ^~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:589:5: note: (near initialization for ‘hashType.hash’)
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:571:1: note: ‘str_end_hash’ declared here
+      warning: onig_sys@69.8.1:   571 | str_end_hash(st_str_end_key* x)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘onig_st_init_callout_name_table_with_size’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:678:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_callout_name_key *, st_callout_name_key *)’ [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   678 |     callout_name_table_cmp,
+      warning: onig_sys@69.8.1:       |     ^~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:678:5: note: (near initialization for ‘hashType.compare’)
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:637:1: note: ‘callout_name_table_cmp’ declared here
+      warning: onig_sys@69.8.1:   637 | callout_name_table_cmp(st_callout_name_key* x, st_callout_name_key* y)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:679:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_callout_name_key *)’ [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   679 |     callout_name_table_hash,
+      warning: onig_sys@69.8.1:       |     ^~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:679:5: note: (near initialization for ‘hashType.hash’)
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:660:1: note: ‘callout_name_table_hash’ declared here
+      warning: onig_sys@69.8.1:   660 | callout_name_table_hash(st_callout_name_key* x)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘names_clear’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:804:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   804 |     onig_st_foreach(t, i_free_name_entry, 0);
+      warning: onig_sys@69.8.1:       |                        ^~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1:       |                        |
+      warning: onig_sys@69.8.1:       |                        int (*)(OnigUChar *, NameEntry *, void *) {aka int (*)(unsigned char *, NameEntry *, void *)}
+      warning: onig_sys@69.8.1: In file included from oniguruma/src/regparse.c:37:
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, void *)’ {aka ‘int (*)(unsigned char *, NameEntry *, void *)’}
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:789:1: note: ‘i_free_name_entry’ declared here
+      warning: onig_sys@69.8.1:   789 | i_free_name_entry(UChar* key, NameEntry* e, void* arg ARG_UNUSED)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘onig_foreach_name’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:873:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   873 |     onig_st_foreach(t, i_names, (HashDataType )&narg);
+      warning: onig_sys@69.8.1:       |                        ^~~~~~~
+      warning: onig_sys@69.8.1:       |                        |
+      warning: onig_sys@69.8.1:       |                        int (*)(OnigUChar *, NameEntry *, INamesArg *) {aka int (*)(unsigned char *, NameEntry *, INamesArg *)}
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, INamesArg *)’ {aka ‘int (*)(unsigned char *, NameEntry *, INamesArg *)’}
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:846:1: note: ‘i_names’ declared here
+      warning: onig_sys@69.8.1:   846 | i_names(UChar* key ARG_UNUSED, NameEntry* e, INamesArg* arg)
+      warning: onig_sys@69.8.1:       | ^~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘onig_renumber_name_table’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:901:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:   901 |     onig_st_foreach(t, i_renumber_name, (HashDataType )map);
+      warning: onig_sys@69.8.1:       |                        ^~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1:       |                        |
+      warning: onig_sys@69.8.1:       |                        int (*)(OnigUChar *, NameEntry *, GroupNumMap *) {aka int (*)(unsigned char *, NameEntry *, GroupNumMap *)}
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, GroupNumMap *)’ {aka ‘int (*)(unsigned char *, NameEntry *, GroupNumMap *)’}
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:879:1: note: ‘i_renumber_name’ declared here
+      warning: onig_sys@69.8.1:   879 | i_renumber_name(UChar* key ARG_UNUSED, NameEntry* e, GroupNumMap* map)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘callout_name_table_clear’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1386:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:  1386 |     onig_st_foreach(t, i_free_callout_name_entry, 0);
+      warning: onig_sys@69.8.1:       |                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1:       |                        |
+      warning: onig_sys@69.8.1:       |                        int (*)(st_callout_name_key *, CalloutNameEntry *, void *)
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(st_callout_name_key *, CalloutNameEntry *, void *)’
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1370:1: note: ‘i_free_callout_name_entry’ declared here
+      warning: onig_sys@69.8.1:  1370 | i_free_callout_name_entry(st_callout_name_key* key, CalloutNameEntry* e,
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘setup_ext_callout_list_values’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1884:56: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:  1884 |     onig_st_foreach((CalloutTagTable *)ext->tag_table, i_callout_callout_list_set,
+      warning: onig_sys@69.8.1:       |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1:       |                                                        |
+      warning: onig_sys@69.8.1:       |                                                        int (*)(OnigUChar *, CalloutTagVal,  void *) {aka int (*)(unsigned char *, long int,  void *)}
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, CalloutTagVal,  void *)’ {aka ‘int (*)(unsigned char *, long int,  void *)’}
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1866:1: note: ‘i_callout_callout_list_set’ declared here
+      warning: onig_sys@69.8.1:  1866 | i_callout_callout_list_set(UChar* key, CalloutTagVal e, void* arg)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c: In function ‘callout_tag_table_clear’:
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1932:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+      warning: onig_sys@69.8.1:  1932 |     onig_st_foreach(t, i_free_callout_tag_entry, 0);
+      warning: onig_sys@69.8.1:       |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1:       |                        |
+      warning: onig_sys@69.8.1:       |                        int (*)(OnigUChar *, CalloutTagVal,  void *) {aka int (*)(unsigned char *, long int,  void *)}
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, CalloutTagVal,  void *)’ {aka ‘int (*)(unsigned char *, long int,  void *)’}
+      warning: onig_sys@69.8.1:    55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+      warning: onig_sys@69.8.1:       |                               ^~~~~~~~~~~~~~~~
+      warning: onig_sys@69.8.1: oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+      warning: onig_sys@69.8.1:    35 | # define _(args) args
+      warning: onig_sys@69.8.1:       |                  ^~~~
+      warning: onig_sys@69.8.1: oniguruma/src/regparse.c:1922:1: note: ‘i_free_callout_tag_entry’ declared here
+      warning: onig_sys@69.8.1:  1922 | i_free_callout_tag_entry(UChar* key, CalloutTagVal e, void* arg ARG_UNUSED)
+      warning: onig_sys@69.8.1:       | ^~~~~~~~~~~~~~~~~~~~~~~~
+      error: failed to run custom build command for `onig_sys v69.8.1`
+      
+      Caused by:
+        process didn't exit successfully: `/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/target/release/build/onig_sys/b86c15209c9c421a/out/build_script_build` (exit status: 1)
+        --- stdout
+        cargo:rerun-if-env-changed=RUSTONIG_DYNAMIC_LIBONIG
+        cargo:rerun-if-env-changed=RUSTONIG_STATIC_LIBONIG
+        cargo:rerun-if-env-changed=RUSTONIG_SYSTEM_LIBONIG
+        OUT_DIR = Some(/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/target/release/build/onig_sys/e7d0cf2586553094/out)
+        OPT_LEVEL = Some(3)
+        TARGET = Some(x86_64-unknown-linux-gnu)
+        HOST = Some(x86_64-unknown-linux-gnu)
+        cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+        CC_x86_64-unknown-linux-gnu = None
+        cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+        CC_x86_64_unknown_linux_gnu = None
+        cargo:rerun-if-env-changed=HOST_CC
+        HOST_CC = None
+        cargo:rerun-if-env-changed=CC
+        CC = None
+        cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+        RUSTC_WRAPPER = None
+        cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+        CRATE_CC_NO_DEFAULTS = None
+        DEBUG = Some(false)
+        CARGO_CFG_TARGET_FEATURE = Some(fxsr,sse,sse2)
+        cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+        CFLAGS_x86_64-unknown-linux-gnu = None
+        cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+        CFLAGS_x86_64_unknown_linux_gnu = None
+        cargo:rerun-if-env-changed=HOST_CFLAGS
+        HOST_CFLAGS = None
+        cargo:rerun-if-env-changed=CFLAGS
+        CFLAGS = None
+        cargo:warning=oniguruma/src/regparse.c: In function ‘onig_st_init_strend_table_with_size’:
+        cargo:warning=oniguruma/src/regparse.c:588:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_str_end_key *, st_str_end_key *)’ [-Wincompatible-pointer-types]
+        cargo:warning=  588 |     str_end_cmp,
+        cargo:warning=      |     ^~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:588:5: note: (near initialization for ‘hashType.compare’)
+        cargo:warning=oniguruma/src/regparse.c:550:1: note: ‘str_end_cmp’ declared here
+        cargo:warning=  550 | str_end_cmp(st_str_end_key* x, st_str_end_key* y)
+        cargo:warning=      | ^~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:589:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_str_end_key *)’ [-Wincompatible-pointer-types]
+        cargo:warning=  589 |     str_end_hash,
+        cargo:warning=      |     ^~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:589:5: note: (near initialization for ‘hashType.hash’)
+        cargo:warning=oniguruma/src/regparse.c:571:1: note: ‘str_end_hash’ declared here
+        cargo:warning=  571 | str_end_hash(st_str_end_key* x)
+        cargo:warning=      | ^~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘onig_st_init_callout_name_table_with_size’:
+        cargo:warning=oniguruma/src/regparse.c:678:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_callout_name_key *, st_callout_name_key *)’ [-Wincompatible-pointer-types]
+        cargo:warning=  678 |     callout_name_table_cmp,
+        cargo:warning=      |     ^~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:678:5: note: (near initialization for ‘hashType.compare’)
+        cargo:warning=oniguruma/src/regparse.c:637:1: note: ‘callout_name_table_cmp’ declared here
+        cargo:warning=  637 | callout_name_table_cmp(st_callout_name_key* x, st_callout_name_key* y)
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:679:5: error: initialization of ‘int (*)(void)’ from incompatible pointer type ‘int (*)(st_callout_name_key *)’ [-Wincompatible-pointer-types]
+        cargo:warning=  679 |     callout_name_table_hash,
+        cargo:warning=      |     ^~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c:679:5: note: (near initialization for ‘hashType.hash’)
+        cargo:warning=oniguruma/src/regparse.c:660:1: note: ‘callout_name_table_hash’ declared here
+        cargo:warning=  660 | callout_name_table_hash(st_callout_name_key* x)
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘names_clear’:
+        cargo:warning=oniguruma/src/regparse.c:804:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning=  804 |     onig_st_foreach(t, i_free_name_entry, 0);
+        cargo:warning=      |                        ^~~~~~~~~~~~~~~~~
+        cargo:warning=      |                        |
+        cargo:warning=      |                        int (*)(OnigUChar *, NameEntry *, void *) {aka int (*)(unsigned char *, NameEntry *, void *)}
+        cargo:warning=In file included from oniguruma/src/regparse.c:37:
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, void *)’ {aka ‘int (*)(unsigned char *, NameEntry *, void *)’}
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:789:1: note: ‘i_free_name_entry’ declared here
+        cargo:warning=  789 | i_free_name_entry(UChar* key, NameEntry* e, void* arg ARG_UNUSED)
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘onig_foreach_name’:
+        cargo:warning=oniguruma/src/regparse.c:873:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning=  873 |     onig_st_foreach(t, i_names, (HashDataType )&narg);
+        cargo:warning=      |                        ^~~~~~~
+        cargo:warning=      |                        |
+        cargo:warning=      |                        int (*)(OnigUChar *, NameEntry *, INamesArg *) {aka int (*)(unsigned char *, NameEntry *, INamesArg *)}
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, INamesArg *)’ {aka ‘int (*)(unsigned char *, NameEntry *, INamesArg *)’}
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:846:1: note: ‘i_names’ declared here
+        cargo:warning=  846 | i_names(UChar* key ARG_UNUSED, NameEntry* e, INamesArg* arg)
+        cargo:warning=      | ^~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘onig_renumber_name_table’:
+        cargo:warning=oniguruma/src/regparse.c:901:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning=  901 |     onig_st_foreach(t, i_renumber_name, (HashDataType )map);
+        cargo:warning=      |                        ^~~~~~~~~~~~~~~
+        cargo:warning=      |                        |
+        cargo:warning=      |                        int (*)(OnigUChar *, NameEntry *, GroupNumMap *) {aka int (*)(unsigned char *, NameEntry *, GroupNumMap *)}
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, NameEntry *, GroupNumMap *)’ {aka ‘int (*)(unsigned char *, NameEntry *, GroupNumMap *)’}
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:879:1: note: ‘i_renumber_name’ declared here
+        cargo:warning=  879 | i_renumber_name(UChar* key ARG_UNUSED, NameEntry* e, GroupNumMap* map)
+        cargo:warning=      | ^~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘callout_name_table_clear’:
+        cargo:warning=oniguruma/src/regparse.c:1386:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning= 1386 |     onig_st_foreach(t, i_free_callout_name_entry, 0);
+        cargo:warning=      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=      |                        |
+        cargo:warning=      |                        int (*)(st_callout_name_key *, CalloutNameEntry *, void *)
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(st_callout_name_key *, CalloutNameEntry *, void *)’
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:1370:1: note: ‘i_free_callout_name_entry’ declared here
+        cargo:warning= 1370 | i_free_callout_name_entry(st_callout_name_key* key, CalloutNameEntry* e,
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘setup_ext_callout_list_values’:
+        cargo:warning=oniguruma/src/regparse.c:1884:56: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning= 1884 |     onig_st_foreach((CalloutTagTable *)ext->tag_table, i_callout_callout_list_set,
+        cargo:warning=      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=      |                                                        |
+        cargo:warning=      |                                                        int (*)(OnigUChar *, CalloutTagVal,  void *) {aka int (*)(unsigned char *, long int,  void *)}
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, CalloutTagVal,  void *)’ {aka ‘int (*)(unsigned char *, long int,  void *)’}
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:1866:1: note: ‘i_callout_callout_list_set’ declared here
+        cargo:warning= 1866 | i_callout_callout_list_set(UChar* key, CalloutTagVal e, void* arg)
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/regparse.c: In function ‘callout_tag_table_clear’:
+        cargo:warning=oniguruma/src/regparse.c:1932:24: error: passing argument 2 of ‘onig_st_foreach’ from incompatible pointer type [-Wincompatible-pointer-types]
+        cargo:warning= 1932 |     onig_st_foreach(t, i_free_callout_tag_entry, 0);
+        cargo:warning=      |                        ^~~~~~~~~~~~~~~~~~~~~~~~
+        cargo:warning=      |                        |
+        cargo:warning=      |                        int (*)(OnigUChar *, CalloutTagVal,  void *) {aka int (*)(unsigned char *, long int,  void *)}
+        cargo:warning=oniguruma/src/st.h:55:31: note: expected ‘int (*)(void)’ but argument is of type ‘int (*)(OnigUChar *, CalloutTagVal,  void *)’ {aka ‘int (*)(unsigned char *, long int,  void *)’}
+        cargo:warning=   55 | int st_foreach _((st_table *, int (*)(ANYARGS), st_data_t));
+        cargo:warning=      |                               ^~~~~~~~~~~~~~~~
+        cargo:warning=oniguruma/src/st.h:35:18: note: in definition of macro ‘_’
+        cargo:warning=   35 | # define _(args) args
+        cargo:warning=      |                  ^~~~
+        cargo:warning=oniguruma/src/regparse.c:1922:1: note: ‘i_free_callout_tag_entry’ declared here
+        cargo:warning= 1922 | i_free_callout_tag_entry(UChar* key, CalloutTagVal e, void* arg ARG_UNUSED)
+        cargo:warning=      | ^~~~~~~~~~~~~~~~~~~~~~~~
+      
+        --- stderr
+      
+      
+        error occurred: Command "cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-I" "/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/target/release/build/onig_sys/e7d0cf2586553094/out" "-I" "oniguruma/src" "-DHAVE_UNISTD_H=1" "-DHAVE_SYS_TYPES_H=1" "-DHAVE_SYS_TIME_H=1" "-o" "/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/target/release/build/onig_sys/e7d0cf2586553094/out/c77b18e714869709-regparse.o" "-c" "oniguruma/src/regparse.c" with args cc did not execute successfully (status code exit status: 1).
+      
+      
+      💥 maturin failed
+        Caused by: Failed to build a native library through cargo
+        Caused by: Cargo build finished with "exit status: 101": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE="1" PYO3_ENVIRONMENT_SIGNATURE="cpython-3.14-64bit" PYO3_PYTHON="/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/repo/.venv_lll/bin/python3" PYTHON_SYS_EXECUTABLE="/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/repo/.venv_lll/bin/python3" "cargo" "rustc" "--profile" "release" "--features" "pyo3/extension-module" "--message-format" "json-render-diagnostics" "--manifest-path" "/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/tmp/pip-install-lshbpfja/tokenizers_141b34cea37f4870a71bacc4e30abaab/bindings/python/Cargo.toml" "--lib"`
+      Error: command ['maturin', 'pep517', 'build-wheel', '-i', '/opt/dlami/nvme/ma-ra-absp-ee27601-1796719796/repo/.venv_lll/bin/python3', '--compatibility', 'off'] returned non-zero exit status 1
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for tokenizers
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> tokenizers

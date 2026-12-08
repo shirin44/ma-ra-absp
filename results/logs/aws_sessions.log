@@ -32,3 +32,5 @@ i-04cffd5de92e867bc start=2026-12-08T03:54:43Z stop=2026-12-08T03:55:25Z final_s
 i-04cffd5de92e867bc start=2026-12-08T03:57:04Z stop=2026-12-08T03:57:46Z final_state=stopped result=failed tag=mabsp_study4 est_cost_usd=0.04 (compute only, at $3.004/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-08T03:59:24Z stop=2026-12-08T04:00:07Z final_state=stopped result=failed tag=mabsp_study4 est_cost_usd=0.02 (compute only, at $1.861/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-08T04:01:52Z stop=2026-12-08T04:43:56Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=mabsp_study4 est_cost_usd=1.57 (compute only, at $2.242/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-08T08:44:34Z stop=2026-12-08T08:45:16Z final_state=stopped result=failed tag=mabsp5dbg est_cost_usd=0.02 (compute only, at $1.861/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-08T08:46:58Z stop=2026-12-08T09:01:05Z (when checked, so the cost may be too high) final_state=stopped result=failed tag=mabsp5dbg est_cost_usd=0.53 (compute only, at $2.242/h; not from a bill)
