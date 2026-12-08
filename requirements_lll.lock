@@ -1,0 +1,12 @@
+# Separate environment (.venv_lll) for the official LongLLMLingua (llmlingua 0.2.2), which needs transformers 4.46 (it passes legacy tuple caches, refused by 4.57).
+# Used only by scripts/longllmlingua_compress.py in study 5 (plans/MA_ABSP_STUDY5.md). Tested with Qwen2.5 on 8 Dec 2026.
+llmlingua==0.2.2
+transformers==4.46.3
+tokenizers==0.20.3
+torch==2.15.0
+accelerate==1.16.0
+huggingface_hub==0.36.2
+safetensors==0.8.0
+nltk==3.10.4
+tiktoken==0.14.0
+numpy==2.5.5

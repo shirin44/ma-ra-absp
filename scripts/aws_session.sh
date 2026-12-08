@@ -32,7 +32,11 @@ case "$DATA" in
   mabsp3) OUT=results/mabsp_study3; DONE_FILE=done ;;  # study 3, plans/MA_ABSP_STUDY3.md (resumes after a restart)
   mabsp4) OUT=results/mabsp_study4; DONE_FILE=done ;;  # study 4, plans/MA_ABSP_STUDY4.md (resumes after a restart)
   mabsp4dbg) OUT=results/mabsp_study4_debug; DONE_FILE=done ;;  # study 4 technical check (QuALITY train, not analysed)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4 or mabsp4dbg"; exit 2 ;;
+  mabsp5a) OUT=results/mabsp_study5; DONE_FILE=done_a ;;  # study 5 part A (resumes after a restart)
+  mabsp5b) OUT=results/mabsp_study5; DONE_FILE=done_b ;;  # study 5 part B
+  mabsp5c) OUT=results/mabsp_study5; DONE_FILE=done_c ;;  # study 5 part C
+  mabsp5dbg) OUT=results/mabsp_study5_debug; DONE_FILE=done_c ;;  # study 5 technical check (not analysed)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c or mabsp5dbg"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

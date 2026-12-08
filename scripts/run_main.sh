@@ -21,7 +21,11 @@ case "$DATA" in
   mabsp3) OUT=results/mabsp_study3; DONE_FILE=done ;;  # study 3, plans/MA_ABSP_STUDY3.md (resumes after a restart)
   mabsp4) OUT=results/mabsp_study4; DONE_FILE=done ;;  # study 4, plans/MA_ABSP_STUDY4.md (resumes after a restart)
   mabsp4dbg) OUT=results/mabsp_study4_debug; DONE_FILE=done ;;  # study 4 technical check (QuALITY train, not analysed)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4 or mabsp4dbg"; exit 2 ;;
+  mabsp5a) OUT=results/mabsp_study5; DONE_FILE=done_a ;;  # study 5 part A, plans/MA_ABSP_STUDY5.md (resumes after a restart)
+  mabsp5b) OUT=results/mabsp_study5; DONE_FILE=done_b ;;  # study 5 part B
+  mabsp5c) OUT=results/mabsp_study5; DONE_FILE=done_c ;;  # study 5 part C (needs part A's rows)
+  mabsp5dbg) OUT=results/mabsp_study5_debug; DONE_FILE=done_c ;;  # study 5 technical check (QuALITY train, not analysed)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c or mabsp5dbg"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -62,6 +66,16 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.mabsp_study4 run ;;
     mabsp4dbg)
       $PY -m maraabsp.experiments.mabsp_study4 run --limit "${P5_LIMIT:-2}" ;;
+    mabsp5a)
+      bash scripts/setup_lll.sh
+      $PY -m maraabsp.experiments.mabsp_study5 run --part a ;;
+    mabsp5b)
+      $PY -m maraabsp.experiments.mabsp_study5 run --part b ;;
+    mabsp5c)
+      $PY -m maraabsp.experiments.mabsp_study5 run --part c ;;
+    mabsp5dbg)
+      bash scripts/setup_lll.sh
+      for p in a b c; do $PY -m maraabsp.experiments.mabsp_study5 run --part $p --debug; done ;;
     mabsp2)
       $PY -m maraabsp.experiments.mabsp_study2 run ${P5_LIMIT:+--limit "$P5_LIMIT"} ;;
     p6b_test)     # the report is generated later, after the raw results have been committed

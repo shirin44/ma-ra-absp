@@ -16,7 +16,7 @@ rc=$?
 echo "job finished $(date -u +%FT%TZ) rc=$rc"
 free -g | sed -n '1,2p' || true
 cp "results/logs/$TAG.log" "$BACKUP/" 2>/dev/null
-case "$DATA" in mabsp4) OUT=results/mabsp_study4 ;; mabsp4dbg) OUT=results/mabsp_study4_debug ;; mabsp3) OUT=results/mabsp_study3 ;; mabsp2) OUT=results/mabsp_study2 ;; mabsp) OUT=results/mabsp_study ;; feas_auc) OUT=results/feasibility_auction2 ;; feas_q) OUT=results/feasibility_quality ;; p6b_*) OUT=results/phase6b/$TAG ;; p6_*) OUT=results/phase6/$TAG ;; p5_*) OUT=results/phase5/$TAG ;; *) OUT=results/pilot/$TAG ;; esac
+case "$DATA" in mabsp5a|mabsp5b|mabsp5c) OUT=results/mabsp_study5 ;; mabsp5dbg) OUT=results/mabsp_study5_debug ;; mabsp4) OUT=results/mabsp_study4 ;; mabsp4dbg) OUT=results/mabsp_study4_debug ;; mabsp3) OUT=results/mabsp_study3 ;; mabsp2) OUT=results/mabsp_study2 ;; mabsp) OUT=results/mabsp_study ;; feas_auc) OUT=results/feasibility_auction2 ;; feas_q) OUT=results/feasibility_quality ;; p6b_*) OUT=results/phase6b/$TAG ;; p6_*) OUT=results/phase6/$TAG ;; p5_*) OUT=results/phase5/$TAG ;; *) OUT=results/pilot/$TAG ;; esac
 if [ -d "$OUT" ]; then cp -r "$OUT" "$BACKUP/" || rc=90; elif [ "$rc" = 0 ]; then rc=91; fi
 sync
 echo "$rc" > "$BACKUP/DONE.tmp" && mv "$BACKUP/DONE.tmp" "$BACKUP/DONE" && sync

@@ -33,9 +33,9 @@ def pick_device():
 
 
 class DecisionModel:
-    def __init__(self, model_id, labels, max_input_tokens=6000, cache_dir="results/cache", dtype=None):
+    def __init__(self, model_id, labels, max_input_tokens=6000, cache_dir="results/cache", dtype=None, revision=None, tok_kwargs=None):
         self.model_id, self.labels, self.max_input = model_id, dict(zip(Y, labels, strict=True)), max_input_tokens
-        self.tok = AutoTokenizer.from_pretrained(model_id)
+        self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision, **(tok_kwargs or {}))
         firsts = {y: self.tok.encode(s, add_special_tokens=False)[0] for y, s in self.labels.items()}
         if len(set(firsts.values())) != len(Y):
             raise ValueError(f"label strings share a first token: {firsts}")
@@ -45,7 +45,7 @@ class DecisionModel:
         # Load straight onto the device. Loading into CPU memory first needs about 15 GB for the 7B model at
         # fp16, and a g5.xlarge has only 16 GB of RAM. (device_map needs accelerate.)
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, dtype=dtype, device_map={"": self.device}).eval()
+            model_id, dtype=dtype, device_map={"": self.device}, revision=revision).eval()
         devices = {str(p.device).split(":")[0] for p in self.model.parameters()}
         if devices != {self.device}:
             raise RuntimeError(f"model parameters are on {devices}, expected only {self.device}")

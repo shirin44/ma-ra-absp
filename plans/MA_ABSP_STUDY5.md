@@ -23,8 +23,14 @@ Studies 1 to 4 support the market against ABSP, BM25, truncation and dense retri
     sees the text.
   - **Gold evidence:** every question lists its clue paragraphs (`clue_position`, with `-1` meaning none) and the paragraph that reveals
     the answer (`answer_position`).
-- **Items:** every question whose `answer` is one of A to D and whose four options are non-empty. Exclusions are counted. Option text is
-  used as given, with leading and trailing spaces stripped.
+- **Items** (`build_items` in `src/maraabsp/experiments/mabsp_study5.py`): every question whose `answer` is one of A to D and whose four
+  options are non-empty; option text is used as given, with leading and trailing spaces stripped. Excluded and counted:
+  - a record whose `novel_id` differs from its file name (one file, `human_anno/149.json`, repeats novel 117's questions with other
+    names: 5 questions);
+  - a repeated question on the same novel, after the first (4 questions; annotator-written files come first).
+  - Expected from the format check: 591 questions. Clue positions outside the novel are dropped (1 position).
+- **Text:** the `[n]` numbers are removed; each paragraph is split into sentences as in studies 1 to 4 (with amendment 1's split of
+  sentences over 400 words), so every sentence belongs to one paragraph.
 - **Cluster:** the novel.
 - **Memorisation:** most novels are by famous authors, and the English text is a translation (names are changed, e.g. "Polo"). The
   `none` method measures what the decider knows without text, and every primary difference is also reported on the questions `none`
@@ -37,9 +43,13 @@ Studies 1 to 4 support the market against ABSP, BM25, truncation and dense retri
 | Bidders | Qwen2.5-3B-Instruct | Phi-3.5-mini-instruct (3.8B, MIT) |
 | Dense retriever | BAAI/bge-base-en-v1.5 (as in study 4) | the same |
 | Reranker | BAAI/bge-reranker-v2-m3 (Apache-2.0) | the same |
-| LongLLMLingua | `llmlingua` 0.2.2 (MIT), with Qwen2.5-3B-Instruct as its scoring model, for parity with the bidders | not run |
+| LongLLMLingua | `llmlingua` 0.2.2 (MIT), with Qwen2.5-3B-Instruct as its scoring model, for parity with the bidders. It runs in its own environment (`requirements_lll.lock`, transformers 4.46.3), because the package passes legacy cache tuples that transformers 4.57 and later refuse (tested 8 Dec) | not run |
 
-All are open-weight and ungated (checked on Hugging Face, 8 Dec). The decider prompt is unchanged from studies 1 to 4.
+All are open-weight and ungated (checked on Hugging Face, 8 Dec); the new models are pinned to their Hugging Face commits in the code.
+The decider prompt is unchanged from studies 1 to 4.
+- **Family B details:** the system instruction is placed at the start of the user turn (one rule for both models). Mistral-Nemo's
+  tokenizer is loaded with `fix_mistral_regex=True`, as transformers advises. In all three new models the four letters and YES/NO
+  are single tokens (checked).
 
 ## 4. Methods (Part A, family A)
 **Budgets B:** 2,000, 4,000 and 8,000 words (about 1.4% to 17% of a novel). Evidence is shown in source order.
@@ -53,7 +63,7 @@ All are open-weight and ungated (checked on Hugging Face, 8 Dec). The decider pr
 | `bm25` | top BM25 sentences until B (as in studies 1 to 4) | |
 | `dense` | bge-base, 100-word passages, until B (as in study 4) | 2 |
 | `dense_rerank` | bge-base top 200 passages, reranked by bge-reranker-v2-m3, until B: the standard retrieve-then-rerank pipeline | 2 |
-| `longllmlingua` | LongLLMLingua's question-aware coarse-to-fine compression to B words; documents = the 400-word chunks; the settings its README gives for long-context QA, fixed at the debug session and before the main run | 2 |
+| `longllmlingua` | LongLLMLingua's question-aware coarse-to-fine compression (`scripts/longllmlingua_compress.py`); documents = the 400-word chunks; the question = question + options. Settings from the package README's LongLLMLingua example (`rank_method="longllmlingua"`, `condition_in_question="after_condition"`, `dynamic_context_compression_ratio=0.3`, `condition_compare=True`, `context_budget="+100"`), except `reorder_context="original"`, so that, as for every method, evidence stays in source order. Target tokens = B × the novel's tokens per word; any output over B words is cut to B (counted) | 2 |
 | `trunc_middle` | first B/2 and last B/2 words | |
 | `none` | question and options only | |
 
@@ -72,7 +82,7 @@ All are open-weight and ungated (checked on Hugging Face, 8 Dec). The decider pr
 - **M3:** `market` − `market_nocap`: does the cap, the market's only constraint beyond the budget, matter?
 
 **Evidence (secondary, no claims, but every extractive method is reported):**
-- **Clue recall:** the share of a question's valid clue paragraphs with at least half their words in the evidence.
+- **Clue recall:** the share of a question's valid clue paragraphs with at least half their words in the evidence (`clue_cover`); averaged over budgets per question, over questions with at least one clue.
   - Extractive methods only; LongLLMLingua is token-level and is excluded.
 - **Answer-paragraph kept:** whether the paragraph that reveals the answer is in the evidence.
 - `market` − `bm25` and `market` − `dense_rerank` on clue recall.
@@ -92,7 +102,12 @@ All are open-weight and ungated (checked on Hugging Face, 8 Dec). The decider pr
   - study 4's 30-question subset (the same IDs), reported next to study 4's 3B-worker result; study 4's registered results are unchanged.
   - DetectiveQA: the first question of each novel (62).
 - **Reading everything:** Qwen2.5-7B-Instruct-1M reads the whole novel (DetectiveQA, all questions; each novel's text is cached once and reused for its questions). The same 7B-1M model also reads `market` and `bm25` evidence at each budget, so the comparison uses the same decider. This gives the accuracy–compute frontier.
-- **Study 4 cap ablation, post hoc:** `market_nocap` on study 4's stored bids (decider only), labelled exploratory because study 4's results are known.
+- **Study 4 cap ablation, post hoc:** `market_nocap` on study 4's stored bids (decider only), labelled exploratory because study 4's results
+  are known. The stored bids are rounded to 4 decimals, so the capped market is re-run from them (`market_r`), and its agreement with
+  study 4's stored `market` decisions is reported as a reproduction check.
+- **How the 7B-1M model reads a whole novel:** the full prompt is tokenized once; the tokens before the question (less a margin of 8) are
+  prefilled in 16,384-token steps and cached once per novel, then each question's remaining tokens are run on that cache, which is
+  cropped back afterwards. On a small model this gave log-probabilities identical to a direct read (checked 8 Dec).
 
 ## 8. What would count as success
 - **H14 to H16 supported:** the market beats lexical retrieval, a standard reranking pipeline and the closest compressor on a third benchmark.
@@ -114,6 +129,9 @@ All are open-weight and ungated (checked on Hugging Face, 8 Dec). The decider pr
 | `mabsp5c` | Chain of Agents 14B (30 + 62 questions), 7B-1M full reading, study 4 no-cap ablation | about 6 h, about $11 |
 | **Total** | | **about 22 h of GPU time, about $43** (about $50 if only g6e.2xlarge is available) |
 
+- **Stages and limits:** `mabsp5dbg` (`JOB_MAX=90m`), `mabsp5a` (`JOB_MAX=840m`), `mabsp5b` (`JOB_MAX=330m`), `mabsp5c` (`JOB_MAX=450m`); each
+  resumes after a restart. Part C needs Part A's committed rows.
+- **Analysis code:** `src/maraabsp/experiments/mabsp5_report.py`, written and tested before any DetectiveQA row exists.
 - **Order of work:** raw rows are committed before any report script runs. `mabsp5a` is reported first, because its tests do not depend on B or C.
 
 ## 10. Decisions for the author before registration
