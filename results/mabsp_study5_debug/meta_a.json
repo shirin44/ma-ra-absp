@@ -1,0 +1,27 @@
+{
+ "git": "0ea97b7ef5d7874bd465e08d9c64ed28fbb2dc50",
+ "start": "2026-12-08 09:13:39",
+ "device": "cuda",
+ "data": "001e5c590ddeb6c83083c55fa10b0b8b3dcba2ed",
+ "debug": true,
+ "excluded": {},
+ "items": 2,
+ "models": {
+  "decider": "Qwen/Qwen2.5-14B-Instruct",
+  "agent": "Qwen/Qwen2.5-3B-Instruct",
+  "dense": "bge-base (study 4)",
+  "reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+ },
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "dense_topk": 200,
+ "clue_share": 0.5,
+ "end": "2026-12-08 09:17:53",
+ "counts": {
+  "main_a.jsonl": 2,
+  "lll.jsonl": 6
+ }
+}

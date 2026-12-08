@@ -1,0 +1,16 @@
+{
+ "decider_top": [
+  "B",
+  "C",
+  "A",
+  "D",
+  "The"
+ ],
+ "agent_top": [
+  "YES",
+  "NO",
+  "Yes",
+  "TRUE",
+  "Y"
+ ]
+}

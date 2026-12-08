@@ -1,9 +1,9 @@
-# MA-ABSP study 5: what the market adds, against stronger baselines, on new data (DRAFT, not yet registered)
+# MA-ABSP study 5: what the market adds, against stronger baselines, on new data (pre-registration)
 
 **Status:** written on 8 December 2026, after studies 1 to 4 were complete. **Scope approved by the author on 8 December 2026: the
 technical check, Part A and Part C.** Part B (second model family) is not approved and does not run unless the author approves it later.
-The technical check runs first, on already-used QuALITY articles. The plan is registered in the commit made after that check (any setting
-the check fixes is recorded here) and before any model is run on DetectiveQA.
+**Registered** in the commit tagged `study5-registered`, made on 8 December 2026 after the technical check passed (section 9) and before any
+model was run on DetectiveQA. Nothing below changes after this commit except through dated amendments.
 **What was looked at in the new data:** only format and size (file list, field names, question and novel counts, words per novel, the label
 distribution, one annotation record and the first lines of one novel). No method or model has been applied to it.
 
@@ -78,7 +78,7 @@ The decider prompt is unchanged from studies 1 to 4.
 **Mechanism family M (Holm, α = 0.05, two-sided; each outcome has a stated reading):**
 - **M1:** `market` − `llm_rerank`.
   - Market better: combining a chunk-level bid with sentence relevance beats the same LLM judging finer passages.
-  - No difference: the market matches a reranker at lower cost (bidding reads an estimated 0.55× the tokens of reranking every passage; measured at the debug session).
+  - No difference: the market matches a reranker at lower cost (in the technical check, bidding read about 0.6× the tokens of reranking every passage).
   - Reranker better: the agents' value lies in their relevance judgement, not the price.
 - **M2:** `market` − `bids_only`: does pricing sentences inside a chunk matter? This replicates study 4's secondary result as a test.
 - **M3:** `market` − `market_nocap`: does the cap, the market's only constraint beyond the budget, matter?
@@ -131,7 +131,17 @@ The decider prompt is unchanged from studies 1 to 4.
 | `mabsp5c` | Chain of Agents 14B (30 + 62 questions), 7B-1M full reading, study 4 no-cap ablation | about 6 h, about $11 |
 | **Total** | | **about 22 h of GPU time, about $43** (about $50 if only g6e.2xlarge is available) |
 
-- **Stages and limits:** `mabsp5dbg` (`JOB_MAX=90m`), `mabsp5a` (`JOB_MAX=840m`), `mabsp5b` (`JOB_MAX=330m`), `mabsp5c` (`JOB_MAX=450m`); each
+- **Technical check: passed** (session 29, 8 Dec, 09:10 to 09:23 UTC, g6e.4xlarge, about $1.20; rows in `results/mabsp_study5_debug/`, not
+  analysed). Session 28 had failed in setup (no `tokenizers` 0.20.3 package for Python 3.14), fixed by pinning 0.20.4. The check found:
+  - the decision models' top next tokens are the answer letters, and the bidders' are YES/NO, for both families;
+  - LongLLMLingua's output is close to its target (e.g. 2,591 tokens for 2,000 words); 2 of 6 outputs were over B words and were cut;
+  - every method stays within its budget, and decision prompts are at most about 10,600 tokens (the guard is 16,000);
+  - about 77 s per question for Part A (27 s LongLLMLingua, 50 s the rest), so about 12.6 h for 591 questions;
+  - the 7B-1M reader prefilled about 86,000 tokens once per novel and answered a second question in 4 s;
+  - Chain of Agents with 14B: 8 of 11 notes reached the 256-token note limit. The limit stays at 256, as in study 4, so that only the
+    model changes; the share of capped notes is reported.
+- **Session tag:** each session uses the results folder's name as its tag (`mabsp_study5`), which the collector needs.
+- **Stages and limits:** `mabsp5dbg` (`JOB_MAX=90m`), `mabsp5a` (`JOB_MAX=840m`, `MAX_MIN=860`), `mabsp5b` (`JOB_MAX=330m`), `mabsp5c` (`JOB_MAX=480m`, `MAX_MIN=500`); each
   resumes after a restart. Part C needs Part A's committed rows.
 - **Analysis code:** `src/maraabsp/experiments/mabsp5_report.py`, written and tested before any DetectiveQA row exists.
 - **Order of work:** raw rows are committed before any report script runs. `mabsp5a` is reported first, because its tests do not depend on B or C.

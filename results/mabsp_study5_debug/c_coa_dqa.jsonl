@@ -1,0 +1,1 @@
+{"id": "52995_I3M5VUMM_1", "cluster": "debug", "y": 2, "methods": {"coa14": {"pred": 1, "logp": [-25.83685302734375, -0.08685338497161865, -2.586853504180908, -4.836853504180908], "decider_tokens": 448, "agent_tokens": 93309, "capped": 8, "workers": 11}}}

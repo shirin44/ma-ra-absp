@@ -1,0 +1,20 @@
+{
+ "git": "0ea97b7ef5d7874bd465e08d9c64ed28fbb2dc50",
+ "start": "2026-12-08 09:17:57",
+ "device": "cuda",
+ "debug": true,
+ "items": 2,
+ "models": {
+  "decider": "mistralai/Mistral-Nemo-Instruct-2407@04d8a90549d23fc6bd7f642064003592df51e9b3",
+  "agent": "microsoft/Phi-3.5-mini-instruct@2fe192450127e6a83f7441aef6e3ca586c338b77"
+ },
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "end": "2026-12-08 09:19:46",
+ "counts": {
+  "main_b.jsonl": 2
+ }
+}

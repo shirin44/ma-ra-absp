@@ -1,0 +1,19 @@
+{
+ "git": "0ea97b7ef5d7874bd465e08d9c64ed28fbb2dc50",
+ "start": "2026-12-08 09:19:50",
+ "device": "cuda",
+ "debug": true,
+ "models": {
+  "coa": "Qwen/Qwen2.5-14B-Instruct",
+  "long": "Qwen/Qwen2.5-7B-Instruct-1M@e28526f7bb80e2a9c8af03b831a9af3812f18fba"
+ },
+ "coa_chunk_words": 6000,
+ "coa_note_tokens": 256,
+ "s4_subset": [],
+ "prefill": 16384,
+ "end": "2026-12-08 09:23:37",
+ "counts": {
+  "c_coa_dqa.jsonl": 1,
+  "c_long.jsonl": 2
+ }
+}
