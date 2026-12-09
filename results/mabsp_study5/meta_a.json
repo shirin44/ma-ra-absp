@@ -1,0 +1,33 @@
+{
+ "git": "73ea0d77881e54371664864a64a57b2a653ef9ed",
+ "start": "2026-12-08 10:32:43",
+ "device": "cuda",
+ "data": "001e5c590ddeb6c83083c55fa10b0b8b3dcba2ed",
+ "debug": false,
+ "excluded": {
+  "novel_id": [
+   "149-h0",
+   "149-h1",
+   "149-h2",
+   "149-h3",
+   "149-h4"
+  ],
+  "duplicate": [
+   "128-a1"
+  ]
+ },
+ "items": 594,
+ "models": {
+  "decider": "Qwen/Qwen2.5-14B-Instruct",
+  "agent": "Qwen/Qwen2.5-3B-Instruct",
+  "dense": "bge-base (study 4)",
+  "reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+ },
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "dense_topk": 200,
+ "clue_share": 0.5
+}
