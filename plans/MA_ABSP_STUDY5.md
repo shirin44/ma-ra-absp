@@ -150,3 +150,41 @@ The decider prompt is unchanged from studies 1 to 4.
 1. **Budget:** about $43 in total. Part A alone is about $22.
 2. **Scope:** run Part A only, or A + C (the Chain of Agents fix is the one a reviewer will ask about), or everything?
 3. **Second family:** Mistral-Nemo-12B + Phi-3.5-mini are ungated alternatives. Llama-3.1 and Gemma-2 need an accepted license and a token on Hugging Face, which the rules exclude.
+
+## 11. Amendments (dated; written before any Part A row was read)
+
+### Amendment 1 (12 Dec 2026, UTC+7): finishing Part A, the item count, and Part C's limits
+Approved by the author on 12 Dec 2026 ("write the amendment, then run the 49 missing Part A questions"). No Part A row had been read
+when this was written: the rows were committed unread (commit 073747b), and only their `id` fields were used to find the missing questions.
+
+**What happened.** The Part A session (8 Dec, g6e.4xlarge) reached its 14 h limit (`JOB_MAX=840m`, rc 124) after 545 of 594 questions.
+LongLLMLingua compressed all 594 questions first (4 h 40 min, about 28 s each); the questions then took about 61 s each, against the
+50 s measured in the technical check. The Mac was asleep when the instance finished, so the results were fetched from its main disk
+afterwards (about $0.30). The 49 missing questions are the last in the run order: all from the AI-assisted annotations (`a`), on
+novels 151, 198, 203, 209, 219, 241 and 252. Every one of those novels also has finished questions.
+
+**Change 1: restart compresses only the missing questions** (`lll_todo` in `mabsp_study5.py`, tested). A restart passes LongLLMLingua
+only the questions without a Part A row, and writes their hashes to `lll_resume.jsonl`; `lll.jsonl` (the first session's 1,782
+hashes, one per question and budget) is left unchanged. Each compression depends only on its question, its novel's chunks and the
+budget (the tokens-per-word ratio is computed from the whole novel), so this changes no input; it saves about 4.5 h of recompression.
+The compressed texts themselves were on the instance's temporary disk and are gone.
+
+**Reproducibility check (descriptive, added to `mabsp5_report.py`):** the report states how many of the 147 recompressed
+(question, budget) texts have the same SHA-256 as in the first session. If some differ (GPU arithmetic is not always bit-exact), the
+restart's texts are the ones the decider read for those questions, and the number that differ is reported; no test changes.
+
+**Note: 594 questions, not 591.** The code applies the rules of section 2 exactly: 600 questions in the files, 5 excluded because
+`human_anno/149.json`'s `novel_id` differs from its file name, and 1 repeated question (`128-a1`). The "expected 591" in section 2
+double-counted 3 questions of `149.json` that repeat novel 117's questions (they were counted both as wrong `novel_id` and as repeats).
+No rule changes; all 594 items are analysed.
+
+**Change 2: run limits and the cost cap.** The author set a hard cap of **$35 for the rest of study 5** (after the $48 spent up to
+12 Dec), and asked that Part C run only if it can finish at least 2 days before the report deadline (17 Jan 2027).
+- Part A restart: `JOB_MAX=120m`, `MAX_MIN=140` (worst case about $7 on g6e.4xlarge).
+- Part C, re-estimated from measured speeds and real novel lengths: Chain of Agents 14B about 1,450 worker calls (3.6 to 6 h),
+  7B-1M reading 2 to 3 h, the study 4 no-cap decisions about 0.5 h: **7 to 10 h**, not the 6 h in section 9. Its limits are set per
+  instance type so that the worst case stays within what is left of the cap, keeping $1 back for a fetch: `MAX_MIN` =
+  min(680, budget left / hourly rate), `JOB_MAX` = `MAX_MIN` − 20.
+- If Part C stops at its limit before finishing, it is **not** restarted when that would exceed the cap: the report covers the rows that
+  exist, and states which parts are incomplete. Part C makes no claims (section 7).
+- Part B stays unapproved.

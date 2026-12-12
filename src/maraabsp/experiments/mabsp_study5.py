@@ -313,6 +313,14 @@ def lll_inputs(items, d):
             f.write(json.dumps({"id": x["id"], "cluster": x["cluster"], "question": x["qtext"], "budgets": BUDGETS4}) + "\n")
 
 
+def lll_todo(out, items):
+    """Amendment 1 (plan section 11): the questions LongLLMLingua must compress, and where their hashes go. A first run compresses every
+    question into lll.jsonl; a restart compresses only questions without a Part A row, into lll_resume.jsonl, leaving lll.jsonl as it is."""
+    p = out / "main_a.jsonl"
+    done = {json.loads(s)["id"] for s in open(p)} if p.exists() else set()
+    return [x for x in items if x["id"] not in done], out / ("lll_resume.jsonl" if done else "lll.jsonl")
+
+
 def load_lll(path):
     out = {}
     for s in open(path):
@@ -354,11 +362,13 @@ def run_a(a, out, items, bad, study=None, lll=None):
                                  "budgets": BUDGETS4, "dense_topk": DENSE_TOPK, "clue_share": CLUE_SHARE})
     if lll is None:
         d = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "lll"
-        lll_inputs(items, d)
-        lp = out / "lll.jsonl"                                  # compressed texts are kept on the instance only; this file has their hashes
-        subprocess.run([LLL_PY, LLL_SCRIPT, str(d / "novels.jsonl"), str(d / "questions.jsonl"), str(d / "texts.jsonl"), AGENT], check=True)
-        lll = load_lll(d / "texts.jsonl")
-        with open(lp, "w") as f:
+        todo, lp = lll_todo(out, items)                         # amendment 1: on a restart, compress only questions without a row
+        lll = {}
+        if todo:
+            lll_inputs(todo, d)
+            subprocess.run([LLL_PY, LLL_SCRIPT, str(d / "novels.jsonl"), str(d / "questions.jsonl"), str(d / "texts.jsonl"), AGENT], check=True)
+            lll = load_lll(d / "texts.jsonl")
+        with open(lp, "w") as f:                                # compressed texts are kept on the instance only; this file has their hashes
             for (i, B), r in lll.items():
                 f.write(json.dumps({k: v for k, v in r.items() if k != "text"} | {"sha256": hashlib.sha256(r["text"].encode()).hexdigest()}) + "\n")
     if study is None:

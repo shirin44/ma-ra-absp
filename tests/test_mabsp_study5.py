@@ -121,3 +121,14 @@ def test_report_runs(tmp_path, monkeypatch):
     s = json.load(open(out / "report/summary.json"))
     assert set(s["a"]["tests"]) == {"H14", "H15", "H16"} and set(s["a"]["mechanism"]) == {"M1", "M2", "M3"} and "H17" in s["b"]["tests"]
     assert s["a"]["novels"] == 6 and np.isfinite(s["a"]["cost"]["proxy_market"])
+
+
+def test_amendment1_restart_compresses_only_missing_questions(tmp_path):
+    items = [{"id": f"q{i}"} for i in range(4)]
+    todo, lp = m5.lll_todo(tmp_path, items)
+    assert [x["id"] for x in todo] == ["q0", "q1", "q2", "q3"] and lp.name == "lll.jsonl"
+    with open(tmp_path / "main_a.jsonl", "w") as f:
+        for i in (0, 1):
+            f.write(json.dumps({"id": f"q{i}"}) + "\n")
+    todo, lp = m5.lll_todo(tmp_path, items)
+    assert [x["id"] for x in todo] == ["q2", "q3"] and lp.name == "lll_resume.jsonl"

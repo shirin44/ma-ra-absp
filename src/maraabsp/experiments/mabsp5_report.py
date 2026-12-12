@@ -172,6 +172,10 @@ def report(S):
         c = A["cost"]
         L.append(f"- cost: bid tokens {c['bid_tokens']:.0f}, llm_rerank tokens {c['llm_rerank_tokens']:.0f} ({c['rerank_over_bid_tokens']:.2f}x), "
                  f"proxy market {c['proxy_market']:.0f}, proxy llm_rerank {c['proxy_llm_rerank']:.0f}")
+    if "lll_resume" in S:
+        r = S["lll_resume"]
+        L.append(f"- amendment 1: LongLLMLingua recompressed {r['questions']} questions on the restart; {r['identical']} of {r['pairs']} "
+                 "(question, budget) texts are identical to the first session's")
     if "b" in S:
         B = S["b"]
         t = B["tests"]["H17"]
@@ -182,6 +186,15 @@ def report(S):
     if S.get("c"):
         L += ["", "## Part C (no claims)", ""] + [f"- {k}: " + "; ".join(f"{kk} {fmt(vv) if isinstance(vv, dict) else round(vv, 3)}" for kk, vv in v.items()) for k, v in S["c"].items()]
     return "\n".join(L) + "\n"
+
+
+def lll_reproducibility(root):
+    """Amendment 1 (descriptive): on the restart, LongLLMLingua recompressed only the missing questions. Compare those texts' hashes
+    with the first session's, which compressed every question. Rows after the restart use the restart's texts."""
+    first = {(r["id"], r["B"]): r["sha256"] for r in load(root / "lll.jsonl")}
+    again = {(r["id"], r["B"]): r["sha256"] for r in load(root / "lll_resume.jsonl")}
+    return {"pairs": len(again), "identical": sum(first.get(k) == h for k, h in again.items()),
+            "questions": len({k[0] for k in again})}
 
 
 def main():
@@ -197,6 +210,8 @@ def main():
     if b_rows:
         S["b"] = part_b(b_rows)
     S["c"] = part_c(root, {r["id"]: r for r in a_rows})
+    if (root / "lll_resume.jsonl").exists():
+        S["lll_resume"] = lll_reproducibility(root)
     json.dump(S, open(out / "summary.json", "w"), indent=1)
     (out / "REPORT.md").write_text(report(S))
     print(report(S))
