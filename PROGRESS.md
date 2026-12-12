@@ -351,3 +351,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   cost estimate is computed from the stop check time). g6e.xlarge limits: `MAX_MIN=680`, `JOB_MAX=660m`, worst case about $21.
   Part C launched 12 Dec 5:42 pm (stage `mabsp5c`).
 - Overleaf summary section 11 filled from the report by script (no hand-typed numbers); report copied to `overleaf/tables/`.
+- The collector's default 200 polls ran out about 3 h into Part C (the job was unaffected); restarted with `POLLS=3000`.
+- 12 Dec 5:44 pm to 13 Dec 1:20 am: Part C on g6e.2xlarge (no g6e.xlarge capacity), result ok, about $17.01. Rows committed
+  unread (d40176d), report rerun and committed. Instance stopped, type reset to g6e.xlarge, 5 SSH rules.
+- **Study 5 spend under the $35 cap: $2.96 + $0.02 + $17.01 = about $20.0 (compute estimates).** Part B not run (unapproved).
+- Overleaf summary section 11 updated with Part C by script; study 5 complete.
