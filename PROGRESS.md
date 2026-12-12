@@ -343,3 +343,11 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   - Amendment 1 (`plans/MA_ABSP_STUDY5.md` section 11, tag `study5-amendment1`, a5fcc4d): a restart compresses only missing questions
     (hashes to `lll_resume.jsonl`, compared with the first session's), the 594-item note, Part C limits.
 - 12 Dec: Part A restart launched (stage `mabsp5a`, tag `mabsp_study5`).
+- 12 Dec 4:05 to 5:41 pm: Part A restart on g6e.xlarge, result ok, about $2.96 (compute estimate). 594/594 rows, ids unique;
+  rows committed unread (edfc031), then the pre-registered report run and committed. Generated result (see
+  `results/mabsp_study5/report/REPORT.md`): H14 and H16 supported, H15 not; M1 to M3 no reliable difference. Amendment 1 check:
+  all 147 recompressed LongLLMLingua texts identical to the first session's.
+- Budget left for Part C: $35 − $2.96 = $32.04; launched with `BUDGET=31` (one more dollar of margin because the session
+  cost estimate is computed from the stop check time). g6e.xlarge limits: `MAX_MIN=680`, `JOB_MAX=660m`, worst case about $21.
+  Part C launched 12 Dec 5:42 pm (stage `mabsp5c`).
+- Overleaf summary section 11 filled from the report by script (no hand-typed numbers); report copied to `overleaf/tables/`.
