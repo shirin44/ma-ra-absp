@@ -329,3 +329,17 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   `build_paper.sh` removed; all paths updated; tests pass (106).
 - New `scripts/sync_overleaf.sh` copies the figures, tables and bibliography the report needs to `../overleaf/`; the summary there
   is kept up to date after every step. Study 5 Part A still running.
+
+## Session 32 (9 to 12 Dec, UTC+7): Part A fetched; author's decisions; amendment 1; Part A restart
+- 9 Dec: the Part A session (8 Dec, g6e.4xlarge, about $43) hit its 14 h limit at 545/594; the Mac was asleep at pickup, so the
+  rows were fetched from the stopped instance's disk (about $0.30) and committed unread (073747b).
+- **Author's decisions (12 Dec):** write the amendment and run the 49 missing Part A questions; run Part C only if it can finish at
+  least 2 days before the report deadline (17 Jan 2027), otherwise skip it and report Part A only; **hard cap $35 for the rest of
+  study 5**; don't ask again, log decisions, report when done.
+- **Claude's decisions under those rules:**
+  - Part C qualifies on time: even at 10 h plus retries it finishes by about 14 Dec.
+  - Cap enforcement: Part A restart `JOB_MAX=120m`, `MAX_MIN=140` (worst case about $7). Part C limits per instance type from the
+    budget left minus $1 kept back for a fetch (`MAX_MIN` = min(680, budget/rate)); not restarted if a restart could exceed the cap.
+  - Amendment 1 (`plans/MA_ABSP_STUDY5.md` section 11, tag `study5-amendment1`, a5fcc4d): a restart compresses only missing questions
+    (hashes to `lll_resume.jsonl`, compared with the first session's), the 594-item note, Part C limits.
+- 12 Dec: Part A restart launched (stage `mabsp5a`, tag `mabsp_study5`).
