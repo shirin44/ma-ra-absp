@@ -29,5 +29,20 @@
   8000
  ],
  "dense_topk": 200,
- "clue_share": 0.5
+ "clue_share": 0.5,
+ "resumed": [
+  {
+   "git": "97377c0d79d4336afe94ae59b4f5ead0253f21b0",
+   "time": "2026-12-12 09:13:44"
+  },
+  {
+   "git": "97377c0d79d4336afe94ae59b4f5ead0253f21b0",
+   "time": "2026-12-12 09:32:34"
+  }
+ ],
+ "end": "2026-12-12 10:33:26",
+ "counts": {
+  "main_a.jsonl": 594,
+  "lll.jsonl": 1782
+ }
 }

@@ -44,3 +44,4 @@ i-04cffd5de92e867bc start=2026-12-08T10:20:04Z stop=2026-12-08T10:20:47Z final_s
 i-04cffd5de92e867bc start=2026-12-08T10:22:29Z stop=2026-12-08T10:23:13Z final_state=stopped result=failed tag=mabsp_study5 est_cost_usd=0.03 (compute only, at $2.242/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-08T10:24:56Z stop=2026-12-09T00:46:39Z (when checked, so the cost may be too high) final_state=stopped result=not_collected tag=mabsp_study5 est_cost_usd=43.14 (compute only, at $3.004/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-09T08:25:21Z stop=2026-12-09T08:35:07Z (when checked) final_state=stopped result=fetched tag=fetch-backup est_cost_usd=0.30 (compute only, at $1.861/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-12T09:05:41Z stop=2026-12-12T10:41:09Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=mabsp_study5 est_cost_usd=2.96 (compute only, at $1.861/h; not from a bill)
