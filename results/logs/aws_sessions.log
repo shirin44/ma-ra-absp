@@ -48,3 +48,4 @@ i-04cffd5de92e867bc start=2026-12-12T09:05:41Z stop=2026-12-12T10:41:09Z (when c
 i-04cffd5de92e867bc start=2026-12-12T10:42:12Z stop=2026-12-12T10:42:54Z final_state=stopped result=failed tag=mabsp_study5 est_cost_usd=0.02 (compute only, at $1.861/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-12T10:44:41Z stop=2026-12-12T18:19:51Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=mabsp_study5 est_cost_usd=17.01 (compute only, at $2.242/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-13T04:02:55Z stop=2026-12-13T06:07:06Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=explore_rr est_cost_usd=3.85 (compute only, at $1.861/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-13T06:37:11Z stop=2026-12-13T07:34:35Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=explore_oracle est_cost_usd=1.78 (compute only, at $1.861/h; not from a bill)

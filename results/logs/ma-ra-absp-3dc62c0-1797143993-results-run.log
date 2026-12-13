@@ -1,0 +1,763 @@
+start 2026-12-13T06:43:17Z  git 3dc62c0f8b8564d3453c2909becd7ab8995fd3f1  tag explore_oracle  data explore_oracle
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/mab_policy.jsonl: 266 instances, 9.5 MB
+   split {'mab': 266}
+   label {'D': 139, 'A': 91, 'I': 36}
+   length {'words_1100': 89, 'words_2000': 87, 'words_2900': 90}
+   scenario {'D': 36, 'counterfactual': 122, 'I': 36, 'A_exception': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 52, 'exception': 29, 'negation': 4, 'authorization': 37}
+   context words min/median/max 1100 2008 2921
+data/mab_policy2.jsonl: 269 instances, 9.7 MB
+   split {'mab2': 269}
+   label {'A': 96, 'D': 137, 'I': 36}
+   length {'words_2000': 92, 'words_2900': 89, 'words_1100': 88}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'exception': 19, 'negation': 5, 'threshold': 66}
+   context words min/median/max 1100 2009 2920
+data/mab_policy3.jsonl: 269 instances, 9.7 MB
+   split {'mab3': 269}
+   label {'A': 95, 'D': 138, 'I': 36}
+   length {'words_2900': 93, 'words_2000': 86, 'words_1100': 90}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'threshold': 64, 'exception': 22, 'negation': 4}
+   context words min/median/max 1100 2006 2920
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed, 1 deselected in 31.91s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<07:18,  1.30s/it]Loading weights:  12%|█▏        | 42/339 [00:01<00:08, 35.99it/s]Loading weights:  19%|█▉        | 64/339 [00:01<00:05, 51.14it/s]Loading weights:  22%|██▏       | 76/339 [00:01<00:04, 59.53it/s]Loading weights:  26%|██▌       | 88/339 [00:02<00:04, 61.09it/s]Loading weights:  29%|██▉       | 100/339 [00:02<00:03, 67.00it/s]Loading weights:  33%|███▎      | 112/339 [00:02<00:03, 63.93it/s]Loading weights:  37%|███▋      | 125/339 [00:02<00:03, 62.69it/s]Loading weights:  41%|████      | 138/339 [00:02<00:03, 65.18it/s]Loading weights:  47%|████▋     | 160/339 [00:03<00:02, 72.56it/s]Loading weights:  51%|█████     | 173/339 [00:03<00:02, 71.76it/s]Loading weights:  55%|█████▍    | 186/339 [00:03<00:02, 75.81it/s]Loading weights:  58%|█████▊    | 197/339 [00:03<00:01, 76.08it/s]Loading weights:  62%|██████▏   | 209/339 [00:03<00:01, 76.84it/s]Loading weights:  65%|██████▍   | 220/339 [00:03<00:01, 79.82it/s]Loading weights:  68%|██████▊   | 232/339 [00:03<00:01, 83.00it/s]Loading weights:  72%|███████▏  | 244/339 [00:04<00:01, 89.23it/s]Loading weights:  75%|███████▍  | 254/339 [00:04<00:01, 82.74it/s]Loading weights:  79%|███████▉  | 268/339 [00:04<00:01, 66.14it/s]Loading weights:  83%|████████▎ | 282/339 [00:04<00:00, 77.19it/s]Loading weights:  86%|████████▌ | 292/339 [00:04<00:00, 79.04it/s]Loading weights:  90%|████████▉ | 305/339 [00:04<00:00, 79.03it/s]Loading weights:  93%|█████████▎| 316/339 [00:04<00:00, 85.12it/s]Loading weights:  97%|█████████▋| 328/339 [00:05<00:00, 79.68it/s]Loading weights: 100%|██████████| 339/339 [00:05<00:00, 65.79it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.32s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:42<04:58, 42.62s/it]Fetching 8 files:  25%|██▌       | 2/8 [02:17<07:21, 73.55s/it]Fetching 8 files:  38%|███▊      | 3/8 [02:20<03:26, 41.29s/it]Fetching 8 files:  50%|█████     | 4/8 [02:22<01:42, 25.68s/it]Fetching 8 files:  62%|██████▎   | 5/8 [02:29<00:56, 18.83s/it]Fetching 8 files:  75%|███████▌  | 6/8 [02:29<00:25, 12.63s/it]Fetching 8 files:  88%|████████▊ | 7/8 [02:30<00:08,  8.69s/it]Fetching 8 files: 100%|██████████| 8/8 [02:30<00:00,  5.97s/it]Fetching 8 files: 100%|██████████| 8/8 [02:30<00:00, 18.81s/it]
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:02<19:30,  2.03s/it]Loading weights:   0%|          | 2/579 [00:03<18:21,  1.91s/it]Loading weights:   5%|▌         | 30/579 [00:03<00:44, 12.29it/s]Loading weights:  11%|█         | 64/579 [00:04<00:16, 30.80it/s]Loading weights:  16%|█▌        | 90/579 [00:04<00:10, 47.72it/s]Loading weights:  21%|██▏       | 124/579 [00:04<00:06, 72.51it/s]Loading weights:  25%|██▌       | 147/579 [00:06<00:17, 24.76it/s]Loading weights:  28%|██▊       | 163/579 [00:09<00:28, 14.75it/s]Loading weights:  30%|███       | 174/579 [00:09<00:24, 16.33it/s]Loading weights:  36%|███▌      | 208/579 [00:09<00:13, 28.29it/s]Loading weights:  39%|███▊      | 224/579 [00:10<00:10, 32.45it/s]Loading weights:  41%|████      | 237/579 [00:11<00:14, 23.30it/s]Loading weights:  43%|████▎     | 247/579 [00:12<00:20, 16.20it/s]Loading weights:  44%|████▍     | 254/579 [00:12<00:17, 18.06it/s]Loading weights:  49%|████▊     | 281/579 [00:12<00:09, 31.86it/s]Loading weights:  54%|█████▎    | 310/579 [00:12<00:05, 50.55it/s]Loading weights:  56%|█████▋    | 327/579 [00:14<00:08, 31.29it/s]Loading weights:  59%|█████▊    | 340/579 [00:16<00:14, 16.03it/s]Loading weights:  60%|██████    | 349/579 [00:16<00:14, 15.41it/s]Loading weights:  61%|██████▏   | 356/579 [00:18<00:18, 12.28it/s]Loading weights:  62%|██████▏   | 361/579 [00:18<00:17, 12.75it/s]Loading weights:  63%|██████▎   | 365/579 [00:18<00:17, 12.14it/s]Loading weights:  68%|██████▊   | 394/579 [00:18<00:06, 28.18it/s]Loading weights:  70%|██████▉   | 405/579 [00:19<00:08, 20.26it/s]Loading weights:  71%|███████▏  | 413/579 [00:20<00:09, 17.16it/s]Loading weights:  72%|███████▏  | 419/579 [00:21<00:10, 14.67it/s]Loading weights:  73%|███████▎  | 424/579 [00:21<00:10, 14.21it/s]Loading weights:  74%|███████▍  | 428/579 [00:22<00:13, 11.10it/s]Loading weights:  74%|███████▍  | 431/579 [00:22<00:12, 11.79it/s]Loading weights:  75%|███████▍  | 434/579 [00:22<00:11, 12.56it/s]Loading weights:  75%|███████▌  | 437/579 [00:23<00:16,  8.76it/s]Loading weights:  76%|███████▌  | 439/579 [00:24<00:17,  7.91it/s]Loading weights:  76%|███████▋  | 442/579 [00:24<00:14,  9.25it/s]Loading weights:  77%|███████▋  | 444/579 [00:24<00:13,  9.99it/s]Loading weights:  77%|███████▋  | 448/579 [00:24<00:13, 10.00it/s]Loading weights:  78%|███████▊  | 450/579 [00:25<00:20,  6.38it/s]Loading weights:  78%|███████▊  | 454/579 [00:25<00:14,  8.79it/s]Loading weights:  79%|███████▉  | 456/579 [00:25<00:12,  9.57it/s]Loading weights:  79%|███████▉  | 460/579 [00:26<00:12,  9.72it/s]Loading weights:  80%|███████▉  | 462/579 [00:26<00:18,  6.22it/s]Loading weights:  80%|████████  | 466/579 [00:27<00:13,  8.63it/s]Loading weights:  81%|████████  | 468/579 [00:27<00:11,  9.43it/s]Loading weights:  82%|████████▏ | 472/579 [00:28<00:14,  7.17it/s]Loading weights:  82%|████████▏ | 474/579 [00:28<00:15,  6.69it/s]Loading weights:  83%|████████▎ | 478/579 [00:28<00:10,  9.24it/s]Loading weights:  83%|████████▎ | 480/579 [00:28<00:09,  9.99it/s]Loading weights:  84%|████████▎ | 484/579 [00:28<00:08, 11.36it/s]Loading weights:  84%|████████▍ | 486/579 [00:29<00:10,  9.15it/s]Loading weights:  85%|████████▍ | 490/579 [00:29<00:08, 10.34it/s]Loading weights:  86%|████████▌ | 496/579 [00:30<00:09,  9.05it/s]Loading weights:  86%|████████▌ | 498/579 [00:30<00:10,  8.03it/s]Loading weights:  87%|████████▋ | 502/579 [00:30<00:07, 10.35it/s]Loading weights:  87%|████████▋ | 504/579 [00:31<00:06, 10.96it/s]Loading weights:  88%|████████▊ | 508/579 [00:31<00:06, 10.55it/s]Loading weights:  88%|████████▊ | 510/579 [00:32<00:10,  6.59it/s]Loading weights:  89%|████████▉ | 514/579 [00:32<00:07,  8.97it/s]Loading weights:  89%|████████▉ | 516/579 [00:32<00:06,  9.72it/s]Loading weights:  90%|████████▉ | 520/579 [00:32<00:06,  9.80it/s]Loading weights:  90%|█████████ | 522/579 [00:33<00:09,  6.26it/s]Loading weights:  91%|█████████ | 526/579 [00:33<00:06,  8.66it/s]Loading weights:  91%|█████████ | 528/579 [00:34<00:05,  9.48it/s]Loading weights:  92%|█████████▏| 532/579 [00:34<00:06,  7.18it/s]Loading weights:  92%|█████████▏| 534/579 [00:35<00:06,  6.67it/s]Loading weights:  93%|█████████▎| 538/579 [00:35<00:04,  9.18it/s]Loading weights:  93%|█████████▎| 540/579 [00:35<00:03,  9.94it/s]Loading weights:  94%|█████████▍| 544/579 [00:35<00:03,  9.93it/s]Loading weights:  94%|█████████▍| 546/579 [00:36<00:05,  6.28it/s]Loading weights:  95%|█████████▍| 550/579 [00:36<00:03,  7.82it/s]Loading weights:  96%|█████████▌| 555/579 [00:37<00:02,  9.17it/s]Loading weights:  96%|█████████▌| 557/579 [00:37<00:02,  8.09it/s]Loading weights:  96%|█████████▋| 558/579 [00:38<00:03,  6.51it/s]Loading weights:  97%|█████████▋| 562/579 [00:38<00:01,  9.20it/s]Loading weights:  97%|█████████▋| 564/579 [00:38<00:01, 10.00it/s]Loading weights:  98%|█████████▊| 568/579 [00:39<00:01,  7.32it/s]Loading weights:  98%|█████████▊| 570/579 [00:39<00:01,  6.75it/s]Loading weights:  99%|█████████▉| 574/579 [00:39<00:00,  9.35it/s]Loading weights:  99%|█████████▉| 576/579 [00:39<00:00, 10.11it/s]Loading weights: 100%|██████████| 579/579 [00:39<00:00, 14.51it/s]
+06:47:31 oracle 1/594
+06:47:35 oracle 2/594
+06:47:39 oracle 3/594
+06:47:43 oracle 4/594
+06:47:47 oracle 5/594
+06:47:51 oracle 6/594
+06:47:55 oracle 7/594
+06:47:59 oracle 8/594
+06:48:03 oracle 9/594
+06:48:07 oracle 10/594
+06:48:11 oracle 11/594
+06:48:15 oracle 12/594
+06:48:19 oracle 13/594
+06:48:23 oracle 14/594
+06:48:27 oracle 15/594
+06:48:31 oracle 16/594
+06:48:35 oracle 17/594
+06:48:39 oracle 18/594
+06:48:43 oracle 19/594
+06:48:47 oracle 20/594
+06:48:51 oracle 21/594
+06:48:56 oracle 22/594
+06:49:00 oracle 23/594
+06:49:04 oracle 24/594
+06:49:08 oracle 25/594
+06:49:13 oracle 26/594
+06:49:17 oracle 27/594
+06:49:21 oracle 28/594
+06:49:26 oracle 29/594
+06:49:30 oracle 30/594
+06:49:34 oracle 31/594
+06:49:39 oracle 32/594
+06:49:43 oracle 33/594
+06:49:47 oracle 34/594
+06:49:51 oracle 35/594
+06:49:55 oracle 36/594
+06:49:59 oracle 37/594
+06:50:03 oracle 38/594
+06:50:08 oracle 39/594
+06:50:12 oracle 40/594
+06:50:16 oracle 41/594
+06:50:20 oracle 42/594
+06:50:24 oracle 43/594
+06:50:28 oracle 44/594
+06:50:31 oracle 45/594
+06:50:35 oracle 46/594
+06:50:39 oracle 47/594
+06:50:43 oracle 48/594
+06:50:47 oracle 49/594
+06:50:51 oracle 50/594
+06:50:55 oracle 51/594
+06:50:59 oracle 52/594
+06:51:03 oracle 53/594
+06:51:07 oracle 54/594
+06:51:11 oracle 55/594
+06:51:15 oracle 56/594
+06:51:20 oracle 57/594
+06:51:24 oracle 58/594
+06:51:28 oracle 59/594
+06:51:32 oracle 60/594
+06:51:36 oracle 61/594
+06:51:40 oracle 62/594
+06:51:45 oracle 63/594
+06:51:49 oracle 64/594
+06:51:53 oracle 65/594
+06:51:57 oracle 66/594
+06:52:02 oracle 67/594
+06:52:06 oracle 68/594
+06:52:10 oracle 69/594
+06:52:14 oracle 70/594
+06:52:18 oracle 71/594
+06:52:22 oracle 72/594
+06:52:26 oracle 73/594
+06:52:30 oracle 74/594
+06:52:34 oracle 75/594
+06:52:38 oracle 76/594
+06:52:42 oracle 77/594
+06:52:46 oracle 78/594
+06:52:50 oracle 79/594
+06:52:54 oracle 80/594
+06:52:58 oracle 81/594
+06:53:03 oracle 82/594
+06:53:07 oracle 83/594
+06:53:11 oracle 84/594
+06:53:15 oracle 85/594
+06:53:19 oracle 86/594
+06:53:23 oracle 87/594
+06:53:27 oracle 88/594
+06:53:31 oracle 89/594
+06:53:35 oracle 90/594
+06:53:39 oracle 91/594
+06:53:43 oracle 92/594
+06:53:46 oracle 93/594
+06:53:50 oracle 94/594
+06:53:54 oracle 95/594
+06:53:58 oracle 96/594
+06:54:02 oracle 97/594
+06:54:06 oracle 98/594
+06:54:11 oracle 99/594
+06:54:15 oracle 100/594
+06:54:19 oracle 101/594
+06:54:23 oracle 102/594
+06:54:27 oracle 103/594
+06:54:30 oracle 104/594
+06:54:34 oracle 105/594
+06:54:38 oracle 106/594
+06:54:42 oracle 107/594
+06:54:46 oracle 108/594
+06:54:49 oracle 109/594
+06:54:53 oracle 110/594
+06:54:57 oracle 111/594
+06:55:01 oracle 112/594
+06:55:05 oracle 113/594
+06:55:09 oracle 114/594
+06:55:13 oracle 115/594
+06:55:17 oracle 116/594
+06:55:21 oracle 117/594
+06:55:25 oracle 118/594
+06:55:29 oracle 119/594
+06:55:33 oracle 120/594
+06:55:37 oracle 121/594
+06:55:41 oracle 122/594
+06:55:45 oracle 123/594
+06:55:49 oracle 124/594
+06:55:53 oracle 125/594
+06:55:57 oracle 126/594
+06:56:01 oracle 127/594
+06:56:06 oracle 128/594
+06:56:10 oracle 129/594
+06:56:14 oracle 130/594
+06:56:18 oracle 131/594
+06:56:23 oracle 132/594
+06:56:27 oracle 133/594
+06:56:31 oracle 134/594
+06:56:35 oracle 135/594
+06:56:39 oracle 136/594
+06:56:43 oracle 137/594
+06:56:46 oracle 138/594
+06:56:50 oracle 139/594
+06:56:54 oracle 140/594
+06:56:58 oracle 141/594
+06:57:02 oracle 142/594
+06:57:06 oracle 143/594
+06:57:10 oracle 144/594
+06:57:14 oracle 145/594
+06:57:18 oracle 146/594
+06:57:22 oracle 147/594
+06:57:26 oracle 148/594
+06:57:30 oracle 149/594
+06:57:33 oracle 150/594
+06:57:37 oracle 151/594
+06:57:41 oracle 152/594
+06:57:44 oracle 153/594
+06:57:48 oracle 154/594
+06:57:52 oracle 155/594
+06:57:55 oracle 156/594
+06:57:59 oracle 157/594
+06:58:03 oracle 158/594
+06:58:07 oracle 159/594
+06:58:10 oracle 160/594
+06:58:14 oracle 161/594
+06:58:18 oracle 162/594
+06:58:22 oracle 163/594
+06:58:26 oracle 164/594
+06:58:29 oracle 165/594
+06:58:33 oracle 166/594
+06:58:37 oracle 167/594
+06:58:41 oracle 168/594
+06:58:45 oracle 169/594
+06:58:50 oracle 170/594
+06:58:54 oracle 171/594
+06:58:58 oracle 172/594
+06:59:02 oracle 173/594
+06:59:06 oracle 174/594
+06:59:10 oracle 175/594
+06:59:14 oracle 176/594
+06:59:18 oracle 177/594
+06:59:22 oracle 178/594
+06:59:26 oracle 179/594
+06:59:30 oracle 180/594
+06:59:34 oracle 181/594
+06:59:38 oracle 182/594
+06:59:42 oracle 183/594
+06:59:46 oracle 184/594
+06:59:50 oracle 185/594
+06:59:54 oracle 186/594
+06:59:59 oracle 187/594
+07:00:03 oracle 188/594
+07:00:07 oracle 189/594
+07:00:11 oracle 190/594
+07:00:15 oracle 191/594
+07:00:19 oracle 192/594
+07:00:23 oracle 193/594
+07:00:27 oracle 194/594
+07:00:31 oracle 195/594
+07:00:35 oracle 196/594
+07:00:39 oracle 197/594
+07:00:43 oracle 198/594
+07:00:47 oracle 199/594
+07:00:51 oracle 200/594
+07:00:55 oracle 201/594
+07:00:58 oracle 202/594
+07:01:02 oracle 203/594
+07:01:06 oracle 204/594
+07:01:10 oracle 205/594
+07:01:14 oracle 206/594
+07:01:18 oracle 207/594
+07:01:22 oracle 208/594
+07:01:26 oracle 209/594
+07:01:30 oracle 210/594
+07:01:34 oracle 211/594
+07:01:38 oracle 212/594
+07:01:42 oracle 213/594
+07:01:46 oracle 214/594
+07:01:50 oracle 215/594
+07:01:54 oracle 216/594
+07:01:58 oracle 217/594
+07:02:02 oracle 218/594
+07:02:07 oracle 219/594
+07:02:11 oracle 220/594
+07:02:15 oracle 221/594
+07:02:19 oracle 222/594
+07:02:23 oracle 223/594
+07:02:27 oracle 224/594
+07:02:31 oracle 225/594
+07:02:35 oracle 226/594
+07:02:39 oracle 227/594
+07:02:44 oracle 228/594
+07:02:48 oracle 229/594
+07:02:52 oracle 230/594
+07:02:56 oracle 231/594
+07:03:01 oracle 232/594
+07:03:05 oracle 233/594
+07:03:09 oracle 234/594
+07:03:13 oracle 235/594
+07:03:17 oracle 236/594
+07:03:21 oracle 237/594
+07:03:25 oracle 238/594
+07:03:29 oracle 239/594
+07:03:32 oracle 240/594
+07:03:36 oracle 241/594
+07:03:40 oracle 242/594
+07:03:44 oracle 243/594
+07:03:49 oracle 244/594
+07:03:53 oracle 245/594
+07:03:57 oracle 246/594
+07:04:01 oracle 247/594
+07:04:05 oracle 248/594
+07:04:09 oracle 249/594
+07:04:13 oracle 250/594
+07:04:17 oracle 251/594
+07:04:21 oracle 252/594
+07:04:25 oracle 253/594
+07:04:29 oracle 254/594
+07:04:34 oracle 255/594
+07:04:38 oracle 256/594
+07:04:42 oracle 257/594
+07:04:46 oracle 258/594
+07:04:50 oracle 259/594
+07:04:54 oracle 260/594
+07:04:59 oracle 261/594
+07:05:03 oracle 262/594
+07:05:07 oracle 263/594
+07:05:11 oracle 264/594
+07:05:15 oracle 265/594
+07:05:18 oracle 266/594
+07:05:22 oracle 267/594
+07:05:26 oracle 268/594
+07:05:29 oracle 269/594
+07:05:33 oracle 270/594
+07:05:37 oracle 271/594
+07:05:40 oracle 272/594
+07:05:44 oracle 273/594
+07:05:48 oracle 274/594
+07:05:52 oracle 275/594
+07:05:56 oracle 276/594
+07:06:01 oracle 277/594
+07:06:05 oracle 278/594
+07:06:09 oracle 279/594
+07:06:13 oracle 280/594
+07:06:17 oracle 281/594
+07:06:21 oracle 282/594
+07:06:25 oracle 283/594
+07:06:29 oracle 284/594
+07:06:33 oracle 285/594
+07:06:37 oracle 286/594
+07:06:41 oracle 287/594
+07:06:45 oracle 288/594
+07:06:49 oracle 289/594
+07:06:53 oracle 290/594
+07:06:57 oracle 291/594
+07:07:01 oracle 292/594
+07:07:06 oracle 293/594
+07:07:10 oracle 294/594
+07:07:15 oracle 295/594
+07:07:18 oracle 296/594
+07:07:22 oracle 297/594
+07:07:27 oracle 298/594
+07:07:31 oracle 299/594
+07:07:35 oracle 300/594
+07:07:39 oracle 301/594
+07:07:43 oracle 302/594
+07:07:47 oracle 303/594
+07:07:51 oracle 304/594
+07:07:55 oracle 305/594
+07:07:59 oracle 306/594
+07:08:03 oracle 307/594
+07:08:07 oracle 308/594
+07:08:10 oracle 309/594
+07:08:14 oracle 310/594
+07:08:19 oracle 311/594
+07:08:22 oracle 312/594
+07:08:27 oracle 313/594
+07:08:30 oracle 314/594
+07:08:34 oracle 315/594
+07:08:38 oracle 316/594
+07:08:42 oracle 317/594
+07:08:46 oracle 318/594
+07:08:50 oracle 319/594
+07:08:53 oracle 320/594
+07:08:57 oracle 321/594
+07:09:01 oracle 322/594
+07:09:06 oracle 323/594
+07:09:09 oracle 324/594
+07:09:13 oracle 325/594
+07:09:17 oracle 326/594
+07:09:22 oracle 327/594
+07:09:25 oracle 328/594
+07:09:29 oracle 329/594
+07:09:33 oracle 330/594
+07:09:37 oracle 331/594
+07:09:41 oracle 332/594
+07:09:45 oracle 333/594
+07:09:49 oracle 334/594
+07:09:54 oracle 335/594
+07:09:58 oracle 336/594
+07:10:02 oracle 337/594
+07:10:06 oracle 338/594
+07:10:10 oracle 339/594
+07:10:14 oracle 340/594
+07:10:18 oracle 341/594
+07:10:22 oracle 342/594
+07:10:26 oracle 343/594
+07:10:30 oracle 344/594
+07:10:34 oracle 345/594
+07:10:39 oracle 346/594
+07:10:43 oracle 347/594
+07:10:47 oracle 348/594
+07:10:51 oracle 349/594
+07:10:55 oracle 350/594
+07:10:59 oracle 351/594
+07:11:04 oracle 352/594
+07:11:08 oracle 353/594
+07:11:12 oracle 354/594
+07:11:16 oracle 355/594
+07:11:21 oracle 356/594
+07:11:25 oracle 357/594
+07:11:29 oracle 358/594
+07:11:33 oracle 359/594
+07:11:38 oracle 360/594
+07:11:42 oracle 361/594
+07:11:46 oracle 362/594
+07:11:51 oracle 363/594
+07:11:55 oracle 364/594
+07:11:59 oracle 365/594
+07:12:03 oracle 366/594
+07:12:07 oracle 367/594
+07:12:11 oracle 368/594
+07:12:15 oracle 369/594
+07:12:19 oracle 370/594
+07:12:23 oracle 371/594
+07:12:27 oracle 372/594
+07:12:31 oracle 373/594
+07:12:35 oracle 374/594
+07:12:40 oracle 375/594
+07:12:44 oracle 376/594
+07:12:48 oracle 377/594
+07:12:52 oracle 378/594
+07:12:56 oracle 379/594
+07:12:59 oracle 380/594
+07:13:03 oracle 381/594
+07:13:07 oracle 382/594
+07:13:11 oracle 383/594
+07:13:15 oracle 384/594
+07:13:18 oracle 385/594
+07:13:22 oracle 386/594
+07:13:26 oracle 387/594
+07:13:30 oracle 388/594
+07:13:34 oracle 389/594
+07:13:38 oracle 390/594
+07:13:42 oracle 391/594
+07:13:46 oracle 392/594
+07:13:50 oracle 393/594
+07:13:54 oracle 394/594
+07:13:58 oracle 395/594
+07:14:02 oracle 396/594
+07:14:06 oracle 397/594
+07:14:10 oracle 398/594
+07:14:14 oracle 399/594
+07:14:17 oracle 400/594
+07:14:21 oracle 401/594
+07:14:25 oracle 402/594
+07:14:30 oracle 403/594
+07:14:34 oracle 404/594
+07:14:38 oracle 405/594
+07:14:42 oracle 406/594
+07:14:46 oracle 407/594
+07:14:51 oracle 408/594
+07:14:55 oracle 409/594
+07:14:59 oracle 410/594
+07:15:03 oracle 411/594
+07:15:07 oracle 412/594
+07:15:11 oracle 413/594
+07:15:15 oracle 414/594
+07:15:19 oracle 415/594
+07:15:23 oracle 416/594
+07:15:27 oracle 417/594
+07:15:31 oracle 418/594
+07:15:35 oracle 419/594
+07:15:39 oracle 420/594
+07:15:43 oracle 421/594
+07:15:48 oracle 422/594
+07:15:52 oracle 423/594
+07:15:56 oracle 424/594
+07:16:00 oracle 425/594
+07:16:05 oracle 426/594
+07:16:09 oracle 427/594
+07:16:13 oracle 428/594
+07:16:17 oracle 429/594
+07:16:21 oracle 430/594
+07:16:25 oracle 431/594
+07:16:29 oracle 432/594
+07:16:33 oracle 433/594
+07:16:37 oracle 434/594
+07:16:41 oracle 435/594
+07:16:45 oracle 436/594
+07:16:49 oracle 437/594
+07:16:53 oracle 438/594
+07:16:57 oracle 439/594
+07:17:01 oracle 440/594
+07:17:05 oracle 441/594
+07:17:09 oracle 442/594
+07:17:13 oracle 443/594
+07:17:17 oracle 444/594
+07:17:21 oracle 445/594
+07:17:25 oracle 446/594
+07:17:28 oracle 447/594
+07:17:32 oracle 448/594
+07:17:36 oracle 449/594
+07:17:39 oracle 450/594
+07:17:44 oracle 451/594
+07:17:48 oracle 452/594
+07:17:52 oracle 453/594
+07:17:56 oracle 454/594
+07:18:00 oracle 455/594
+07:18:04 oracle 456/594
+07:18:08 oracle 457/594
+07:18:12 oracle 458/594
+07:18:16 oracle 459/594
+07:18:20 oracle 460/594
+07:18:25 oracle 461/594
+07:18:29 oracle 462/594
+07:18:33 oracle 463/594
+07:18:37 oracle 464/594
+07:18:41 oracle 465/594
+07:18:45 oracle 466/594
+07:18:49 oracle 467/594
+07:18:53 oracle 468/594
+07:18:57 oracle 469/594
+07:19:01 oracle 470/594
+07:19:05 oracle 471/594
+07:19:09 oracle 472/594
+07:19:13 oracle 473/594
+07:19:17 oracle 474/594
+07:19:21 oracle 475/594
+07:19:25 oracle 476/594
+07:19:28 oracle 477/594
+07:19:32 oracle 478/594
+07:19:36 oracle 479/594
+07:19:40 oracle 480/594
+07:19:44 oracle 481/594
+07:19:48 oracle 482/594
+07:19:52 oracle 483/594
+07:19:56 oracle 484/594
+07:20:00 oracle 485/594
+07:20:04 oracle 486/594
+07:20:07 oracle 487/594
+07:20:11 oracle 488/594
+07:20:15 oracle 489/594
+07:20:19 oracle 490/594
+07:20:23 oracle 491/594
+07:20:27 oracle 492/594
+07:20:31 oracle 493/594
+07:20:35 oracle 494/594
+07:20:38 oracle 495/594
+07:20:42 oracle 496/594
+07:20:46 oracle 497/594
+07:20:50 oracle 498/594
+07:20:54 oracle 499/594
+07:20:58 oracle 500/594
+07:21:02 oracle 501/594
+07:21:06 oracle 502/594
+07:21:10 oracle 503/594
+07:21:14 oracle 504/594
+07:21:18 oracle 505/594
+07:21:22 oracle 506/594
+07:21:26 oracle 507/594
+07:21:30 oracle 508/594
+07:21:34 oracle 509/594
+07:21:38 oracle 510/594
+07:21:42 oracle 511/594
+07:21:46 oracle 512/594
+07:21:51 oracle 513/594
+07:21:55 oracle 514/594
+07:21:59 oracle 515/594
+07:22:03 oracle 516/594
+07:22:07 oracle 517/594
+07:22:12 oracle 518/594
+07:22:16 oracle 519/594
+07:22:20 oracle 520/594
+07:22:24 oracle 521/594
+07:22:28 oracle 522/594
+07:22:32 oracle 523/594
+07:22:36 oracle 524/594
+07:22:39 oracle 525/594
+07:22:43 oracle 526/594
+07:22:47 oracle 527/594
+07:22:51 oracle 528/594
+07:22:55 oracle 529/594
+07:22:59 oracle 530/594
+07:23:02 oracle 531/594
+07:23:06 oracle 532/594
+07:23:10 oracle 533/594
+07:23:14 oracle 534/594
+07:23:18 oracle 535/594
+07:23:22 oracle 536/594
+07:23:25 oracle 537/594
+07:23:29 oracle 538/594
+07:23:33 oracle 539/594
+07:23:37 oracle 540/594
+07:23:41 oracle 541/594
+07:23:45 oracle 542/594
+07:23:49 oracle 543/594
+07:23:53 oracle 544/594
+07:23:57 oracle 545/594
+07:24:01 oracle 546/594
+07:24:05 oracle 547/594
+07:24:09 oracle 548/594
+07:24:13 oracle 549/594
+07:24:17 oracle 550/594
+07:24:21 oracle 551/594
+07:24:25 oracle 552/594
+07:24:29 oracle 553/594
+07:24:33 oracle 554/594
+07:24:36 oracle 555/594
+07:24:40 oracle 556/594
+07:24:44 oracle 557/594
+07:24:48 oracle 558/594
+07:24:52 oracle 559/594
+07:24:56 oracle 560/594
+07:25:01 oracle 561/594
+07:25:05 oracle 562/594
+07:25:09 oracle 563/594
+07:25:13 oracle 564/594
+07:25:17 oracle 565/594
+07:25:22 oracle 566/594
+07:25:26 oracle 567/594
+07:25:30 oracle 568/594
+07:25:34 oracle 569/594
+07:25:38 oracle 570/594
+07:25:42 oracle 571/594
+07:25:46 oracle 572/594
+07:25:50 oracle 573/594
+07:25:54 oracle 574/594
+07:25:59 oracle 575/594
+07:26:03 oracle 576/594
+07:26:07 oracle 577/594
+07:26:12 oracle 578/594
+07:26:16 oracle 579/594
+07:26:20 oracle 580/594
+07:26:25 oracle 581/594
+07:26:29 oracle 582/594
+07:26:33 oracle 583/594
+07:26:37 oracle 584/594
+07:26:41 oracle 585/594
+07:26:45 oracle 586/594
+07:26:49 oracle 587/594
+07:26:53 oracle 588/594
+07:26:57 oracle 589/594
+07:27:01 oracle 590/594
+07:27:05 oracle 591/594
+07:27:10 oracle 592/594
+07:27:14 oracle 593/594
+07:27:18 oracle 594/594
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-8nrhxwd8'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-8nrhxwd8': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-13T07:27:20Z

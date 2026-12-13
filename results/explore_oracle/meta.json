@@ -1,0 +1,21 @@
+{
+ "git": "3dc62c0f8b8564d3453c2909becd7ab8995fd3f1",
+ "start": "2026-12-13 06:44:15",
+ "device": "cuda",
+ "debug": false,
+ "items": 594,
+ "decider": "Qwen/Qwen2.5-14B-Instruct",
+ "methods": [
+  "gold_clues",
+  "gold_fill",
+  "gold_answer"
+ ],
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "note": "exploratory gold-evidence oracle; designed after study 5 results",
+ "end": "2026-12-13 07:27:18",
+ "rows": 594
+}
