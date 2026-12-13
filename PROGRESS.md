@@ -410,3 +410,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
 - 13 Dec 10:42 pm: explore_extra relaunched on g6e.xlarge (cap $8, safety timer 225 min). Part B report generated (registered
   analysis, unchanged code): **H17 supported**, market − BM25 +7.0 [+4.8, +9.3] with Mistral-Nemo + Phi-3.5; market − dense + reranker
   −1.1 [−3.6, +1.4]. Added to tab_mabsp_s5 (Part B block), tab_results (H17), macros \SfiveB...; overleaf section 11d.
+- 13 Dec 10:38 pm to 14 Dec 1:59 am: explore_extra on g6e.xlarge, result ok, about $6.22; 594 rows committed before analysis. Outcome
+  (exploratory): hybrid 67.5%, +3.5 [+1.5, +5.6] over the market, +1.7 [−0.2, +3.6] over dense + reranker (+3.7 [+0.8, +6.7] at 2,000
+  words), equal to the gold-fill oracle (67.3%); 0.5B agents with reranker relevance 65.1% (−0.2 vs 3B, ties dense + reranker); 0.5B
+  with BM25 relevance −3.8. Rows added to tab_exploratory; overleaf section 11e. Total explore_extra spend $9.98 of the $12 cap.
+  All AWS work for now is done; instance stopped, SSH rules back to 5.

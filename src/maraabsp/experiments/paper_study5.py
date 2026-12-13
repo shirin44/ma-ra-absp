@@ -213,6 +213,14 @@ def explore_tables():
     d = X["diff"]["market_rr - dense_rerank"]["pooled"]
     note = (f"% * Exploratory, designed after study 5 on the same 594 questions. Market with reranker relevance minus dense + reranker: "
             f"{d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}] points.")
+    xe = OUT.parent / "explore_extra/summary.json"
+    if xe.exists():
+        Y = json.load(open(xe))
+        body += [[lab + "*"] + [f"{Y['accuracy'][m][b]:.1f}" for b in cols] for m, lab in
+                 (("hybrid", "Hybrid: market half, reranker fill"), ("market_rr05", "Market, reranker relevance, 0.5B agents"),
+                  ("market05", "Market, 0.5B agents"))]
+        h = Y["diff"]["hybrid - dense_rerank"]["pooled"]
+        note += f" Hybrid minus dense + reranker: {h[0]:+.1f} [{h[1]:+.1f}, {h[2]:+.1f}]."
     if O:
         body += [[NAMES[m]] + [f"{O['accuracy'][m][b]:.1f}" for b in cols] for m in ("gold_clues", "gold_fill", "gold_answer")]
         body.append(["Question only (no text)", "--", "--", "--", f"{O['question_only']:.1f}"])
