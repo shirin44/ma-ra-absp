@@ -389,3 +389,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   The cost figure shows dense + reranker reaching the market's accuracy at about a third of its compute (descriptive; several
   costs are estimates, stated in the table note).
 - 13 Dec 1:37 pm: oracle session launched on g6e.xlarge (cap $8).
+- 13 Dec 1:37 to 2:34 pm: oracle on g6e.xlarge, result ok, about $1.78; 594 rows committed (9c10b67), report generated. Outcome:
+  gold clues alone 53.0% (below every retriever); gold clues + reranker fill 67.3%, +1.5 [+0.3, +2.8] over dense + reranker;
+  clues + answer paragraph 72.9% (reported separately). Reading: on DetectiveQA the decision model, not evidence finding, is the
+  main limit. Figure fig_s5_oracle, rows in tab_exploratory; overleaf summary section 11c.
+- 13 Dec 2:40 pm: Part B launched (stage `mabsp5b`, cap $25). Spend today so far: $3.85 + $1.78 = $5.63.

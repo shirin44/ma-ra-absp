@@ -243,7 +243,7 @@ def fig_oracle():
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Accuracy (%), pooled over 2,000 / 4,000 / 8,000-word budgets", color=INK, fontsize=9)
-    ax.set_title("Is the evidence or the decision model the limit? Gold-evidence oracle", color=INK, fontsize=9, loc="left")
+    fig.suptitle("Gold-evidence oracle: is the evidence or the model the limit?", color=INK, fontsize=9, x=0.01, ha="left")
     fig.text(0.01, 0.01, "Exploratory (designed after study 5). Gold conditions use the annotations: diagnostic upper bounds, not methods.\n"
              "Hatched: includes the answer paragraph, which may state the answer.", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.07, 1, 1))

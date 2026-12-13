@@ -68,8 +68,8 @@
  },
  "exploratory_tables": {
   "exploratory": true,
-  "oracle_rows": false,
-  "oracle_figure": null
+  "oracle_rows": true,
+  "oracle_figure": true
  },
  "example": null
 }
