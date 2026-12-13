@@ -1,0 +1,93 @@
+{
+ "id": "118-h6",
+ "novel": "118",
+ "question": "Who was the murderer of Inoke?",
+ "options": {
+  "A": "Rolly",
+  "B": "Lynn",
+  "C": "Francis",
+  "D": "Eileen"
+ },
+ "answer": "A",
+ "novel_words": 59207,
+ "predictions@2000": {
+  "none": "B",
+  "market@2000": "A",
+  "bm25@2000": "D",
+  "longllmlingua@2000": "D",
+  "dense_rerank@2000": "A"
+ },
+ "clues": [
+  {
+   "paragraph": 726,
+   "words": 86,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "She said this almost guiltily, blushing after saying it, and then took out a cigarette case from her handbag and offered one to Rolly, who shook his head. He looked around for a match to light Rosaline's cigarette. She was fiddling with a very expensive-looking gold lighter but couldn't get it to light. Rolly took the lighter from her, quickly and easily lit it. As she lowered her head to light her cigarette with the flame, he noticed her long, dark lashes and thought to himself:"
+  },
+  {
+   "paragraph": 1032,
+   "words": 34,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "However, just as they were leaving the restaurant, the front door slammed shut. Edna came over to tell them that Mr. Rolly said he wouldn't wait, and that there wasn't anything too important anyway."
+  },
+  {
+   "paragraph": 1231,
+   "words": 38,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "Sergeant Spence looked at the table in front of him. There was a smashed watch face, a gold lighter engraved with initials, a gold-lipstick tube, and a heavy steel fire tongs with rust-brown stains on the heavy head."
+  },
+  {
+   "paragraph": 1300,
+   "words": 53,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "\"I can't say,\" said Spence. After Rolly left, Spence picked up the gold lighter, examining the capital letters D.H. on it. \"It's quite expensive,\" he said to Inspector Grieve. \"Not mass-produced. Should be easy to trace. Go to Gretelex or any other shop on Bond Street and ask someone to look into it!\""
+  },
+  {
+   "paragraph": 1824,
+   "words": 24,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "David leaned forward, took the golden lighter in his hand, and looked puzzled. As he handed it back, he said slowly, \"Yes, it's mine.\""
+  },
+  {
+   "paragraph": 2228,
+   "words": 55,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "Alone in the room, Poirot looked around with interest. Even in his own home, he thought, everything was so perfectly in order, so dull. A large portrait of Gordon Claud stood on the desk. In another faded photograph, Lord Edward Trenton rode a horse, and Poirot was looking at this photo when Jeremy Claud entered."
+  },
+  {
+   "paragraph": 2336,
+   "words": 4,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "He said to Greville:"
+  },
+  {
+   "paragraph": 2359,
+   "words": 41,
+   "market_kept": 0.5,
+   "bm25_kept": 0.25,
+   "text": "\"From the moment I saw your father's photo. Your family resemblance is too obvious. No one could doubt that you are related to him. And this similarity is also evident in the person who came here claiming to be Inoke Yates.\""
+  },
+  {
+   "paragraph": 2366,
+   "words": 193,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "\"To clarify, I must tell you that my husband has repeatedly told me a very interesting piece of news he heard from the club. I believe you were there too, so I don't need to repeat it in detail. But this news reveals a possibility that Rosaline's first husband may not be dead - and in that case, she has no right to inherit even a penny from Gordon. Of course, this is just a remote possibility, but we have always had the idea that even the most remote opportunity may become a reality. Then I came up with the idea of using this possibility to do something. My cousin Charles is in the country, penniless, and he has probably been in jail and is reckless, but he behaved well during the war. I put my plan in front of him. Of course, it was outright blackmail. But we thought we had a good chance of getting away with it. I think the worst that could happen is that David Hunter won't fall for it. I don't think he would report it to the police - people like him don't like the police.\""
+  },
+  {
+   "paragraph": 2875,
+   "words": 20,
+   "market_kept": 0.0,
+   "bm25_kept": 0.0,
+   "text": "\"I don't think you'll go to jail. If you did, the police would have come to arrest you by now.\""
+  }
+ ],
+ "rule": "Fixed rule, in study order: the first annotator-written question where, at 2000 words, the market is right and BM25 and\n    LongLLMLingua are wrong, the decider is wrong with the question only, the market keeps at least one clue paragraph and BM25 none."
+}

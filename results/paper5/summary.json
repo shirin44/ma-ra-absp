@@ -1,0 +1,73 @@
+{
+ "cost": {
+  "market": {
+   "proxy": 395554.0746352413,
+   "accuracy": 0.6391694725028058,
+   "kind": "main"
+  },
+  "bids_only": {
+   "proxy": 396591.0488215488,
+   "accuracy": 0.6576879910213242,
+   "kind": "main"
+  },
+  "llm_rerank": {
+   "proxy": 540027.0572390573,
+   "accuracy": 0.6470258136924804,
+   "kind": "main"
+  },
+  "dense_rerank": {
+   "proxy": 119178.27189829478,
+   "accuracy": 0.6576879910213242,
+   "kind": "main"
+  },
+  "dense": {
+   "proxy": 97940.94884960717,
+   "accuracy": 0.6554433221099888,
+   "kind": "main"
+  },
+  "bm25": {
+   "proxy": 86243.83389450057,
+   "accuracy": 0.5774410774410774,
+   "kind": "main"
+  },
+  "longllmlingua": {
+   "proxy": 349348.0398428732,
+   "accuracy": 0.5460157126823794,
+   "kind": "main"
+  },
+  "trunc_middle": {
+   "proxy": 87529.69696969696,
+   "accuracy": 0.5185185185185185,
+   "kind": "main"
+  },
+  "full read (7B-1M decider)": {
+   "proxy": 620942.9545454546,
+   "accuracy": 0.6279461279461279,
+   "kind": "other"
+  },
+  "Chain of Agents 14B (62 q.)": {
+   "proxy": 1440332.6297020384,
+   "accuracy": 0.5645161290322581,
+   "kind": "other"
+  },
+  "market_rr": {
+   "proxy": 473726.3268237935,
+   "accuracy": 0.6531986531986533,
+   "kind": "exploratory"
+  },
+  "rerank_all": {
+   "proxy": 163588.39696969697,
+   "accuracy": 0.6576879910213242,
+   "kind": "exploratory"
+  },
+  "_info": {
+   "novel_tokens": 88706.13636363637,
+   "passages": 714.4158249158249,
+   "passage_tokens": 124.16597347082569
+  }
+ },
+ "exploratory_tables": {
+  "explore_rr": true
+ },
+ "example": null
+}

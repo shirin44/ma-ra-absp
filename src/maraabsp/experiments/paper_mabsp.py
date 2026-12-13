@@ -1,5 +1,6 @@
-"""Paper macros and tables for the MA-ABSP studies 1 to 4, read only from each study's report/summary.json.
-Called by paper_assets.main(); nothing here is typed by hand. Study 4 assets appear once its summary exists."""
+"""Paper macros and tables for H1 (fix rates over all errors) and the MA-ABSP studies 1 to 5, read only from each study's
+report/summary.json (H1: from the raw rows). Called by paper_assets.main(); nothing here is typed by hand. Also the all-studies
+overview table (tab_overview)."""
 import json
 
 import numpy as np
@@ -212,13 +213,118 @@ def gap(N):
         N.add("GapItems", S["items"], comma, src)
 
 
+S5NAMES = [("market", "Sentence market (MA-ABSP)"), ("bids_only", "Chunk bids only"), ("market_nocap", "Market without the cap"),
+           ("llm_rerank", "3B model as passage reranker"), ("dense_rerank", "Dense retrieval + reranker"), ("dense", "Dense retrieval (BGE)"),
+           ("bm25", "BM25 sentences"), ("longllmlingua", "LongLLMLingua"), ("trunc_middle", "Middle truncation")]
+
+
+def study5(N, S, tests):
+    src = "results/mabsp_study5/report/summary.json"
+    a, c = S["a"], S["c"]
+    N.add("SfiveQ", a["questions"], comma, src)
+    N.add("SfiveNovels", a["novels"], comma, src)
+    for h, nm in (("H14", "SfiveHfourteen"), ("H15", "SfiveHfifteen"), ("H16", "SfiveHsixteen")):
+        diff(N, nm, a["tests"][h], src)
+    for h, nm in (("M1", "SfiveMone"), ("M2", "SfiveMtwo"), ("M3", "SfiveMthree")):
+        diff(N, nm, a["mechanism"][h], src)
+    A, E = a["accuracy"], a["evidence"]
+    rows = []
+    for k, lab in S5NAMES:
+        rows.append([lab] + [pc(A[f"{k}@{b}"]["est"]) for b in (2000, 4000, 8000)] + [pc(A[k]["est"]),
+                     pc(E[k]["clue_recall"]["est"]) + "\\%" if k in E else "--"])
+    rows.append(["Question only (no text)", "--", "--", "--", pc(A["none"]["est"]), "--"])
+    for k, nm in (("market", "Market"), ("bids_only", "Bids"), ("market_nocap", "Nocap"), ("llm_rerank", "Llm"), ("dense_rerank", "Rerank"),
+                  ("dense", "Dense"), ("bm25", "Bm"), ("longllmlingua", "Lll"), ("trunc_middle", "Trunc"), ("none", "None")):
+        N.add("SfiveAcc" + nm, A[k]["est"], pc, src)
+        if k in E:
+            N.add("SfiveClue" + nm, E[k]["clue_recall"]["est"], pc, src)
+    N.add("SfiveBidTokens", a["cost"]["bid_tokens"], comma, src)
+    N.add("SfiveWords", a["cost"]["words"], comma, src)
+    C4, Cd, L = c["coa14_s4"], c["coa14_dqa"], c["long_7b1m"]
+    N.add("SfiveCoaFourQ", C4["questions"], comma, src)
+    N.add("SfiveCoaFour", C4["coa14"]["est"], pc, src)
+    N.add("SfiveCoaFourOld", C4["coa3b"]["est"], pc, src)
+    N.add("SfiveCoaFourMarket", C4["market"]["est"], pc, src)
+    diff(N, "SfiveCoaFourDiff", C4["market - coa14"], src)
+    N.add("SfiveCoaDqaQ", Cd["questions"], comma, src)
+    N.add("SfiveCoaDqa", Cd["coa14"]["est"], pc, src)
+    N.add("SfiveCoaDqaMarket", Cd["market"]["est"], pc, src)
+    diff(N, "SfiveCoaDqaDiff", Cd["market - coa14"], src)
+    N.add("SfiveLongFull", L["full"]["est"], pc, src)
+    N.add("SfiveLongMarket", L["market"]["est"], pc, src)
+    N.add("SfiveLongBm", L["bm25"]["est"], pc, src)
+    N.add("SfiveLongTokens", L["full_tokens"], comma, src)
+    diff(N, "SfiveLongDiff", L["market - full"], src)
+    nc = c["nocap_s4 (exploratory)"]
+    diff(N, "SfiveNocapFour", nc["market_nocap - market_r"], src)
+    tests += [("H14", "sentence market $-$ BM25 sentences (study 5)", a["tests"]["H14"]),
+              ("H15", "sentence market $-$ dense retrieval + reranker (study 5)", a["tests"]["H15"]),
+              ("H16", "sentence market $-$ LongLLMLingua (study 5)", a["tests"]["H16"])]
+    mech = [("M1", "sentence market $-$ 3B model as passage reranker (study 5)", a["mechanism"]["M1"]),
+            ("M2", "sentence market $-$ chunk bids only (study 5)", a["mechanism"]["M2"]),
+            ("M3", "sentence market $-$ market without the cap (study 5)", a["mechanism"]["M3"])]
+    crows = [["Chain of Agents, 14B throughout", f"{C4['questions']} (study 4 subset)", pc(C4["coa14"]["est"]), pc(C4["market"]["est"]),
+              ci(C4["market - coa14"])],
+             ["Chain of Agents, 14B throughout", f"{Cd['questions']} (one per novel)", pc(Cd["coa14"]["est"]), pc(Cd["market"]["est"]),
+              ci(Cd["market - coa14"])],
+             ["7B-1M reads the whole novel", f"{L['questions']}", pc(L["full"]["est"]), pc(L["market"]["est"]), ci(L["market - full"])]]
+    return {"tab_mabsp_s5": table("lccccc", ["Method", "2{,}000", "4{,}000", "8{,}000", "Pooled", "Clue recall"], rows,
+                                  "% Study 5 Part A, DetectiveQA; Qwen2.5-14B decider, 3B agents. Clue recall: share of gold clue paragraphs kept, pooled."),
+            "tab_mabsp_s5c": table("llccc", ["Comparison", "Questions", "Other", "Market", "Market $-$ other [95\\% CI]"], crows,
+                                   "% Study 5 Part C (descriptive; no claims registered). Row 3: the market's evidence read by the same 7B-1M model."),
+            "_mech": mech}
+
+
+def h1_all_errors(N):
+    """H1 re-test fix rates with all compression errors as the denominator (the generated tab_h1 uses the matched subset)."""
+    src = "results/pilot/qwen7b_confirm/raw.jsonl"
+    R = {}
+    for line in open(src):
+        x = json.loads(line)
+        if x["compressor"] in ("full", "absp_normalized"):
+            R.setdefault(x["id"], {})[(x["ratio"], x["variant"])] = x
+    ok = lambda x: int(np.argmax(x["logp"])) == {"A": 0, "D": 1, "I": 2}[x["y"]]
+    for r, nm in ((0.2, "Two"), (0.4, "Four"), (0.6, "Six")):
+        errs = [v for v in R.values() if ok(v[(1.0, "full")]) and not ok(v[(r, "compressed")])]
+        N.add("HoneErrAll" + nm, len(errs), comma, src)
+        for var, k in (("oracle_critical", "Oracle"), ("placebo", "Nongold"), ("placebo_constraint", "Constraint")):
+            N.add(f"HoneAll{k}{nm}", np.mean([ok(v[(r, var)]) for v in errs]), pc, src)
+
+
+def overview(tests):
+    """One row per study: data, models and the registered comparisons with their verdicts."""
+    S = {n: load(n) for n in ("mabsp_study", "mabsp_study2", "mabsp_study3", "mabsp_study4", "mabsp_study5")}
+    h1 = json.load(open("results/pilot/qwen7b_confirm/summary.json"))
+    by = {}
+    for h, lab, d in tests:
+        by.setdefault(lab.rsplit("(", 1)[1].rstrip(")"), []).append(f"{h} {sg(d['est'])} ({'yes' if d['supported'] else 'no'})")
+    rows = [["H1 re-test", f"{h1['n']} synthetic policy cases", "Qwen2.5-7B", "ABSP causes errors; gold clauses repair them (see tab\\_h1)"]]
+    spec = [("study 1", "mabsp_study", lambda s: f"{comma(s['counts']['quality'])} QuALITY q., {s['counts']['policy']} policies", "7B / 3B"),
+            ("study 2", "mabsp_study2", lambda s: f"{comma(s['counts']['quality'])} QuALITY q., {s['counts']['policy']} policies", "7B / 3B"),
+            ("study 3", "mabsp_study3", lambda s: f"{comma(s['counts']['quality_test'])} QuALITY q. (test)", "7B / 3B"),
+            ("study 4", "mabsp_study4", lambda s: f"{s['questions']} InfiniteBench q., {s['novels']} novels", "14B / 3B"),
+            ("study 5", "mabsp_study5", lambda s: f"{s['a']['questions']} DetectiveQA q., {s['a']['novels']} novels", "14B / 3B")]
+    for st, name, data, models in spec:
+        if S[name] is not None:
+            rows.append([st.capitalize(), data(S[name]), models, "; ".join(by.get(st, []))])
+    return table("llll", ["Study", "Data", "Decider / agents", "Registered tests: points (supported?)"], rows,
+                 "% Points = accuracy difference in percentage points (H5: critical clauses kept; H6: gain difference). M1-M3 are two-sided tests of no difference.")
+
+
 def mabsp(N):
     tabs, tests = {}, []
     gap(N)
-    for name, fn in (("mabsp_study", study1), ("mabsp_study2", study2), ("mabsp_study3", study3), ("mabsp_study4", study4)):
+    h1_all_errors(N)
+    mech = []
+    for name, fn in (("mabsp_study", study1), ("mabsp_study2", study2), ("mabsp_study3", study3), ("mabsp_study4", study4),
+                     ("mabsp_study5", study5)):
         S = load(name)
         if S is not None:
-            tabs.update(fn(N, S, tests))
+            t = fn(N, S, tests)
+            mech += t.pop("_mech", [])
+            tabs.update(t)
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
+    rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]
     tabs["tab_mabsp_tests"] = table("llcl", ["Test", "Comparison", "Points [95\\% CI]", "Verdict"], rows)
+    tabs["tab_overview"] = overview(tests + mech)
     return tabs

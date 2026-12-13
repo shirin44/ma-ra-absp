@@ -381,3 +381,11 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   `gold_clues` = the annotated clue paragraphs only (natural length, at most B); `gold_fill` = clues then the reranker's best
   passages (explore_rr scores) up to B, matched length; `gold_answer` = clues + answer paragraph, reported separately because it may
   state the answer. Cap $8. Then Part B (stage `mabsp5b`) in its own session, cap $25.
+- 13 Dec, 1 to 2 pm: overleaf figures/ and tables/ emptied and rebuilt (`sync_overleaf.sh --regen`, which now always empties them
+  first). New generated assets: study 5 in `paper_mabsp.py` (macros `\Sfive...`, `tab_mabsp_s5`, `tab_mabsp_s5c`, H14 to H16 and
+  M1 to M3 in `tab_mabsp_tests`), `tab_overview` (all studies), H1 fix rates over all errors (`\HoneAll...`, recomputed from the raw
+  rows; they match the draft's 63.8 / 64.9 / 61.4), and `paper_study5.py` (fig_s5_budgets, fig_s5_evidence, fig_s5_cost with
+  tab_s5_cost, tab_explore_rr, and a real DetectiveQA example chosen by a fixed rule: 118-h6). All tables test-compiled with LaTeX.
+  The cost figure shows dense + reranker reaching the market's accuracy at about a third of its compute (descriptive; several
+  costs are estimates, stated in the table note).
+- 13 Dec 1:37 pm: oracle session launched on g6e.xlarge (cap $8).
