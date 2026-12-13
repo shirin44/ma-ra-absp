@@ -224,6 +224,36 @@ def explore_tables():
     return made
 
 
+def fig_oracle():
+    """Exploratory gold-evidence oracle: pooled accuracy of question only, retrieval methods and the gold conditions."""
+    p = OUT.parent / "explore_oracle/summary.json"
+    if not p.exists():
+        return None
+    import matplotlib.pyplot as plt
+    O = json.load(open(p))
+    order = [m for m in ("bm25", "market", "market_rr", "dense_rerank", "bids_only", "gold_clues", "gold_fill", "gold_answer") if m in O["accuracy"]]
+    vals = [O["question_only"]] + [O["accuracy"][m]["pooled"] for m in order]
+    labs = ["Question only"] + [NAMES[m] for m in order]
+    fig, ax = plt.subplots(figsize=(6.2, 0.36 * len(vals) + 1.3))
+    style(ax)
+    ax.grid(False, axis="y")
+    for i, (v, m) in enumerate(zip(vals, [None] + order)):
+        col = SLOT[0] if m == "market" else (SLOT[1] if m and m.startswith("gold") else ("#84b9f3" if m == "market_rr" else INK2))
+        hatch = "////" if m == "gold_answer" else None
+        ax.barh(i, v, height=0.62, color=col, edgecolor="white", linewidth=2, hatch=hatch)
+        ax.annotate(f"{v:.1f}%", (v, i), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7.5, color=INK)
+    ax.set_yticks(range(len(vals)), labs, fontsize=8, color=INK)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Accuracy (%), pooled over 2,000 / 4,000 / 8,000-word budgets", color=INK, fontsize=9)
+    ax.set_title("Is the evidence or the decision model the limit? Gold-evidence oracle", color=INK, fontsize=9, loc="left")
+    fig.text(0.01, 0.01, "Exploratory (designed after study 5). Gold conditions use the annotations: diagnostic upper bounds, not methods.\n"
+             "Hatched: includes the answer paragraph, which may state the answer.", fontsize=7, color=INK2)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    save(fig, "fig_s5_oracle")
+    return True
+
+
 # ------------------------------------------------------------------------------------------------------- real example
 def pick_example(A, L):
     """Fixed rule, in study order: the first annotator-written question where, at 2000 words, the market is right and BM25 and
@@ -296,6 +326,7 @@ def main():
     fig_evidence(S)
     cost = fig_cost(S)
     made = explore_tables()
+    made["oracle_figure"] = fig_oracle()
     ex = example() if a.example else None
     json.dump({"cost": cost, "exploratory_tables": made, "example": ex and ex["id"]}, open(OUT / "summary.json", "w"), indent=1)
     print(json.dumps({k: (round(v["proxy"] / 1e3), round(100 * v["accuracy"], 1)) for k, v in cost.items() if k != "_info"}, indent=0))
