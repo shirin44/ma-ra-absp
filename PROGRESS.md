@@ -394,3 +394,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   clues + answer paragraph 72.9% (reported separately). Reading: on DetectiveQA the decision model, not evidence finding, is the
   main limit. Figure fig_s5_oracle, rows in tab_exploratory; overleaf summary section 11c.
 - 13 Dec 2:40 pm: Part B launched (stage `mabsp5b`, cap $25). Spend today so far: $3.85 + $1.78 = $5.63.
+- **Author's instruction (13 Dec, ~4 pm):** away from the laptop; plan and run extra AWS experiments without asking.
+- **Claude's plan and cap:** one exploratory run, `explore_extra.py` (stage `explore_extra`, launched after Part B finishes because
+  there is one instance and the stage scripts must not be edited during a session). (1) 0.5B agents (study 4's small bidder) on
+  DetectiveQA: market05, bids_only05, market_rr05, which tests whether the cost gap to dense + reranker closes; (2) hybrid = the 3B
+  market at half the budget + the reranker's best passages to the full budget, which tests complementarity. **Cap $12.** No other runs.
