@@ -18,21 +18,16 @@ if [ "${1:-}" = --regen ]; then
 fi
 mkdir -p "$DEST/figures" "$DEST/tables"
 find "$DEST/figures" "$DEST/tables" -type f -delete
-FIGS=(
-  assets/figures/fig_running_example          # introduction: the running example (illustrative)
+FIGS=(                                        # only the figures the report needs, as PDF; the list is ../overleaf/FIGURES.md
   assets/figures/fig_market                   # method: the sentence market
-  assets/figures/fig_h1_retest                # results: H1 re-test
-  results/mabsp_study/report/fig_mabsp_budgets      # study 1: accuracy by budget
-  results/mabsp_study2/report/fig_mabsp2_budgets    # study 2: accuracy by budget
-  results/paper5/fig_s5_budgets               # study 5: accuracy by budget
-  results/paper5/fig_s5_evidence              # study 5: gold clues kept (with exploratory rows)
-  results/paper5/fig_s5_cost                  # study 5: accuracy against compute (descriptive)
-  results/paper5/fig_s5_oracle                # exploratory gold-evidence oracle (when run)
-  results/posthoc/fig_gain_vs_compression     # post-hoc, descriptive
-  results/posthoc/fig_s4_accuracy_compute     # post-hoc, descriptive
+  assets/figures/fig_h1_retest                # results, RQ1: compression errors and repair (H1 re-test)
+  results/paper5/fig_s5_budgets               # results: study 5 accuracy by budget
+  results/paper5/fig_s5_evidence              # results: gold clues kept per method
+  results/paper5/fig_s5_oracle                # discussion: gold-evidence oracle (exploratory; when run)
+  results/paper5/fig_s5_cost                  # discussion: accuracy against compute (descriptive)
 )
 for f in "${FIGS[@]}"; do
-  for ext in pdf png; do if [ -f "$f.$ext" ]; then cp "$f.$ext" "$DEST/figures/"; fi; done
+  if [ -f "$f.pdf" ]; then cp "$f.pdf" "$DEST/figures/"; fi
 done
 for t in numbers.tex tab_overview.tex tab_mabsp_tests.tex tab_h1.tex tab_example.tex tab_mabsp_s1.tex tab_mabsp_s2.tex tab_mabsp_s3.tex \
          tab_mabsp_s4.tex tab_mabsp_s5.tex tab_mabsp_s5c.tex; do
@@ -43,4 +38,4 @@ cp results/mabsp_study5/report/REPORT.md "$DEST/tables/study5_report.md"
 if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$DEST/tables/explore_rr_report.md"; fi
 if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/tables/explore_oracle_report.md"; fi
 cp assets/references.bib "$DEST/references.bib"
-echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figure files, $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
+echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
