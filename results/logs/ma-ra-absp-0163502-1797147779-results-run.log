@@ -1,0 +1,782 @@
+start 2026-12-13T07:45:19Z  git 01635029aba7469cdc2208c1e13357b83aa89777  tag mabsp_study5  data mabsp5b
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/mab_policy.jsonl: 266 instances, 9.5 MB
+   split {'mab': 266}
+   label {'D': 139, 'A': 91, 'I': 36}
+   length {'words_1100': 89, 'words_2000': 87, 'words_2900': 90}
+   scenario {'D': 36, 'counterfactual': 122, 'I': 36, 'A_exception': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 52, 'exception': 29, 'negation': 4, 'authorization': 37}
+   context words min/median/max 1100 2008 2921
+data/mab_policy2.jsonl: 269 instances, 9.7 MB
+   split {'mab2': 269}
+   label {'A': 96, 'D': 137, 'I': 36}
+   length {'words_2000': 92, 'words_2900': 89, 'words_1100': 88}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'exception': 19, 'negation': 5, 'threshold': 66}
+   context words min/median/max 1100 2009 2920
+data/mab_policy3.jsonl: 269 instances, 9.7 MB
+   split {'mab3': 269}
+   label {'A': 95, 'D': 138, 'I': 36}
+   length {'words_2900': 93, 'words_2000': 86, 'words_1100': 90}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'threshold': 64, 'exception': 22, 'negation': 4}
+   context words min/median/max 1100 2006 2920
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed, 1 deselected in 31.50s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<02:30,  2.25it/s]Loading weights:  12%|█▏        | 40/339 [00:00<00:03, 92.90it/s]Loading weights:  18%|█▊        | 60/339 [00:00<00:02, 114.38it/s]Loading weights:  23%|██▎       | 79/339 [00:00<00:02, 124.01it/s]Loading weights:  30%|██▉       | 101/339 [00:00<00:01, 147.17it/s]Loading weights:  35%|███▌      | 120/339 [00:01<00:01, 158.18it/s]Loading weights:  41%|████      | 139/339 [00:01<00:01, 157.12it/s]Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 171.11it/s]Loading weights:  54%|█████▍    | 184/339 [00:01<00:00, 188.58it/s]Loading weights:  60%|██████    | 205/339 [00:01<00:00, 191.45it/s]Loading weights:  67%|██████▋   | 226/339 [00:01<00:00, 196.64it/s]Loading weights:  73%|███████▎  | 247/339 [00:01<00:00, 173.60it/s]Loading weights:  79%|███████▉  | 268/339 [00:01<00:00, 173.55it/s]Loading weights:  86%|████████▋ | 293/339 [00:01<00:00, 191.97it/s]Loading weights:  94%|█████████▎| 317/339 [00:02<00:00, 200.32it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 160.41it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.30s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-suq3t0u7'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-suq3t0u7': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:35<02:20, 35.15s/it]Fetching 5 files:  40%|████      | 2/5 [00:48<01:07, 22.54s/it]Fetching 5 files:  60%|██████    | 3/5 [00:51<00:27, 13.64s/it]Fetching 5 files: 100%|██████████| 5/5 [00:52<00:00,  6.12s/it]Fetching 5 files: 100%|██████████| 5/5 [00:52<00:00, 10.52s/it]
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:30, 11.81it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:03, 100.02it/s]Loading weights:  13%|█▎        | 46/363 [00:00<00:02, 150.03it/s]Loading weights:  19%|█▊        | 68/363 [00:00<00:01, 171.39it/s]Loading weights:  25%|██▌       | 91/363 [00:00<00:01, 190.27it/s]Loading weights:  31%|███       | 113/363 [00:00<00:01, 196.13it/s]Loading weights:  37%|███▋      | 136/363 [00:00<00:01, 205.98it/s]Loading weights:  44%|████▎     | 158/363 [00:00<00:00, 206.55it/s]Loading weights:  50%|████▉     | 181/363 [00:00<00:00, 212.96it/s]Loading weights:  56%|█████▌    | 203/363 [00:01<00:00, 211.27it/s]Loading weights:  62%|██████▏   | 226/363 [00:01<00:00, 215.70it/s]Loading weights:  68%|██████▊   | 248/363 [00:01<00:00, 213.82it/s]Loading weights:  75%|███████▍  | 271/363 [00:01<00:00, 217.82it/s]Loading weights:  81%|████████  | 293/363 [00:01<00:00, 214.76it/s]Loading weights:  87%|████████▋ | 316/363 [00:01<00:00, 218.59it/s]Loading weights:  93%|█████████▎| 338/363 [00:01<00:00, 215.23it/s]Loading weights:  99%|█████████▉| 361/363 [00:01<00:00, 219.02it/s]Loading weights: 100%|██████████| 363/363 [00:01<00:00, 198.91it/s]
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:08<00:08,  8.49s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  7.93s/it]Fetching 2 files: 100%|██████████| 2/2 [00:16<00:00,  8.01s/it]
+Loading weights:   0%|          | 0/195 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 31/195 [00:00<00:00, 306.83it/s]Loading weights:  33%|███▎      | 65/195 [00:00<00:00, 321.95it/s]Loading weights:  52%|█████▏    | 101/195 [00:00<00:00, 334.11it/s]Loading weights:  70%|███████   | 137/195 [00:00<00:00, 339.85it/s]Loading weights:  89%|████████▊ | 173/195 [00:00<00:00, 342.99it/s]Loading weights: 100%|██████████| 195/195 [00:00<00:00, 341.63it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7251.10it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 7216.68it/s]
+07:47:57 b 1/594
+07:48:17 b 2/594
+07:48:37 b 3/594
+07:48:58 b 4/594
+07:49:18 b 5/594
+07:49:39 b 6/594
+07:50:00 b 7/594
+07:50:21 b 8/594
+07:50:40 b 9/594
+07:50:59 b 10/594
+07:51:18 b 11/594
+07:51:37 b 12/594
+07:51:54 b 13/594
+07:52:10 b 14/594
+07:52:26 b 15/594
+07:52:42 b 16/594
+07:52:58 b 17/594
+07:53:15 b 18/594
+07:53:31 b 19/594
+07:53:48 b 20/594
+07:54:04 b 21/594
+07:54:21 b 22/594
+07:54:37 b 23/594
+07:54:53 b 24/594
+07:55:10 b 25/594
+07:55:25 b 26/594
+07:55:41 b 27/594
+07:55:57 b 28/594
+07:56:13 b 29/594
+07:56:30 b 30/594
+07:56:48 b 31/594
+07:57:06 b 32/594
+07:57:23 b 33/594
+07:57:40 b 34/594
+07:57:58 b 35/594
+07:58:15 b 36/594
+07:58:32 b 37/594
+07:58:48 b 38/594
+07:59:05 b 39/594
+07:59:21 b 40/594
+07:59:38 b 41/594
+07:59:54 b 42/594
+08:00:09 b 43/594
+08:00:25 b 44/594
+08:00:40 b 45/594
+08:00:56 b 46/594
+08:01:12 b 47/594
+08:01:27 b 48/594
+08:01:46 b 49/594
+08:02:04 b 50/594
+08:02:22 b 51/594
+08:02:39 b 52/594
+08:02:57 b 53/594
+08:03:15 b 54/594
+08:03:33 b 55/594
+08:03:50 b 56/594
+08:04:07 b 57/594
+08:04:24 b 58/594
+08:04:41 b 59/594
+08:04:59 b 60/594
+08:05:18 b 61/594
+08:05:35 b 62/594
+08:05:53 b 63/594
+08:06:10 b 64/594
+08:06:27 b 65/594
+08:06:45 b 66/594
+08:07:02 b 67/594
+08:07:20 b 68/594
+08:07:37 b 69/594
+08:07:54 b 70/594
+08:08:10 b 71/594
+08:08:27 b 72/594
+08:08:44 b 73/594
+08:09:03 b 74/594
+08:09:20 b 75/594
+08:09:37 b 76/594
+08:09:55 b 77/594
+08:10:12 b 78/594
+08:10:30 b 79/594
+08:10:48 b 80/594
+08:11:06 b 81/594
+08:11:23 b 82/594
+08:11:40 b 83/594
+08:11:58 b 84/594
+08:12:16 b 85/594
+08:12:33 b 86/594
+08:12:49 b 87/594
+08:13:06 b 88/594
+08:13:22 b 89/594
+08:13:39 b 90/594
+08:13:55 b 91/594
+08:14:10 b 92/594
+08:14:26 b 93/594
+08:14:41 b 94/594
+08:14:56 b 95/594
+08:15:12 b 96/594
+08:15:30 b 97/594
+08:15:48 b 98/594
+08:16:07 b 99/594
+08:16:25 b 100/594
+08:16:43 b 101/594
+08:17:01 b 102/594
+08:17:17 b 103/594
+08:17:34 b 104/594
+08:17:50 b 105/594
+08:18:06 b 106/594
+08:18:22 b 107/594
+08:18:38 b 108/594
+08:18:53 b 109/594
+08:19:09 b 110/594
+08:19:25 b 111/594
+08:19:41 b 112/594
+08:19:56 b 113/594
+08:20:11 b 114/594
+08:20:26 b 115/594
+08:20:42 b 116/594
+08:20:57 b 117/594
+08:21:13 b 118/594
+08:21:29 b 119/594
+08:21:44 b 120/594
+08:22:00 b 121/594
+08:22:18 b 122/594
+08:22:35 b 123/594
+08:22:52 b 124/594
+08:23:09 b 125/594
+08:23:25 b 126/594
+08:23:41 b 127/594
+08:23:57 b 128/594
+08:24:13 b 129/594
+08:24:34 b 130/594
+08:24:53 b 131/594
+08:25:13 b 132/594
+08:25:32 b 133/594
+08:25:51 b 134/594
+08:26:10 b 135/594
+08:26:28 b 136/594
+08:26:46 b 137/594
+08:27:03 b 138/594
+08:27:20 b 139/594
+08:27:37 b 140/594
+08:27:54 b 141/594
+08:28:11 b 142/594
+08:28:29 b 143/594
+08:28:47 b 144/594
+08:29:05 b 145/594
+08:29:22 b 146/594
+08:29:41 b 147/594
+08:29:58 b 148/594
+08:30:15 b 149/594
+08:30:33 b 150/594
+08:30:50 b 151/594
+08:31:07 b 152/594
+08:31:24 b 153/594
+08:31:41 b 154/594
+08:31:58 b 155/594
+08:32:15 b 156/594
+08:32:32 b 157/594
+08:32:50 b 158/594
+08:33:06 b 159/594
+08:33:23 b 160/594
+08:33:39 b 161/594
+08:33:55 b 162/594
+08:34:11 b 163/594
+08:34:28 b 164/594
+08:34:44 b 165/594
+08:35:04 b 166/594
+08:35:24 b 167/594
+08:35:43 b 168/594
+08:36:03 b 169/594
+08:36:22 b 170/594
+08:36:43 b 171/594
+08:37:02 b 172/594
+08:37:21 b 173/594
+08:37:44 b 174/594
+08:38:06 b 175/594
+08:38:28 b 176/594
+08:38:50 b 177/594
+08:39:12 b 178/594
+08:39:34 b 179/594
+08:39:56 b 180/594
+08:40:17 b 181/594
+08:40:39 b 182/594
+08:41:02 b 183/594
+08:41:22 b 184/594
+08:41:43 b 185/594
+08:42:04 b 186/594
+08:42:24 b 187/594
+08:42:45 b 188/594
+08:43:07 b 189/594
+08:43:28 b 190/594
+08:43:48 b 191/594
+08:44:09 b 192/594
+08:44:30 b 193/594
+08:44:51 b 194/594
+08:45:12 b 195/594
+08:45:33 b 196/594
+08:45:54 b 197/594
+08:46:15 b 198/594
+08:46:34 b 199/594
+08:46:54 b 200/594
+08:47:14 b 201/594
+08:47:34 b 202/594
+08:47:55 b 203/594
+08:48:13 b 204/594
+08:48:30 b 205/594
+08:48:48 b 206/594
+08:49:06 b 207/594
+08:49:23 b 208/594
+08:49:40 b 209/594
+08:49:57 b 210/594
+08:50:15 b 211/594
+08:50:32 b 212/594
+08:50:52 b 213/594
+08:51:10 b 214/594
+08:51:29 b 215/594
+08:51:48 b 216/594
+08:52:07 b 217/594
+08:52:26 b 218/594
+08:52:44 b 219/594
+08:53:03 b 220/594
+08:53:22 b 221/594
+08:53:40 b 222/594
+08:53:58 b 223/594
+08:54:16 b 224/594
+08:54:33 b 225/594
+08:54:52 b 226/594
+08:55:10 b 227/594
+08:55:28 b 228/594
+08:55:44 b 229/594
+08:56:01 b 230/594
+08:56:18 b 231/594
+08:56:36 b 232/594
+08:56:53 b 233/594
+08:57:10 b 234/594
+08:57:27 b 235/594
+08:57:46 b 236/594
+08:58:05 b 237/594
+08:58:23 b 238/594
+08:58:41 b 239/594
+08:58:59 b 240/594
+08:59:17 b 241/594
+08:59:35 b 242/594
+08:59:57 b 243/594
+09:00:15 b 244/594
+09:00:34 b 245/594
+09:00:53 b 246/594
+09:01:11 b 247/594
+09:01:30 b 248/594
+09:01:50 b 249/594
+09:02:09 b 250/594
+09:02:27 b 251/594
+09:02:45 b 252/594
+09:03:05 b 253/594
+09:03:23 b 254/594
+09:03:41 b 255/594
+09:04:00 b 256/594
+09:04:18 b 257/594
+09:04:37 b 258/594
+09:05:01 b 259/594
+09:05:24 b 260/594
+09:06:05 b 261/594
+09:06:28 b 262/594
+09:06:51 b 263/594
+09:07:14 b 264/594
+09:07:32 b 265/594
+09:07:50 b 266/594
+09:08:07 b 267/594
+09:08:25 b 268/594
+09:08:42 b 269/594
+09:08:59 b 270/594
+09:09:17 b 271/594
+09:09:34 b 272/594
+09:09:51 b 273/594
+09:10:19 b 274/594
+09:10:44 b 275/594
+09:11:10 b 276/594
+09:11:36 b 277/594
+09:12:03 b 278/594
+09:12:29 b 279/594
+09:12:55 b 280/594
+09:13:21 b 281/594
+09:13:47 b 282/594
+09:14:05 b 283/594
+09:14:21 b 284/594
+09:14:38 b 285/594
+09:14:56 b 286/594
+09:15:13 b 287/594
+09:15:31 b 288/594
+09:15:47 b 289/594
+09:16:11 b 290/594
+09:16:32 b 291/594
+09:16:53 b 292/594
+09:17:14 b 293/594
+09:17:35 b 294/594
+09:17:56 b 295/594
+09:18:15 b 296/594
+09:18:33 b 297/594
+09:18:50 b 298/594
+09:19:08 b 299/594
+09:19:25 b 300/594
+09:19:43 b 301/594
+09:20:01 b 302/594
+09:20:18 b 303/594
+09:20:35 b 304/594
+09:20:52 b 305/594
+09:21:10 b 306/594
+09:21:27 b 307/594
+09:21:45 b 308/594
+09:22:03 b 309/594
+09:22:21 b 310/594
+09:22:38 b 311/594
+09:22:55 b 312/594
+09:23:13 b 313/594
+09:23:30 b 314/594
+09:23:46 b 315/594
+09:24:03 b 316/594
+09:24:19 b 317/594
+09:24:36 b 318/594
+09:24:53 b 319/594
+09:25:12 b 320/594
+09:25:31 b 321/594
+09:25:50 b 322/594
+09:26:09 b 323/594
+09:26:29 b 324/594
+09:26:47 b 325/594
+09:27:06 b 326/594
+09:27:25 b 327/594
+09:27:40 b 328/594
+09:27:55 b 329/594
+09:28:10 b 330/594
+09:28:26 b 331/594
+09:28:41 b 332/594
+09:28:56 b 333/594
+09:29:12 b 334/594
+09:29:28 b 335/594
+09:29:43 b 336/594
+09:29:58 b 337/594
+09:30:13 b 338/594
+09:30:28 b 339/594
+09:30:44 b 340/594
+09:30:59 b 341/594
+09:31:18 b 342/594
+09:31:35 b 343/594
+09:31:52 b 344/594
+09:32:09 b 345/594
+09:32:27 b 346/594
+09:32:44 b 347/594
+09:33:02 b 348/594
+09:33:18 b 349/594
+09:33:35 b 350/594
+09:33:51 b 351/594
+09:34:06 b 352/594
+09:34:21 b 353/594
+09:34:37 b 354/594
+09:34:52 b 355/594
+09:35:08 b 356/594
+09:35:24 b 357/594
+09:35:39 b 358/594
+09:35:55 b 359/594
+09:36:10 b 360/594
+09:36:26 b 361/594
+09:36:42 b 362/594
+09:36:57 b 363/594
+09:37:13 b 364/594
+09:37:29 b 365/594
+09:37:46 b 366/594
+09:38:03 b 367/594
+09:38:20 b 368/594
+09:38:36 b 369/594
+09:38:52 b 370/594
+09:39:09 b 371/594
+09:39:25 b 372/594
+09:39:40 b 373/594
+09:39:56 b 374/594
+09:40:12 b 375/594
+09:40:28 b 376/594
+09:40:44 b 377/594
+09:41:00 b 378/594
+09:41:18 b 379/594
+09:41:35 b 380/594
+09:41:52 b 381/594
+09:42:08 b 382/594
+09:42:26 b 383/594
+09:42:43 b 384/594
+09:43:01 b 385/594
+09:43:18 b 386/594
+09:43:34 b 387/594
+09:43:50 b 388/594
+09:44:06 b 389/594
+09:44:23 b 390/594
+09:44:39 b 391/594
+09:44:55 b 392/594
+09:45:12 b 393/594
+09:45:28 b 394/594
+09:45:44 b 395/594
+09:45:59 b 396/594
+09:46:14 b 397/594
+09:46:30 b 398/594
+09:46:45 b 399/594
+09:47:01 b 400/594
+09:47:17 b 401/594
+09:47:32 b 402/594
+09:47:48 b 403/594
+09:48:04 b 404/594
+09:48:20 b 405/594
+09:48:37 b 406/594
+09:48:54 b 407/594
+09:49:10 b 408/594
+09:49:28 b 409/594
+09:49:44 b 410/594
+09:50:01 b 411/594
+09:50:19 b 412/594
+09:50:36 b 413/594
+09:50:54 b 414/594
+09:51:11 b 415/594
+09:51:30 b 416/594
+09:51:48 b 417/594
+09:52:05 b 418/594
+09:52:21 b 419/594
+09:52:37 b 420/594
+09:52:53 b 421/594
+09:53:09 b 422/594
+09:53:25 b 423/594
+09:53:41 b 424/594
+09:53:59 b 425/594
+09:54:17 b 426/594
+09:54:35 b 427/594
+09:54:53 b 428/594
+09:55:10 b 429/594
+09:55:28 b 430/594
+09:55:45 b 431/594
+09:56:02 b 432/594
+09:56:19 b 433/594
+09:56:35 b 434/594
+09:56:52 b 435/594
+09:57:09 b 436/594
+09:57:26 b 437/594
+09:57:42 b 438/594
+09:57:58 b 439/594
+09:58:15 b 440/594
+09:58:30 b 441/594
+09:58:46 b 442/594
+09:59:02 b 443/594
+09:59:18 b 444/594
+09:59:34 b 445/594
+09:59:50 b 446/594
+10:00:05 b 447/594
+10:00:20 b 448/594
+10:00:36 b 449/594
+10:00:52 b 450/594
+10:01:11 b 451/594
+10:01:29 b 452/594
+10:01:46 b 453/594
+10:02:04 b 454/594
+10:02:22 b 455/594
+10:02:41 b 456/594
+10:02:57 b 457/594
+10:03:12 b 458/594
+10:03:27 b 459/594
+10:03:43 b 460/594
+10:03:58 b 461/594
+10:04:13 b 462/594
+10:04:29 b 463/594
+10:04:45 b 464/594
+10:05:01 b 465/594
+10:05:16 b 466/594
+10:05:32 b 467/594
+10:05:48 b 468/594
+10:06:03 b 469/594
+10:06:19 b 470/594
+10:06:39 b 471/594
+10:06:57 b 472/594
+10:07:15 b 473/594
+10:07:33 b 474/594
+10:07:52 b 475/594
+10:08:10 b 476/594
+10:08:28 b 477/594
+10:08:45 b 478/594
+10:09:02 b 479/594
+10:09:18 b 480/594
+10:09:35 b 481/594
+10:09:52 b 482/594
+10:10:09 b 483/594
+10:10:27 b 484/594
+10:10:44 b 485/594
+10:11:01 b 486/594
+10:11:18 b 487/594
+10:11:36 b 488/594
+10:11:54 b 489/594
+10:12:11 b 490/594
+10:12:28 b 491/594
+10:12:45 b 492/594
+10:13:02 b 493/594
+10:13:17 b 494/594
+10:13:33 b 495/594
+10:13:48 b 496/594
+10:14:03 b 497/594
+10:14:18 b 498/594
+10:14:35 b 499/594
+10:14:52 b 500/594
+10:15:08 b 501/594
+10:15:24 b 502/594
+10:15:40 b 503/594
+10:15:56 b 504/594
+10:16:13 b 505/594
+10:16:29 b 506/594
+10:16:48 b 507/594
+10:17:06 b 508/594
+10:17:24 b 509/594
+10:17:43 b 510/594
+10:18:01 b 511/594
+10:18:19 b 512/594
+10:18:37 b 513/594
+10:18:56 b 514/594
+10:19:14 b 515/594
+10:19:31 b 516/594
+10:19:48 b 517/594
+10:20:05 b 518/594
+10:20:22 b 519/594
+10:20:39 b 520/594
+10:20:56 b 521/594
+10:21:14 b 522/594
+10:21:30 b 523/594
+10:21:47 b 524/594
+10:22:04 b 525/594
+10:22:21 b 526/594
+10:22:39 b 527/594
+10:22:55 b 528/594
+10:23:12 b 529/594
+10:23:28 b 530/594
+10:23:45 b 531/594
+10:24:02 b 532/594
+10:24:18 b 533/594
+10:24:34 b 534/594
+10:24:51 b 535/594
+10:25:07 b 536/594
+10:25:22 b 537/594
+10:25:38 b 538/594
+10:25:55 b 539/594
+10:26:10 b 540/594
+10:26:26 b 541/594
+10:26:46 b 542/594
+10:27:04 b 543/594
+10:27:23 b 544/594
+10:27:40 b 545/594
+10:27:58 b 546/594
+10:28:17 b 547/594
+10:28:34 b 548/594
+10:28:52 b 549/594
+10:29:10 b 550/594
+10:29:28 b 551/594
+10:29:44 b 552/594
+10:30:00 b 553/594
+10:30:16 b 554/594
+10:30:31 b 555/594
+10:30:48 b 556/594
+10:31:04 b 557/594
+10:31:21 b 558/594
+10:31:37 b 559/594
+10:31:53 b 560/594
+10:32:10 b 561/594
+10:32:25 b 562/594
+10:32:42 b 563/594
+10:32:58 b 564/594
+10:33:14 b 565/594
+10:33:30 b 566/594
+10:33:46 b 567/594
+10:34:02 b 568/594
+10:34:18 b 569/594
+10:34:34 b 570/594
+10:34:51 b 571/594
+10:35:08 b 572/594
+10:35:25 b 573/594
+10:35:42 b 574/594
+10:35:59 b 575/594
+10:36:16 b 576/594
+10:36:33 b 577/594
+10:36:54 b 578/594
+10:37:15 b 579/594
+10:37:34 b 580/594
+10:37:53 b 581/594
+10:38:13 b 582/594
+10:38:32 b 583/594
+10:38:50 b 584/594
+10:39:06 b 585/594
+10:39:23 b 586/594
+10:39:40 b 587/594
+10:39:57 b 588/594
+10:40:14 b 589/594
+10:40:31 b 590/594
+10:40:49 b 591/594
+10:41:06 b 592/594
+10:41:24 b 593/594
+10:41:41 b 594/594
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-pntcfj4g'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-pntcfj4g': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-13T10:41:43Z
