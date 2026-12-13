@@ -369,3 +369,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   as exploratory.**
 - Run: stage `explore_rr`, tag `explore_rr`, g6e.xlarge or 2xlarge only (4xlarge's budget limit is too short), `BUDGET=10`,
   expected about 2.7 h, about $5 to $6.
+- 13 Dec 11:02 am to 1:07 pm: `explore_rr` on g6e.xlarge, result ok, about $3.85; 594 rows committed, report generated
+  (`results/explore_rr/REPORT.md`). Outcome: market_rr − dense_rerank −0.4 [−2.7, +1.7], parity, no gain. Descriptive extras added to
+  the report: bids_only keeps more gold clues than dense_rerank (clue recall +3.6 [+1.2, +5.9]); the cap costs accuracy at 8000 words.
+  Instance stopped, type reset, 5 SSH rules. Overleaf summary section 11b added.
+- Decision (Claude): no further runs proposed; the remaining value is in the write-up.

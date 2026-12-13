@@ -112,7 +112,7 @@ def report(root=OUT, s5=S5):
     A = {r["id"]: r for r in map(json.loads, open(pathlib.Path(s5) / "main_a.jsonl"))}
     ids = [i for i in A if i in E]
     cl = [A[i]["cluster"] for i in ids]
-    meth = {**{m: E for m in METHODS}, **{m: A for m in ("market", "bids_only", "dense_rerank", "dense", "llm_rerank", "bm25")}}
+    meth = {**{m: E for m in METHODS}, **{m: A for m in ("market", "market_nocap", "bids_only", "dense_rerank", "dense", "llm_rerank", "bm25")}}
 
     def acc(m, B=None):
         Bs = [B] if B else BUDGETS4
@@ -126,7 +126,7 @@ def report(root=OUT, s5=S5):
         S["accuracy"][m] = {**{str(B): 100 * float(np.mean(acc(m, B))) for B in BUDGETS4}, "pooled": 100 * float(np.mean(acc(m)))}
         S["clue_recall"][m] = 100 * float(np.mean(clue(m)))
     pairs = [("market_rr", "dense_rerank"), ("market_rr", "market"), ("market_rr", "rerank_all"), ("rerank_all", "dense_rerank"),
-             ("market_rr", "bids_only")]
+             ("market_rr", "bids_only"), ("bids_only", "dense_rerank"), ("market", "market_nocap")]
     for p, q in pairs:
         S["diff"][f"{p} - {q}"] = {"pooled": [100 * v for v in boot_diff(acc(p), acc(q), cl)],
                                    **{str(B): [100 * v for v in boot_diff(acc(p, B), acc(q, B), cl)] for B in BUDGETS4}}
