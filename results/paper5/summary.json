@@ -67,7 +67,8 @@
   }
  },
  "exploratory_tables": {
-  "explore_rr": true,
+  "exploratory": true,
+  "oracle_rows": false,
   "oracle_figure": null
  },
  "example": null

@@ -1,6 +1,6 @@
 """Paper macros and tables for H1 (fix rates over all errors) and the MA-ABSP studies 1 to 5, read only from each study's
 report/summary.json (H1: from the raw rows). Called by paper_assets.main(); nothing here is typed by hand. Also the all-studies
-overview table (tab_overview)."""
+table of every registered test (tab_results)."""
 import json
 
 import numpy as np
@@ -291,24 +291,25 @@ def h1_all_errors(N):
             N.add(f"HoneAll{k}{nm}", np.mean([ok(v[(r, var)]) for v in errs]), pc, src)
 
 
-def overview(tests):
-    """One row per study: data, models and the registered comparisons with their verdicts."""
-    S = {n: load(n) for n in ("mabsp_study", "mabsp_study2", "mabsp_study3", "mabsp_study4", "mabsp_study5")}
-    h1 = json.load(open("results/pilot/qwen7b_confirm/summary.json"))
-    by = {}
+STUDY_DATA = {"study 1": "Study 1 (QuALITY + policies)", "study 2": "Study 2 (QuALITY + policies)", "study 3": "Study 3 (QuALITY)",
+              "study 4": "Study 4 (InfiniteBench novels)", "study 5": "Study 5 (DetectiveQA novels)"}
+
+
+def results_table(tests):
+    """Every registered MA-ABSP test in one table, grouped by study: comparison, estimate with 95% CI, verdict."""
+    rows, last = [], None
     for h, lab, d in tests:
-        by.setdefault(lab.rsplit("(", 1)[1].rstrip(")"), []).append(f"{h} {sg(d['est'])} ({'yes' if d['supported'] else 'no'})")
-    rows = [["H1 re-test", f"{h1['n']} synthetic policy cases", "Qwen2.5-7B", "ABSP causes errors; gold clauses repair them (see tab\\_h1)"]]
-    spec = [("study 1", "mabsp_study", lambda s: f"{comma(s['counts']['quality'])} QuALITY q., {s['counts']['policy']} policies", "7B / 3B"),
-            ("study 2", "mabsp_study2", lambda s: f"{comma(s['counts']['quality'])} QuALITY q., {s['counts']['policy']} policies", "7B / 3B"),
-            ("study 3", "mabsp_study3", lambda s: f"{comma(s['counts']['quality_test'])} QuALITY q. (test)", "7B / 3B"),
-            ("study 4", "mabsp_study4", lambda s: f"{s['questions']} InfiniteBench q., {s['novels']} novels", "14B / 3B"),
-            ("study 5", "mabsp_study5", lambda s: f"{s['a']['questions']} DetectiveQA q., {s['a']['novels']} novels", "14B / 3B")]
-    for st, name, data, models in spec:
-        if S[name] is not None:
-            rows.append([st.capitalize(), data(S[name]), models, "; ".join(by.get(st, []))])
-    return table("llll", ["Study", "Data", "Decider / agents", "Registered tests: points (supported?)"], rows,
-                 "% Points = accuracy difference in percentage points (H5: critical clauses kept; H6: gain difference). M1-M3 are two-sided tests of no difference.")
+        comp, st = lab.rsplit(" (", 1)
+        st = st.rstrip(")")
+        if last is not None and st != last:
+            rows.append(r"\midrule")
+        two = h.startswith("M")
+        v = ("no reliable difference" if not d["supported"] else "difference") if two else verdict(d)
+        rows.append([STUDY_DATA.get(st, st) if st != last else "", h, comp, ci(d), v])
+        last = st
+    return table("lllcl", ["Study", "Test", "Comparison", "Points [95\\% CI]", "Verdict"], rows,
+                 "% Points: percentage points of accuracy (H5: of critical clauses kept; H6: difference in gains). H tests one-sided with Holm "
+                 "correction within each study; M1-M3 two-sided tests of no difference. Deciders: 7B (studies 1-3), 14B (studies 4-5); agents 3B.")
 
 
 def mabsp(N):
@@ -326,5 +327,5 @@ def mabsp(N):
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
     rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]
     tabs["tab_mabsp_tests"] = table("llcl", ["Test", "Comparison", "Points [95\\% CI]", "Verdict"], rows)
-    tabs["tab_overview"] = overview(tests + mech)
+    tabs["tab_results"] = results_table(tests + mech)
     return tabs

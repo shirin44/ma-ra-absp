@@ -190,7 +190,7 @@ def fig_cost(S):
     ax.set_ylabel("Accuracy (%), pooled over budgets", color=INK, fontsize=9)
     ax.set_title("Study 5: accuracy against compute", color=INK, fontsize=9, loc="left")
     fig.text(0.01, 0.02, "Descriptive. Circles: study 5 Part A (95% CIs). Squares: Part C (other decider or subset). Diamonds: exploratory (*).\n"
-             "Several costs are estimates; see tab_s5_cost.tex.", fontsize=7, color=INK2)
+             "Estimated: token counts for dense embedding, the cross-encoder and LongLLMLingua (from the novel length); the rest measured.", fontsize=7, color=INK2)
     save(fig, "fig_s5_cost")
     body = [[NAMES.get(k, k), f"{x / 1e3:,.0f}".replace(",", "{,}"), f"{100 * a['est']:.1f}"] for k, (x, a, kind) in sorted(pts.items(), key=lambda t: t[1][0])]
     note = "% " + COST_NOTE.format(nt=info["novel_tokens"], qt=Q_TOKENS) + " * exploratory."
@@ -200,28 +200,25 @@ def fig_cost(S):
 
 # ------------------------------------------------------------------------------------------------- exploratory tables
 def explore_tables():
-    made = {}
-    p = OUT.parent / "explore_rr/summary.json"
-    if p.exists():
-        X = json.load(open(p))
-        body = [[NAMES.get(m, m)] + [f"{X['accuracy'][m][b]:.1f}" for b in ("2000", "4000", "8000", "pooled")] + [f"{X['clue_recall'][m]:.1f}\\%"]
-                for m in sorted(X["accuracy"], key=lambda m: -X["accuracy"][m]["pooled"])]
-        d = X["diff"]["market_rr - dense_rerank"]["pooled"]
-        note = (f"% Exploratory (designed after study 5, same questions). Market with reranker relevance minus dense + reranker: "
-                f"{d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}] points. * exploratory rows; others from study 5.")
-        (OUT / "tab_explore_rr.tex").write_text(tex_table("lccccc", ["Method", "2{,}000", "4{,}000", "8{,}000", "Pooled", "Clue recall"], body, note))
-        made["explore_rr"] = True
-    p = OUT.parent / "explore_oracle/summary.json"
-    if p.exists():
-        O = json.load(open(p))
-        body = [[NAMES.get(m, m)] + [f"{O['accuracy'][m][b]:.1f}" for b in ("2000", "4000", "8000", "pooled")]
-                for m in sorted(O["accuracy"], key=lambda m: -O["accuracy"][m]["pooled"])]
+    """One exploratory table: the market with reranker relevance, the reranker over all passages and the gold-evidence oracle,
+    beside study 5's market and dense + reranker for reference."""
+    xr, xo = OUT.parent / "explore_rr/summary.json", OUT.parent / "explore_oracle/summary.json"
+    if not xr.exists():
+        return {}
+    X = json.load(open(xr))
+    O = json.load(open(xo)) if xo.exists() else None
+    cols = ("2000", "4000", "8000", "pooled")
+    body = [[NAMES[m] + " (study 5)"] + [f"{X['accuracy'][m][b]:.1f}" for b in cols] for m in ("market", "dense_rerank")]
+    body += [[NAMES[m]] + [f"{X['accuracy'][m][b]:.1f}" for b in cols] for m in ("market_rr", "rerank_all")]
+    d = X["diff"]["market_rr - dense_rerank"]["pooled"]
+    note = (f"% * Exploratory, designed after study 5 on the same 594 questions. Market with reranker relevance minus dense + reranker: "
+            f"{d[0]:+.1f} [{d[1]:+.1f}, {d[2]:+.1f}] points.")
+    if O:
+        body += [[NAMES[m]] + [f"{O['accuracy'][m][b]:.1f}" for b in cols] for m in ("gold_clues", "gold_fill", "gold_answer")]
         body.append(["Question only (no text)", "--", "--", "--", f"{O['question_only']:.1f}"])
-        note = ("% Exploratory gold-evidence oracle (uses the annotations: an upper-bound diagnostic, not a method). "
-                f"Median length of all clue paragraphs {O['clue_words_median']:.0f} words.")
-        (OUT / "tab_oracle.tex").write_text(tex_table("lcccc", ["Condition", "2{,}000", "4{,}000", "8{,}000", "Pooled"], body, note))
-        made["oracle"] = True
-    return made
+        note += " Gold rows use the annotations: diagnostic upper bounds, not methods; the last may state the answer."
+    (OUT / "tab_exploratory.tex").write_text(tex_table("lcccc", ["Condition", "2{,}000", "4{,}000", "8{,}000", "Pooled"], body, note))
+    return {"exploratory": True, "oracle_rows": bool(O)}
 
 
 def fig_oracle():

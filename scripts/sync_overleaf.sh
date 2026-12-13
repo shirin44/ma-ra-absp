@@ -18,7 +18,7 @@ if [ "${1:-}" = --regen ]; then
 fi
 mkdir -p "$DEST/figures" "$DEST/tables"
 find "$DEST/figures" "$DEST/tables" -type f -delete
-FIGS=(                                        # only the figures the report needs, as PDF; the list is ../overleaf/FIGURES.md
+FIGS=(                                        # only the figures the report needs, as PDF; the list is ../overleaf/FIGURES_AND_TABLES.md
   assets/figures/fig_market                   # method: the sentence market
   assets/figures/fig_h1_retest                # results, RQ1: compression errors and repair (H1 re-test)
   results/paper5/fig_s5_budgets               # results: study 5 accuracy by budget
@@ -29,13 +29,22 @@ FIGS=(                                        # only the figures the report need
 for f in "${FIGS[@]}"; do
   if [ -f "$f.pdf" ]; then cp "$f.pdf" "$DEST/figures/"; fi
 done
-for t in numbers.tex tab_overview.tex tab_mabsp_tests.tex tab_h1.tex tab_example.tex tab_mabsp_s1.tex tab_mabsp_s2.tex tab_mabsp_s3.tex \
-         tab_mabsp_s4.tex tab_mabsp_s5.tex tab_mabsp_s5c.tex; do
-  cp "assets/generated/$t" "$DEST/tables/"
-done
-for f in results/paper5/*.tex results/paper5/example_s5.md; do if [ -f "$f" ]; then cp "$f" "$DEST/tables/"; fi; done
-cp results/mabsp_study5/report/REPORT.md "$DEST/tables/study5_report.md"
-if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$DEST/tables/explore_rr_report.md"; fi
-if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/tables/explore_oracle_report.md"; fi
+TABS=(                                        # only the tables the report needs; the list is ../overleaf/FIGURES_AND_TABLES.md
+  assets/generated/numbers.tex                # one macro per result number
+  assets/generated/tab_results.tex            # every registered test, all studies
+  assets/generated/tab_h1.tex                 # RQ1: H1 re-test
+  assets/generated/tab_mabsp_s4.tex           # study 4 accuracy by budget
+  assets/generated/tab_mabsp_s5.tex           # study 5 accuracy by budget and clue recall
+  assets/generated/tab_mabsp_s5c.tex          # study 5 Part C: Chain of Agents 14B, full read
+  results/paper5/tab_exploratory.tex          # exploratory: reranker market and gold-evidence oracle
+  results/paper5/tab_example_s5.tex           # a real DetectiveQA example
+)
+for f in "${TABS[@]}"; do if [ -f "$f" ]; then cp "$f" "$DEST/tables/"; fi; done
+mkdir -p "$DEST/reports"                      # full generated text reports, for reading (not for LaTeX)
+find "$DEST/reports" -type f -delete
+cp results/mabsp_study5/report/REPORT.md "$DEST/reports/study5_report.md"
+if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$DEST/reports/explore_rr_report.md"; fi
+if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/reports/explore_oracle_report.md"; fi
+if [ -f results/paper5/example_s5.md ]; then cp results/paper5/example_s5.md "$DEST/reports/example_s5.md"; fi
 cp assets/references.bib "$DEST/references.bib"
 echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
