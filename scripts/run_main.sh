@@ -25,7 +25,8 @@ case "$DATA" in
   mabsp5b) OUT=results/mabsp_study5; DONE_FILE=done_b ;;  # study 5 part B
   mabsp5c) OUT=results/mabsp_study5; DONE_FILE=done_c ;;  # study 5 part C (needs part A's rows)
   mabsp5dbg) OUT=results/mabsp_study5_debug; DONE_FILE=done_c ;;  # study 5 technical check (QuALITY train, not analysed)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c or mabsp5dbg"; exit 2 ;;
+  explore_rr) OUT=results/explore_rr; DONE_FILE=done ;;  # exploratory: market with reranker relevance (explore_rr.py)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg or explore_rr"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -73,6 +74,8 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.mabsp_study5 run --part b ;;
     mabsp5c)
       $PY -m maraabsp.experiments.mabsp_study5 run --part c ;;
+    explore_rr)
+      $PY -m maraabsp.experiments.explore_rr run ;;
     mabsp5dbg)
       bash scripts/setup_lll.sh
       for p in a b c; do $PY -m maraabsp.experiments.mabsp_study5 run --part $p --debug; done ;;

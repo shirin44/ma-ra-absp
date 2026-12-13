@@ -356,3 +356,16 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   unread (d40176d), report rerun and committed. Instance stopped, type reset to g6e.xlarge, 5 SSH rules.
 - **Study 5 spend under the $35 cap: $2.96 + $0.02 + $17.01 = about $20.0 (compute estimates).** Part B not run (unapproved).
 - Overleaf summary section 11 updated with Part C by script; study 5 complete.
+
+## Session 33 (13 Dec, UTC+7): exploratory follow-up after study 5
+- Draft check of the author's Overleaf PDF against the results: `../overleaf/DRAFT_CHECK_13DEC.md`.
+- **Author's decision (13 Dec):** the follow-up work is exploratory, not pre-registered; run the extra experiment; cap $10.
+- **Design (Claude), written before any run:** `explore_rr.py`. On study 5's 594 DetectiveQA questions, with study 5's decider,
+  prompts, budgets and stored chunk bids: `market_rr` (sentence market, cap 0.5, density = bid x reranker probability of the
+  sentence's 100-word passage) and `rerank_all` (bge-reranker-v2-m3 over all passages, no dense pre-filter; a control separating
+  the bids from reranking everything). Baselines are read from study 5's rows. Motivation (descriptive, from study 5's rows):
+  market and dense_rerank answer different questions correctly (at 2000 words 65 vs 60 questions only one of them gets right),
+  so the two signals may combine. **Designed after seeing study 5 on the same questions: any gain is optimistic and is reported
+  as exploratory.**
+- Run: stage `explore_rr`, tag `explore_rr`, g6e.xlarge or 2xlarge only (4xlarge's budget limit is too short), `BUDGET=10`,
+  expected about 2.7 h, about $5 to $6.
