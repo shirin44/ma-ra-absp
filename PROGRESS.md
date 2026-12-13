@@ -404,3 +404,6 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   $0.30-0.60); the fetched copies of every existing study 5 file were byte-identical to the committed ones. 594 Part B rows committed
   unread (23655fc). Part B spend about $11.5 of its $25 cap.
 - explore_extra stage added (no session running) and launched (cap $12).
+- 13 Dec: the backup fetch for Part B ran 6:52 to 8:23 pm (about $2.84, longer than expected). explore_extra first launch (8:29 pm):
+  the SSO token expired right after the instance started, so setup could not continue; the instance sat idle until the author signed
+  in again and the cleanup stopped it at 10:31 pm (result=failed, about $3.76, no rows). Relaunched with the rest of the $12 cap ($8).
