@@ -399,3 +399,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   there is one instance and the stage scripts must not be edited during a session). (1) 0.5B agents (study 4's small bidder) on
   DetectiveQA: market05, bids_only05, market_rr05, which tests whether the cost gap to dense + reranker closes; (2) hybrid = the 3B
   market at half the budget + the reranker's best passages to the full budget, which tests complementarity. **Cap $12.** No other runs.
+- 13 Dec 2:40 to 6:22 pm: Part B on g6e.4xlarge (xlarge and 2xlarge had no capacity), job finished; the Mac slept through the pickup
+  window (collector gap 4:32 to 5:28 pm), so result=not_collected, about $11.14. Rows fetched with `aws_fetch_backup.sh` (about
+  $0.30-0.60); the fetched copies of every existing study 5 file were byte-identical to the committed ones. 594 Part B rows committed
+  unread (23655fc). Part B spend about $11.5 of its $25 cap.
+- explore_extra stage added (no session running) and launched (cap $12).
