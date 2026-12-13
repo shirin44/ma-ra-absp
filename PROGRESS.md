@@ -374,3 +374,10 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   the report: bids_only keeps more gold clues than dense_rerank (clue recall +3.6 [+1.2, +5.9]); the cap costs accuracy at 8000 words.
   Instance stopped, type reset, 5 SSH rules. Overleaf summary section 11b added.
 - Decision (Claude): no further runs proposed; the remaining value is in the write-up.
+- **Author's decisions (13 Dec, afternoon):** regenerate the overleaf figures and tables from scratch; add study 5 figures and
+  tables, a study 5 cost comparison, a real DetectiveQA example and an all-studies table; run study 5 Part B (second model family,
+  as registered; cap $25, as proposed) and a gold-evidence oracle (exploratory).
+- **Oracle design (Claude, before running):** `explore_rr.py oracle`, same 594 questions, decider, prompts and budgets.
+  `gold_clues` = the annotated clue paragraphs only (natural length, at most B); `gold_fill` = clues then the reranker's best
+  passages (explore_rr scores) up to B, matched length; `gold_answer` = clues + answer paragraph, reported separately because it may
+  state the answer. Cap $8. Then Part B (stage `mabsp5b`) in its own session, cap $25.
