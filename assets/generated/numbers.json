@@ -1414,6 +1414,61 @@
   "text": "51.9",
   "value": 0.5185185185185185
  },
+ "SfiveBAccBm": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "48.3",
+  "value": 0.4826038159371492
+ },
+ "SfiveBAccMarket": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "55.3",
+  "value": 0.5527497194163861
+ },
+ "SfiveBAccNone": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "24.6",
+  "value": 0.24579124579124578
+ },
+ "SfiveBAccRerank": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "56.3",
+  "value": 0.5634118967452301
+ },
+ "SfiveBHseventeen": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{+7.0}",
+  "value": 0.07014590347923681
+ },
+ "SfiveBHseventeenHi": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{+9.3}",
+  "value": 0.09309419713831478
+ },
+ "SfiveBHseventeenLo": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{+4.8}",
+  "value": 0.048092600208036
+ },
+ "SfiveBQ": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "594",
+  "value": 594
+ },
+ "SfiveBRerank": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{-1.1}",
+  "value": -0.010662177328843997
+ },
+ "SfiveBRerankHi": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{+1.4}",
+  "value": 0.014421011277500456
+ },
+ "SfiveBRerankLo": {
+  "source": "results/mabsp_study5/report/summary.json",
+  "text": "\\ensuremath{-3.6}",
+  "value": -0.03557117008063652
+ },
  "SfiveBidTokens": {
   "source": "results/mabsp_study5/report/summary.json",
   "text": "103{,}314",

@@ -233,6 +233,18 @@ def study5(N, S, tests):
         rows.append([lab] + [pc(A[f"{k}@{b}"]["est"]) for b in (2000, 4000, 8000)] + [pc(A[k]["est"]),
                      pc(E[k]["clue_recall"]["est"]) + "\\%" if k in E else "--"])
     rows.append(["Question only (no text)", "--", "--", "--", pc(A["none"]["est"]), "--"])
+    b = S.get("b")
+    if b:  # Part B: second model family (Mistral-Nemo-12B decider, Phi-3.5-mini agents)
+        BA = b["accuracy"]
+        rows += [r"\midrule", [r"\multicolumn{6}{l}{\textit{Part B: Mistral-Nemo 12B decider, Phi-3.5-mini agents}}"]]
+        for k, lab in (("market", "Sentence market (MA-ABSP)"), ("dense_rerank", "Dense retrieval + reranker"), ("bm25", "BM25 sentences")):
+            rows.append([lab] + [pc(BA[f"{k}@{x}"]["est"]) for x in (2000, 4000, 8000)] + [pc(BA[k]["est"]), "--"])
+        rows.append(["Question only (no text)", "--", "--", "--", pc(BA["none"]["est"]), "--"])
+        N.add("SfiveBQ", b["questions"], comma, src)
+        diff(N, "SfiveBHseventeen", b["tests"]["H17"], src)
+        diff(N, "SfiveBRerank", b["secondary"]["market - dense_rerank"], src)
+        for k, nm in (("market", "Market"), ("bm25", "Bm"), ("dense_rerank", "Rerank"), ("none", "None")):
+            N.add("SfiveBAcc" + nm, BA[k]["est"], pc, src)
     for k, nm in (("market", "Market"), ("bids_only", "Bids"), ("market_nocap", "Nocap"), ("llm_rerank", "Llm"), ("dense_rerank", "Rerank"),
                   ("dense", "Dense"), ("bm25", "Bm"), ("longllmlingua", "Lll"), ("trunc_middle", "Trunc"), ("none", "None")):
         N.add("SfiveAcc" + nm, A[k]["est"], pc, src)
@@ -260,6 +272,8 @@ def study5(N, S, tests):
     tests += [("H14", "sentence market $-$ BM25 sentences (study 5)", a["tests"]["H14"]),
               ("H15", "sentence market $-$ dense retrieval + reranker (study 5)", a["tests"]["H15"]),
               ("H16", "sentence market $-$ LongLLMLingua (study 5)", a["tests"]["H16"])]
+    if b:
+        tests.append(("H17", "sentence market $-$ BM25, Mistral-Nemo + Phi-3.5 (study 5)", b["tests"]["H17"]))
     mech = [("M1", "sentence market $-$ 3B model as passage reranker (study 5)", a["mechanism"]["M1"]),
             ("M2", "sentence market $-$ chunk bids only (study 5)", a["mechanism"]["M2"]),
             ("M3", "sentence market $-$ market without the cap (study 5)", a["mechanism"]["M3"])]
@@ -269,7 +283,7 @@ def study5(N, S, tests):
               ci(Cd["market - coa14"])],
              ["7B-1M reads the whole novel", f"{L['questions']}", pc(L["full"]["est"]), pc(L["market"]["est"]), ci(L["market - full"])]]
     return {"tab_mabsp_s5": table("lccccc", ["Method", "2{,}000", "4{,}000", "8{,}000", "Pooled", "Clue recall"], rows,
-                                  "% Study 5 Part A, DetectiveQA; Qwen2.5-14B decider, 3B agents. Clue recall: share of gold clue paragraphs kept, pooled."),
+                                  "% Study 5, DetectiveQA. Part A: Qwen2.5-14B decider, 3B agents; Part B: second model family. Clue recall: share of gold clue paragraphs kept, pooled."),
             "tab_mabsp_s5c": table("llccc", ["Comparison", "Questions", "Other", "Market", "Market $-$ other [95\\% CI]"], crows,
                                    "% Study 5 Part C (descriptive; no claims registered). Row 3: the market's evidence read by the same 7B-1M model."),
             "_mech": mech}

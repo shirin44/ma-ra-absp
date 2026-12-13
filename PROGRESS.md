@@ -407,3 +407,6 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
 - 13 Dec: the backup fetch for Part B ran 6:52 to 8:23 pm (about $2.84, longer than expected). explore_extra first launch (8:29 pm):
   the SSO token expired right after the instance started, so setup could not continue; the instance sat idle until the author signed
   in again and the cleanup stopped it at 10:31 pm (result=failed, about $3.76, no rows). Relaunched with the rest of the $12 cap ($8).
+- 13 Dec 10:42 pm: explore_extra relaunched on g6e.xlarge (cap $8, safety timer 225 min). Part B report generated (registered
+  analysis, unchanged code): **H17 supported**, market − BM25 +7.0 [+4.8, +9.3] with Mistral-Nemo + Phi-3.5; market − dense + reranker
+  −1.1 [−3.6, +1.4]. Added to tab_mabsp_s5 (Part B block), tab_results (H17), macros \SfiveB...; overleaf section 11d.
