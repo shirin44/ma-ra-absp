@@ -3,6 +3,17 @@
 Experimental code for "When Is More Context Worth It? Risk-Sensitive Evidence Acquisition for
 Compressed LLM Decision Making". For status, decisions and known problems, see [PROGRESS.md](PROGRESS.md).
 
+The project has two parts:
+1. **Compression changes decisions (H1, final):** on a synthetic policy benchmark, ABSP compression causes wrong decisions, and
+   restoring the critical clauses fixes most of them (`PREREGISTRATION.md`, Phase 5 and 6 plans).
+2. **MA-ABSP, the proposed method:** agents each read one 400-word chunk and bid on its sentences; a clearing rule buys whole
+   sentences under a word budget, with a cap per agent, so no agent reads the whole document. Tested in five pre-registered
+   studies (`plans/MA_ABSP_STUDY*.md`); studies 1 to 5 are final. The theory is in `docs/theory_sentence_market.md`.
+
+**Rules for results:** raw rows are committed before they are read; each report is generated only from the raw rows by its
+`*_report.py`; numbers are never typed by hand. The paper is written by the author in Overleaf, outside this repo:
+`scripts/sync_overleaf.sh` copies the figures, tables and bibliography it needs to `../overleaf/`.
+
 ## Install
 
 Requires Python 3.11+ (developed on 3.12, Apple M1 Pro, MPS).
@@ -14,7 +25,10 @@ python3.12 -m venv .venv
 ```
 
 Models are open-weight and download from Hugging Face on first use. No API keys are needed.
-They are distilgpt2, all-MiniLM-L6-v2 and Qwen2.5-1.5B-Instruct (about 3.1 GB).
+They are distilgpt2, all-MiniLM-L6-v2 and Qwen2.5-1.5B-Instruct (about 3.1 GB) for the local steps. The GPU studies also use
+Qwen2.5-0.5B/3B/7B/14B-Instruct, Qwen2.5-7B-Instruct-1M, a dense retriever with bge-reranker-v2-m3, and (study 5 only) the official
+LongLLMLingua package in a separate environment (`scripts/setup_lll.sh`, `requirements_lll.lock`). Exact model revisions are pinned
+in each study's code.
 
 ## Reproduce
 
@@ -44,6 +58,36 @@ Build the benchmark before running the experiments. Model outputs are cached in 
 (not in git), keyed by model, device, label tokens and prompt. Delete that folder to run every model call again.
 A cached row keeps the latency measured when it was first computed.
 
+## MA-ABSP studies
+
+Each study has a registered plan; its runner writes raw rows only (and resumes after a restart); its report reads only the raw
+rows. The GPU runners are started on AWS through the stages in `scripts/run_main.sh` (next section).
+
+| Study | Plan | Data | Stage (AWS) | Runner | Report | Output |
+|---|---|---|---|---|---|---|
+| 1: word market vs ABSP | `plans/MA_ABSP_STUDY.md` | policy benchmark, QuALITY | `mabsp` | `mabsp_study` | `mabsp_report` | `results/mabsp_study/` |
+| 2: whole-sentence market | `plans/MA_ABSP_STUDY2.md` | policy benchmark, QuALITY | `mabsp2` | `mabsp_study2` | `mabsp2_report` | `results/mabsp_study2/` |
+| 3: adaptive second round | `plans/MA_ABSP_STUDY3.md` | tune / test splits | `mabsp3` | `mabsp_study3` | `mabsp3_report` | `results/mabsp_study3/` |
+| 4: documents longer than the decider's context | `plans/MA_ABSP_STUDY4.md` | InfiniteBench En.MC (SHA-256 checked) | `mabsp4` | `mabsp_study4` | `mabsp4_report` | `results/mabsp_study4/` |
+| 5: stronger baselines, gold evidence | `plans/MA_ABSP_STUDY5.md` (amendment 1 in section 11) | DetectiveQA, 594 questions (`data/detectiveqa_manifest.json`) | `mabsp5a`, `mabsp5c` (Part B not approved, never run) | `mabsp_study5 run --part a\|c` | `mabsp5_report` | `results/mabsp_study5/` |
+
+Runners and reports are modules: `.venv/bin/python -m maraabsp.experiments.<name>`. Each report writes `report/REPORT.md` and
+`report/summary.json` (studies 1 and 2 also figures). Debug and technical-check runs write to `*_debug/` and are not analysed.
+
+Other analyses (post-hoc and descriptive, not pre-registered):
+
+| Analysis | Command | Output |
+|---|---|---|
+| Market vs the optimum of its LP relaxation | `.venv/bin/python -m maraabsp.experiments.market_gap` | `results/market_gap/summary.json` |
+| Gain over BM25 vs compression factor; study 4 accuracy vs compute | `.venv/bin/python -m maraabsp.experiments.posthoc_compression` | `results/posthoc/` |
+| Feasibility checks before study 1 | stages `feas_q`, `feas_auc` | `results/feasibility_*/` |
+
+Then refresh the paper assets and copy them to Overleaf:
+```bash
+.venv/bin/python -m maraabsp.experiments.paper_assets   # numbers.json/.tex and tables for studies 1 to 4
+bash scripts/sync_overleaf.sh                           # figures, tables, references.bib (and study 5 report assets) -> ../overleaf/
+```
+
 ## Paper, presentation and demo
 
 | Task | Command |
@@ -57,15 +101,17 @@ Result numbers come from `assets/generated/` (numbers.json, numbers.tex, tab_*.t
 
 ## Running on AWS
 
-The target is the existing `g5.xlarge` (A10G, 24 GB) in `us-east-1`, with Qwen2.5-7B-Instruct at fp16.
-**Starting it costs money (about $1/hour), so get the author's go-ahead first.** See PROGRESS.md for past sessions.
+The early phases used a `g5.xlarge` (A10G, 24 GB). The MA-ABSP studies use one instance in `us-east-1` whose type is switched
+between `g6e.xlarge`, `g6e.2xlarge` and `g6e.4xlarge` (L40S, 48 GB) depending on capacity; the type is reset to `g6e.xlarge`
+after each session. **Starting it costs money (about $1.9 to $3/hour), so get the author's go-ahead and agree a budget first.**
+Set `RATE` to the type's hourly price so the logged cost estimate is right. See PROGRESS.md for past sessions and their costs.
 Your current IP must be allowed in the instance's security group. The device is chosen automatically (cuda, then mps, then cpu), but the 7B run refuses to start without CUDA.
 
 1. **Sign in on the Mac:** `aws sso login --profile AISI`. Never use or store access keys.
 2. **Find the instance** (read-only):
    ```bash
    aws ec2 describe-instances --profile AISI --region us-east-1 \
-     --filters Name=instance-type,Values=g5.xlarge \
+     --filters Name=instance-type,Values=g5.xlarge,g6e.xlarge,g6e.2xlarge,g6e.4xlarge \
      --query 'Reservations[].Instances[].[InstanceId,State.Name,ImageId,KeyName]' --output table
    ```
 3. **Commit your changes.** Only the current commit is sent, as a git bundle over SSH. No GitHub remote is needed.
@@ -95,27 +141,43 @@ Your current IP must be allowed in the instance's security group. The device is 
    ```
    **Phase 5:** use `DATA=p5_rollouts` or `DATA=p5_test` with the tag `qwen7b_p5`. Training is longer, so add `JOB_MAX=100m MAX_MIN=120`
    (`MAX_MIN` must be at least 20 minutes more than `JOB_MAX`).
+   **MA-ABSP studies:** use the stage as `DATA` (for example `DATA=mabsp5a`) and the study's tag, with `JOB_MAX` and `MAX_MIN`
+   sized to the run and the budget. Runs resume: commit the rows collected so far and start again to finish the missing items.
+
+   If the instance stopped before the results were copied (for example the Mac was asleep during the 10-minute pickup window),
+   fetch them from its main disk with `scripts/aws_fetch_backup.sh` (after the go-ahead: it starts the instance, sets a 20-minute
+   timer, copies, and always stops it). `aws_collect.sh` polls `POLLS` times (default 200, every 30 s); for runs longer than about
+   1.5 h set `POLLS` higher, or simply run it again.
 
 5. **Record the session:** copy its line from `results/logs/aws_sessions.log` into PROGRESS.md, then commit the results. The
-   cost there is an estimate (compute only, at an assumed $1.006/hour; set `RATE` to change it).
+   cost there is an estimate (compute only, at `RATE` dollars per hour, from the stop check time, so it may be slightly high;
+not from a bill).
 
 **S3:** this step doesn't need it, and the scripts don't use it. For large outputs later, use a new location for this
 project, **never** `s3://aisi-vnfairness-research-use1`. Instance roles are blocked, so using S3 from the instance needs
 `aws configure sso` there.
 
-`run_main.sh` runs the H1 pilot, the H1 re-test, Phase 5 training rollouts or the one-time Phase 5 test.
+`run_main.sh` runs one stage: the H1 pilot or re-test, Phase 5 and 6, the feasibility checks, or an MA-ABSP study (stages listed
+at its top). Don't edit `aws_session.sh`, `run_main.sh` or `remote_job.sh` while a session is running.
 
 ## Layout
 
 - `benchmark/`: policy templates, the executable rule `f*` (`rules.py`), and the generator
 - `compression/`: ABSP (two scorings), the random baseline, dependency-aware selection (greedy and ILP),
-  and the evidence state shared by every method (`evidence.py`)
+  the evidence state shared by every method (`evidence.py`), and LLMLingua-2 and Chain of Agents for long documents
+  (`baselines_long.py`)
 - `extraction/`: the rule-based (lexical) and semantic extractors, and their precision/recall evaluation
 - `decision/`: the local decision model, temperature scaling, the loss matrix and the decision rule
 - `metrics/`: error metrics and cost accounting
-- `experiments/`: the runners listed above
+- `experiments/`: the runners and reports listed above. The clearing rule and the per-agent cap (`clear`, `MAX_SHARE`) are in
+  `feasibility_auction2.py`; BM25 and question chunking in `feasibility_quality.py`; the study 5 baselines (dense retrieval,
+  reranking, LongLLMLingua inputs) in `mabsp_study5.py`
 - `acquisition/`: the controller (Algorithm 1), costs, training rollouts and utility model (see PHASE5_PLAN.md)
 - `agents/`: Decide-Challenge and Chain of Agents (B6), Phase 6. P3 (selective workers inside the controller) was not built
+
+Outside `src/`: `plans/` (registered plans), `results/` (raw rows, logs and reports; `results/logs/aws_sessions.log` lists every
+AWS session), `assets/` (generated numbers, tables, figures and `references.bib`), `docs/` (theory note and presentation
+material), `scripts/` (AWS, LongLLMLingua, Overleaf sync, presentation, demo, submission copy).
 
 ## How the benchmark works
 
