@@ -1,0 +1,20 @@
+{
+ "git": "d01fdbf94fcf2cfdb07d2af7f49fc350c2b5a5b8",
+ "start": "2026-12-13 04:10:02",
+ "device": "cuda",
+ "debug": false,
+ "items": 594,
+ "decider": "Qwen/Qwen2.5-14B-Instruct",
+ "methods": [
+  "market_rr",
+  "rerank_all"
+ ],
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "note": "exploratory; designed after study 5 results",
+ "end": "2026-12-13 05:59:49",
+ "rows": 594
+}
