@@ -1,0 +1,22 @@
+{
+ "git": "9f13010b176dd304443d27034748356048bf5a48",
+ "start": "2026-12-14 06:15:27",
+ "device": "cuda",
+ "debug": false,
+ "items": 229,
+ "decider": "Qwen/Qwen2.5-14B-Instruct",
+ "methods": [
+  "hybrid",
+  "dense_rerank",
+  "rerank_all",
+  "market_r"
+ ],
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "plan": "plans/HYBRID_CONFIRM.md (tag hybrid-registered)",
+ "end": "2026-12-14 07:46:45",
+ "rows": 229
+}

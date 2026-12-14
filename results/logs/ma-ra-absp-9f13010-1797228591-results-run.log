@@ -1,0 +1,330 @@
+start 2026-12-14T06:44:26Z  git 9f13010b176dd304443d27034748356048bf5a48  tag confirm_hybrid  data confirm_hybrid
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/mab_policy.jsonl: 266 instances, 9.5 MB
+   split {'mab': 266}
+   label {'D': 139, 'A': 91, 'I': 36}
+   length {'words_1100': 89, 'words_2000': 87, 'words_2900': 90}
+   scenario {'D': 36, 'counterfactual': 122, 'I': 36, 'A_exception': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 52, 'exception': 29, 'negation': 4, 'authorization': 37}
+   context words min/median/max 1100 2008 2921
+data/mab_policy2.jsonl: 269 instances, 9.7 MB
+   split {'mab2': 269}
+   label {'A': 96, 'D': 137, 'I': 36}
+   length {'words_2000': 92, 'words_2900': 89, 'words_1100': 88}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'exception': 19, 'negation': 5, 'threshold': 66}
+   context words min/median/max 1100 2009 2920
+data/mab_policy3.jsonl: 269 instances, 9.7 MB
+   split {'mab3': 269}
+   label {'A': 95, 'D': 138, 'I': 36}
+   length {'words_2900': 93, 'words_2000': 86, 'words_1100': 90}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'threshold': 64, 'exception': 22, 'negation': 4}
+   context words min/median/max 1100 2006 2920
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 63%]
+..........................................                               [100%]
+114 passed, 1 deselected in 39.98s
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:49,  1.47it/s]Loading weights:  12%|█▏        | 40/339 [00:00<00:04, 66.65it/s]Loading weights:  18%|█▊        | 60/339 [00:00<00:03, 89.94it/s]Loading weights:  23%|██▎       | 79/339 [00:01<00:02, 91.45it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:02, 109.11it/s]Loading weights:  34%|███▍      | 116/339 [00:01<00:02, 108.87it/s]Loading weights:  38%|███▊      | 130/339 [00:01<00:01, 115.28it/s]Loading weights:  44%|████▎     | 148/339 [00:01<00:01, 125.23it/s]Loading weights:  48%|████▊     | 163/339 [00:01<00:01, 117.88it/s]Loading weights:  52%|█████▏    | 177/339 [00:01<00:01, 123.11it/s]Loading weights:  58%|█████▊    | 196/339 [00:02<00:01, 122.11it/s]Loading weights:  65%|██████▍   | 220/339 [00:02<00:00, 125.16it/s]Loading weights:  69%|██████▉   | 234/339 [00:02<00:00, 124.54it/s]Loading weights:  76%|███████▌  | 256/339 [00:02<00:00, 121.49it/s]Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 144.67it/s]Loading weights:  87%|████████▋ | 296/339 [00:02<00:00, 134.11it/s]Loading weights:  92%|█████████▏| 311/339 [00:02<00:00, 137.60it/s]Loading weights:  97%|█████████▋| 329/339 [00:02<00:00, 143.43it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 113.17it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.29s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:52,  5.14it/s]Loading weights:   5%|▌         | 30/579 [00:00<00:04, 123.20it/s]Loading weights:  11%|█         | 64/579 [00:00<00:02, 200.93it/s]Loading weights:  16%|█▌        | 90/579 [00:00<00:02, 217.35it/s]Loading weights:  21%|██▏       | 124/579 [00:00<00:01, 254.08it/s]Loading weights:  26%|██▋       | 152/579 [00:00<00:01, 257.52it/s]Loading weights:  32%|███▏      | 184/579 [00:00<00:01, 273.74it/s]Loading weights:  37%|███▋      | 213/579 [00:00<00:01, 273.77it/s]Loading weights:  42%|████▏     | 244/579 [00:01<00:01, 281.88it/s]Loading weights:  47%|████▋     | 273/579 [00:01<00:01, 279.39it/s]Loading weights:  53%|█████▎    | 304/579 [00:01<00:00, 285.75it/s]Loading weights:  58%|█████▊    | 333/579 [00:01<00:00, 282.05it/s]Loading weights:  63%|██████▎   | 364/579 [00:01<00:00, 287.61it/s]Loading weights:  68%|██████▊   | 393/579 [00:01<00:00, 283.43it/s]Loading weights:  73%|███████▎  | 424/579 [00:01<00:00, 288.51it/s]Loading weights:  78%|███████▊  | 453/579 [00:01<00:00, 284.02it/s]Loading weights:  84%|████████▎ | 484/579 [00:01<00:00, 288.95it/s]Loading weights:  89%|████████▊ | 513/579 [00:01<00:00, 284.31it/s]Loading weights:  94%|█████████▍| 544/579 [00:02<00:00, 289.16it/s]Loading weights:  99%|█████████▉| 573/579 [00:02<00:00, 284.49it/s]Loading weights: 100%|██████████| 579/579 [00:02<00:00, 264.28it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6754.28it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 7228.93it/s]
+06:45:55 confirm 69/229
+06:46:16 confirm 70/229
+06:46:37 confirm 71/229
+06:46:58 confirm 72/229
+06:47:54 confirm 73/229
+06:48:41 confirm 74/229
+06:49:26 confirm 75/229
+06:50:12 confirm 76/229
+06:50:38 confirm 77/229
+06:51:03 confirm 78/229
+06:51:25 confirm 79/229
+06:51:49 confirm 80/229
+06:52:07 confirm 81/229
+06:52:25 confirm 82/229
+06:52:43 confirm 83/229
+06:53:01 confirm 84/229
+06:53:22 confirm 85/229
+06:53:42 confirm 86/229
+06:54:01 confirm 87/229
+06:54:21 confirm 88/229
+06:54:47 confirm 89/229
+06:55:09 confirm 90/229
+06:55:33 confirm 91/229
+06:55:57 confirm 92/229
+06:56:20 confirm 93/229
+06:56:41 confirm 94/229
+06:57:03 confirm 95/229
+06:57:24 confirm 96/229
+06:57:52 confirm 97/229
+06:58:19 confirm 98/229
+06:58:45 confirm 99/229
+06:59:11 confirm 100/229
+06:59:41 confirm 101/229
+07:00:08 confirm 102/229
+07:00:35 confirm 103/229
+07:01:01 confirm 104/229
+07:01:19 confirm 105/229
+07:01:36 confirm 106/229
+07:01:54 confirm 107/229
+07:02:12 confirm 108/229
+07:02:29 confirm 109/229
+07:02:46 confirm 110/229
+07:03:02 confirm 111/229
+07:03:19 confirm 112/229
+07:03:45 confirm 113/229
+07:04:09 confirm 114/229
+07:04:35 confirm 115/229
+07:04:59 confirm 116/229
+07:05:18 confirm 117/229
+07:05:36 confirm 118/229
+07:05:56 confirm 119/229
+07:06:14 confirm 120/229
+07:06:42 confirm 121/229
+07:07:10 confirm 122/229
+07:07:37 confirm 123/229
+07:08:03 confirm 124/229
+07:08:25 confirm 125/229
+07:08:46 confirm 126/229
+07:09:07 confirm 127/229
+07:09:26 confirm 128/229
+07:09:49 confirm 129/229
+07:10:10 confirm 130/229
+07:10:31 confirm 131/229
+07:10:52 confirm 132/229
+07:11:13 confirm 133/229
+07:11:32 confirm 134/229
+07:11:51 confirm 135/229
+07:12:09 confirm 136/229
+07:12:29 confirm 137/229
+07:12:48 confirm 138/229
+07:13:08 confirm 139/229
+07:13:29 confirm 140/229
+07:13:49 confirm 141/229
+07:14:11 confirm 142/229
+07:14:31 confirm 143/229
+07:14:51 confirm 144/229
+07:15:11 confirm 145/229
+07:15:30 confirm 146/229
+07:15:50 confirm 147/229
+07:16:15 confirm 148/229
+07:16:37 confirm 149/229
+07:16:59 confirm 150/229
+07:17:21 confirm 151/229
+07:17:43 confirm 152/229
+07:18:05 confirm 153/229
+07:18:24 confirm 154/229
+07:18:41 confirm 155/229
+07:18:58 confirm 156/229
+07:19:15 confirm 157/229
+07:19:34 confirm 158/229
+07:19:52 confirm 159/229
+07:20:11 confirm 160/229
+07:20:29 confirm 161/229
+07:20:51 confirm 162/229
+07:21:11 confirm 163/229
+07:21:29 confirm 164/229
+07:21:48 confirm 165/229
+07:22:24 confirm 166/229
+07:22:58 confirm 167/229
+07:23:30 confirm 168/229
+07:24:04 confirm 169/229
+07:24:26 confirm 170/229
+07:24:47 confirm 171/229
+07:25:08 confirm 172/229
+07:25:29 confirm 173/229
+07:25:59 confirm 174/229
+07:26:28 confirm 175/229
+07:26:54 confirm 176/229
+07:27:20 confirm 177/229
+07:27:58 confirm 178/229
+07:28:30 confirm 179/229
+07:29:03 confirm 180/229
+07:29:35 confirm 181/229
+07:29:56 confirm 182/229
+07:30:16 confirm 183/229
+07:30:36 confirm 184/229
+07:30:55 confirm 185/229
+07:31:14 confirm 186/229
+07:31:31 confirm 187/229
+07:31:49 confirm 188/229
+07:32:06 confirm 189/229
+07:32:27 confirm 190/229
+07:32:46 confirm 191/229
+07:33:04 confirm 192/229
+07:33:24 confirm 193/229
+07:33:50 confirm 194/229
+07:34:14 confirm 195/229
+07:34:36 confirm 196/229
+07:34:59 confirm 197/229
+07:35:19 confirm 198/229
+07:35:37 confirm 199/229
+07:35:57 confirm 200/229
+07:36:17 confirm 201/229
+07:36:39 confirm 202/229
+07:37:00 confirm 203/229
+07:37:22 confirm 204/229
+07:37:43 confirm 205/229
+07:38:15 confirm 206/229
+07:38:44 confirm 207/229
+07:39:12 confirm 208/229
+07:39:39 confirm 209/229
+07:40:02 confirm 210/229
+07:40:22 confirm 211/229
+07:40:42 confirm 212/229
+07:41:04 confirm 213/229
+07:41:34 confirm 214/229
+07:42:02 confirm 215/229
+07:42:29 confirm 216/229
+07:42:55 confirm 217/229
+07:43:16 confirm 218/229
+07:43:36 confirm 219/229
+07:43:56 confirm 220/229
+07:44:16 confirm 221/229
+07:44:34 confirm 222/229
+07:44:53 confirm 223/229
+07:45:10 confirm 224/229
+07:45:26 confirm 225/229
+07:45:47 confirm 226/229
+07:46:06 confirm 227/229
+07:46:26 confirm 228/229
+07:46:45 confirm 229/229
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-dr24zpsh'}
+  warnings.warn(
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:412: UserWarning: resource_tracker: '/mp-dr24zpsh': [Errno 2] No such file or directory
+  warnings.warn('resource_tracker: %r: %s' % (name, e))
+end 2026-12-14T07:46:47Z
