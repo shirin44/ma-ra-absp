@@ -39,7 +39,8 @@ case "$DATA" in
   explore_rr) OUT=results/explore_rr; DONE_FILE=done ;;  # exploratory: market with reranker relevance (explore_rr.py)
   explore_oracle) OUT=results/explore_oracle; DONE_FILE=done ;;  # exploratory: gold-evidence oracle (explore_rr.py)
   explore_extra) OUT=results/explore_extra; DONE_FILE=done ;;  # exploratory: 0.5B agents and hybrid (explore_extra.py)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle or explore_extra"; exit 2 ;;
+  confirm_hybrid) OUT=results/confirm_hybrid; DONE_FILE=done ;;  # registered H18 (confirm_hybrid.py)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle, explore_extra or confirm_hybrid"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

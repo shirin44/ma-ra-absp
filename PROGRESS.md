@@ -415,3 +415,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   words), equal to the gold-fill oracle (67.3%); 0.5B agents with reranker relevance 65.1% (−0.2 vs 3B, ties dense + reranker); 0.5B
   with BM25 relevance −3.8. Rows added to tab_exploratory; overleaf section 11e. Total explore_extra spend $9.98 of the $12 cap.
   All AWS work for now is done; instance stopped, SSH rules back to 5.
+- **Author's approval (14 Dec):** confirmatory test of the hybrid on fresh data, run on AWS, hard cap $8. No DetectiveQA questions are
+  left unused, so the held-out set is study 4's 229 InfiniteBench questions, where neither the hybrid nor the reranker has ever run.
+  Plan `plans/HYBRID_CONFIRM.md` (H18: hybrid − dense + reranker > 0, pooled, one-sided cluster bootstrap, p < 0.05), tagged
+  `hybrid-registered` before any row; code `confirm_hybrid.py` (stage `confirm_hybrid`), tests pass. Power stated in the plan: an
+  effect as small as DetectiveQA's +1.7 would probably not be detected.
