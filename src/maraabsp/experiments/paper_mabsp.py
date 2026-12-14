@@ -306,7 +306,8 @@ def h1_all_errors(N):
 
 
 STUDY_DATA = {"study 1": "Study 1 (QuALITY + policies)", "study 2": "Study 2 (QuALITY + policies)", "study 3": "Study 3 (QuALITY)",
-              "study 4": "Study 4 (InfiniteBench novels)", "study 5": "Study 5 (DetectiveQA novels)"}
+              "study 4": "Study 4 (InfiniteBench novels)", "study 5": "Study 5 (DetectiveQA novels)",
+              "hybrid check": "Hybrid check (InfiniteBench)"}
 
 
 def results_table(tests):
@@ -338,6 +339,14 @@ def mabsp(N):
             t = fn(N, S, tests)
             mech += t.pop("_mech", [])
             tabs.update(t)
+    hc = R / "confirm_hybrid/summary.json"
+    if hc.exists():                       # registered H18 (plans/HYBRID_CONFIRM.md); summary values are in points
+        H, src = json.load(open(hc)), "results/confirm_hybrid/summary.json"
+        d = {k: H["H18"][k] / 100 for k in ("est", "lo", "hi")} | {"supported": H["H18"]["supported"]}
+        diff(N, "HybridHeighteen", d, src)
+        for k, nm in (("hybrid", "Hybrid"), ("dense_rerank", "Rerank"), ("market (study 4)", "Market")):
+            N.add("HybridAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
+        tests.append(("H18", "hybrid (market + reranker fill) $-$ dense retrieval + reranker (hybrid check)", d))
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
     rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]
     tabs["tab_mabsp_tests"] = table("llcl", ["Test", "Comparison", "Points [95\\% CI]", "Verdict"], rows)

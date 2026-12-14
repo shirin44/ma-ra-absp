@@ -1129,6 +1129,36 @@
   "text": "0",
   "value": 0
  },
+ "HybridAccHybrid": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "78.9",
+  "value": 0.7889374090247452
+ },
+ "HybridAccMarket": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "78.2",
+  "value": 0.7816593886462883
+ },
+ "HybridAccRerank": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "78.2",
+  "value": 0.7816593886462883
+ },
+ "HybridHeighteen": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "\\ensuremath{+0.7}",
+  "value": 0.007278020378457062
+ },
+ "HybridHeighteenHi": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "\\ensuremath{+3.8}",
+  "value": 0.03817914831130691
+ },
+ "HybridHeighteenLo": {
+  "source": "results/confirm_hybrid/summary.json",
+  "text": "\\ensuremath{-2.5}",
+  "value": -0.02463768115942029
+ },
  "LexConstraintRecall": {
   "source": "results/extractor/test2_v2.json",
   "text": "0.023",

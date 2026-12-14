@@ -420,3 +420,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   Plan `plans/HYBRID_CONFIRM.md` (H18: hybrid − dense + reranker > 0, pooled, one-sided cluster bootstrap, p < 0.05), tagged
   `hybrid-registered` before any row; code `confirm_hybrid.py` (stage `confirm_hybrid`), tests pass. Power stated in the plan: an
   effect as small as DetectiveQA's +1.7 would probably not be detected.
+- 14 Dec 1:06 to 2:53 pm: H18 run on g6e.2xlarge (xlarge had no capacity for about 20 min; each failed start about $0.02), result ok,
+  about $4.00; 229 rows committed unread, then the registered report: **H18 not supported**, hybrid − dense + reranker +0.7
+  [−2.5, +3.8], p = 0.33. Hybrid 78.9%, dense + reranker 78.2%, study 4 market 78.2%; hybrid − plain dense +4.5 [+1.6, +7.4],
+  − BM25 +7.3 [+3.4, +11.5]. Re-run market agrees with study 4 on 96.4% of decisions. H18 added to tab_results and macros
+  (\HybridHeighteen...); overleaf 11f; 11e marked "not confirmed"; NEW_RUNS section 5. Instance stopped, SSH rules at 5.
