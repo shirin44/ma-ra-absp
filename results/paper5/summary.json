@@ -60,6 +60,16 @@
    "accuracy": 0.6576879910213242,
    "kind": "exploratory"
   },
+  "market_rr05": {
+   "proxy": 215657.07850729517,
+   "accuracy": 0.6509539842873177,
+   "kind": "exploratory"
+  },
+  "hybrid": {
+   "proxy": 472338.3470258137,
+   "accuracy": 0.6745230078563412,
+   "kind": "exploratory"
+  },
   "_info": {
    "novel_tokens": 88706.13636363637,
    "passages": 714.4158249158249,

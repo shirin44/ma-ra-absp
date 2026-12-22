@@ -425,3 +425,6 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   [−2.5, +3.8], p = 0.33. Hybrid 78.9%, dense + reranker 78.2%, study 4 market 78.2%; hybrid − plain dense +4.5 [+1.6, +7.4],
   − BM25 +7.3 [+3.4, +11.5]. Re-run market agrees with study 4 on 96.4% of decisions. H18 added to tab_results and macros
   (\HybridHeighteen...); overleaf 11f; 11e marked "not confirmed"; NEW_RUNS section 5. Instance stopped, SSH rules at 5.
+- 22 Dec: README pushed (Part B, exploratory runs, H18). fig_s5_cost now includes the 0.5B-agent market with reranker relevance and
+  the hybrid (exploratory points; compute 0.55x the 3B market, 1.8x dense + reranker). DRAFT_CHECK gained sections F (Part B, H18,
+  exploratory runs, cost) and G (six strengthening points, scorecard 11 of 16, suggested final claim).

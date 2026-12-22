@@ -24,8 +24,9 @@ MARK = ["o", "s", "D", "^", "v", "P", "X", "*"]
 NAMES = {"market": "Market (MA-ABSP)", "bids_only": "Chunk bids only", "market_nocap": "Market, no cap", "llm_rerank": "3B reranker",
          "dense_rerank": "Dense + reranker", "dense": "Dense retrieval", "bm25": "BM25", "longllmlingua": "LongLLMLingua",
          "trunc_middle": "Middle truncation", "market_rr": "Market, reranker relevance*", "rerank_all": "Reranker, all passages*",
-         "gold_clues": "Gold clues (oracle)*", "gold_fill": "Gold clues + reranker fill (oracle)*", "gold_answer": "Gold clues + answer (oracle)*"}
-P = {"decider": 14.0, "agent": 3.0, "dense": 0.11, "rerank": 0.568, "long": 7.0}       # billions of parameters (nominal)
+         "gold_clues": "Gold clues (oracle)*", "gold_fill": "Gold clues + reranker fill (oracle)*", "gold_answer": "Gold clues + answer (oracle)*",
+         "market_rr05": "Market, 0.5B agents, rr. relevance*", "hybrid": "Hybrid* (not confirmed, H18)"}
+P = {"decider": 14.0, "agent": 3.0, "small": 0.5, "dense": 0.11, "rerank": 0.568, "long": 7.0}       # billions of parameters (nominal)
 COST_NOTE = ("Compute proxy = billions of parameters x thousand tokens read per question at one budget. Measured: decision-model tokens, "
              "3B bid and reranker-LLM tokens, Chain of Agents worker tokens, the 7B-1M full read. Estimated: the novel's length in tokens "
              "(the 7B-1M full-read prompt, mean {nt:,.0f} tokens) for dense embedding (once per question, not amortised), for "
@@ -162,14 +163,22 @@ def cost_points(S):
         ra = P["rerank"] * npass * pair
         pts["market_rr"] = (P["agent"] * bid + ra + P["decider"] * dx["market_rr"], {"est": XS["accuracy"]["market_rr"]["pooled"] / 100}, "exploratory")
         pts["rerank_all"] = (ra + P["decider"] * dx["rerank_all"], {"est": XS["accuracy"]["rerank_all"]["pooled"] / 100}, "exploratory")
+    E = rows(OUT.parent / "explore_extra/main.jsonl")
+    es = OUT.parent / "explore_extra/summary.json"
+    if E and es.exists() and X:                     # 0.5B agents with reranker relevance; hybrid (reranker over all passages)
+        ES = json.load(open(es))
+        de = {m: float(np.mean([r["methods"][f"{m}@{b}"]["decider_tokens"] for r in E for b in (2000, 4000, 8000)])) for m in ("market_rr05", "hybrid")}
+        b05 = float(np.mean([r["tokens"]["bids05"] for r in E]))
+        pts["market_rr05"] = (P["small"] * b05 + ra + P["decider"] * de["market_rr05"], {"est": ES["accuracy"]["market_rr05"]["pooled"] / 100}, "exploratory")
+        pts["hybrid"] = (P["agent"] * bid + ra + P["decider"] * de["hybrid"], {"est": ES["accuracy"]["hybrid"]["pooled"] / 100}, "exploratory")
     return pts, {"novel_tokens": nt, "passages": npass, "passage_tokens": ptok}
 
 
 def fig_cost(S):
     import matplotlib.pyplot as plt
     pts, info = cost_points(S)
-    fig = plt.figure(figsize=(7.4, 4.0))
-    ax = fig.add_axes([0.09, 0.2, 0.56, 0.7])
+    fig = plt.figure(figsize=(7.8, 4.0))
+    ax = fig.add_axes([0.085, 0.2, 0.52, 0.7])
     style(ax)
     order = sorted(pts, key=lambda k: pts[k][0])
     key = []
@@ -184,7 +193,7 @@ def fig_cost(S):
             ax.plot([x / 1e3], [100 * a["est"]], mk, ms=6, color=col, markeredgecolor="white", markeredgewidth=1.5)
         ax.annotate(str(n), (x / 1e3, 100 * a["est"]), textcoords="offset points", xytext=(5, 3), fontsize=7.5, color=INK, fontweight="bold")
         key.append(f"{n}  {NAMES.get(k, k)}  ({100 * a['est']:.1f}%)")
-    fig.text(0.68, 0.9, "\n".join(key), fontsize=7.5, color=INK, va="top", linespacing=1.6)
+    fig.text(0.63, 0.9, "\n".join(key), fontsize=7.5, color=INK, va="top", linespacing=1.6)
     ax.set_xscale("log")
     ax.set_xlabel("Compute per question (billions of parameters x thousand tokens, log scale)", color=INK, fontsize=9)
     ax.set_ylabel("Accuracy (%), pooled over budgets", color=INK, fontsize=9)
