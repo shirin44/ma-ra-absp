@@ -444,3 +444,9 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   the deterministic demo matches the saved run. Live demo mode assessed, not run: Qwen2.5-0.5B is cached (953 MB), Qwen2.5-1.5B would
   download about 3 GB; 16 GB RAM, MPS available; 142-h3 needs 170 bid prompts (about 102k tokens), so expect minutes, and under a
   minute with --max-chunks 40.
+- 22 Dec: **post-hoc ABSP baseline on the novels** (author approved AWS, cap $8). The lecturer's guidance asks for the original
+  method under identical conditions; studies 4 and 5 had no ABSP arm. `baseline_absp.py` (stage `baseline_absp`) runs the original
+  ABSP (published scoring, DistilGPT2, unchanged) at 2,000 / 4,000 / 8,000 words on study 4's 229 InfiniteBench and study 5 Part A's
+  594 DetectiveQA questions with the same 14B decider and prompt; other methods come from those rows. Not pre-registered: reported
+  as a post-hoc baseline with descriptive CIs. Expected about 1.5 h, about $3 to $4. Local check: scoring a 66,847-word novel
+  took 13 s on the laptop CPU. Tests pass.
