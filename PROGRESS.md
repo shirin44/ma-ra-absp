@@ -438,3 +438,9 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
     recomputed selection matches the saved run at all budgets.
   - Scorecard macros `\ScoreSupported` (11), `\ScoreTotal` (16), `\ScoreAllRegistered` (19). README quick start for markers.
     DRAFT_CHECK section H supersedes items 30–32, 34 and 36. 118 tests pass.
+- 22 Dec: lecturer package built with `NAMED=1 bash scripts/make_submission.sh` -> `../ma-ra-absp-lecturer-59f5916/` and `.zip`
+  (445 files, 16 MB zip): no git history, AWS identifiers removed, identity and credential checks passed, AUTHORS.md with attribution.
+  Verified inside the package: 118 tests pass; `benchmark.build` regenerates data byte-identically; `paper_assets --check` passes;
+  the deterministic demo matches the saved run. Live demo mode assessed, not run: Qwen2.5-0.5B is cached (953 MB), Qwen2.5-1.5B would
+  download about 3 GB; 16 GB RAM, MPS available; 142-h3 needs 170 bid prompts (about 102k tokens), so expect minutes, and under a
+  minute with --max-chunks 40.
