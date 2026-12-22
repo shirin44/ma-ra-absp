@@ -36,3 +36,6 @@ Studies 1–3 have no separate table: their tests are in table 1 and their other
 
 `study5_report.md`, `explore_rr_report.md` , `explore_oracle_report.md`, `explore_extra_report.md`, `confirm_hybrid_report.md`: the full generated reports.
 `example_s5.md`: the real example in full, with its selection rule.
+
+
+**Added 22 Dec (evening):** `tables/tab_absp_novels.tex`: post-hoc baseline, the original ABSP vs the market and retrievers on InfiniteBench and DetectiveQA (same questions, decider, budgets). Recommended for the evaluation section as the original-vs-modified comparison on long documents. Report: `reports/baseline_absp_report.md`.

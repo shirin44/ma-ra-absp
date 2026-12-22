@@ -450,3 +450,9 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   594 DetectiveQA questions with the same 14B decider and prompt; other methods come from those rows. Not pre-registered: reported
   as a post-hoc baseline with descriptive CIs. Expected about 1.5 h, about $3 to $4. Local check: scoring a 66,847-word novel
   took 13 s on the laptop CPU. Tests pass.
+- 22 Dec 7:00 to 8:13 pm: `baseline_absp` on g6e.xlarge (g6e xlarge/2xlarge/4xlarge had no capacity for 55 min; failed starts are
+  free), result ok, about $2.39. Instance stopped, type g6e.xlarge, SSH rules at 5. 823 rows committed unread (b43b78b), then the
+  report: market − ABSP +27.1 [+21.4, +33.0] on InfiniteBench and +18.4 [+14.9, +22.0] on DetectiveQA (post-hoc, descriptive);
+  ABSP is about as accurate as middle truncation on InfiniteBench (+0.1) and below it on DetectiveQA; ABSP clue recall 1.4 / 3.5 /
+  10.8% vs market 21.6 / 29.3 / 36.3%. New table `tab_absp_novels`, macros `\AbspNovel...`; DRAFT_CHECK item 49. Today's AWS spend:
+  $2.39.

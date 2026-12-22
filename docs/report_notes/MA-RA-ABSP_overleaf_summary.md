@@ -739,3 +739,8 @@ Secondary differences (descriptive; points, pooled then per budget):
 3. **A formal model:** exact for divisible evidence (polymatroid), a bounded loss with whole sentences, 99.3% of the optimum on real data (optimal for the bids, not for accuracy).
 4. **Four pre-registered studies on unseen data** [final]: over ABSP (+6.5 word market; +11.9 sentence market), over the same score without agents (+3.6, +4.7, +2.8, replicated +1.3), and on novels over truncation, BM25 and dense retrieval (+26.9, +6.6, +3.8). Honest negatives: a second round never helped; on novels chunk bids alone did as well as the market.
 5. **Study 5, real long documents with gold evidence** [final, Part A]: on DetectiveQA (594 questions) the market beats BM25 and LongLLMLingua (H14, H16), but not dense retrieval with a cross-encoder reranker (H15), and the auction adds nothing measurable over the agents' scores alone (M1 to M3). First measurement of decision-critical evidence kept, per method.
+
+
+## Post-hoc baseline: the original ABSP on the novels (22 Dec)
+
+Same questions, 14B decider, prompt and budgets as studies 4 and 5; ABSP's published scoring unchanged; not pre-registered. Market − ABSP pooled: InfiniteBench +27.1 [+21.4, +33.0] (78.2% vs 51.1%), DetectiveQA +18.4 [+14.9, +22.0] (63.9% vs 45.6%). ABSP is about as accurate as middle truncation on InfiniteBench and below it on DetectiveQA, and keeps 1–11% of gold clues (market 22–36%). Table `tab_absp_novels.tex`; macros `\AbspNovel...`; report `reports/baseline_absp_report.md`.

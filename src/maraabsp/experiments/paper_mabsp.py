@@ -361,6 +361,31 @@ def mabsp(N):
         for k, nm in (("hybrid", "Hybrid"), ("dense_rerank", "Rerank"), ("market (study 4)", "Market")):
             N.add("HybridAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
         tests.append(("H18", "hybrid (market + reranker fill) $-$ dense retrieval + reranker (hybrid check)", d))
+    ab = R / "baseline_absp/summary.json"
+    if ab.exists():                       # post-hoc baseline (not registered, not in the scorecard); summary values are in points
+        A, src = json.load(open(ab)), "results/baseline_absp/summary.json"
+        rows_ab = []
+        for key, nm, label in (("infbench", "Inf", "InfiniteBench"), ("detectiveqa", "Dqa", "DetectiveQA")):
+            T = A[key]
+            for m, mn in (("absp", "Absp"), ("market", "Market"), ("trunc_middle", "Trunc")):
+                N.add(f"AbspNovel{nm}Acc{mn}", T["accuracy"][m]["pooled"] / 100, pc, src)
+            for m, mn in (("market", "Market"), ("bm25", "Bm"), ("dense", "Dense")):
+                v = T["diff"][f"{m} - absp"]["pooled"]
+                diff(N, f"AbspNovel{nm}{mn}MinusAbsp", {"est": v[0] / 100, "lo": v[1] / 100, "hi": v[2] / 100}, src)
+            acc = lambda m: f"{T['accuracy'][m]['pooled']:.1f}" if m in T["accuracy"] else "--"
+            v = T["diff"]["market - absp"]["pooled"]
+            rows_ab.append([label, str(T["n"]), acc("absp"), acc("trunc_middle"), acc("bm25"), acc("dense"), acc("dense_rerank"), acc("market"),
+                            f"{v[0]:+.1f} [{v[1]:+.1f}, {v[2]:+.1f}]"])
+        if "clue_recall" in A["detectiveqa"]:
+            cr = A["detectiveqa"]["clue_recall"]
+            for m, mn in (("absp", "Absp"), ("market", "Market")):
+                N.add(f"AbspNovelDqaClue{mn}", sum(cr[m].values()) / len(cr[m]) / 100, pc, src)
+            v = A["detectiveqa"]["clue_recall_market_minus_absp"]
+            diff(N, "AbspNovelDqaClueMarketMinusAbsp", {"est": v[0] / 100, "lo": v[1] / 100, "hi": v[2] / 100}, src)
+        tabs["tab_absp_novels"] = table("lrrrrrrrl", ["Benchmark", "$n$", "ABSP", "Trunc.", "BM25", "Dense", "Dense+RR", "Market", "Market $-$ ABSP"],
+                                        rows_ab, "% Post-hoc baseline (added after studies 4 and 5, not pre-registered): original ABSP, same questions, "
+                                        "14B decider, prompt and budgets. Accuracy (\\%) pooled over 2,000/4,000/8,000 words; 95\\% paired cluster "
+                                        "bootstrap by novel. InfiniteBench Dense+RR: see the hybrid check.")
     scorecard(N, tests)
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
     rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]

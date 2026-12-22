@@ -1,4 +1,149 @@
 {
+ "AbspNovelDqaAccAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "45.6",
+  "value": 0.45566778900112226
+ },
+ "AbspNovelDqaAccMarket": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "63.9",
+  "value": 0.6391694725028058
+ },
+ "AbspNovelDqaAccTrunc": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "51.9",
+  "value": 0.5185185185185185
+ },
+ "AbspNovelDqaBmMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+12.2}",
+  "value": 0.12177328843995512
+ },
+ "AbspNovelDqaBmMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+15.0}",
+  "value": 0.15025063361215152
+ },
+ "AbspNovelDqaBmMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+9.4}",
+  "value": 0.09405712714128554
+ },
+ "AbspNovelDqaClueAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "5.2",
+  "value": 0.05239799216576796
+ },
+ "AbspNovelDqaClueMarket": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "29.1",
+  "value": 0.29054544948533856
+ },
+ "AbspNovelDqaClueMarketMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+23.8}",
+  "value": 0.2381474573195706
+ },
+ "AbspNovelDqaClueMarketMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+26.4}",
+  "value": 0.26431775072050234
+ },
+ "AbspNovelDqaClueMarketMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+21.2}",
+  "value": 0.2115079189017075
+ },
+ "AbspNovelDqaDenseMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+20.0}",
+  "value": 0.19977553310886642
+ },
+ "AbspNovelDqaDenseMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+23.2}",
+  "value": 0.23192841614391446
+ },
+ "AbspNovelDqaDenseMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+16.6}",
+  "value": 0.16612364456540374
+ },
+ "AbspNovelDqaMarketMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+18.4}",
+  "value": 0.1835016835016835
+ },
+ "AbspNovelDqaMarketMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+22.0}",
+  "value": 0.2197494872687872
+ },
+ "AbspNovelDqaMarketMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+14.9}",
+  "value": 0.14870890275302043
+ },
+ "AbspNovelInfAccAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "51.1",
+  "value": 0.5109170305676856
+ },
+ "AbspNovelInfAccMarket": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "78.2",
+  "value": 0.7816593886462883
+ },
+ "AbspNovelInfAccTrunc": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "51.2",
+  "value": 0.512372634643377
+ },
+ "AbspNovelInfBmMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+20.5}",
+  "value": 0.20524017467248912
+ },
+ "AbspNovelInfBmMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+26.3}",
+  "value": 0.26253687315634217
+ },
+ "AbspNovelInfBmMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+15.0}",
+  "value": 0.14962580966616842
+ },
+ "AbspNovelInfDenseMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+23.3}",
+  "value": 0.232896652110626
+ },
+ "AbspNovelInfDenseMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+29.2}",
+  "value": 0.29166666666666663
+ },
+ "AbspNovelInfDenseMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+17.5}",
+  "value": 0.17536231884057968
+ },
+ "AbspNovelInfMarketMinusAbsp": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+27.1}",
+  "value": 0.27074235807860264
+ },
+ "AbspNovelInfMarketMinusAbspHi": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+33.0}",
+  "value": 0.33043478260869563
+ },
+ "AbspNovelInfMarketMinusAbspLo": {
+  "source": "results/baseline_absp/summary.json",
+  "text": "\\ensuremath{+21.4}",
+  "value": 0.21356136553504976
+ },
  "AcqCases": {
   "source": "results/phase5/qwen7b_p5/eval_test.jsonl",
   "text": "40",

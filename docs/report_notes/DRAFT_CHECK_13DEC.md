@@ -203,3 +203,19 @@ Numbers below are pulled from the result files by script; each has a macro in `t
     the draft uses 118-h6, replace it. Note that the market's evidence for 142-h3 also contains the answer paragraph.
 48. **Bid distribution (new descriptive fact):** the 3B agents are very cautious. 63% of saved chunk bids round to 0 at 6 decimals, and
     only 3.9% exceed 0.5. Worth one sentence in the method or limitations: the ranking relies on small probability differences.
+
+49. **NEW (22 Dec evening): the original ABSP on the novel benchmarks (post-hoc baseline, `tab_absp_novels.tex`, macros
+    `\AbspNovel...`).** This closes the gap the lecturer's guidance points at ("compare the original and modified approaches under the
+    same backbone, data and protocol"): studies 4 and 5 had no ABSP arm. Same questions, 14B decider, prompt and budgets; ABSP's
+    published DistilGPT2 scoring unchanged; about $2.39 on AWS.
+    - InfiniteBench (229 questions): ABSP 51.1%, market 78.2%;
+      **market − ABSP +27.1 [+21.4, +33.0]**. ABSP ≈ middle truncation (+0.1 [-4.8, +4.9]).
+    - DetectiveQA (594 questions): ABSP 45.6%, market 63.9%;
+      **market − ABSP +18.4 [+14.9, +22.0]**. ABSP is below middle truncation (+6.3 [+2.2, +10.4] for truncation).
+    - Clue recall (DetectiveQA, 2k/4k/8k): ABSP 1.4 / 3.5 / 10.8% vs market 21.6 / 29.3 / 36.3%;
+      market − ABSP +23.8 [+21.2, +26.4] points.
+    - Suggested use: the "original vs modified" comparison in the evaluation section, labelled **post-hoc (added after studies 4–5,
+      not pre-registered)**. It does not enter the 11/16 scorecard. It strengthens the storyline: ABSP's question-blind, word-level
+      selection is the limitation (RQ1 on policies), and on real long documents it is no better than keeping the start and end, while
+      question-aware distributed selection adds 18–27 points. Every strong retriever also beats ABSP by a similar margin, so the claim is
+      "question-aware selection fixes ABSP's limitation", not "the market alone does".

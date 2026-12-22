@@ -36,6 +36,7 @@ TABS=(                                        # only the tables the report needs
   assets/generated/tab_mabsp_s4.tex           # study 4 accuracy by budget
   assets/generated/tab_mabsp_s5.tex           # study 5 accuracy by budget and clue recall
   assets/generated/tab_mabsp_s5c.tex          # study 5 Part C: Chain of Agents 14B, full read
+  assets/generated/tab_absp_novels.tex        # post-hoc: original ABSP on the novels
   results/paper5/tab_exploratory.tex          # exploratory: reranker market and gold-evidence oracle
   results/paper5/tab_example_s5.tex           # a real DetectiveQA example
 )
@@ -47,6 +48,7 @@ if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$D
 if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/reports/explore_oracle_report.md"; fi
 if [ -f results/explore_extra/REPORT.md ]; then cp results/explore_extra/REPORT.md "$DEST/reports/explore_extra_report.md"; fi
 if [ -f results/confirm_hybrid/REPORT.md ]; then cp results/confirm_hybrid/REPORT.md "$DEST/reports/confirm_hybrid_report.md"; fi
+if [ -f results/baseline_absp/REPORT.md ]; then cp results/baseline_absp/REPORT.md "$DEST/reports/baseline_absp_report.md"; fi
 if [ -f results/market_diagnostics/REPORT.md ]; then cp results/market_diagnostics/REPORT.md "$DEST/reports/market_diagnostics_report.md"; fi
 if [ -f results/paper5/example_s5.md ]; then cp results/paper5/example_s5.md "$DEST/reports/example_s5.md"; fi
 cp assets/references.bib "$DEST/references.bib"
