@@ -69,7 +69,9 @@ rows. The GPU runners are started on AWS through the stages in `scripts/run_main
 | 2: whole-sentence market | `plans/MA_ABSP_STUDY2.md` | policy benchmark, QuALITY | `mabsp2` | `mabsp_study2` | `mabsp2_report` | `results/mabsp_study2/` |
 | 3: adaptive second round | `plans/MA_ABSP_STUDY3.md` | tune / test splits | `mabsp3` | `mabsp_study3` | `mabsp3_report` | `results/mabsp_study3/` |
 | 4: documents longer than the decider's context | `plans/MA_ABSP_STUDY4.md` | InfiniteBench En.MC (SHA-256 checked) | `mabsp4` | `mabsp_study4` | `mabsp4_report` | `results/mabsp_study4/` |
-| 5: stronger baselines, gold evidence | `plans/MA_ABSP_STUDY5.md` (amendment 1 in section 11) | DetectiveQA, 594 questions (`data/detectiveqa_manifest.json`) | `mabsp5a`, `mabsp5c` (Part B not approved, never run) | `mabsp_study5 run --part a\|c` | `mabsp5_report` | `results/mabsp_study5/` |
+| 5: stronger baselines, gold evidence; Part B: second model family (Mistral-Nemo + Phi-3.5, H17) | `plans/MA_ABSP_STUDY5.md` (amendment 1 in section 11) | DetectiveQA, 594 questions (`data/detectiveqa_manifest.json`) | `mabsp5a`, `mabsp5b`, `mabsp5c` | `mabsp_study5 run --part a\|b\|c` | `mabsp5_report` | `results/mabsp_study5/` |
+
+| H18: hybrid selector on fresh data | `plans/HYBRID_CONFIRM.md` (tag `hybrid-registered`) | InfiniteBench En.MC (study 4's 229 questions and stored bids) | `confirm_hybrid` | `confirm_hybrid run` | `confirm_hybrid report` | `results/confirm_hybrid/` |
 
 Runners and reports are modules: `.venv/bin/python -m maraabsp.experiments.<name>`. Each report writes `report/REPORT.md` and
 `report/summary.json` (studies 1 and 2 also figures). Debug and technical-check runs write to `*_debug/` and are not analysed.
@@ -80,12 +82,16 @@ Other analyses (post-hoc and descriptive, not pre-registered):
 |---|---|---|
 | Market vs the optimum of its LP relaxation | `.venv/bin/python -m maraabsp.experiments.market_gap` | `results/market_gap/summary.json` |
 | Gain over BM25 vs compression factor; study 4 accuracy vs compute | `.venv/bin/python -m maraabsp.experiments.posthoc_compression` | `results/posthoc/` |
+| Exploratory, DetectiveQA: market with reranker relevance; reranker over all passages | stage `explore_rr`; `explore_rr run`, `explore_rr report` | `results/explore_rr/` |
+| Exploratory, DetectiveQA: gold-evidence oracle (clues, clues + reranker fill, clues + answer) | stage `explore_oracle`; `explore_rr oracle`, `explore_rr oracle_report` | `results/explore_oracle/` |
+| Exploratory, DetectiveQA: 0.5B agents; hybrid (market at half the budget + reranker fill) | stage `explore_extra`; `explore_extra run`, `explore_extra report` | `results/explore_extra/` |
+| Study 5 paper figures, cost chart, exploratory table, real example | `.venv/bin/python -m maraabsp.experiments.paper_study5` | `results/paper5/` |
 | Feasibility checks before study 1 | stages `feas_q`, `feas_auc` | `results/feasibility_*/` |
 
 Then refresh the paper assets and copy them to Overleaf:
 ```bash
-.venv/bin/python -m maraabsp.experiments.paper_assets   # numbers.json/.tex and tables for studies 1 to 4
-bash scripts/sync_overleaf.sh                           # figures, tables, references.bib (and study 5 report assets) -> ../overleaf/
+.venv/bin/python -m maraabsp.experiments.paper_assets   # numbers.json/.tex and tables for studies 1 to 5 and H18
+bash scripts/sync_overleaf.sh [--regen]                 # 6 figures, 8 tables, reports, references.bib -> ../overleaf/
 ```
 
 ## Paper, presentation and demo
