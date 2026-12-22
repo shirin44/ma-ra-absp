@@ -1,0 +1,23 @@
+{
+ "git": "d0e8b6aa58caf748ffbd9ff6f997f3583ca014e1",
+ "start": "2026-12-22 12:04:40",
+ "device": "cuda",
+ "debug": false,
+ "items": {
+  "infbench": 229,
+  "detectiveqa": 594
+ },
+ "decider": "Qwen/Qwen2.5-14B-Instruct",
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "absp": "distilbert/distilgpt2, window 480, normalized (published) scoring; GpuABSP.plain",
+ "status": "post-hoc baseline, not pre-registered",
+ "end": "2026-12-22 13:04:39",
+ "rows": {
+  "infbench": 229,
+  "detectiveqa": 594
+ }
+}

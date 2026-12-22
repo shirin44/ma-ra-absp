@@ -63,3 +63,4 @@ i-04cffd5de92e867bc start=2026-12-14T05:59:26Z stop=2026-12-14T06:00:10Z final_s
 i-04cffd5de92e867bc start=2026-12-14T06:01:49Z stop=2026-12-14T06:02:34Z final_state=stopped result=failed tag=confirm_hybrid est_cost_usd=0.03 (compute only, at $2.242/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-14T06:04:13Z stop=2026-12-14T06:04:55Z final_state=stopped result=failed tag=confirm_hybrid est_cost_usd=0.02 (compute only, at $1.861/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-14T06:06:38Z stop=2026-12-14T07:53:40Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=confirm_hybrid est_cost_usd=4.00 (compute only, at $2.242/h; not from a bill)
+i-04cffd5de92e867bc start=2026-12-22T11:56:45Z stop=2026-12-22T13:13:40Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=baseline_absp est_cost_usd=2.39 (compute only, at $1.861/h; not from a bill)
