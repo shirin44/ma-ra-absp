@@ -1,18 +1,46 @@
 # MA-RA-ABSP
 
-Experimental code for "When Is More Context Worth It? Risk-Sensitive Evidence Acquisition for
-Compressed LLM Decision Making". For status, decisions and known problems, see [PROGRESS.md](PROGRESS.md).
+Experimental code for the COSC3009 (Intelligent Decision Making) A3 report "Cut to the Clause: A Multi-Agent Evidence Market for
+Long-Document Decisions". For status, decisions and known problems, see [PROGRESS.md](PROGRESS.md).
 
 The project has two parts:
 1. **Compression changes decisions (H1, final):** on a synthetic policy benchmark, ABSP compression causes wrong decisions, and
    restoring the critical clauses fixes most of them (`PREREGISTRATION.md`, Phase 5 and 6 plans).
 2. **MA-ABSP, the proposed method:** agents each read one 400-word chunk and bid on its sentences; a clearing rule buys whole
    sentences under a word budget, with a cap per agent, so no agent reads the whole document. Tested in five pre-registered
-   studies (`plans/MA_ABSP_STUDY*.md`); studies 1 to 5 are final. The theory is in `docs/theory_sentence_market.md`.
+   studies (`plans/MA_ABSP_STUDY*.md`) and one registered check (`plans/HYBRID_CONFIRM.md`, H18); all are final. The theory is in
+   `docs/theory_sentence_market.md`. Registered primary hypotheses supported: 11 of 16 (H1, H4–H18; H2, H3 and H3b tested earlier
+   methods and were not supported).
 
 **Rules for results:** raw rows are committed before they are read; each report is generated only from the raw rows by its
 `*_report.py`; numbers are never typed by hand. The paper is written by the author in Overleaf, outside this repo:
 `scripts/sync_overleaf.sh` copies the figures, tables and bibliography it needs to `../overleaf/`.
+
+## Quick start for markers (laptop, no AWS, no GPU)
+
+Every number in the report can be regenerated from the saved raw results on a laptop CPU. Nothing below needs AWS, a GPU or an API key.
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e . --no-deps
+.venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "118 passed, 1 deselected"
+.venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 23 generated files match the result files (587 numbers)"
+.venv/bin/python scripts/demo_market.py                             # about 5 s after a one-off 1 MB download; see below
+```
+
+| What | Command | Expected output | Runs a model? |
+|---|---|---|---|
+| Unit tests (fake models) | `.venv/bin/python -m pytest -q -m "not model"` | all pass | no |
+| Every paper number and table from the saved results | `.venv/bin/python -m maraabsp.experiments.paper_assets --check` (drop `--check` to rewrite `assets/generated/`) | `OK: 23 generated files match ...` | no |
+| A study's statistics from its raw rows | e.g. `.venv/bin/python -m maraabsp.experiments.mabsp5_report`, `... confirm_hybrid report`, `... explore_rr oracle_report` | `REPORT.md` and `summary.json` identical to the committed ones (seeded bootstrap) | no |
+| **MA-ABSP demo, deterministic** | `.venv/bin/python scripts/demo_market.py [--budget 2000\|4000\|8000]` | steps 1–7 for DetectiveQA question 142-h3: chunks, saved 3B bids, BM25 relevance, densities, allocation (budget respected, caps), `Check against the saved study 5 run: ... MATCH`, selected evidence, the **saved** 14B decisions (market D correct; BM25, LongLLMLingua, question-only wrong) | **no**: saved bids and saved decisions; the allocation is recomputed |
+| MA-ABSP demo, live (optional, illustrative) | `.venv/bin/python scripts/demo_market.py --live --max-chunks 40` | the same steps with Qwen2.5-0.5B bids and a Qwen2.5-1.5B decision computed now | **yes**, small models (about 1 GB + 3 GB download on first use; minutes on a laptop CPU). Not the paper's models; results differ |
+| Policy example for RQ1 (replay) | `.venv/bin/python -m maraabsp.benchmark.build` once, then `.venv/bin/python scripts/demo.py --part 1` | saved 7B decisions for one compressed policy case | no |
+| Post-hoc market diagnostics (CPU) | see "Other analyses" in "MA-ABSP studies" below | `results/market_diagnostics/REPORT.md` | no |
+
+The deterministic demo downloads three public DetectiveQA files (novel 142 and its annotations) at the pinned revision, checks them
+against `data/detectiveqa_manifest.json` and caches them in `data/demo_cache/` (not in git). Offline, it prints the saved results only.
+The example is chosen by a fixed rule (in the script's docstring) that also requires every bought sentence to have a non-zero saved
+bid: bids were saved rounded to 6 decimals, and only then is the recomputed selection exactly the one the decision model saw.
 
 ## Install
 
@@ -84,6 +112,7 @@ Other analyses (post-hoc and descriptive, not pre-registered):
 | Gain over BM25 vs compression factor; study 4 accuracy vs compute | `.venv/bin/python -m maraabsp.experiments.posthoc_compression` | `results/posthoc/` |
 | Exploratory, DetectiveQA: market with reranker relevance; reranker over all passages | stage `explore_rr`; `explore_rr run`, `explore_rr report` | `results/explore_rr/` |
 | Exploratory, DetectiveQA: gold-evidence oracle (clues, clues + reranker fill, clues + answer) | stage `explore_oracle`; `explore_rr oracle`, `explore_rr oracle_report` | `results/explore_oracle/` |
+| Post-hoc diagnostics: unselectable sentences and the LP optimality gap on InfiniteBench and DetectiveQA (CPU, no model) | `.venv/bin/python -m maraabsp.experiments.market_diagnostics --inf PATH/longbook_choice_eng.jsonl --dqa-cache DIR` (InfiniteBench file: 186 MB, SHA-256 checked; DetectiveQA files are downloaded into DIR); about 5 min | `results/market_diagnostics/` |
 | Exploratory, DetectiveQA: 0.5B agents; hybrid (market at half the budget + reranker fill) | stage `explore_extra`; `explore_extra run`, `explore_extra report` | `results/explore_extra/` |
 | Study 5 paper figures, cost chart, exploratory table, real example | `.venv/bin/python -m maraabsp.experiments.paper_study5` | `results/paper5/` |
 | Feasibility checks before study 1 | stages `feas_q`, `feas_auc` | `results/feasibility_*/` |

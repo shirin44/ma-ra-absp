@@ -22,3 +22,5 @@ results/phase5/debug*/
 # Phase 6 debugging runs (not evidence)
 results/phase6/debug*/
 .identity_patterns
+# demo: cached public DetectiveQA files (downloaded at the pinned revision; not redistributed)
+data/demo_cache/

@@ -269,14 +269,26 @@ def fig_oracle():
 
 
 # ------------------------------------------------------------------------------------------------------- real example
-def pick_example(A, L):
+def rounding_safe(r, x):
+    """True if every sentence the market buys at every budget has a non-zero saved density. Bids were saved rounded to 6 decimals
+    (most round to 0); only then does a selection recomputed from the saved bids equal the one the decision model saw."""
+    from .feasibility_quality import chunks
+    from .mabsp_study import bm25_scores
+    from .mabsp_study2 import sentence_market
+    cs, rel = chunks(x["sents"]), bm25_scores(x["sents"], x["qtext"])
+    return all((sentence_market(x["sents"], cs, r["bids"], rel, B)[1] or 0) > 0 for B in (2000, 4000, 8000))
+
+
+def pick_example(A, items):
     """Fixed rule, in study order: the first annotator-written question where, at 2000 words, the market is right and BM25 and
-    LongLLMLingua are wrong, the decider is wrong with the question only, the market keeps at least one clue paragraph and BM25 none."""
+    LongLLMLingua are wrong, the decider is wrong with the question only, the market keeps at least one clue paragraph and BM25 none,
+    and (added 22 Dec) the recomputed selection is rounding-safe (see rounding_safe)."""
     for r in A:
         m = r["methods"]
         ok = lambda k: m[k]["pred"] == r["y"]
         if (r["source"] == "h" and ok("market@2000") and not ok("bm25@2000") and not ok("longllmlingua@2000") and not ok("none")
-                and m["market@2000"]["clues_kept"] >= 1 and m["bm25@2000"]["clues_kept"] == 0):
+                and m["market@2000"]["clues_kept"] >= 1 and m["bm25@2000"]["clues_kept"] == 0
+                and (items is None or rounding_safe(r, items[r["id"]]))):
             return r
     return None
 
@@ -287,10 +299,10 @@ def example():
     from .mabsp_study2 import sentence_market
     from .mabsp_study5 import build_items, fetch_dqa
     A = rows(S5 / "main_a.jsonl")
-    r = pick_example(A, None)
+    items = {x["id"]: x for x in build_items(fetch_dqa())[0]}
+    r = pick_example(A, items)
     if r is None:
         return None
-    items = {x["id"]: x for x in build_items(fetch_dqa())[0]}
     x = items[r["id"]]
     sents, B = x["sents"], 2000
     kept_m = {i for i, _ in sentence_market(sents, chunks(sents), r["bids"], bm25_scores(sents, x["qtext"]), B)[0]}

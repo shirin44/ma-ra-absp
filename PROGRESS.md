@@ -428,3 +428,13 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
 - 22 Dec: README pushed (Part B, exploratory runs, H18). fig_s5_cost now includes the 0.5B-agent market with reranker relevance and
   the hybrid (exploratory points; compute 0.55x the 3B market, 1.8x dense + reranker). DRAFT_CHECK gained sections F (Part B, H18,
   exploratory runs, cost) and G (six strengthening points, scorecard 11 of 16, suggested final claim).
+- 22 Dec: read-only audit (`../overleaf/AUDIT_22DEC.md`), then by the author's request:
+  - **Post-hoc diagnostics** (`market_diagnostics.py`, CPU, no model; public data downloaded at the pinned revision and SHA-256 checked):
+    LP optimality gap on the novels, mean 97.6% (InfiniteBench) and 99.2% (DetectiveQA); unselectable sentences 0.05% / 0.005% (0 gold
+    clue sentences); Proposition 2's bound is non-vacuous in 12% / 55% of novels. Not pre-registered.
+  - **Demo** `scripts/demo_market.py`: deterministic (saved bids and decisions; allocation recomputed and checked against the saved run)
+    and an optional live small-model mode (not run). The saved bids are rounded to 6 decimals and 63% round to 0, so the example rule
+    now also requires rounding safety. The paper's example moves from 118-h6 to 142-h3 (`paper_study5.pick_example`), and its
+    recomputed selection matches the saved run at all budgets.
+  - Scorecard macros `\ScoreSupported` (11), `\ScoreTotal` (16), `\ScoreAllRegistered` (19). README quick start for markers.
+    DRAFT_CHECK section H supersedes items 30–32, 34 and 36. 118 tests pass.

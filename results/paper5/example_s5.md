@@ -1,30 +1,31 @@
-# A real DetectiveQA example (question 118-h6)
+# A real DetectiveQA example (question 142-h3)
 
 Selection rule: Fixed rule, in study order: the first annotator-written question where, at 2000 words, the market is right and BM25 and
-    LongLLMLingua are wrong, the decider is wrong with the question only, the market keeps at least one clue paragraph and BM25 none.
+    LongLLMLingua are wrong, the decider is wrong with the question only, the market keeps at least one clue paragraph and BM25 none,
+    and (added 22 Dec) the recomputed selection is rounding-safe (see rounding_safe).
 
-**Novel:** 118 (59,207 words). **Question:** Who was the murderer of Inoke?
+**Novel:** 142 (66,847 words). **Question:** Who is the person pretending to be Mr. Lemon?
 
-- A: Rolly
-- B: Lynn
-- C: Francis
-- D: Eileen
+- A: Hiram Fries
+- B: Anthony
+- C: Boris
+- D: Victor Wang
 
-**Correct answer:** A
+**Correct answer:** D
 
-**Answers at a 2,000-word budget:** none -> B; market -> A; bm25 -> D; longllmlingua -> D; dense_rerank -> A
+**Answers at a 2,000-word budget:** none -> A; market -> D; bm25 -> C; longllmlingua -> A; dense_rerank -> C
 
 **Gold clue paragraphs** (share of each paragraph's sentences kept by the market / BM25):
 
-- paragraph 726 (86 words): market 0%, BM25 0%
-- paragraph 1032 (34 words): market 0%, BM25 0%
-- paragraph 1231 (38 words): market 0%, BM25 0%
-- paragraph 1300 (53 words): market 0%, BM25 0%
-- paragraph 1824 (24 words): market 0%, BM25 0%
-- paragraph 2228 (55 words): market 0%, BM25 0%
-- paragraph 2336 (4 words): market 0%, BM25 0%
-- paragraph 2359 (41 words): market 50%, BM25 25%
-- paragraph 2366 (193 words): market 0%, BM25 0%
-- paragraph 2875 (20 words): market 0%, BM25 0%
+- paragraph 1446 (41 words): market 0%, BM25 0%
+- paragraph 2149 (19 words): market 0%, BM25 0%
+- paragraph 2922 (13 words): market 0%, BM25 0%
+- paragraph 2928 (17 words): market 0%, BM25 50%
+- paragraph 3179 (165 words): market 0%, BM25 0%
+- paragraph 3186 (11 words): market 33%, BM25 0%
+- paragraph 3187 (20 words): market 0%, BM25 0%
+- paragraph 3252 (25 words): market 0%, BM25 0%
+- paragraph 3272 (98 words): market 11%, BM25 11%
+- paragraph 3304 (11 words): market 100%, BM25 0%
 
-**Excerpt of clue paragraph 2359:** ""From the moment I saw your father's photo. Your family resemblance is too obvious. No one could doubt that you are related to him. And this similarity is also evident in the person who came here claiming to be Inoke Yates.""
+**Excerpt of clue paragraph 3304:** ""Allow me to introduce the real Lémon, the French secret agent.""

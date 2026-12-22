@@ -327,6 +327,20 @@ def results_table(tests):
                  "correction within each study; M1-M3 two-sided tests of no difference. Deciders: 7B (studies 1-3), 14B (studies 4-5); agents 3B.")
 
 
+def scorecard(N, tests):
+    """Registered primary hypotheses: H1 (policy re-test) and H4-H18 (market studies and the hybrid check). Excluded and reported
+    separately: H2 / H3 / H3b (earlier methods, all not supported), the study 1 credit condition and M1-M3 (mechanism checks)."""
+    src = "results/pilot/qwen7b_confirm/summary.json"
+    p = R / "pilot/qwen7b_confirm/summary.json"
+    if not p.exists():
+        return
+    h1 = json.load(open(p))["h1"]["verdict"] == "SUPPORTED"
+    hs = [d["supported"] for h, _l, d in tests if h.startswith("H")]
+    N.add("ScoreSupported", h1 + sum(hs), comma, src)
+    N.add("ScoreTotal", 1 + len(hs), comma, src)
+    N.add("ScoreAllRegistered", 1 + len(hs) + 3, comma, src)     # with H2, H3 and H3b (none supported)
+
+
 def mabsp(N):
     tabs, tests = {}, []
     gap(N)
@@ -347,6 +361,7 @@ def mabsp(N):
         for k, nm in (("hybrid", "Hybrid"), ("dense_rerank", "Rerank"), ("market (study 4)", "Market")):
             N.add("HybridAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
         tests.append(("H18", "hybrid (market + reranker fill) $-$ dense retrieval + reranker (hybrid check)", d))
+    scorecard(N, tests)
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
     rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]
     tabs["tab_mabsp_tests"] = table("llcl", ["Test", "Comparison", "Points [95\\% CI]", "Verdict"], rows)

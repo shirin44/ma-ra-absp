@@ -1274,6 +1274,21 @@
   "text": "0.4",
   "value": 0.4
  },
+ "ScoreAllRegistered": {
+  "source": "results/pilot/qwen7b_confirm/summary.json",
+  "text": "19",
+  "value": 19
+ },
+ "ScoreSupported": {
+  "source": "results/pilot/qwen7b_confirm/summary.json",
+  "text": "11",
+  "value": 11
+ },
+ "ScoreTotal": {
+  "source": "results/pilot/qwen7b_confirm/summary.json",
+  "text": "16",
+  "value": 16
+ },
  "SemConstraintPrecision": {
   "source": "results/extractor/test2_v2.json",
   "text": "0.703",

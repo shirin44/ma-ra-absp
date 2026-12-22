@@ -47,6 +47,7 @@ if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$D
 if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/reports/explore_oracle_report.md"; fi
 if [ -f results/explore_extra/REPORT.md ]; then cp results/explore_extra/REPORT.md "$DEST/reports/explore_extra_report.md"; fi
 if [ -f results/confirm_hybrid/REPORT.md ]; then cp results/confirm_hybrid/REPORT.md "$DEST/reports/confirm_hybrid_report.md"; fi
+if [ -f results/market_diagnostics/REPORT.md ]; then cp results/market_diagnostics/REPORT.md "$DEST/reports/market_diagnostics_report.md"; fi
 if [ -f results/paper5/example_s5.md ]; then cp results/paper5/example_s5.md "$DEST/reports/example_s5.md"; fi
 cp assets/references.bib "$DEST/references.bib"
 echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
