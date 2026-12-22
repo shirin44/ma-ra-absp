@@ -23,6 +23,7 @@ Every number in the report can be regenerated from the saved raw results on a la
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e . --no-deps
 .venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "118 passed, 1 deselected"
+.venv/bin/python -m maraabsp.benchmark.build                        # about 6 s; regenerates data/*.jsonl byte-identically (deterministic)
 .venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 23 generated files match the result files (587 numbers)"
 .venv/bin/python scripts/demo_market.py                             # about 5 s after a one-off 1 MB download; see below
 ```
@@ -30,7 +31,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/
 | What | Command | Expected output | Runs a model? |
 |---|---|---|---|
 | Unit tests (fake models) | `.venv/bin/python -m pytest -q -m "not model"` | all pass | no |
-| Every paper number and table from the saved results | `.venv/bin/python -m maraabsp.experiments.paper_assets --check` (drop `--check` to rewrite `assets/generated/`) | `OK: 23 generated files match ...` | no |
+| Every paper number and table from the saved results | `.venv/bin/python -m maraabsp.experiments.paper_assets --check` after `maraabsp.benchmark.build` (drop `--check` to rewrite `assets/generated/`) | `OK: 23 generated files match ...` | no |
 | A study's statistics from its raw rows | e.g. `.venv/bin/python -m maraabsp.experiments.mabsp5_report`, `... confirm_hybrid report`, `... explore_rr oracle_report` | `REPORT.md` and `summary.json` identical to the committed ones (seeded bootstrap) | no |
 | **MA-ABSP demo, deterministic** | `.venv/bin/python scripts/demo_market.py [--budget 2000\|4000\|8000]` | steps 1–7 for DetectiveQA question 142-h3: chunks, saved 3B bids, BM25 relevance, densities, allocation (budget respected, caps), `Check against the saved study 5 run: ... MATCH`, selected evidence, the **saved** 14B decisions (market D correct; BM25, LongLLMLingua, question-only wrong) | **no**: saved bids and saved decisions; the allocation is recomputed |
 | MA-ABSP demo, live (optional, illustrative) | `.venv/bin/python scripts/demo_market.py --live --max-chunks 40` | the same steps with Qwen2.5-0.5B bids and a Qwen2.5-1.5B decision computed now | **yes**, small models (about 1 GB + 3 GB download on first use; minutes on a laptop CPU). Not the paper's models; results differ |
