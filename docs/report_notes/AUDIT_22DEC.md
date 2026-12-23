@@ -117,7 +117,7 @@ worse", or "combining agents and reranking is best".
 
 | Comparison | Estimate [95% CI] |
 |---|---|
-| Original study 4 market − dense + reranker | +0.0 [−3.5, +3.6] (both 78.2%) |
+| Original study 4 market − dense + reranker | +0.0 [−3.6, +3.5] (both 78.2%; corrected 23 Dec, the first version gave the reverse difference's interval) |
 | Re-run market − dense + reranker | −0.3 [−3.9, +3.2] |
 | Chunk bids only − dense + reranker | +2.5 [−1.2, +6.2] |
 | Hybrid − plain dense | +4.5 [+1.6, +7.4] |
@@ -282,7 +282,7 @@ If you want a number instead of the qualitative caveat, I can run them.
 **NEEDS REPORT UPDATE (in priority order)**
 1. Add **H18** (registered, not supported: +0.7 [−2.5, +3.8]) and change the scorecard to **11 of 16**, saying explicitly that H2/H3/H3b (earlier methods, not supported) and M1–M3 (mechanism checks) are counted separately.
 2. Present the DetectiveQA hybrid as "not confirmed on a second benchmark". Remove "the highest observed selector score" or qualify it.
-3. Add the InfiniteBench strong-retriever result: the market shows no reliable difference from dense + reranker (+0.0 [−3.5, +3.6]). Make clear that H13 is against **plain** dense retrieval.
+3. Add the InfiniteBench strong-retriever result: the market shows no reliable difference from dense + reranker (+0.0 [−3.6, +3.5]; corrected 23 Dec). Make clear that H13 is against **plain** dense retrieval.
 4. Replace "tie", "matches" and "equivalent" with "no reliable difference" or "did not establish superiority" throughout (H15, Part B, H18, M1–M3).
 5. Scope claims: Chain of Agents (novels, 14B workers); H5 (vs ABSP only); clue recall (bids, not the full market); Part B budget effect (the market with Mistral, not "weaker models"); token reduction 88–97%.
 6. Proposition 2: add the caveat that the bound can be weak or vacuous for realistic inputs (κ is a minimum over chunks), and cite the measured 99.3% gap, which is on QuALITY.

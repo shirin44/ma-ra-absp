@@ -2119,6 +2119,21 @@
   "text": "48.7",
   "value": 0.4868421052631579
  },
+ "SfourMarketMinusRerank": {
+  "source": "results/mabsp_study4/main.jsonl + results/confirm_hybrid/main.jsonl",
+  "text": "\\ensuremath{+0.0}",
+  "value": 0.0
+ },
+ "SfourMarketMinusRerankHi": {
+  "source": "results/mabsp_study4/main.jsonl + results/confirm_hybrid/main.jsonl",
+  "text": "\\ensuremath{+3.5}",
+  "value": 0.035398230088495575
+ },
+ "SfourMarketMinusRerankLo": {
+  "source": "results/mabsp_study4/main.jsonl + results/confirm_hybrid/main.jsonl",
+  "text": "\\ensuremath{-3.6}",
+  "value": -0.03607503607503607
+ },
  "SfourMedianAgents": {
   "source": "results/mabsp_study4/main.jsonl",
   "text": "307",

@@ -25,10 +25,12 @@ FIGS=(                                        # only the figures the report need
   results/paper5/fig_s5_evidence              # results: gold clues kept per method
   results/paper5/fig_s5_oracle                # discussion: gold-evidence oracle (exploratory; when run)
   results/paper5/fig_s5_cost                  # discussion: accuracy against compute (descriptive)
+  results/paper5/fig_absp_comparison          # results: MA-ABSP minus original ABSP (post-hoc), BM25, dense + reranker
 )
 for f in "${FIGS[@]}"; do
   if [ -f "$f.pdf" ]; then cp "$f.pdf" "$DEST/figures/"; fi
 done
+if [ -f results/paper5/fig_absp_comparison.png ]; then cp results/paper5/fig_absp_comparison.png "$DEST/figures/"; fi   # PNG also requested
 TABS=(                                        # only the tables the report needs; the list is ../overleaf/FIGURES_AND_TABLES.md
   assets/generated/numbers.tex                # one macro per result number
   assets/generated/tab_results.tex            # every registered test, all studies

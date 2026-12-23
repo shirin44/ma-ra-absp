@@ -456,3 +456,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   ABSP is about as accurate as middle truncation on InfiniteBench (+0.1) and below it on DetectiveQA; ABSP clue recall 1.4 / 3.5 /
   10.8% vs market 21.6 / 29.3 / 36.3%. New table `tab_absp_novels`, macros `\AbspNovel...`; DRAFT_CHECK item 49. Today's AWS spend:
   $2.39.
+- 23 Dec: **forest plot** `fig_absp_comparison.py` -> `results/paper5/fig_absp_comparison.{pdf,png,json}` (vector, embedded fonts,
+  6.8 x 2.9 in): MA-ABSP − original ABSP (post-hoc), − BM25 (H12, H14), − dense + reranker (H15; InfiniteBench descriptive) on both
+  novel benchmarks. **Correction:** the InfiniteBench market − dense + reranker interval is [−3.6, +3.5], not the audit's
+  [−3.5, +3.6] (that was the reverse difference); now a generated macro `\SfourMarketMinusRerank` so --check covers it. Notes
+  corrected (AUDIT, DRAFT_CHECK items 43 and 50). 122 tests pass; paper_assets --check OK (619 numbers).

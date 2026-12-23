@@ -382,6 +382,11 @@ def mabsp(N):
                 N.add(f"AbspNovelDqaClue{mn}", sum(cr[m].values()) / len(cr[m]) / 100, pc, src)
             v = A["detectiveqa"]["clue_recall_market_minus_absp"]
             diff(N, "AbspNovelDqaClueMarketMinusAbsp", {"est": v[0] / 100, "lo": v[1] / 100, "hi": v[2] / 100}, src)
+        if (R / "confirm_hybrid/main.jsonl").exists():   # descriptive: study 4 market vs the hybrid check's dense + reranker rows
+            from .fig_absp_comparison import inf_market_minus_rerank
+            v, _n = inf_market_minus_rerank(R)
+            diff(N, "SfourMarketMinusRerank", {"est": v[0] / 100, "lo": v[1] / 100, "hi": v[2] / 100},
+                 "results/mabsp_study4/main.jsonl + results/confirm_hybrid/main.jsonl")
         tabs["tab_absp_novels"] = table("lrrrrrrrl", ["Benchmark", "$n$", "ABSP", "Trunc.", "BM25", "Dense", "Dense+RR", "Market", "Market $-$ ABSP"],
                                         rows_ab, "% Post-hoc baseline (added after studies 4 and 5, not pre-registered): original ABSP, same questions, "
                                         "14B decider, prompt and budgets. Accuracy (\\%) pooled over 2,000/4,000/8,000 words; 95\\% paired cluster "

@@ -1,0 +1,71 @@
+{
+ "note": "MA-ABSP minus comparator, accuracy points pooled over 2,000/4,000/8,000 words; 95% paired cluster bootstrap by novel. Original ABSP: post-hoc baseline, outside the registered scorecard. InfiniteBench dense + reranker: descriptive (study 4 market rows vs hybrid-check rows, bootstrap seed 20261214).",
+ "rows": [
+  {
+   "panel": "InfiniteBench",
+   "n": 229,
+   "comparator": "absp",
+   "label": "Original ABSP (post-hoc)",
+   "est": 27.074235807860266,
+   "lo": 21.356136553504975,
+   "hi": 33.04347826086956,
+   "source": "results/baseline_absp/summary.json",
+   "status": "post-hoc"
+  },
+  {
+   "panel": "InfiniteBench",
+   "n": 229,
+   "comparator": "bm25",
+   "label": "BM25",
+   "est": 6.550218340611355,
+   "lo": 2.631578947368421,
+   "hi": 10.719530102790015,
+   "source": "results/mabsp_study4/report/summary.json (H12)",
+   "status": "registered"
+  },
+  {
+   "panel": "InfiniteBench",
+   "n": 229,
+   "comparator": "dense_rerank",
+   "label": "Dense + reranker",
+   "est": 0.0,
+   "lo": -3.6075036075036073,
+   "hi": 3.5398230088495577,
+   "source": "results/mabsp_study4/main.jsonl + results/confirm_hybrid/main.jsonl",
+   "status": "descriptive"
+  },
+  {
+   "panel": "DetectiveQA",
+   "n": 594,
+   "comparator": "absp",
+   "label": "Original ABSP (post-hoc)",
+   "est": 18.35016835016835,
+   "lo": 14.870890275302044,
+   "hi": 21.974948726878722,
+   "source": "results/baseline_absp/summary.json",
+   "status": "post-hoc"
+  },
+  {
+   "panel": "DetectiveQA",
+   "n": 594,
+   "comparator": "bm25",
+   "label": "BM25",
+   "est": 6.17283950617284,
+   "lo": 3.534198033858276,
+   "hi": 9.120548683863015,
+   "source": "results/mabsp_study5/report/summary.json (H14)",
+   "status": "registered"
+  },
+  {
+   "panel": "DetectiveQA",
+   "n": 594,
+   "comparator": "dense_rerank",
+   "label": "Dense + reranker",
+   "est": -1.8518518518518516,
+   "lo": -4.256497786845151,
+   "hi": 0.6583180493307323,
+   "source": "results/mabsp_study5/report/summary.json (H15)",
+   "status": "registered"
+  }
+ ]
+}
