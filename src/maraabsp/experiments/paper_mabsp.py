@@ -391,6 +391,14 @@ def mabsp(N):
                                         rows_ab, "% Post-hoc baseline (added after studies 4 and 5, not pre-registered): original ABSP, same questions, "
                                         "14B decider, prompt and budgets. Accuracy (\\%) pooled over 2,000/4,000/8,000 words; 95\\% paired cluster "
                                         "bootstrap by novel. InfiniteBench Dense+RR: see the hybrid check.")
+    cs = R / "clue_strata/summary.json"
+    if cs.exists():                       # post-hoc, descriptive (not registered); summary values are in points
+        Z, src = json.load(open(cs)), "results/clue_strata/summary.json"
+        for key, nm in (("2-4 clues", "Low"), ("5-7 clues", "Mid"), ("8+ clues", "High"), ("top - bottom", "TopMinusBottom")):
+            v = Z["market - dense_rerank"][key]
+            diff(N, f"ClueStrata{nm}", {"est": v[0] / 100, "lo": v[1] / 100, "hi": v[2] / 100}, src)
+        for key, nm in (("2-4 clues", "Low"), ("5-7 clues", "Mid"), ("8+ clues", "High")):
+            N.add(f"ClueStrata{nm}N", Z["strata"][key]["n"], comma, src)
     scorecard(N, tests)
     rows = [[h, lab, ci(d), verdict(d)] for h, lab, d in tests]
     rows += [[h, lab, ci(d), "no reliable difference" if not d["supported"] else "difference"] for h, lab, d in mech]

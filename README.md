@@ -22,9 +22,9 @@ Every number in the report can be regenerated from the saved raw results on a la
 
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e . --no-deps
-.venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "122 passed, 1 deselected"
+.venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "123 passed, 1 deselected"
 .venv/bin/python -m maraabsp.benchmark.build                        # about 6 s; regenerates data/*.jsonl byte-identically (deterministic)
-.venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 24 generated files match the result files (619 numbers)"
+.venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 24 generated files match the result files (634 numbers)"
 .venv/bin/python scripts/demo_market.py                             # about 5 s after a one-off 1 MB download; see below
 ```
 
@@ -115,6 +115,7 @@ Other analyses (post-hoc and descriptive, not pre-registered):
 | Exploratory, DetectiveQA: gold-evidence oracle (clues, clues + reranker fill, clues + answer) | stage `explore_oracle`; `explore_rr oracle`, `explore_rr oracle_report` | `results/explore_oracle/` |
 | Post-hoc baseline: the original ABSP on InfiniteBench and DetectiveQA (same questions, 14B decider, budgets; DistilGPT2 scoring unchanged) | `.venv/bin/python -m maraabsp.experiments.baseline_absp run` (AWS stage `baseline_absp`, about 1 h on g6e.xlarge, about $2.39), then `... baseline_absp report` (CPU) | `results/baseline_absp/`: market − ABSP +27.1 [+21.4, +33.0] (InfiniteBench), +18.4 [+14.9, +22.0] (DetectiveQA) |
 | Forest plot: MA-ABSP − original ABSP (post-hoc), BM25, dense + reranker on the novels (CPU, from committed summaries and rows) | `.venv/bin/python -m maraabsp.experiments.fig_absp_comparison` | `results/paper5/fig_absp_comparison.{pdf,png,json}` (copied to `../overleaf/figures/` by `sync_overleaf.sh`) |
+| Post-hoc, descriptive: market vs dense + reranker by number of gold clues (DetectiveQA, saved rows, CPU) | `.venv/bin/python -m maraabsp.experiments.clue_strata` | `results/clue_strata/` |
 | Post-hoc diagnostics: unselectable sentences and the LP optimality gap on InfiniteBench and DetectiveQA (CPU, no model) | `.venv/bin/python -m maraabsp.experiments.market_diagnostics --inf PATH/longbook_choice_eng.jsonl --dqa-cache DIR` (InfiniteBench file: 186 MB, SHA-256 checked; DetectiveQA files are downloaded into DIR); about 5 min | `results/market_diagnostics/` |
 | Exploratory, DetectiveQA: 0.5B agents; hybrid (market at half the budget + reranker fill) | stage `explore_extra`; `explore_extra run`, `explore_extra report` | `results/explore_extra/` |
 | Study 5 paper figures, cost chart, exploratory table, real example | `.venv/bin/python -m maraabsp.experiments.paper_study5` | `results/paper5/` |

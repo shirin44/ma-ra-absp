@@ -409,6 +409,81 @@
   "text": "1",
   "value": 1
  },
+ "ClueStrataHigh": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+2.0}",
+  "value": 0.019736842105263157
+ },
+ "ClueStrataHighHi": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+6.7}",
+  "value": 0.06721131011280417
+ },
+ "ClueStrataHighLo": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-2.8}",
+  "value": -0.027992323526889094
+ },
+ "ClueStrataHighN": {
+  "source": "results/clue_strata/summary.json",
+  "text": "152",
+  "value": 152
+ },
+ "ClueStrataLow": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-3.3}",
+  "value": -0.032840722495894904
+ },
+ "ClueStrataLowHi": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+0.6}",
+  "value": 0.006211663860993398
+ },
+ "ClueStrataLowLo": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-6.9}",
+  "value": -0.06928921812336349
+ },
+ "ClueStrataLowN": {
+  "source": "results/clue_strata/summary.json",
+  "text": "203",
+  "value": 203
+ },
+ "ClueStrataMid": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-3.1}",
+  "value": -0.03068340306834031
+ },
+ "ClueStrataMidHi": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+0.3}",
+  "value": 0.0030448414451949503
+ },
+ "ClueStrataMidLo": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-6.5}",
+  "value": -0.06521739130434782
+ },
+ "ClueStrataMidN": {
+  "source": "results/clue_strata/summary.json",
+  "text": "239",
+  "value": 239
+ },
+ "ClueStrataTopMinusBottom": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+5.3}",
+  "value": 0.05257756460115806
+ },
+ "ClueStrataTopMinusBottomHi": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{+11.0}",
+  "value": 0.10999244709167186
+ },
+ "ClueStrataTopMinusBottomLo": {
+  "source": "results/clue_strata/summary.json",
+  "text": "\\ensuremath{-0.5}",
+  "value": -0.005021322389193394
+ },
  "CostIR": {
   "source": "results/phase5/qwen7b_p5/eval_test_meta.json (config)",
   "text": "2",
