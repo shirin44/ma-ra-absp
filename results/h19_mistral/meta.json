@@ -1,0 +1,20 @@
+{
+ "git": "be1313e97e97d9c003edee5dfe1d27f069781336",
+ "start": "2026-12-23 03:55:39",
+ "device": "cuda",
+ "debug": false,
+ "items": 229,
+ "decider": "mistralai/Mistral-Nemo-Instruct-2407@04d8a90549d23fc6bd7f642064003592df51e9b3",
+ "methods": [
+  "market_r",
+  "bm25"
+ ],
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "plan": "plans/H19_MISTRAL_INFBENCH.md (tag h19-registered)",
+ "end": "2026-12-23 04:18:44",
+ "rows": 229
+}
