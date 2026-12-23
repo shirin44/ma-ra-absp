@@ -468,3 +468,8 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
 - 23 Dec: **registered H19** (`plans/H19_MISTRAL_INFBENCH.md`, tag `h19-registered`, before any row): market − BM25 on study 4's 229
   InfiniteBench questions with the Mistral-Nemo decider (market re-run from study 4's stored 3B bids), one-sided cluster bootstrap,
   p < 0.05. Code `confirm_mistral_inf.py` (stage `h19_mistral`), tests pass. Cap $5 (author approved).
+- 23 Dec 10:47 to 11:26 am: H19 on g6e.16xlarge (no g6e capacity in other sizes; two aborted launch attempts, the second started
+  the instance for about 6 min with no job, both logged), result ok, about $6.09 (+ about $0.9 for the aborted start). Instance
+  stopped, type reset to g6e.xlarge, SSH rules at 5. 229 rows committed unread (b4a4a0d), then the registered report: **H19
+  SUPPORTED**, market − BM25 +6.7 [+2.6, +11.0], p = 0.0003 (market 68.9%, BM25 62.2%). Scorecard 12 of 17 (macros); H19 row in
+  tab_results; DRAFT_CHECK item 52. 125 tests pass; --check OK (639 numbers).

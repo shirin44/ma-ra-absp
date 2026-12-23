@@ -8,8 +8,8 @@ The project has two parts:
    restoring the critical clauses fixes most of them (`PREREGISTRATION.md`, Phase 5 and 6 plans).
 2. **MA-ABSP, the proposed method:** agents each read one 400-word chunk and bid on its sentences; a clearing rule buys whole
    sentences under a word budget, with a cap per agent, so no agent reads the whole document. Tested in five pre-registered
-   studies (`plans/MA_ABSP_STUDY*.md`) and one registered check (`plans/HYBRID_CONFIRM.md`, H18); all are final. The theory is in
-   `docs/theory_sentence_market.md`. Registered primary hypotheses supported: 11 of 16 (H1, H4–H18; H2, H3 and H3b tested earlier
+   studies (`plans/MA_ABSP_STUDY*.md`) and two registered checks (`plans/HYBRID_CONFIRM.md`, H18; `plans/H19_MISTRAL_INFBENCH.md`, H19); all are final. The theory is in
+   `docs/theory_sentence_market.md`. Registered primary hypotheses supported: 12 of 17 (H1, H4–H19; H2, H3 and H3b tested earlier
    methods and were not supported).
 
 **Rules for results:** raw rows are committed before they are read; each report is generated only from the raw rows by its
@@ -22,9 +22,9 @@ Every number in the report can be regenerated from the saved raw results on a la
 
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e . --no-deps
-.venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "123 passed, 1 deselected"
+.venv/bin/python -m pytest -q -m "not model"                        # about 30 s; expected: "125 passed, 1 deselected"
 .venv/bin/python -m maraabsp.benchmark.build                        # about 6 s; regenerates data/*.jsonl byte-identically (deterministic)
-.venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 24 generated files match the result files (634 numbers)"
+.venv/bin/python -m maraabsp.experiments.paper_assets --check       # expected: "OK: 24 generated files match the result files (639 numbers)"
 .venv/bin/python scripts/demo_market.py                             # about 5 s after a one-off 1 MB download; see below
 ```
 
@@ -113,6 +113,7 @@ Other analyses (post-hoc and descriptive, not pre-registered):
 | Gain over BM25 vs compression factor; study 4 accuracy vs compute | `.venv/bin/python -m maraabsp.experiments.posthoc_compression` | `results/posthoc/` |
 | Exploratory, DetectiveQA: market with reranker relevance; reranker over all passages | stage `explore_rr`; `explore_rr run`, `explore_rr report` | `results/explore_rr/` |
 | Exploratory, DetectiveQA: gold-evidence oracle (clues, clues + reranker fill, clues + answer) | stage `explore_oracle`; `explore_rr oracle`, `explore_rr oracle_report` | `results/explore_oracle/` |
+| Registered H19: market vs BM25 on InfiniteBench with a Mistral-Nemo decider | `... confirm_mistral_inf run` (AWS stage `h19_mistral`, about 40 min), then `... confirm_mistral_inf report` (CPU) | `results/h19_mistral/`: +6.7 [+2.6, +11.0], p = 0.0003, supported |
 | Post-hoc baseline: the original ABSP on InfiniteBench and DetectiveQA (same questions, 14B decider, budgets; DistilGPT2 scoring unchanged) | `.venv/bin/python -m maraabsp.experiments.baseline_absp run` (AWS stage `baseline_absp`, about 1 h on g6e.xlarge, about $2.39), then `... baseline_absp report` (CPU) | `results/baseline_absp/`: market − ABSP +27.1 [+21.4, +33.0] (InfiniteBench), +18.4 [+14.9, +22.0] (DetectiveQA) |
 | Forest plot: MA-ABSP − original ABSP (post-hoc), BM25, dense + reranker on the novels (CPU, from committed summaries and rows) | `.venv/bin/python -m maraabsp.experiments.fig_absp_comparison` | `results/paper5/fig_absp_comparison.{pdf,png,json}` (copied to `../overleaf/figures/` by `sync_overleaf.sh`) |
 | Post-hoc, descriptive: market vs dense + reranker by number of gold clues (DetectiveQA, saved rows, CPU) | `.venv/bin/python -m maraabsp.experiments.clue_strata` | `results/clue_strata/` |

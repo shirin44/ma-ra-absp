@@ -307,7 +307,7 @@ def h1_all_errors(N):
 
 STUDY_DATA = {"study 1": "Study 1 (QuALITY + policies)", "study 2": "Study 2 (QuALITY + policies)", "study 3": "Study 3 (QuALITY)",
               "study 4": "Study 4 (InfiniteBench novels)", "study 5": "Study 5 (DetectiveQA novels)",
-              "hybrid check": "Hybrid check (InfiniteBench)"}
+              "hybrid check": "Hybrid check (InfiniteBench)", "second-family check": "Second-family check (InfiniteBench)"}
 
 
 def results_table(tests):
@@ -328,7 +328,7 @@ def results_table(tests):
 
 
 def scorecard(N, tests):
-    """Registered primary hypotheses: H1 (policy re-test) and H4-H18 (market studies and the hybrid check). Excluded and reported
+    """Registered primary hypotheses: H1 (policy re-test) and H4-H19 (market studies, the hybrid check and the second-family check). Excluded and reported
     separately: H2 / H3 / H3b (earlier methods, all not supported), the study 1 credit condition and M1-M3 (mechanism checks)."""
     src = "results/pilot/qwen7b_confirm/summary.json"
     p = R / "pilot/qwen7b_confirm/summary.json"
@@ -361,6 +361,14 @@ def mabsp(N):
         for k, nm in (("hybrid", "Hybrid"), ("dense_rerank", "Rerank"), ("market (study 4)", "Market")):
             N.add("HybridAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
         tests.append(("H18", "hybrid (market + reranker fill) $-$ dense retrieval + reranker (hybrid check)", d))
+    h19 = R / "h19_mistral/summary.json"
+    if h19.exists():                      # registered H19 (plans/H19_MISTRAL_INFBENCH.md); summary values are in points
+        H, src = json.load(open(h19)), "results/h19_mistral/summary.json"
+        d = {k: H["H19"][k] / 100 for k in ("est", "lo", "hi")} | {"supported": H["H19"]["supported"]}
+        diff(N, "HNineteen", d, src)
+        for k, nm in (("market_r", "Market"), ("bm25", "Bm")):
+            N.add("HNineteenAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
+        tests.append(("H19", "sentence market $-$ BM25, Mistral-Nemo decider (second-family check)", d))
     ab = R / "baseline_absp/summary.json"
     if ab.exists():                       # post-hoc baseline (not registered, not in the scorecard); summary values are in points
         A, src = json.load(open(ab)), "results/baseline_absp/summary.json"

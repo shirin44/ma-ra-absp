@@ -744,3 +744,8 @@ Secondary differences (descriptive; points, pooled then per budget):
 ## Post-hoc baseline: the original ABSP on the novels (22 Dec)
 
 Same questions, 14B decider, prompt and budgets as studies 4 and 5; ABSP's published scoring unchanged; not pre-registered. Market − ABSP pooled: InfiniteBench +27.1 [+21.4, +33.0] (78.2% vs 51.1%), DetectiveQA +18.4 [+14.9, +22.0] (63.9% vs 45.6%). ABSP is about as accurate as middle truncation on InfiniteBench and below it on DetectiveQA, and keeps 1–11% of gold clues (market 22–36%). Table `tab_absp_novels.tex`; macros `\AbspNovel...`; report `reports/baseline_absp_report.md`.
+
+
+## Registered H19 (23 Dec): second-family decider on InfiniteBench, SUPPORTED
+
+Market − BM25 with Mistral-Nemo deciding, study 4's 229 questions and stored 3B bids: +6.7 [+2.6, +11.0] points, p = 0.0003 (market 68.9%, BM25 62.2%). Registered scorecard now 12 of 17. Report: `reports/h19_report.md`; row in `tab_results.tex`; macros `\HNineteen...`.

@@ -759,6 +759,31 @@
   "text": "105",
   "value": 105
  },
+ "HNineteen": {
+  "source": "results/h19_mistral/summary.json",
+  "text": "\\ensuremath{+6.7}",
+  "value": 0.06695778748180495
+ },
+ "HNineteenAccBm": {
+  "source": "results/h19_mistral/summary.json",
+  "text": "62.2",
+  "value": 0.6215429403202329
+ },
+ "HNineteenAccMarket": {
+  "source": "results/h19_mistral/summary.json",
+  "text": "68.9",
+  "value": 0.6885007278020379
+ },
+ "HNineteenHi": {
+  "source": "results/h19_mistral/summary.json",
+  "text": "\\ensuremath{+11.0}",
+  "value": 0.10964912280701754
+ },
+ "HNineteenLo": {
+  "source": "results/h19_mistral/summary.json",
+  "text": "\\ensuremath{+2.6}",
+  "value": 0.026086956521739126
+ },
  "HalfAbsp": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "0.842",
@@ -1496,18 +1521,18 @@
  },
  "ScoreAllRegistered": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "19",
-  "value": 19
+  "text": "20",
+  "value": 20
  },
  "ScoreSupported": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "11",
-  "value": 11
+  "text": "12",
+  "value": 12
  },
  "ScoreTotal": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "16",
-  "value": 16
+  "text": "17",
+  "value": 17
  },
  "SemConstraintPrecision": {
   "source": "results/extractor/test2_v2.json",

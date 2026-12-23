@@ -242,3 +242,20 @@ Numbers below are pulled from the result files by script; each has a macro in `t
       +5.3 [−0.5, +11.0]. **No interval excludes zero:** write it as "a trend consistent with the design motivation, which a registered
       test should examine", never as an effect.
     - Typos: "the market exceeded BM25" capitalisation (V-D); consistent CI sign style; Table VII splitting a sentence.
+
+52. **23 Dec: registered H19, SUPPORTED. The scorecard is now 12 of 17** (macros `\ScoreSupported`, `\ScoreTotal`; 12 of 20 counting
+    H2, H3 and H3b, `\ScoreAllRegistered`). This supersedes "11 of 16" everywhere: overview, abstract, Section V-G, Table VII,
+    discussion and conclusion.
+    - **What it tested:** with a decider from another model family (Mistral-Nemo 12B), does the sentence market still beat BM25 on
+      study 4's 229 InfiniteBench questions? Plan `plans/H19_MISTRAL_INFBENCH.md`, tagged `h19-registered` before any row. One test,
+      one-sided cluster bootstrap. Same questions, budgets and prompt as study 4; the market is re-run from study 4's stored 3B bids.
+    - **Result:** market − BM25 = **+6.7 [+2.6, +11.0]** points, p = 0.0003 (macro `\HNineteen`). Market
+      68.9% vs BM25 62.2%. Per budget: +9.2 [+3.6, +14.7] / +7.0 [+1.3, +12.6] / +3.9 [-0.9, +8.7] at 2k / 4k / 8k.
+    - **Suggested use:** "the gain over lexical retrieval replicated with a second decider family on both novel benchmarks (H17 on
+      DetectiveQA, H19 on InfiniteBench)". Add H19 to Table VII as a new row: "Second-family check | H19 | –", or merge it into the
+      Study 5B row. Update the total to 12 / 5.
+    - **Limitation to state:** the bids are still Qwen 3B, so this is a second-family **decider**, not a fully second-family
+      pipeline (H17 had Phi agents too).
+    - **Descriptive note:** with Mistral, the market's accuracy falls with budget (73.4 / 68.6 / 64.6%),
+      as on DetectiveQA with Mistral, and Mistral is below Qwen overall. This is consistent with the "selector- and model-specific"
+      budget note already in the draft.
