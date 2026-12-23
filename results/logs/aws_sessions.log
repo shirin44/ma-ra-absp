@@ -66,3 +66,5 @@ i-04cffd5de92e867bc start=2026-12-14T06:06:38Z stop=2026-12-14T07:53:40Z (when c
 i-04cffd5de92e867bc start=2026-12-22T11:56:45Z stop=2026-12-22T13:13:40Z (when checked, so the cost may be too high) final_state=stopped result=ok tag=baseline_absp est_cost_usd=2.39 (compute only, at $1.861/h; not from a bill)
 i-04cffd5de92e867bc start=2026-12-23T03:15:56Z stop=2026-12-23T03:26:29Z final_state=stopped result=failed tag=h19_mistral est_cost_usd=0.33 (compute only, at $1.861/h; not from a bill)
 # note 23 Dec: the h19_mistral line above is a launcher stopped during capacity retries; the instance never started (actual cost 0).
+i-04cffd5de92e867bc start=2026-12-23T03:33:39Z stop=2026-12-23T03:39:43Z final_state=stopping result=failed tag=h19_mistral est_cost_usd=0.23 (compute only, at $2.242/h; not from a bill)
+# note 23 Dec: the line above: the instance started as g6e.16xlarge during retries and was stopped about 6 min later by an interrupted launcher (no job ran); the stop was then confirmed and the SSH rule removed by hand.
