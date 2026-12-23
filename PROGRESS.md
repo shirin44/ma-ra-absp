@@ -465,3 +465,6 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   new runs: `clue_strata.py` (post-hoc, descriptive, saved study 5 rows): market − dense + reranker −3.3 (2–4 clues), −3.1 (5–7),
   +2.0 (8+); top − bottom +5.3 [−0.5, +11.0], not reliable, a lead for a registered follow-up. Macros `\ClueStrata...`; DRAFT_CHECK
   item 51 (compression-ratio caveat, IV-A wording, V-C interval, typos). 123 tests pass; --check OK (634 numbers).
+- 23 Dec: **registered H19** (`plans/H19_MISTRAL_INFBENCH.md`, tag `h19-registered`, before any row): market − BM25 on study 4's 229
+  InfiniteBench questions with the Mistral-Nemo decider (market re-run from study 4's stored 3B bids), one-sided cluster bootstrap,
+  p < 0.05. Code `confirm_mistral_inf.py` (stage `h19_mistral`), tests pass. Cap $5 (author approved).

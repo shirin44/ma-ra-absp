@@ -30,7 +30,8 @@ case "$DATA" in
   explore_extra) OUT=results/explore_extra; DONE_FILE=done ;;  # exploratory: 0.5B agents and hybrid (explore_extra.py)
   confirm_hybrid) OUT=results/confirm_hybrid; DONE_FILE=done ;;  # registered H18 (confirm_hybrid.py)
   baseline_absp) OUT=results/baseline_absp; DONE_FILE=done ;;  # post-hoc: original ABSP on the novels (baseline_absp.py)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle, explore_extra, confirm_hybrid or baseline_absp"; exit 2 ;;
+  h19_mistral) OUT=results/h19_mistral; DONE_FILE=done ;;  # registered H19 (confirm_mistral_inf.py)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle, explore_extra, confirm_hybrid, baseline_absp or h19_mistral"; exit 2 ;;
 esac
 PY=.venv/bin/python
 CUDA_FLAG=--require-cuda
@@ -88,6 +89,8 @@ mkdir -p results/logs
       $PY -m maraabsp.experiments.confirm_hybrid run ;;
     baseline_absp)
       $PY -m maraabsp.experiments.baseline_absp run ;;
+    h19_mistral)
+      $PY -m maraabsp.experiments.confirm_mistral_inf run ;;
     mabsp5dbg)
       bash scripts/setup_lll.sh
       for p in a b c; do $PY -m maraabsp.experiments.mabsp_study5 run --part $p --debug; done ;;
