@@ -461,7 +461,7 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   novel benchmarks. **Correction:** the InfiniteBench market − dense + reranker interval is [−3.6, +3.5], not the audit's
   [−3.5, +3.6] (that was the reverse difference); now a generated macro `\SfourMarketMinusRerank` so --check covers it. Notes
   corrected (AUDIT, DRAFT_CHECK items 43 and 50). 122 tests pass; paper_assets --check OK (619 numbers).
-- 23 Dec: plan agreed: submit this repo as the assignment; publication work later in a separate repo. Small strengthening with no
+- 23 Dec: small strengthening with no
   new runs: `clue_strata.py` (post-hoc, descriptive, saved study 5 rows): market − dense + reranker −3.3 (2–4 clues), −3.1 (5–7),
   +2.0 (8+); top − bottom +5.3 [−0.5, +11.0], not reliable, a lead for a registered follow-up. Macros `\ClueStrata...`; DRAFT_CHECK
   item 51 (compression-ratio caveat, IV-A wording, V-C interval, typos). 123 tests pass; --check OK (634 numbers).
