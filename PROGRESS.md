@@ -477,3 +477,7 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   the Mistral-Nemo decider, on DetectiveQA (H20, both arms new) and InfiniteBench (H21, ABSP arm new, market arm from H19). Holm over
   the two. Approved by the user ("run any experiments you need but on aws"); cost cap USD 40 by the instance's shutdown timer.
   Code `confirm_absp_mistral.py`, stage `h20_absp_mistral`, tests added.
+- 28 Dec 9:16 to 10:58 am: H20/H21 on g6e.2xlarge (capacity rotation), job rc=0, about $3.78, plus $0.34 to fetch the results after
+  the instance had shut itself down. Instance stopped, type reset to g6e.xlarge, SSH rules at 5. 823 rows committed unread (a13c983),
+  then the registered report: **H20 SUPPORTED** (DetectiveQA, market − ABSP +18.4 [+15.1, +21.8]) and **H21 SUPPORTED**
+  (InfiniteBench, +32.0 [+26.5, +37.4]), both p < 0.0001, Holm. Scorecard 14 of 19; rows in tab_results; DRAFT_CHECK item 53.

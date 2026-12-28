@@ -784,6 +784,56 @@
   "text": "\\ensuremath{+2.6}",
   "value": 0.026086956521739126
  },
+ "HTwenty": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+18.4}",
+  "value": 0.1840628507295174
+ },
+ "HTwentyAccAbsp": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "36.9",
+  "value": 0.3686868686868687
+ },
+ "HTwentyAccMarket": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "55.3",
+  "value": 0.5527497194163862
+ },
+ "HTwentyHi": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+21.8}",
+  "value": 0.2183147634246411
+ },
+ "HTwentyLo": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+15.1}",
+  "value": 0.15083136413614748
+ },
+ "HTwentyOne": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+32.0}",
+  "value": 0.3202328966521107
+ },
+ "HTwentyOneAccAbsp": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "36.8",
+  "value": 0.36826783114992717
+ },
+ "HTwentyOneAccMarket": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "68.9",
+  "value": 0.6885007278020379
+ },
+ "HTwentyOneHi": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+37.4}",
+  "value": 0.3737373737373737
+ },
+ "HTwentyOneLo": {
+  "source": "results/h20_absp_mistral/summary.json",
+  "text": "\\ensuremath{+26.5}",
+  "value": 0.264919941775837
+ },
  "HalfAbsp": {
   "source": "results/phase5/qwen7b_p5/report_test/summary.json",
   "text": "0.842",
@@ -1521,18 +1571,18 @@
  },
  "ScoreAllRegistered": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "20",
-  "value": 20
+  "text": "22",
+  "value": 22
  },
  "ScoreSupported": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "12",
-  "value": 12
+  "text": "14",
+  "value": 14
  },
  "ScoreTotal": {
   "source": "results/pilot/qwen7b_confirm/summary.json",
-  "text": "17",
-  "value": 17
+  "text": "19",
+  "value": 19
  },
  "SemConstraintPrecision": {
   "source": "results/extractor/test2_v2.json",

@@ -259,3 +259,20 @@ Numbers below are pulled from the result files by script; each has a macro in `t
     - **Descriptive note:** with Mistral, the market's accuracy falls with budget (73.4 / 68.6 / 64.6%),
       as on DetectiveQA with Mistral, and Mistral is below Qwen overall. This is consistent with the "selector- and model-specific"
       budget note already in the draft.
+
+53. **28 Dec: registered H20 and H21, both SUPPORTED. The scorecard is now 14 of 19** (`\ScoreSupported`, `\ScoreTotal`; 14 of 22 with
+    H2, H3, H3b, `\ScoreAllRegistered`). This supersedes "12 of 17" and "12 of 20" everywhere (overview, abstract, V-G, Table VII,
+    conclusion).
+    - **What they tested:** market vs the **original ABSP** with a second-family decider (Mistral-Nemo 12B), same questions and budgets.
+      Plan `plans/H20_ABSP_MISTRAL.md`, tag `h20-registered` before any row; Holm over the two tests.
+    - **H20 (DetectiveQA, 594 q., both arms new):** +18.4 [+15.1, +21.8] points, p < 0.0001 (`\HTwenty`). Market 55.3% vs ABSP 36.9%.
+    - **H21 (InfiniteBench, 229 q.):** +32.0 [+26.5, +37.4] points, p < 0.0001 (`\HTwentyOne`). Market 68.9% vs ABSP 36.8%.
+      Disclose: H21's market arm is H19's rows (already read); only the ABSP arm is new. The plan states this in advance.
+    - **What changes in the paper:** Section V-C is no longer only post-hoc. Keep the Qwen comparison (+27.1 / +18.4) as the
+      post-hoc result, and add: "registered replications with a Mistral-Nemo decider confirmed the gain over original ABSP on both
+      novel benchmarks (H20, H21)". RQ2 becomes 5/5 (H4, H5, H8, H20, H21) plus Credit. Table VII: add a row "ABSP check (Mistral) |
+      H20, H21 | –"; total 14 / 5.
+    - **Limitation to state:** the bids are still Qwen 3B (second-family decider, not a fully second-family pipeline), and the
+      budgets keep 1.7–12.7% of a median novel, far below ABSP's 20–60% operating range (already in V-C).
+    - **Cost and protocol:** about USD 4.1 in total (cap USD 40 in the plan, enforced by the shutdown timer); no deviation from the plan.
+    - Also: line 279 "125 passing CPU tests" is now 128.

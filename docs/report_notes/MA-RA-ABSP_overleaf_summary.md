@@ -749,3 +749,8 @@ Same questions, 14B decider, prompt and budgets as studies 4 and 5; ABSP's publi
 ## Registered H19 (23 Dec): second-family decider on InfiniteBench, SUPPORTED
 
 Market − BM25 with Mistral-Nemo deciding, study 4's 229 questions and stored 3B bids: +6.7 [+2.6, +11.0] points, p = 0.0003 (market 68.9%, BM25 62.2%). Registered scorecard now 12 of 17. Report: `reports/h19_report.md`; row in `tab_results.tex`; macros `\HNineteen...`.
+
+
+## Registered H20/H21 (28 Dec): market vs original ABSP with a Mistral-Nemo decider, both SUPPORTED
+
+H20 DetectiveQA +18.4 [+15.1, +21.8]; H21 InfiniteBench +32.0 [+26.5, +37.4]; both p < 0.0001 (Holm). Scorecard now 14 of 19. Report `reports/h20_h21_report.md`; rows in `tab_results.tex`; macros `\HTwenty...`, `\HTwentyOne...`.

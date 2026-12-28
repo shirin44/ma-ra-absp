@@ -307,7 +307,8 @@ def h1_all_errors(N):
 
 STUDY_DATA = {"study 1": "Study 1 (QuALITY + policies)", "study 2": "Study 2 (QuALITY + policies)", "study 3": "Study 3 (QuALITY)",
               "study 4": "Study 4 (InfiniteBench novels)", "study 5": "Study 5 (DetectiveQA novels)",
-              "hybrid check": "Hybrid check (InfiniteBench)", "second-family check": "Second-family check (InfiniteBench)"}
+              "hybrid check": "Hybrid check (InfiniteBench)", "second-family check": "Second-family check (InfiniteBench)",
+              "ABSP second-family check": "ABSP check, Mistral decider (novels)"}
 
 
 def results_table(tests):
@@ -328,7 +329,7 @@ def results_table(tests):
 
 
 def scorecard(N, tests):
-    """Registered primary hypotheses: H1 (policy re-test) and H4-H19 (market studies, the hybrid check and the second-family check). Excluded and reported
+    """Registered primary hypotheses: H1 (policy re-test) and H4-H21 (market studies, the hybrid check and the two second-family checks). Excluded and reported
     separately: H2 / H3 / H3b (earlier methods, all not supported), the study 1 credit condition and M1-M3 (mechanism checks)."""
     src = "results/pilot/qwen7b_confirm/summary.json"
     p = R / "pilot/qwen7b_confirm/summary.json"
@@ -369,6 +370,16 @@ def mabsp(N):
         for k, nm in (("market_r", "Market"), ("bm25", "Bm")):
             N.add("HNineteenAcc" + nm, H["accuracy"][k]["pooled"] / 100, pc, src)
         tests.append(("H19", "sentence market $-$ BM25, Mistral-Nemo decider (second-family check)", d))
+    h20 = R / "h20_absp_mistral/summary.json"
+    if h20.exists():                      # registered H20/H21 (plans/H20_ABSP_MISTRAL.md); Holm over the two; values in points
+        H, src = json.load(open(h20)), "results/h20_absp_mistral/summary.json"
+        for key, h, nm, lab in (("detectiveqa", "H20", "HTwenty", "DetectiveQA"), ("infbench", "H21", "HTwentyOne", "InfiniteBench")):
+            T = H[key]
+            d = {k: T["test"][k] / 100 for k in ("est", "lo", "hi")} | {"supported": T["test"]["supported"]}
+            diff(N, nm, d, src)
+            for k, mn in (("market_r", "Market"), ("absp", "Absp")):
+                N.add(nm + "Acc" + mn, T["accuracy"][k]["pooled"] / 100, pc, src)
+            tests.append((h, f"sentence market $-$ original ABSP, {lab}, Mistral-Nemo decider (ABSP second-family check)", d))
     ab = R / "baseline_absp/summary.json"
     if ab.exists():                       # post-hoc baseline (not registered, not in the scorecard); summary values are in points
         A, src = json.load(open(ab)), "results/baseline_absp/summary.json"

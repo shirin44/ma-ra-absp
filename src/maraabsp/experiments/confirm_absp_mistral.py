@@ -133,7 +133,7 @@ def report(root=OUT, h19=H19, s4=S4, s5=S5, ba=BA):
     for n, title in (("detectiveqa", "DetectiveQA"), ("infbench", "InfiniteBench")):
         T, t = S[n], S[n]["test"]
         L += [f"## {title}: {T['n']} questions, {T['novels']} novels", "",
-              f"**{t['name']}: market − ABSP (pooled) = {f((t['est'], t['lo'], t['hi']))} points, one-sided p = {t['p']:.4f} -> "
+              f"**{t['name']}: market − ABSP (pooled) = {f((t['est'], t['lo'], t['hi']))} points, one-sided p {'< 0.0001' if t['p'] < 1e-4 else '= ' + format(t['p'], '.4f')} -> "
               f"{'SUPPORTED' if t['supported'] else 'NOT SUPPORTED'} (Holm)**", "",
               "| Method | 2000 words | 4000 words | 8000 words | Pooled |", "|---|---|---|---|---|"]
         for m in ("market_r", "absp"):

@@ -27,6 +27,9 @@ Hybrid check (InfiniteBench) & H18 & hybrid (market + reranker fill) $-$ dense r
 \midrule
 Second-family check (InfiniteBench) & H19 & sentence market $-$ BM25, Mistral-Nemo decider & \ensuremath{+6.7} [\ensuremath{+2.6}, \ensuremath{+11.0}] & supported \\
 \midrule
+ABSP check, Mistral decider (novels) & H20 & sentence market $-$ original ABSP, DetectiveQA, Mistral-Nemo decider & \ensuremath{+18.4} [\ensuremath{+15.1}, \ensuremath{+21.8}] & supported \\
+ & H21 & sentence market $-$ original ABSP, InfiniteBench, Mistral-Nemo decider & \ensuremath{+32.0} [\ensuremath{+26.5}, \ensuremath{+37.4}] & supported \\
+\midrule
 Study 5 (DetectiveQA novels) & M1 & sentence market $-$ 3B model as passage reranker & \ensuremath{-0.8} [\ensuremath{-3.3}, \ensuremath{+1.8}] & no reliable difference \\
  & M2 & sentence market $-$ chunk bids only & \ensuremath{-1.9} [\ensuremath{-4.3}, \ensuremath{+0.6}] & no reliable difference \\
  & M3 & sentence market $-$ market without the cap & \ensuremath{-1.1} [\ensuremath{-2.6}, \ensuremath{+0.4}] & no reliable difference \\
