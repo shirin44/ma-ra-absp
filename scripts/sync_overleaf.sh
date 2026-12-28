@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Rebuild the overleaf folder's figures/ and tables/ from the repo (../overleaf, or $OVERLEAF_DIR): both folders are emptied
-# first, so nothing stale survives; the summary .md files next to them are not touched. Run from the repo root after any new
-# result: bash scripts/sync_overleaf.sh   (add --regen to first regenerate every generated asset from the committed results;
-# the DetectiveQA example is made separately: python -m maraabsp.experiments.paper_study5 --example, which downloads the data)
-# The paper itself is written by the author in Overleaf; this repo only supplies the generated assets.
+# Stage generated assets for manual review. Never delete existing Overleaf files.
+# Usage: OVERLEAF_DIR=/path/to/staging bash scripts/sync_overleaf.sh [--regen]
+# The live report includes hand-edited TeX figures and tables; do not overwrite them blindly.
 set -euo pipefail
-DEST="${OVERLEAF_DIR:-../overleaf}"
+DEST="${OVERLEAF_DIR:-../overleaf-generated}"
 if [ "${1:-}" = --regen ]; then
   PY=.venv/bin/python
   export PYTHONPATH=src
@@ -17,7 +15,6 @@ if [ "${1:-}" = --regen ]; then
   $PY -m maraabsp.experiments.paper_study5 >/dev/null
 fi
 mkdir -p "$DEST/figures" "$DEST/tables"
-find "$DEST/figures" "$DEST/tables" -type f -delete
 FIGS=(                                        # only the figures the report needs, as PDF; the list is ../overleaf/FIGURES_AND_TABLES.md
   assets/figures/fig_market                   # method: the sentence market
   assets/figures/fig_h1_retest                # results, RQ1: compression errors and repair (H1 re-test)
@@ -44,7 +41,6 @@ TABS=(                                        # only the tables the report needs
 )
 for f in "${TABS[@]}"; do if [ -f "$f" ]; then cp "$f" "$DEST/tables/"; fi; done
 mkdir -p "$DEST/reports"                      # full generated text reports, for reading (not for LaTeX)
-find "$DEST/reports" -type f -delete
 cp results/mabsp_study5/report/REPORT.md "$DEST/reports/study5_report.md"
 if [ -f results/explore_rr/REPORT.md ]; then cp results/explore_rr/REPORT.md "$DEST/reports/explore_rr_report.md"; fi
 if [ -f results/explore_oracle/REPORT.md ]; then cp results/explore_oracle/REPORT.md "$DEST/reports/explore_oracle_report.md"; fi
@@ -57,8 +53,8 @@ if [ -f results/baseline_absp/REPORT.md ]; then cp results/baseline_absp/REPORT.
 if [ -f results/market_diagnostics/REPORT.md ]; then cp results/market_diagnostics/REPORT.md "$DEST/reports/market_diagnostics_report.md"; fi
 if [ -f results/paper5/example_s5.md ]; then cp results/paper5/example_s5.md "$DEST/reports/example_s5.md"; fi
 if [ -f assets/references_named.bib ]; then
-  cp assets/references_named.bib "$DEST/references.bib"
+  cp assets/references_named.bib "$DEST/references.generated.bib"
 else
-  cp assets/references.bib "$DEST/references.bib"
+  cp assets/references.bib "$DEST/references.generated.bib"
 fi
-echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
+echo "staged generated assets in $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"
