@@ -1,0 +1,23 @@
+{
+ "git": "5c68a7e61ddfb9f6f87f7c7b289680963e652f0b",
+ "start": "2026-12-28 02:23:58",
+ "device": "cuda",
+ "debug": false,
+ "items": {
+  "infbench": 229,
+  "detectiveqa": 594
+ },
+ "decider": "mistralai/Mistral-Nemo-Instruct-2407@04d8a90549d23fc6bd7f642064003592df51e9b3",
+ "budgets": [
+  2000,
+  4000,
+  8000
+ ],
+ "absp": "distilbert/distilgpt2, window 480, normalized (published) scoring; GpuABSP.plain",
+ "plan": "plans/H20_ABSP_MISTRAL.md (tag h20-registered)",
+ "end": "2026-12-28 03:47:52",
+ "rows": {
+  "detectiveqa": 594,
+  "infbench": 229
+ }
+}

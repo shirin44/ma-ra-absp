@@ -1,0 +1,877 @@
+start 2026-12-28T02:36:57Z  git 5c68a7e61ddfb9f6f87f7c7b289680963e652f0b  tag h20_absp_mistral  data h20_absp_mistral
+data/p6_test.jsonl: 219 instances, 7.9 MB
+   split {'p6test': 219}
+   label {'A': 80, 'D': 109, 'I': 30}
+   length {'words_2000': 72, 'words_2900': 74, 'words_1100': 73}
+   scenario {'A': 30, 'counterfactual': 99, 'A_exception': 30, 'D': 30, 'I': 30}
+   cf_kind {'None': 120, 'threshold': 52, 'authorization': 24, 'exception': 19, 'negation': 4}
+   context words min/median/max 1101 2008 2917
+data/p6_cal.jsonl: 60 instances, 2.1 MB
+   split {'p6cal': 60}
+   label {'A': 30, 'D': 15, 'I': 15}
+   length {'words_2000': 20, 'words_2900': 20, 'words_1100': 20}
+   scenario {'A_exception': 15, 'D': 15, 'A': 15, 'I': 15}
+   cf_kind {'None': 60}
+   context words min/median/max 1100 2006 2918
+data/p6_dev.jsonl: 12 instances, 0.4 MB
+   split {'p6dev': 12}
+   label {'I': 3, 'A': 6, 'D': 3}
+   length {'words_2000': 4, 'words_1100': 4, 'words_2900': 4}
+   scenario {'I': 3, 'A_exception': 3, 'A': 3, 'D': 3}
+   cf_kind {'None': 12}
+   context words min/median/max 1106 2011 2916
+data/x1_long.jsonl: 274 instances, 9.8 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'words_2900': 91, 'words_2000': 91, 'words_1100': 92}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 1100 2011 2922
+data/x1_short.jsonl: 274 instances, 1.5 MB
+   split {'x1': 274}
+   label {'A': 99, 'D': 139, 'I': 36}
+   length {'short_control': 274}
+   scenario {'A': 36, 'counterfactual': 130, 'I': 36, 'D': 36, 'A_exception': 36}
+   cf_kind {'None': 144, 'threshold': 68, 'authorization': 39, 'exception': 18, 'negation': 5}
+   context words min/median/max 185 219 251
+data/x3_new.jsonl: 358 instances, 2.0 MB
+   split {'x3': 358}
+   label {'A': 129, 'D': 181, 'I': 48}
+   length {'long': 115, 'short': 123, 'medium': 120}
+   scenario {'A_exception': 48, 'counterfactual': 166, 'D': 48, 'I': 48, 'A': 48}
+   cf_kind {'None': 192, 'exception': 33, 'authorization': 45, 'threshold': 81, 'negation': 7}
+   context words min/median/max 85 209 390
+data/x4_test.jsonl: 353 instances, 2.0 MB
+   split {'x4': 353}
+   label {'I': 48, 'A': 129, 'D': 176}
+   length {'long': 117, 'short': 118, 'medium': 118}
+   scenario {'I': 48, 'counterfactual': 161, 'A': 48, 'A_exception': 48, 'D': 48}
+   cf_kind {'None': 192, 'authorization': 34, 'threshold': 89, 'exception': 31, 'negation': 7}
+   context words min/median/max 79 210 391
+data/h3b_test.jsonl: 405 instances, 2.4 MB
+   split {'test': 405}
+   label {'A': 144, 'D': 207, 'I': 54}
+   length {'medium': 135, 'long': 136, 'short': 134}
+   scenario {'A_exception': 54, 'counterfactual': 189, 'A': 54, 'I': 54, 'D': 54}
+   cf_kind {'None': 216, 'authorization': 59, 'threshold': 85, 'exception': 39, 'negation': 6}
+   context words min/median/max 93 220 419
+data/mab_policy.jsonl: 266 instances, 9.5 MB
+   split {'mab': 266}
+   label {'D': 139, 'A': 91, 'I': 36}
+   length {'words_1100': 89, 'words_2000': 87, 'words_2900': 90}
+   scenario {'D': 36, 'counterfactual': 122, 'I': 36, 'A_exception': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 52, 'exception': 29, 'negation': 4, 'authorization': 37}
+   context words min/median/max 1100 2008 2921
+data/mab_policy2.jsonl: 269 instances, 9.7 MB
+   split {'mab2': 269}
+   label {'A': 96, 'D': 137, 'I': 36}
+   length {'words_2000': 92, 'words_2900': 89, 'words_1100': 88}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'exception': 19, 'negation': 5, 'threshold': 66}
+   context words min/median/max 1100 2009 2920
+data/mab_policy3.jsonl: 269 instances, 9.7 MB
+   split {'mab3': 269}
+   label {'A': 95, 'D': 138, 'I': 36}
+   length {'words_2900': 93, 'words_2000': 86, 'words_1100': 90}
+   scenario {'A': 36, 'counterfactual': 125, 'A_exception': 36, 'D': 36, 'I': 36}
+   cf_kind {'None': 144, 'authorization': 35, 'threshold': 64, 'exception': 22, 'negation': 4}
+   context words min/median/max 1100 2006 2920
+data/p5_train.jsonl: 404 instances, 2.4 MB
+   split {'train': 404}
+   label {'A': 145, 'D': 205, 'I': 54}
+   length {'medium': 138, 'long': 131, 'short': 135}
+   scenario {'A': 54, 'counterfactual': 188, 'I': 54, 'D': 54, 'A_exception': 54}
+   cf_kind {'None': 216, 'threshold': 91, 'exception': 41, 'authorization': 53, 'negation': 3}
+   context words min/median/max 94 240 474
+data/p5_dev.jsonl: 137 instances, 0.8 MB
+   split {'dev': 137}
+   label {'A': 50, 'D': 69, 'I': 18}
+   length {'long': 42, 'medium': 47, 'short': 48}
+   scenario {'A': 18, 'counterfactual': 65, 'D': 18, 'I': 18, 'A_exception': 18}
+   cf_kind {'None': 72, 'authorization': 17, 'exception': 7, 'threshold': 39, 'negation': 2}
+   context words min/median/max 98 233 466
+data/p5_cal.jsonl: 266 instances, 1.6 MB
+   split {'calibration': 266}
+   label {'D': 136, 'A': 94, 'I': 36}
+   length {'medium': 89, 'short': 90, 'long': 87}
+   scenario {'D': 36, 'A_exception': 36, 'counterfactual': 122, 'I': 36, 'A': 36}
+   cf_kind {'None': 144, 'threshold': 63, 'exception': 20, 'authorization': 33, 'negation': 6}
+   context words min/median/max 91 234 477
+data/p5_test.jsonl: 404 instances, 2.4 MB
+   split {'test': 404}
+   label {'D': 206, 'A': 144, 'I': 54}
+   length {'medium': 137, 'long': 131, 'short': 136}
+   scenario {'D': 54, 'counterfactual': 188, 'I': 54, 'A_exception': 54, 'A': 54}
+   cf_kind {'None': 216, 'authorization': 54, 'exception': 39, 'threshold': 89, 'negation': 6}
+   context words min/median/max 95 219 412
+data/pilot.jsonl: 50 instances, 0.3 MB
+   split {'train': 39, 'dev': 11}
+   label {'A': 16, 'D': 25, 'I': 9}
+   length {'short': 21, 'medium': 15, 'long': 14}
+   scenario {'A': 5, 'counterfactual': 22, 'D': 9, 'A_exception': 5, 'I': 9}
+   cf_kind {'None': 28, 'threshold': 13, 'exception': 5, 'authorization': 4}
+   context words min/median/max 92 242 465
+data/main.jsonl: 1200 instances, 7.2 MB
+   split {'train': 450, 'dev': 163, 'calibration': 136, 'test': 451}
+   label {'A': 374, 'D': 619, 'I': 207}
+   length {'short': 412, 'medium': 407, 'long': 381}
+   scenario {'A': 125, 'counterfactual': 537, 'D': 248, 'A_exception': 83, 'I': 207}
+   cf_kind {'None': 663, 'threshold': 272, 'exception': 68, 'authorization': 160, 'negation': 37}
+   context words min/median/max 87 239 475
+data/confirm.jsonl: 300 instances, 1.9 MB
+   split {'dev': 163, 'train': 137}
+   label {'I': 66, 'D': 149, 'A': 85}
+   length {'short': 91, 'medium': 106, 'long': 103}
+   scenario {'I': 66, 'counterfactual': 140, 'A': 53, 'D': 29, 'A_exception': 12}
+   cf_kind {'None': 160, 'authorization': 36, 'threshold': 90, 'exception': 13, 'negation': 1}
+   context words min/median/max 92 254 475
+data/extractor_dev.jsonl: 300 instances, 1.7 MB
+   split {'train': 230, 'dev': 70}
+   label {'A': 89, 'D': 155, 'I': 56}
+   length {'short': 102, 'medium': 101, 'long': 97}
+   scenario {'A': 28, 'counterfactual': 133, 'D': 55, 'A_exception': 28, 'I': 56}
+   cf_kind {'None': 167, 'threshold': 65, 'negation': 8, 'exception': 18, 'authorization': 42}
+   context words min/median/max 98 225 426
+data/extractor_test.jsonl: 300 instances, 1.7 MB
+   split {'test': 300}
+   label {'A': 106, 'D': 158, 'I': 36}
+   length {'short': 105, 'medium': 99, 'long': 96}
+   scenario {'A': 37, 'counterfactual': 136, 'D': 55, 'A_exception': 36, 'I': 36}
+   cf_kind {'None': 164, 'threshold': 71, 'exception': 23, 'authorization': 38, 'negation': 4}
+   context words min/median/max 85 215 420
+........................................................................ [ 56%]
+........................................................                 [100%]
+128 passed, 1 deselected in 53.53s
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:55,  1.43it/s]Loading weights:  12%|█▏        | 40/339 [00:00<00:04, 63.10it/s]Loading weights:  17%|█▋        | 57/339 [00:00<00:03, 82.33it/s]Loading weights:  22%|██▏       | 76/339 [00:01<00:02, 102.75it/s]Loading weights:  27%|██▋       | 93/339 [00:01<00:02, 110.96it/s]Loading weights:  32%|███▏      | 109/339 [00:01<00:01, 121.76it/s]Loading weights:  37%|███▋      | 125/339 [00:01<00:01, 120.02it/s]Loading weights:  41%|████▏     | 140/339 [00:01<00:01, 120.77it/s]Loading weights:  45%|████▌     | 154/339 [00:01<00:01, 121.25it/s]Loading weights:  51%|█████     | 172/339 [00:01<00:01, 126.73it/s]Loading weights:  55%|█████▍    | 186/339 [00:01<00:01, 121.08it/s]Loading weights:  61%|██████▏   | 208/339 [00:02<00:00, 134.71it/s]Loading weights:  65%|██████▌   | 222/339 [00:02<00:00, 126.70it/s]Loading weights:  69%|██████▉   | 235/339 [00:02<00:00, 127.32it/s]Loading weights:  76%|███████▌  | 256/339 [00:02<00:00, 127.68it/s]Loading weights:  80%|███████▉  | 270/339 [00:02<00:00, 130.46it/s]Loading weights:  86%|████████▌ | 292/339 [00:02<00:00, 137.04it/s]Loading weights:  90%|█████████ | 306/339 [00:02<00:00, 126.61it/s]Loading weights:  97%|█████████▋| 328/339 [00:02<00:00, 137.28it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 114.11it/s]
+model Qwen/Qwen2.5-7B-Instruct device cuda dtype torch.float16 first tokens [9654, 30902, 51378]
+pilot-00001a y = A p(T=1) = {'A': 0.999, 'D': 0.0, 'I': 0.0} label mass 1.0 tokens 308 0.30s
+pilot-00001b y = D p(T=1) = {'A': 0.001, 'D': 0.998, 'I': 0.001} label mass 1.0 tokens 308 0.04s
+pilot-00002a y = D p(T=1) = {'A': 0.0, 'D': 0.99, 'I': 0.01} label mass 1.0 tokens 267 0.04s
+SMOKE OK
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   1%|          | 2/363 [00:00<00:30, 11.73it/s]Loading weights:   6%|▋         | 23/363 [00:00<00:03, 99.55it/s]Loading weights:  13%|█▎        | 46/363 [00:00<00:02, 149.57it/s]Loading weights:  19%|█▊        | 68/363 [00:00<00:01, 170.96it/s]Loading weights:  25%|██▌       | 91/363 [00:00<00:01, 189.16it/s]Loading weights:  31%|███       | 113/363 [00:00<00:01, 195.77it/s]Loading weights:  37%|███▋      | 136/363 [00:00<00:01, 205.52it/s]Loading weights:  44%|████▎     | 158/363 [00:00<00:00, 206.05it/s]Loading weights:  50%|████▉     | 181/363 [00:00<00:00, 212.55it/s]Loading weights:  56%|█████▌    | 203/363 [00:01<00:00, 210.83it/s]Loading weights:  62%|██████▏   | 226/363 [00:01<00:00, 215.83it/s]Loading weights:  68%|██████▊   | 248/363 [00:01<00:00, 213.18it/s]Loading weights:  75%|███████▍  | 271/363 [00:01<00:00, 216.75it/s]Loading weights:  81%|████████  | 293/363 [00:01<00:00, 214.38it/s]Loading weights:  87%|████████▋ | 316/363 [00:01<00:00, 218.17it/s]Loading weights:  93%|█████████▎| 338/363 [00:01<00:00, 214.80it/s]Loading weights:  99%|█████████▉| 361/363 [00:01<00:00, 218.67it/s]Loading weights: 100%|██████████| 363/363 [00:01<00:00, 198.40it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 6833.90it/s]
+02:38:20 detectiveqa 101/594
+02:38:26 detectiveqa 102/594
+02:38:32 detectiveqa 103/594
+02:38:38 detectiveqa 104/594
+02:38:46 detectiveqa 105/594
+02:38:52 detectiveqa 106/594
+02:38:58 detectiveqa 107/594
+02:39:05 detectiveqa 108/594
+02:39:11 detectiveqa 109/594
+02:39:17 detectiveqa 110/594
+02:39:25 detectiveqa 111/594
+02:39:31 detectiveqa 112/594
+02:39:38 detectiveqa 113/594
+02:39:44 detectiveqa 114/594
+02:39:50 detectiveqa 115/594
+02:39:57 detectiveqa 116/594
+02:40:03 detectiveqa 117/594
+02:40:09 detectiveqa 118/594
+02:40:15 detectiveqa 119/594
+02:40:21 detectiveqa 120/594
+02:40:27 detectiveqa 121/594
+02:40:34 detectiveqa 122/594
+02:40:40 detectiveqa 123/594
+02:40:48 detectiveqa 124/594
+02:40:54 detectiveqa 125/594
+02:41:00 detectiveqa 126/594
+02:41:07 detectiveqa 127/594
+02:41:13 detectiveqa 128/594
+02:41:20 detectiveqa 129/594
+02:41:26 detectiveqa 130/594
+02:41:33 detectiveqa 131/594
+02:41:39 detectiveqa 132/594
+02:41:46 detectiveqa 133/594
+02:41:53 detectiveqa 134/594
+02:41:59 detectiveqa 135/594
+02:42:07 detectiveqa 136/594
+02:42:14 detectiveqa 137/594
+02:42:20 detectiveqa 138/594
+02:42:26 detectiveqa 139/594
+02:42:33 detectiveqa 140/594
+02:42:39 detectiveqa 141/594
+02:42:46 detectiveqa 142/594
+02:42:52 detectiveqa 143/594
+02:42:59 detectiveqa 144/594
+02:43:05 detectiveqa 145/594
+02:43:12 detectiveqa 146/594
+02:43:18 detectiveqa 147/594
+02:43:26 detectiveqa 148/594
+02:43:32 detectiveqa 149/594
+02:43:38 detectiveqa 150/594
+02:43:44 detectiveqa 151/594
+02:43:50 detectiveqa 152/594
+02:43:56 detectiveqa 153/594
+02:44:02 detectiveqa 154/594
+02:44:08 detectiveqa 155/594
+02:44:16 detectiveqa 156/594
+02:44:22 detectiveqa 157/594
+02:44:27 detectiveqa 158/594
+02:44:33 detectiveqa 159/594
+02:44:39 detectiveqa 160/594
+02:44:45 detectiveqa 161/594
+02:44:51 detectiveqa 162/594
+02:44:57 detectiveqa 163/594
+02:45:02 detectiveqa 164/594
+02:45:08 detectiveqa 165/594
+02:45:14 detectiveqa 166/594
+02:45:20 detectiveqa 167/594
+02:45:29 detectiveqa 168/594
+02:45:35 detectiveqa 169/594
+02:45:42 detectiveqa 170/594
+02:45:48 detectiveqa 171/594
+02:45:55 detectiveqa 172/594
+02:46:02 detectiveqa 173/594
+02:46:10 detectiveqa 174/594
+02:46:16 detectiveqa 175/594
+02:46:22 detectiveqa 176/594
+02:46:29 detectiveqa 177/594
+02:46:35 detectiveqa 178/594
+02:46:41 detectiveqa 179/594
+02:46:49 detectiveqa 180/594
+02:46:55 detectiveqa 181/594
+02:47:01 detectiveqa 182/594
+02:47:06 detectiveqa 183/594
+02:47:12 detectiveqa 184/594
+02:47:18 detectiveqa 185/594
+02:47:24 detectiveqa 186/594
+02:47:30 detectiveqa 187/594
+02:47:39 detectiveqa 188/594
+02:47:45 detectiveqa 189/594
+02:47:52 detectiveqa 190/594
+02:47:58 detectiveqa 191/594
+02:48:04 detectiveqa 192/594
+02:48:11 detectiveqa 193/594
+02:48:17 detectiveqa 194/594
+02:48:24 detectiveqa 195/594
+02:48:30 detectiveqa 196/594
+02:48:37 detectiveqa 197/594
+02:48:44 detectiveqa 198/594
+02:48:50 detectiveqa 199/594
+02:48:59 detectiveqa 200/594
+02:49:05 detectiveqa 201/594
+02:49:11 detectiveqa 202/594
+02:49:18 detectiveqa 203/594
+02:49:24 detectiveqa 204/594
+02:49:30 detectiveqa 205/594
+02:49:36 detectiveqa 206/594
+02:49:43 detectiveqa 207/594
+02:49:49 detectiveqa 208/594
+02:49:55 detectiveqa 209/594
+02:50:01 detectiveqa 210/594
+02:50:08 detectiveqa 211/594
+02:50:14 detectiveqa 212/594
+02:50:23 detectiveqa 213/594
+02:50:29 detectiveqa 214/594
+02:50:36 detectiveqa 215/594
+02:50:42 detectiveqa 216/594
+02:50:49 detectiveqa 217/594
+02:50:55 detectiveqa 218/594
+02:51:01 detectiveqa 219/594
+02:51:08 detectiveqa 220/594
+02:51:14 detectiveqa 221/594
+02:51:21 detectiveqa 222/594
+02:51:27 detectiveqa 223/594
+02:51:33 detectiveqa 224/594
+02:51:40 detectiveqa 225/594
+02:51:46 detectiveqa 226/594
+02:51:53 detectiveqa 227/594
+02:51:59 detectiveqa 228/594
+02:52:06 detectiveqa 229/594
+02:52:13 detectiveqa 230/594
+02:52:19 detectiveqa 231/594
+02:52:26 detectiveqa 232/594
+02:52:32 detectiveqa 233/594
+02:52:38 detectiveqa 234/594
+02:52:46 detectiveqa 235/594
+02:52:52 detectiveqa 236/594
+02:52:58 detectiveqa 237/594
+02:53:04 detectiveqa 238/594
+02:53:11 detectiveqa 239/594
+02:53:17 detectiveqa 240/594
+02:53:23 detectiveqa 241/594
+02:53:29 detectiveqa 242/594
+02:53:36 detectiveqa 243/594
+02:53:42 detectiveqa 244/594
+02:53:49 detectiveqa 245/594
+02:53:56 detectiveqa 246/594
+02:54:02 detectiveqa 247/594
+02:54:08 detectiveqa 248/594
+02:54:17 detectiveqa 249/594
+02:54:23 detectiveqa 250/594
+02:54:30 detectiveqa 251/594
+02:54:37 detectiveqa 252/594
+02:54:43 detectiveqa 253/594
+02:54:49 detectiveqa 254/594
+02:54:56 detectiveqa 255/594
+02:55:02 detectiveqa 256/594
+02:55:09 detectiveqa 257/594
+02:55:16 detectiveqa 258/594
+02:55:22 detectiveqa 259/594
+02:55:29 detectiveqa 260/594
+02:55:35 detectiveqa 261/594
+02:55:42 detectiveqa 262/594
+02:55:50 detectiveqa 263/594
+02:55:57 detectiveqa 264/594
+02:56:03 detectiveqa 265/594
+02:56:10 detectiveqa 266/594
+02:56:16 detectiveqa 267/594
+02:56:23 detectiveqa 268/594
+02:56:29 detectiveqa 269/594
+02:56:36 detectiveqa 270/594
+02:56:43 detectiveqa 271/594
+02:56:49 detectiveqa 272/594
+02:56:56 detectiveqa 273/594
+02:57:03 detectiveqa 274/594
+02:57:11 detectiveqa 275/594
+02:57:18 detectiveqa 276/594
+02:57:24 detectiveqa 277/594
+02:57:30 detectiveqa 278/594
+02:57:37 detectiveqa 279/594
+02:57:43 detectiveqa 280/594
+02:57:49 detectiveqa 281/594
+02:57:55 detectiveqa 282/594
+02:58:02 detectiveqa 283/594
+02:58:08 detectiveqa 284/594
+02:58:14 detectiveqa 285/594
+02:58:23 detectiveqa 286/594
+02:58:29 detectiveqa 287/594
+02:58:36 detectiveqa 288/594
+02:58:42 detectiveqa 289/594
+02:58:48 detectiveqa 290/594
+02:58:55 detectiveqa 291/594
+02:59:01 detectiveqa 292/594
+02:59:07 detectiveqa 293/594
+02:59:15 detectiveqa 294/594
+02:59:21 detectiveqa 295/594
+02:59:27 detectiveqa 296/594
+02:59:34 detectiveqa 297/594
+02:59:40 detectiveqa 298/594
+02:59:46 detectiveqa 299/594
+02:59:52 detectiveqa 300/594
+02:59:58 detectiveqa 301/594
+03:00:05 detectiveqa 302/594
+03:00:12 detectiveqa 303/594
+03:00:19 detectiveqa 304/594
+03:00:25 detectiveqa 305/594
+03:00:31 detectiveqa 306/594
+03:00:37 detectiveqa 307/594
+03:00:43 detectiveqa 308/594
+03:00:50 detectiveqa 309/594
+03:00:56 detectiveqa 310/594
+03:01:02 detectiveqa 311/594
+03:01:08 detectiveqa 312/594
+03:01:14 detectiveqa 313/594
+03:01:20 detectiveqa 314/594
+03:01:26 detectiveqa 315/594
+03:01:35 detectiveqa 316/594
+03:01:42 detectiveqa 317/594
+03:01:48 detectiveqa 318/594
+03:01:55 detectiveqa 319/594
+03:02:02 detectiveqa 320/594
+03:02:09 detectiveqa 321/594
+03:02:15 detectiveqa 322/594
+03:02:22 detectiveqa 323/594
+03:02:29 detectiveqa 324/594
+03:02:35 detectiveqa 325/594
+03:02:42 detectiveqa 326/594
+03:02:49 detectiveqa 327/594
+03:02:55 detectiveqa 328/594
+03:03:02 detectiveqa 329/594
+03:03:09 detectiveqa 330/594
+03:03:15 detectiveqa 331/594
+03:03:23 detectiveqa 332/594
+03:03:29 detectiveqa 333/594
+03:03:36 detectiveqa 334/594
+03:03:42 detectiveqa 335/594
+03:03:48 detectiveqa 336/594
+03:03:53 detectiveqa 337/594
+03:03:59 detectiveqa 338/594
+03:04:07 detectiveqa 339/594
+03:04:13 detectiveqa 340/594
+03:04:19 detectiveqa 341/594
+03:04:25 detectiveqa 342/594
+03:04:32 detectiveqa 343/594
+03:04:38 detectiveqa 344/594
+03:04:44 detectiveqa 345/594
+03:04:51 detectiveqa 346/594
+03:04:57 detectiveqa 347/594
+03:05:03 detectiveqa 348/594
+03:05:09 detectiveqa 349/594
+03:05:16 detectiveqa 350/594
+03:05:22 detectiveqa 351/594
+03:05:29 detectiveqa 352/594
+03:05:35 detectiveqa 353/594
+03:05:42 detectiveqa 354/594
+03:05:48 detectiveqa 355/594
+03:05:55 detectiveqa 356/594
+03:06:02 detectiveqa 357/594
+03:06:08 detectiveqa 358/594
+03:06:15 detectiveqa 359/594
+03:06:21 detectiveqa 360/594
+03:06:27 detectiveqa 361/594
+03:06:33 detectiveqa 362/594
+03:06:39 detectiveqa 363/594
+03:06:45 detectiveqa 364/594
+03:06:51 detectiveqa 365/594
+03:06:58 detectiveqa 366/594
+03:07:04 detectiveqa 367/594
+03:07:10 detectiveqa 368/594
+03:07:16 detectiveqa 369/594
+03:07:22 detectiveqa 370/594
+03:07:28 detectiveqa 371/594
+03:07:34 detectiveqa 372/594
+03:07:41 detectiveqa 373/594
+03:07:47 detectiveqa 374/594
+03:07:53 detectiveqa 375/594
+03:07:59 detectiveqa 376/594
+03:08:07 detectiveqa 377/594
+03:08:14 detectiveqa 378/594
+03:08:20 detectiveqa 379/594
+03:08:26 detectiveqa 380/594
+03:08:32 detectiveqa 381/594
+03:08:39 detectiveqa 382/594
+03:08:45 detectiveqa 383/594
+03:08:52 detectiveqa 384/594
+03:08:58 detectiveqa 385/594
+03:09:05 detectiveqa 386/594
+03:09:11 detectiveqa 387/594
+03:09:18 detectiveqa 388/594
+03:09:24 detectiveqa 389/594
+03:09:31 detectiveqa 390/594
+03:09:37 detectiveqa 391/594
+03:09:46 detectiveqa 392/594
+03:09:52 detectiveqa 393/594
+03:09:58 detectiveqa 394/594
+03:10:04 detectiveqa 395/594
+03:10:10 detectiveqa 396/594
+03:10:16 detectiveqa 397/594
+03:10:22 detectiveqa 398/594
+03:10:29 detectiveqa 399/594
+03:10:35 detectiveqa 400/594
+03:10:41 detectiveqa 401/594
+03:10:47 detectiveqa 402/594
+03:10:53 detectiveqa 403/594
+03:11:01 detectiveqa 404/594
+03:11:07 detectiveqa 405/594
+03:11:14 detectiveqa 406/594
+03:11:20 detectiveqa 407/594
+03:11:26 detectiveqa 408/594
+03:11:33 detectiveqa 409/594
+03:11:39 detectiveqa 410/594
+03:11:46 detectiveqa 411/594
+03:11:52 detectiveqa 412/594
+03:11:59 detectiveqa 413/594
+03:12:05 detectiveqa 414/594
+03:12:11 detectiveqa 415/594
+03:12:17 detectiveqa 416/594
+03:12:26 detectiveqa 417/594
+03:12:32 detectiveqa 418/594
+03:12:38 detectiveqa 419/594
+03:12:44 detectiveqa 420/594
+03:12:50 detectiveqa 421/594
+03:12:56 detectiveqa 422/594
+03:13:03 detectiveqa 423/594
+03:13:08 detectiveqa 424/594
+03:13:17 detectiveqa 425/594
+03:13:23 detectiveqa 426/594
+03:13:29 detectiveqa 427/594
+03:13:35 detectiveqa 428/594
+03:13:41 detectiveqa 429/594
+03:13:47 detectiveqa 430/594
+03:13:53 detectiveqa 431/594
+03:14:00 detectiveqa 432/594
+03:14:06 detectiveqa 433/594
+03:14:12 detectiveqa 434/594
+03:14:19 detectiveqa 435/594
+03:14:25 detectiveqa 436/594
+03:14:35 detectiveqa 437/594
+03:14:42 detectiveqa 438/594
+03:14:48 detectiveqa 439/594
+03:14:55 detectiveqa 440/594
+03:15:01 detectiveqa 441/594
+03:15:08 detectiveqa 442/594
+03:15:14 detectiveqa 443/594
+03:15:20 detectiveqa 444/594
+03:15:26 detectiveqa 445/594
+03:15:36 detectiveqa 446/594
+03:15:42 detectiveqa 447/594
+03:15:49 detectiveqa 448/594
+03:15:55 detectiveqa 449/594
+03:16:02 detectiveqa 450/594
+03:16:09 detectiveqa 451/594
+03:16:16 detectiveqa 452/594
+03:16:22 detectiveqa 453/594
+03:16:29 detectiveqa 454/594
+03:16:35 detectiveqa 455/594
+03:16:41 detectiveqa 456/594
+03:16:48 detectiveqa 457/594
+03:16:54 detectiveqa 458/594
+03:17:04 detectiveqa 459/594
+03:17:10 detectiveqa 460/594
+03:17:16 detectiveqa 461/594
+03:17:22 detectiveqa 462/594
+03:17:29 detectiveqa 463/594
+03:17:35 detectiveqa 464/594
+03:17:41 detectiveqa 465/594
+03:17:47 detectiveqa 466/594
+03:17:57 detectiveqa 467/594
+03:18:03 detectiveqa 468/594
+03:18:10 detectiveqa 469/594
+03:18:16 detectiveqa 470/594
+03:18:23 detectiveqa 471/594
+03:18:29 detectiveqa 472/594
+03:18:36 detectiveqa 473/594
+03:18:44 detectiveqa 474/594
+03:18:50 detectiveqa 475/594
+03:18:56 detectiveqa 476/594
+03:19:02 detectiveqa 477/594
+03:19:09 detectiveqa 478/594
+03:19:15 detectiveqa 479/594
+03:19:21 detectiveqa 480/594
+03:19:28 detectiveqa 481/594
+03:19:34 detectiveqa 482/594
+03:19:43 detectiveqa 483/594
+03:19:49 detectiveqa 484/594
+03:19:55 detectiveqa 485/594
+03:20:02 detectiveqa 486/594
+03:20:08 detectiveqa 487/594
+03:20:14 detectiveqa 488/594
+03:20:21 detectiveqa 489/594
+03:20:27 detectiveqa 490/594
+03:20:33 detectiveqa 491/594
+03:20:42 detectiveqa 492/594
+03:20:49 detectiveqa 493/594
+03:20:55 detectiveqa 494/594
+03:21:01 detectiveqa 495/594
+03:21:07 detectiveqa 496/594
+03:21:13 detectiveqa 497/594
+03:21:21 detectiveqa 498/594
+03:21:27 detectiveqa 499/594
+03:21:33 detectiveqa 500/594
+03:21:39 detectiveqa 501/594
+03:21:45 detectiveqa 502/594
+03:21:51 detectiveqa 503/594
+03:21:57 detectiveqa 504/594
+03:22:04 detectiveqa 505/594
+03:22:12 detectiveqa 506/594
+03:22:18 detectiveqa 507/594
+03:22:24 detectiveqa 508/594
+03:22:30 detectiveqa 509/594
+03:22:36 detectiveqa 510/594
+03:22:42 detectiveqa 511/594
+03:22:48 detectiveqa 512/594
+03:22:57 detectiveqa 513/594
+03:23:04 detectiveqa 514/594
+03:23:10 detectiveqa 515/594
+03:23:16 detectiveqa 516/594
+03:23:22 detectiveqa 517/594
+03:23:29 detectiveqa 518/594
+03:23:35 detectiveqa 519/594
+03:23:41 detectiveqa 520/594
+03:23:48 detectiveqa 521/594
+03:23:54 detectiveqa 522/594
+03:24:03 detectiveqa 523/594
+03:24:09 detectiveqa 524/594
+03:24:16 detectiveqa 525/594
+03:24:22 detectiveqa 526/594
+03:24:29 detectiveqa 527/594
+03:24:36 detectiveqa 528/594
+03:24:42 detectiveqa 529/594
+03:24:48 detectiveqa 530/594
+03:24:55 detectiveqa 531/594
+03:25:01 detectiveqa 532/594
+03:25:07 detectiveqa 533/594
+03:25:16 detectiveqa 534/594
+03:25:22 detectiveqa 535/594
+03:25:30 detectiveqa 536/594
+03:25:36 detectiveqa 537/594
+03:25:42 detectiveqa 538/594
+03:25:48 detectiveqa 539/594
+03:25:56 detectiveqa 540/594
+03:26:02 detectiveqa 541/594
+03:26:07 detectiveqa 542/594
+03:26:13 detectiveqa 543/594
+03:26:19 detectiveqa 544/594
+03:26:24 detectiveqa 545/594
+03:26:30 detectiveqa 546/594
+03:26:36 detectiveqa 547/594
+03:26:41 detectiveqa 548/594
+03:26:52 detectiveqa 549/594
+03:26:58 detectiveqa 550/594
+03:27:04 detectiveqa 551/594
+03:27:11 detectiveqa 552/594
+03:27:17 detectiveqa 553/594
+03:27:23 detectiveqa 554/594
+03:27:30 detectiveqa 555/594
+03:27:36 detectiveqa 556/594
+03:27:42 detectiveqa 557/594
+03:27:50 detectiveqa 558/594
+03:27:57 detectiveqa 559/594
+03:28:03 detectiveqa 560/594
+03:28:09 detectiveqa 561/594
+03:28:16 detectiveqa 562/594
+03:28:23 detectiveqa 563/594
+03:28:29 detectiveqa 564/594
+03:28:39 detectiveqa 565/594
+03:28:46 detectiveqa 566/594
+03:28:52 detectiveqa 567/594
+03:28:59 detectiveqa 568/594
+03:29:05 detectiveqa 569/594
+03:29:11 detectiveqa 570/594
+03:29:19 detectiveqa 571/594
+03:29:25 detectiveqa 572/594
+03:29:31 detectiveqa 573/594
+03:29:37 detectiveqa 574/594
+03:29:43 detectiveqa 575/594
+03:29:49 detectiveqa 576/594
+03:29:57 detectiveqa 577/594
+03:30:03 detectiveqa 578/594
+03:30:09 detectiveqa 579/594
+03:30:15 detectiveqa 580/594
+03:30:20 detectiveqa 581/594
+03:30:26 detectiveqa 582/594
+03:30:32 detectiveqa 583/594
+03:30:40 detectiveqa 584/594
+03:30:46 detectiveqa 585/594
+03:30:53 detectiveqa 586/594
+03:30:59 detectiveqa 587/594
+03:31:05 detectiveqa 588/594
+03:31:13 detectiveqa 589/594
+03:31:19 detectiveqa 590/594
+03:31:25 detectiveqa 591/594
+03:31:31 detectiveqa 592/594
+03:31:37 detectiveqa 593/594
+03:31:43 detectiveqa 594/594
+03:31:51 infbench 1/229
+03:31:54 infbench 2/229
+03:31:57 infbench 3/229
+03:32:00 infbench 4/229
+03:32:06 infbench 5/229
+03:32:09 infbench 6/229
+03:32:12 infbench 7/229
+03:32:15 infbench 8/229
+03:32:20 infbench 9/229
+03:32:23 infbench 10/229
+03:32:26 infbench 11/229
+03:32:29 infbench 12/229
+03:32:34 infbench 13/229
+03:32:37 infbench 14/229
+03:32:40 infbench 15/229
+03:32:43 infbench 16/229
+03:32:49 infbench 17/229
+03:32:52 infbench 18/229
+03:32:55 infbench 19/229
+03:32:58 infbench 20/229
+03:33:03 infbench 21/229
+03:33:05 infbench 22/229
+03:33:08 infbench 23/229
+03:33:11 infbench 24/229
+03:33:21 infbench 25/229
+03:33:24 infbench 26/229
+03:33:28 infbench 27/229
+03:33:31 infbench 28/229
+03:33:40 infbench 29/229
+03:33:43 infbench 30/229
+03:33:46 infbench 31/229
+03:33:49 infbench 32/229
+03:34:01 infbench 33/229
+03:34:04 infbench 34/229
+03:34:07 infbench 35/229
+03:34:10 infbench 36/229
+03:34:18 infbench 37/229
+03:34:21 infbench 38/229
+03:34:24 infbench 39/229
+03:34:27 infbench 40/229
+03:34:33 infbench 41/229
+03:34:36 infbench 42/229
+03:34:39 infbench 43/229
+03:34:41 infbench 44/229
+03:34:49 infbench 45/229
+03:34:52 infbench 46/229
+03:35:02 infbench 47/229
+03:35:05 infbench 48/229
+03:35:08 infbench 49/229
+03:35:11 infbench 50/229
+03:35:17 infbench 51/229
+03:35:20 infbench 52/229
+03:35:23 infbench 53/229
+03:35:26 infbench 54/229
+03:35:33 infbench 55/229
+03:35:36 infbench 56/229
+03:35:39 infbench 57/229
+03:35:42 infbench 58/229
+03:35:48 infbench 59/229
+03:35:51 infbench 60/229
+03:35:54 infbench 61/229
+03:35:57 infbench 62/229
+03:36:08 infbench 63/229
+03:36:11 infbench 64/229
+03:36:15 infbench 65/229
+03:36:18 infbench 66/229
+03:36:23 infbench 67/229
+03:36:26 infbench 68/229
+03:36:29 infbench 69/229
+03:36:32 infbench 70/229
+03:36:37 infbench 71/229
+03:36:40 infbench 72/229
+03:36:43 infbench 73/229
+03:36:46 infbench 74/229
+03:36:55 infbench 75/229
+03:36:58 infbench 76/229
+03:37:01 infbench 77/229
+03:37:04 infbench 78/229
+03:37:17 infbench 79/229
+03:37:21 infbench 80/229
+03:37:24 infbench 81/229
+03:37:28 infbench 82/229
+03:37:34 infbench 83/229
+03:37:37 infbench 84/229
+03:37:40 infbench 85/229
+03:37:43 infbench 86/229
+03:37:51 infbench 87/229
+03:37:54 infbench 88/229
+03:37:57 infbench 89/229
+03:38:01 infbench 90/229
+03:38:11 infbench 91/229
+03:38:14 infbench 92/229
+03:38:17 infbench 93/229
+03:38:20 infbench 94/229
+03:38:29 infbench 95/229
+03:38:32 infbench 96/229
+03:38:35 infbench 97/229
+03:38:39 infbench 98/229
+03:38:45 infbench 99/229
+03:38:48 infbench 100/229
+03:38:51 infbench 101/229
+03:38:54 infbench 102/229
+03:38:59 infbench 103/229
+03:39:02 infbench 104/229
+03:39:05 infbench 105/229
+03:39:07 infbench 106/229
+03:39:23 infbench 107/229
+03:39:26 infbench 108/229
+03:39:29 infbench 109/229
+03:39:32 infbench 110/229
+03:39:39 infbench 111/229
+03:39:42 infbench 112/229
+03:39:45 infbench 113/229
+03:39:48 infbench 114/229
+03:39:56 infbench 115/229
+03:39:59 infbench 116/229
+03:40:02 infbench 117/229
+03:40:05 infbench 118/229
+03:40:15 infbench 119/229
+03:40:18 infbench 120/229
+03:40:21 infbench 121/229
+03:40:24 infbench 122/229
+03:40:32 infbench 123/229
+03:40:36 infbench 124/229
+03:40:39 infbench 125/229
+03:40:42 infbench 126/229
+03:40:47 infbench 127/229
+03:40:50 infbench 128/229
+03:40:53 infbench 129/229
+03:41:01 infbench 130/229
+03:41:05 infbench 131/229
+03:41:08 infbench 132/229
+03:41:11 infbench 133/229
+03:41:18 infbench 134/229
+03:41:21 infbench 135/229
+03:41:24 infbench 136/229
+03:41:27 infbench 137/229
+03:41:33 infbench 138/229
+03:41:35 infbench 139/229
+03:41:38 infbench 140/229
+03:41:41 infbench 141/229
+03:41:47 infbench 142/229
+03:41:50 infbench 143/229
+03:41:54 infbench 144/229
+03:41:57 infbench 145/229
+03:42:06 infbench 146/229
+03:42:09 infbench 147/229
+03:42:12 infbench 148/229
+03:42:15 infbench 149/229
+03:42:31 infbench 150/229
+03:42:34 infbench 151/229
+03:42:37 infbench 152/229
+03:42:41 infbench 153/229
+03:42:46 infbench 154/229
+03:42:48 infbench 155/229
+03:42:51 infbench 156/229
+03:42:54 infbench 157/229
+03:43:01 infbench 158/229
+03:43:04 infbench 159/229
+03:43:07 infbench 160/229
+03:43:10 infbench 161/229
+03:43:17 infbench 162/229
+03:43:20 infbench 163/229
+03:43:23 infbench 164/229
+03:43:26 infbench 165/229
+03:43:31 infbench 166/229
+03:43:34 infbench 167/229
+03:43:37 infbench 168/229
+03:43:41 infbench 169/229
+03:43:46 infbench 170/229
+03:43:49 infbench 171/229
+03:43:52 infbench 172/229
+03:43:55 infbench 173/229
+03:44:17 infbench 174/229
+03:44:21 infbench 175/229
+03:44:24 infbench 176/229
+03:44:28 infbench 177/229
+03:44:35 infbench 178/229
+03:44:38 infbench 179/229
+03:44:41 infbench 180/229
+03:44:45 infbench 181/229
+03:44:50 infbench 182/229
+03:44:53 infbench 183/229
+03:44:56 infbench 184/229
+03:44:59 infbench 185/229
+03:45:05 infbench 186/229
+03:45:08 infbench 187/229
+03:45:10 infbench 188/229
+03:45:13 infbench 189/229
+03:45:20 infbench 190/229
+03:45:23 infbench 191/229
+03:45:26 infbench 192/229
+03:45:30 infbench 193/229
+03:45:38 infbench 194/229
+03:45:41 infbench 195/229
+03:45:44 infbench 196/229
+03:45:47 infbench 197/229
+03:45:52 infbench 198/229
+03:45:54 infbench 199/229
+03:45:57 infbench 200/229
+03:46:00 infbench 201/229
+03:46:06 infbench 202/229
+03:46:09 infbench 203/229
+03:46:12 infbench 204/229
+03:46:15 infbench 205/229
+03:46:21 infbench 206/229
+03:46:24 infbench 207/229
+03:46:27 infbench 208/229
+03:46:30 infbench 209/229
+03:46:40 infbench 210/229
+03:46:43 infbench 211/229
+03:46:46 infbench 212/229
+03:46:49 infbench 213/229
+03:46:58 infbench 214/229
+03:47:01 infbench 215/229
+03:47:05 infbench 216/229
+03:47:08 infbench 217/229
+03:47:14 infbench 218/229
+03:47:17 infbench 219/229
+03:47:21 infbench 220/229
+03:47:24 infbench 221/229
+03:47:29 infbench 222/229
+03:47:32 infbench 223/229
+03:47:35 infbench 224/229
+03:47:38 infbench 225/229
+03:47:43 infbench 226/229
+03:47:46 infbench 227/229
+03:47:49 infbench 228/229
+03:47:52 infbench 229/229
+end 2026-12-28T03:47:53Z
