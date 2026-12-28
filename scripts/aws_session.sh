@@ -42,7 +42,8 @@ case "$DATA" in
   confirm_hybrid) OUT=results/confirm_hybrid; DONE_FILE=done ;;  # registered H18 (confirm_hybrid.py)
   baseline_absp) OUT=results/baseline_absp; DONE_FILE=done ;;  # post-hoc: original ABSP on the novels (baseline_absp.py)
   h19_mistral) OUT=results/h19_mistral; DONE_FILE=done ;;  # registered H19 (confirm_mistral_inf.py)
-  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle, explore_extra, confirm_hybrid, baseline_absp or h19_mistral"; exit 2 ;;
+  h20_absp_mistral) OUT=results/h20_absp_mistral; DONE_FILE=done ;;  # registered H20/H21 (confirm_absp_mistral.py)
+  *) echo "DATA must be pilot, confirm, p5_rollouts, p5_test, p6_prep, p6_test, p6b_prep, p6b_test, feas_q, feas_auc, mabsp, mabsp2, mabsp3, mabsp4, mabsp4dbg, mabsp5a, mabsp5b, mabsp5c, mabsp5dbg, explore_rr, explore_oracle, explore_extra, confirm_hybrid, baseline_absp, h19_mistral or h20_absp_mistral"; exit 2 ;;
 esac
 case "$STORAGE" in home|nvme) ;; *) echo "STORAGE must be home or nvme"; exit 2 ;; esac
 [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "TAG may only contain letters, digits, . _ -"; exit 2; }

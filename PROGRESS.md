@@ -473,3 +473,7 @@ See `MORNING_REPORT.md` for the results, open decisions and anything that could 
   stopped, type reset to g6e.xlarge, SSH rules at 5. 229 rows committed unread (b4a4a0d), then the registered report: **H19
   SUPPORTED**, market − BM25 +6.7 [+2.6, +11.0], p = 0.0003 (market 68.9%, BM25 62.2%). Scorecard 12 of 17 (macros); H19 row in
   tab_results; DRAFT_CHECK item 52. 125 tests pass; --check OK (639 numbers).
+- 28 Dec: registered H20/H21 (`plans/H20_ABSP_MISTRAL.md`, tag `h20-registered`, before any row): market vs the original ABSP with
+  the Mistral-Nemo decider, on DetectiveQA (H20, both arms new) and InfiniteBench (H21, ABSP arm new, market arm from H19). Holm over
+  the two. Approved by the user ("run any experiments you need but on aws"); cost cap USD 40 by the instance's shutdown timer.
+  Code `confirm_absp_mistral.py`, stage `h20_absp_mistral`, tests added.
