@@ -65,8 +65,8 @@ Let:
 6. **The second inequality:** scaling any LP-feasible y by θ = 1 − s/κ gives a solution that is feasible for the reduced capacities, because θB ≤ B − s and θK_c ≤ K_c − s. So LP*(B − s, K − s) ≥ θ · LP*(B, K) ≥ θ · OPT. ∎
 
 ## What this means for the method
-- Selection by the market is not a heuristic. With fractional sentences it is exactly optimal (P1), and with whole sentences it loses at most a factor of s/κ (P2).
-- In study 4, κ is the smaller of the budget (at least 2,000 words) and the chunk cap (200 words).
+- The fractional market is exactly optimal (P1). The implemented whole-sentence greedy heuristic has the conditional lower bound (1 − s/κ) · OPT when s < κ (P2). Both guarantees concern assigned relevance, not accuracy.
+- In study 4, κ is the smaller of the global budget and the smallest actual per-chunk capacity. A chunk with 400 words has a capacity of 200 words, but shorter chunks can have smaller caps. The non-vacuous condition holds in only 12% of InfiniteBench novels and 55% of DetectiveQA novels (post-hoc diagnostics; see `results/market_diagnostics/REPORT.md`).
   - The guarantee is strongest when chunks are large relative to the longest sentence.
   - Raising the cap or the chunk size tightens the bound.
 - **Measured gap** (post-hoc, descriptive; `python -m maraabsp.experiments.market_gap` → `results/market_gap/summary.json`): on study 3's 1,667 QuALITY test questions, at all three budgets, the market reaches on average 99.3% of the LP optimum (5th percentile 97.7%, minimum 80.9%). The LP optimum is an upper bound on OPT, so the market is at least this close to the true optimum.

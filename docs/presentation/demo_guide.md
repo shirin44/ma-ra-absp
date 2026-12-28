@@ -1,16 +1,16 @@
-# 5-minute demo guide
+# Demo guide: final MA-ABSP method
 
-The demo runs on this computer, without AWS, and never uses the H2 test cases. Before presenting, do a practice run while online:
-the first run may need to download models. After that, each run should take less than a minute.
-If `data/` is missing, first run `.venv/bin/python -m maraabsp.benchmark.build`.
+Run the deterministic demo from the repository root after installing the locked dependencies:
+```bash
+.venv/bin/python scripts/demo_market.py --budget 2000
+```
 
-| Time | What to do | What to say |
-|---|---|---|
-| 0:00 | Show Figure 1. | "The exemption makes this $750 claim valid. If compression drops it, the claim is wrongly denied." |
-| 0:45 | Run `.venv/bin/python scripts/demo.py --part 1` | "This replays saved 7B decisions on a benchmark case from the H1 re-test. A fixed rule chose the case, but the rule was written after the results were known." |
-| 1:15 | Point to the critical clauses, then the five decisions. | "ABSP keeps none of the exception. Restoring the base rule and the exception fixes the decision; two placebos do not. The oracle knows the right answer, so it is not a method. One case does not show how often this happens, or isolate the exception's effect." |
-| 2:30 | Run `.venv/bin/python scripts/demo.py --part 2` | "This runs the controller live on two development cases. It uses the 1.5B model, but the controller was trained with 7B outputs. It shows the steps, not a result." |
-| 3:30 | Point to the kept clauses, the utility, and STOP. | "In both cases, the best estimated benefit is less than the token cost. The controller stops, and the cost-sensitive rule escalates." |
-| 4:30 | Show Table 6. | "In the real H2 test, the controller met only one of three conditions, so H2 was not supported." |
+The demo downloads the pinned example data if necessary, reconstructs the sentence selection from stored Qwen2.5-3B bids, and checks the allocation against the saved study run. It displays the saved Qwen2.5-14B decisions rather than performing live inference.
 
-**Backup:** Part 1 doesn't run a decision model. If Part 2 won't run, show Part 1, then explain the controller using Figure 3.
+1. Show slide 15 (DetectiveQA question 142-h3; 66,847 words; 2,000-word budget).
+2. Explain chunk bids, BM25 sentence relevance, density, greedy allocation and the budget/cap checks.
+3. Show the selected source evidence and the saved decisions: market D (Victor Wang, correct), BM25 C, dense + reranker C, LongLLMLingua A, question only A.
+4. The quoted clue paragraph has 100% of its sentences retained by MA-ABSP and 0% by BM25. This is one paragraph, not overall clue recall; the market also kept the answer paragraph.
+5. Explain that the example was selected after experiments using a fixed rounding-safe rule. It illustrates the method, rather than representing the test distribution or isolating why the answer is correct.
+
+Optional live mode: `.venv/bin/python scripts/demo_market.py --live --max-chunks 40` uses smaller models and is illustrative only. Run the deterministic demo before recording to check dependencies and dataset availability.

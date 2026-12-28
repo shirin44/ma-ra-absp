@@ -2,25 +2,29 @@
 
 <!-- GENERATED from docs/presentation/templates/outline.md by scripts/build_presentation.py. Edit the template. -->
 
-One line of content and one visual per slide. Figures are in `assets/figures/`. Table numbers refer to `the paper`.
+The final twenty-slide IDM A3 deck: **Cut to the Clause: Question-Aware Multi-Agent Evidence Selection for Long-Document Decisions**. The deck is maintained in Canva. This outline mirrors its content and uses generated result macros.
 
-| # | Section | Content (one line) | Visual |
-|---|---|---|---|
-| 1 | Research Statement | After a policy is compressed, can a controller recover only the omitted evidence that matters? | Title only |
-| 2 | Introduction | A $750 emergency claim is valid, but is denied when compression drops the exemption. | Figure 1 (`fig_running_example`) |
-| 3 | Introduction | H1: compression causes errors that the right clause can fix. H2: a learned controller improves decisions. | None: show H1 and H2 as text |
-| 4 | Related Work | Earlier work covers compression, information loss, retrieval and abstention; we test recovery against decision loss and token cost. | None: list the four themes |
-| 5 | Methodology | At each step, the system either decides (approve, deny or escalate) or pays for more evidence. | Figure 2 (`fig_problem_formulation`) |
-| 6 | Methodology | Keep linked clauses together, then acquire evidence only if its estimated benefit exceeds its token cost. Agents were not built. | Figure 3 (`fig_method_overview`) |
-| 7 | Results | H1 supported (300 cases): the oracle fixes 64–66% of matched errors; other constraint clauses fix 26–29%. The oracle uses gold labels. | Figure 5 (`fig_h1_retest`) |
-| 8 | Results | One real benchmark case: ABSP drops the exception, and the request is wrongly denied. Run Part 1 of the demo here. | Table 5 |
-| 9 | Results | H2 not supported (404 cases): one of three conditions met. P2 − P1 loss at 50% coverage: -0.002 [-0.017, 0.010]. | Table 6 |
-| 10 | Results | P2 uses 451 more tokens than full context in view (a), and 173 more in view (b). View (b) was added after the re-test token table had been seen. | Figure 7 (`fig_frontier`) |
-| 11 | Evaluation & Discussion | Coverage matters: P2 decides only 21.3% of cases itself, and at 50% coverage full context has the lowest loss in Table 7. | Figure 6 (`fig_risk_coverage`) |
-| 12 | Evaluation & Discussion | Acquisition was rare (9.9% of cases): 95.8% of training examples showed no change in loss. This is consistent with the result, but not proof of the cause. | Table 8 |
-| 13 | Evaluation & Discussion | Limits: synthetic, short policies; the same H1 families as the pilot; missed prerequisites; a benchmark flaw in H1; criteria changes during the study. | Table 14 |
-| 14 | Conclusion | The right clause can matter, but in this test finding it did not clearly improve decisions and cost more tokens. | Figure 1 (`fig_running_example`) |
-| 15 | References | Cite the sources used on the slides. Keep the ABSP entry anonymous if required. | None: list the references |
+| Slide | Section | Content and evidence |
+|---|---|---|
+| 1 | Research statement | Title, group, course and supervisor. |
+| 2 | Project overview | ABSP drops decision-critical evidence; MA-ABSP selects source sentences within a shared word budget. |
+| 3 | Introduction | Illustrative emergency-medical-expense exception: $750 claim, $500 authorization threshold. |
+| 4 | Research questions | RQ1 compression errors; RQ2 question-aware bidding vs ABSP; RQ3 standard selectors; RQ4 gains over BM25 with another model family. Grouping is retrospective. |
+| 5 | Original method | DistilGPT2 attention scoring, question-independent word ranking and compression; useful for reuse across questions. |
+| 6 | RQ1 | H1: 300 synthetic policy cases; ABSP error rates 43.3%, 32.3%, 27.7%. Gold restoration repairs approximately two thirds of matched errors; diagnostic only. |
+| 7 | Related work | Compression, retrieval, multi-agent coordination, market allocation, knapsack and submodular optimization. |
+| 8 | Architecture | Agents submit one normalized YES/NO score per chunk; BM25 provides sentence relevance; greedy allocation under shared and chunk caps. |
+| 9 | Formal guarantees | Fractional optimum and conditional whole-sentence bound; mean 99.3% of fractional optimum on QuALITY. Relevance objective does not guarantee accuracy. |
+| 10 | Implementation and evaluation | Python pipeline, pinned data, registered plans and saved predictions; matched budgets and deciders. H17 changes both families; H19–H21 use Mistral decider with stored Qwen bids. See README for CPU test command. |
+| 11 | RQ2 | H4 +6.5 pp; H5 +9.4 pp critical clauses retained; Credit +3.6 pp; H8 +4.7 pp. H20/H21 on slide 13 complete the five supported RQ2 primary tests. |
+| 12 | RQ3 | QuALITY market 68.7% vs BM25 65.9% (H7 +2.8 pp); synthetic policies market 59.4% vs BM25 60.6%. Original-ABSP comparison in Study Two is secondary. |
+| 13 | RQ2 and RQ3 novels | Qwen market 78.2% InfiniteBench and 63.9% DetectiveQA. Original-ABSP Qwen gains +27.1 and +18.4 pp are post-hoc. Registered Mistral replications: H20 DetectiveQA +18.4 [+15.1, +21.8] pp; H21 InfiniteBench +32.0 [+26.5, +37.4] pp. Both supported (Holm); H21 reuses H19 market predictions. No reliable gain over dense reranking. Chain of Agents: +31.1 pp on 30 questions and +21.0 pp on 62 questions. |
+| 14 | RQ4 | H17 DetectiveQA +7.0 pp vs BM25 (Mistral + Phi); H19 InfiniteBench +6.7 pp vs BM25 (Mistral + stored Qwen). Both supported. |
+| 15 | Demo | Deterministic saved-run replay: `python scripts/demo_market.py`; DetectiveQA case `142-h3`, correct market answer D. The quoted clue paragraph is fully retained by the market and omitted by BM25. It also retains the answer paragraph. |
+| 16 | Accuracy and compute | Same long-context decider, full read 62.8% vs selected evidence 58.0%. Lower decider input does not guarantee lower total compute; cost proxy does not measure runtime. |
+| 17 | Repeat bidding | The tuned QuALITY trigger never fired (H9/H10 unsupported). Forced rebidding +0.3 pp; interval includes zero. Use one round. |
+| 18 | Mechanism | 14/19 primary hypotheses supported. H6, H9, H10, H15 and H18 unsupported. M1 -0.8, M2 -1.9, M3 -1.1 pp; no reliable differences. Earlier H2/H3/H3b reported separately. |
+| 19 | Conclusion | Compression errors; supported agent-bidding comparisons; H20/H21 confirm original-ABSP improvement with another decider; BM25 gains but not reliable dense-reranking superiority. Clearing added no reliable gain. |
+| 20 | References | Use the same references and order as the live report (named course bibliography). |
 
-**Demo:** run `.venv/bin/python scripts/demo.py --part 1` on slide 8. If there is time, run `--part 2` on slide 12. Part 2 is a demonstration with
-the 1.5B model, not a result. Do a practice run first, so the models are downloaded. See `demo_guide.md`.
+**Demo:** use `python scripts/demo_market.py` on slide 15. It reconstructs the allocation from saved bids and displays saved decisions. See `demo_guide.md`.

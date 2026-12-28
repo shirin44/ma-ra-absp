@@ -1,0 +1,838 @@
+% ============================================================================
+% MA-ABSP — REFERENCES
+%
+% 01. Core Method and Prompt Compression
+% 02. Safety, Information Loss and Policy Alignment
+% 03. Long-Context Reasoning and Evaluation Benchmarks
+% 04. Retrieval, Embeddings and Reranking
+% 05. Multi-Agent Coordination and Market Allocation
+% 06. Optimization and Decision Theory
+% 07. Abstention, Calibration and Earlier Controller
+% 08. Language Models and Implementation Resources
+% 09. Statistical Evaluation
+% ============================================================================
+
+
+% ============================================================================
+% 01. CORE METHOD AND PROMPT COMPRESSION
+% ============================================================================
+
+% Original ABSP method
+% Publication record confirmed in DBLP and the conference program.
+% Publisher record not directly accessible; DBLP name order retained.
+
+@inproceedings{absp2026,
+    author    = {Shujaa, Shirin and
+                 Dorleon, Ginel and
+                 Dang, Tran Tri},
+    title     = {{ABSP}: Attention-Based Semantic Preservation
+                 for Faithful Context Compression},
+    booktitle = {2026 ACM/IEEE Joint Conference on
+                 Digital Libraries (JCDL)},
+    year      = {2026},
+    pages     = {45:1--45:8},
+    doi       = {10.1145/3805696.3846019},
+    url       = {https://doi.org/10.1145/3805696.3846019}
+}
+
+% LLMLingua
+
+@inproceedings{jiang2023llmlingua,
+    author    = {Huiqiang Jiang and
+                 Qianhui Wu and
+                 Chin-Yew Lin and
+                 Yuqing Yang and
+                 Lili Qiu},
+    title     = {{LLMLingua}: Compressing Prompts for
+                 Accelerated Inference of Large Language Models},
+    booktitle = {Proceedings of the 2023 Conference on
+                 Empirical Methods in Natural Language Processing},
+    year      = {2023},
+    pages     = {13358--13376},
+    doi       = {10.18653/v1/2023.emnlp-main.825},
+    url       = {https://aclanthology.org/2023.emnlp-main.825/}
+}
+
+% LLMLingua-2
+
+@inproceedings{pan2024llmlingua2,
+    author    = {Zhuoshi Pan and
+                 Qianhui Wu and
+                 Huiqiang Jiang and
+                 Menglin Xia and
+                 Xufang Luo and
+                 Jue Zhang and
+                 Qingwei Lin and
+                 Victor R{\"u}hle and
+                 Yuqing Yang and
+                 Chin-Yew Lin and
+                 H. Vicky Zhao and
+                 Lili Qiu and
+                 Dongmei Zhang},
+    title     = {{LLMLingua-2}: Data Distillation for
+                 Efficient and Faithful Task-Agnostic
+                 Prompt Compression},
+    booktitle = {Findings of the Association for
+                 Computational Linguistics: ACL 2024},
+    year      = {2024},
+    pages     = {963--981},
+    doi       = {10.18653/v1/2024.findings-acl.57},
+    url       = {https://aclanthology.org/2024.findings-acl.57/}
+}
+
+% LongLLMLingua — Study 5 compression baseline
+
+@inproceedings{jiang2024longllmlingua,
+    author    = {Huiqiang Jiang and
+                 Qianhui Wu and
+                 Xufang Luo and
+                 Dongsheng Li and
+                 Chin-Yew Lin and
+                 Yuqing Yang and
+                 Lili Qiu},
+    title     = {{LongLLMLingua}: Accelerating and Enhancing
+                 {LLMs} in Long Context Scenarios via
+                 Prompt Compression},
+    booktitle = {Proceedings of the 62nd Annual Meeting
+                 of the Association for Computational
+                 Linguistics (Volume 1: Long Papers)},
+    publisher = {Association for Computational Linguistics},
+    address   = {Bangkok, Thailand},
+    year      = {2024},
+    pages     = {1658--1677},
+    doi       = {10.18653/v1/2024.acl-long.91},
+    url       = {https://aclanthology.org/2024.acl-long.91/}
+}
+
+% Attention-based context pruning
+
+@misc{fang2025attentionrag,
+    author       = {Yixiong Fang and
+                    Tianran Sun and
+                    Yuling Shi and
+                    Xiaodong Gu},
+    title        = {{AttentionRAG}: Attention-Guided
+                    Context Pruning in Retrieval-Augmented
+                    Generation},
+    year         = {2025},
+    howpublished = {arXiv:2503.10720},
+    url          = {https://arxiv.org/abs/2503.10720}
+}
+
+
+% ============================================================================
+% 02. SAFETY, INFORMATION LOSS AND POLICY ALIGNMENT
+% ============================================================================
+
+% Compression as an attack surface
+% Supplied publication metadata retained; publisher record not independently
+% verified.
+
+@inproceedings{liu2026compression,
+    author    = {Liu, Zesen and
+                 Zhang, Zhixiang and
+                 Xie, Yuchong and
+                 She, Dongdong},
+    title     = {When Compression Becomes an Attack Surface:
+                 Black-Box Attacks on Prompt-Compressed
+                 {LLM} Agents},
+    booktitle = {Proceedings of the IEEE/ACM International
+                 Conference on Automated Software
+                 Engineering (ASE)},
+    publisher = {Association for Computing Machinery},
+    year      = {2026},
+    doi       = {10.1145/3832783.3834394},
+    url       = {https://doi.org/10.1145/3832783.3834394}
+}
+
+% Risk-aware information bottleneck
+
+@article{cai2026ribguard,
+    author  = {Cai, Muen and
+               Shen, Yuan and
+               Luo, Xiong and
+               Hu, Jian},
+    title   = {{RIB-Guard}: A Risk-Aware Information
+               Bottleneck Defense for Black-Box
+               Large Language Models},
+    journal = {Entropy},
+    year    = {2026},
+    volume  = {28},
+    number  = {6},
+    pages   = {585},
+    doi     = {10.3390/e28060585},
+    url     = {https://doi.org/10.3390/e28060585}
+}
+
+% Information preservation in prompt compression
+
+@inproceedings{lajewska2025preservation,
+    author    = {{\L}ajewska, Weronika and
+                 Hardalov, Momchil and
+                 Aina, Laura and
+                 Anna John, Neha and
+                 Su, Hang and
+                 Marquez, Lluis},
+    title     = {Understanding and Improving Information
+                 Preservation in Prompt Compression
+                 for {LLM}s},
+    booktitle = {Findings of the Association for
+                 Computational Linguistics: EMNLP 2025},
+    publisher = {Association for Computational Linguistics},
+    address   = {Suzhou, China},
+    year      = {2025},
+    pages     = {17520--17541},
+    doi       = {10.18653/v1/2025.findings-emnlp.949},
+    url       = {https://aclanthology.org/2025.findings-emnlp.949/}
+}
+
+% Formal preservation of semantic commitments
+
+@misc{trukhina2026commitments,
+    author        = {Trukhina, Natalia and
+                     Vashkelis, Vadim},
+    title         = {Compress the Context, Keep the
+                     Commitments: A Formal Framework for
+                     Verifiable {LLM} Context Compression},
+    year          = {2026},
+    eprint        = {2605.17304},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.LG},
+    note          = {arXiv preprint arXiv:2605.17304},
+    doi           = {10.48550/arXiv.2605.17304},
+    url           = {https://arxiv.org/abs/2605.17304}
+}
+
+% Decision errors caused by information loss in summaries
+% Published EMNLP Industry Track version
+
+@inproceedings{lee2026summaries,
+    author    = {Lee, Hoyoung and
+                 Park, Suhwan and
+                 Lee, Seunghan and
+                 Seo, Jun and
+                 Lee, Jaehoon and
+                 Yoo, Sungdong and
+                 Kim, Minjae and
+                 Na, CheolWon and
+                 Wang, Zhangyang and
+                 Golkhou, Zach and
+                 Kim, Minkyu and
+                 Sabanis, Sotirios and
+                 Lopez-Lira, Alejandro and
+                 Mehta, Dhagash and
+                 Lee, Soonyoung and
+                 Choi, Chanyeol and
+                 Ahn, Wonbin and
+                 Lee, Yongjae},
+    title     = {When Summaries Distort Decisions:
+                 Information Fidelity in {LLM}-Compressed
+                 Financial Analysis},
+    booktitle = {Proceedings of the 2026 Conference on
+                 Empirical Methods in Natural Language
+                 Processing: Industry Track},
+    publisher = {Association for Computational Linguistics},
+    address   = {Budapest, Hungary},
+    year      = {2026},
+    pages     = {3870--3887},
+    doi       = {10.18653/2026.emnlp-industry.232},
+    url       = {https://aclanthology.org/2026.emnlp-industry.232/}
+}
+
+% Loss of side constraints during context compaction
+
+@article{wang2026compaction,
+    author  = {Wang, Zhiqi and
+               Zhang, Yichi and
+               Lee, Dongwon and
+               Baracaldo, Nathalie and
+               Yang, Yuchen},
+    title   = {Lost in Context Compaction:
+               When {LLM} Systems Drop Side Constraints},
+    journal = {arXiv preprint arXiv:2608.11242v2},
+    year    = {2026},
+    url     = {https://arxiv.org/abs/2608.11242v2}
+}
+
+% Organization-specific policy alignment
+
+@inproceedings{choi2026compass,
+    author    = {Choi, Dasol and
+                 Lee, DongGeon and
+                 Kartono, Brigitta Jesica and
+                 Berndt, Helena and
+                 Kwon, Taeyoun and
+                 Jang, Joonwon and
+                 Park, Haon and
+                 Yu, Hwanjo and
+                 Kahng, Minsuk},
+    title     = {{COMPASS}: A Framework for Evaluating
+                 Organization-Specific Policy Alignment
+                 in {LLM}s},
+    booktitle = {Proceedings of the 64th Annual Meeting
+                 of the Association for Computational
+                 Linguistics (Volume 1: Long Papers)},
+    publisher = {Association for Computational Linguistics},
+    address   = {San Diego, California, United States},
+    year      = {2026},
+    pages     = {46087--46133},
+    doi       = {10.18653/v1/2026.acl-long.2139},
+    url       = {https://aclanthology.org/2026.acl-long.2139/}
+}
+
+
+% ============================================================================
+% 03. LONG-CONTEXT REASONING AND EVALUATION BENCHMARKS
+% ============================================================================
+
+% Positional limitations of long-context language models
+
+@article{liu2024lost,
+    author  = {Nelson F. Liu and
+               Kevin Lin and
+               John Hewitt and
+               Ashwin Paranjape and
+               Michele Bevilacqua and
+               Fabio Petroni and
+               Percy Liang},
+    title   = {Lost in the Middle:
+               How Language Models Use Long Contexts},
+    journal = {Transactions of the Association for
+               Computational Linguistics},
+    year    = {2024},
+    volume  = {12},
+    pages   = {157--173},
+    doi     = {10.1162/tacl_a_00638},
+    url     = {https://aclanthology.org/2024.tacl-1.9/}
+}
+
+% QuALITY — Studies 1, 2 and 3
+
+@inproceedings{pang2022quality,
+    author    = {Richard Yuanzhe Pang and
+                 Alicia Parrish and
+                 Nitish Joshi and
+                 Nikita Nangia and
+                 Jason Phang and
+                 Angelica Chen and
+                 Vishakh Padmakumar and
+                 Johnny Ma and
+                 Jana Thompson and
+                 He He and
+                 Samuel R. Bowman},
+    title     = {{QuALITY}: Question Answering with
+                 Long Input Texts, Yes!},
+    booktitle = {Proceedings of the 2022 Conference of
+                 the North American Chapter of the
+                 Association for Computational Linguistics:
+                 Human Language Technologies},
+    publisher = {Association for Computational Linguistics},
+    address   = {Seattle, United States},
+    year      = {2022},
+    pages     = {5336--5358},
+    doi       = {10.18653/v1/2022.naacl-main.391},
+    url       = {https://aclanthology.org/2022.naacl-main.391/}
+}
+
+% InfiniteBench — Study 4
+
+@inproceedings{zhang2024infinitebench,
+    author    = {Zhang, Xinrong and
+                 Chen, Yingfa and
+                 Hu, Shengding and
+                 Xu, Zihang and
+                 Chen, Junhao and
+                 Hao, Moo and
+                 Han, Xu and
+                 Thai, Zhen and
+                 Wang, Shuo and
+                 Liu, Zhiyuan and
+                 Sun, Maosong},
+    title     = {{$\infty$Bench}: Extending Long Context
+                 Evaluation Beyond {100K} Tokens},
+    booktitle = {Proceedings of the 62nd Annual Meeting
+                 of the Association for Computational
+                 Linguistics (Volume 1: Long Papers)},
+    publisher = {Association for Computational Linguistics},
+    address   = {Bangkok, Thailand},
+    year      = {2024},
+    pages     = {15262--15277},
+    doi       = {10.18653/v1/2024.acl-long.814},
+    url       = {https://aclanthology.org/2024.acl-long.814/}
+}
+
+% DetectiveQA — Study 5
+
+@article{xu2024detectiveqa,
+    author  = {Xu, Zhe and
+               Ye, Jiasheng and
+               Liu, Xiangyang and
+               Sun, Tianxiang and
+               Liu, Xiaoran and
+               Guo, Qipeng and
+               Li, Linlin and
+               Liu, Qun and
+               Huang, Xuanjing and
+               Qiu, Xipeng},
+    title   = {{DetectiveQA}: Evaluating Long-Context
+               Reasoning on Detective Novels},
+    journal = {arXiv preprint arXiv:2409.02465},
+    year    = {2024},
+    url     = {https://arxiv.org/abs/2409.02465}
+}
+
+% Tool-agent-user interaction benchmark
+% Additional background reference
+
+@misc{yao2024taubench,
+    author       = {Shunyu Yao and
+                    Noah Shinn and
+                    Pedram Razavi and
+                    Karthik Narasimhan},
+    title        = {{$\tau$}-bench: A Benchmark for
+                    Tool-Agent-User Interaction in
+                    Real-World Domains},
+    year         = {2024},
+    howpublished = {arXiv:2406.12045},
+    url          = {https://arxiv.org/abs/2406.12045}
+}
+
+
+% ============================================================================
+% 04. RETRIEVAL, EMBEDDINGS AND RERANKING
+% ============================================================================
+
+% BM25 — primary lexical retrieval baseline
+
+@article{robertson2009bm25,
+    author  = {Robertson, Stephen and
+               Zaragoza, Hugo},
+    title   = {The Probabilistic Relevance Framework:
+               {BM25} and Beyond},
+    journal = {Foundations and Trends in
+               Information Retrieval},
+    year    = {2009},
+    volume  = {3},
+    number  = {4},
+    pages   = {333--389},
+    doi     = {10.1561/1500000019}
+}
+
+% Retrieval-augmented generation
+
+@inproceedings{lewis2020rag,
+    author    = {Patrick Lewis and
+                 Ethan Perez and
+                 Aleksandra Piktus and
+                 Fabio Petroni and
+                 Vladimir Karpukhin and
+                 Naman Goyal and
+                 Heinrich K{\"u}ttler and
+                 Mike Lewis and
+                 Yih, Wen-tau and
+                 Tim Rockt{\"a}schel and
+                 Sebastian Riedel and
+                 Douwe Kiela},
+    title     = {Retrieval-Augmented Generation for
+                 Knowledge-Intensive {NLP} Tasks},
+    booktitle = {Advances in Neural Information
+                 Processing Systems},
+    year      = {2020},
+    url       = {https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
+}
+
+% BGE embeddings — published SIGIR version
+
+@inproceedings{xiao2024cpack,
+    author    = {Xiao, Shitao and
+                 Liu, Zheng and
+                 Zhang, Peitian and
+                 Muennighoff, Niklas and
+                 Lian, Defu and
+                 Nie, Jian-Yun},
+    title     = {{C-Pack}: Packed Resources For
+                 General Chinese Embeddings},
+    booktitle = {Proceedings of the 47th International
+                 ACM SIGIR Conference on Research and
+                 Development in Information Retrieval},
+    publisher = {Association for Computing Machinery},
+    year      = {2024},
+    pages     = {641--649},
+    doi       = {10.1145/3626772.3657878},
+    url       = {https://doi.org/10.1145/3626772.3657878}
+}
+
+% Sentence embeddings
+
+@inproceedings{reimers2019sentence,
+    author    = {Nils Reimers and
+                 Iryna Gurevych},
+    title     = {{Sentence-BERT}: Sentence Embeddings
+                 using Siamese {BERT}-Networks},
+    booktitle = {Proceedings of the 2019 Conference on
+                 Empirical Methods in Natural Language
+                 Processing and the 9th International
+                 Joint Conference on Natural Language
+                 Processing},
+    year      = {2019},
+    url       = {https://aclanthology.org/D19-1410/}
+}
+
+% Exact dense retriever used in Studies 4 and 5
+
+@misc{bge_base_en_v15_modelcard,
+    author       = {{Beijing Academy of Artificial Intelligence}},
+    title        = {{bge-base-en-v1.5}},
+    howpublished = {Hugging Face model card},
+    url          = {https://huggingface.co/BAAI/bge-base-en-v1.5}
+}
+
+% Cross-encoder reranker used in Study 5
+
+@misc{bge2024reranker,
+    author       = {{Beijing Academy of Artificial Intelligence}},
+    title        = {{BGE-Reranker-v2-M3}},
+    year         = {2024},
+    howpublished = {Hugging Face model repository},
+    url          = {https://huggingface.co/BAAI/bge-reranker-v2-m3}
+}
+
+% Active RAG — additional background
+
+@inproceedings{jiang2023active,
+    author    = {Zhengbao Jiang and
+                 Frank F. Xu and
+                 Luyu Gao and
+                 Zhiqing Sun and
+                 Qian Liu and
+                 Jane Dwivedi-Yu and
+                 Yiming Yang and
+                 Jamie Callan and
+                 Graham Neubig},
+    title     = {Active Retrieval Augmented Generation},
+    booktitle = {Proceedings of the 2023 Conference on
+                 Empirical Methods in Natural Language
+                 Processing},
+    publisher = {Association for Computational Linguistics},
+    address   = {Singapore},
+    year      = {2023},
+    pages     = {7969--7992},
+    doi       = {10.18653/v1/2023.emnlp-main.495},
+    url       = {https://aclanthology.org/2023.emnlp-main.495/}
+}
+
+% Adaptive-RAG — additional background
+
+@inproceedings{jeong2024adaptive,
+    author    = {Soyeong Jeong and
+                 Jinheon Baek and
+                 Sukmin Cho and
+                 Sung Ju Hwang and
+                 Jong Park},
+    title     = {{Adaptive-RAG}: Learning to Adapt
+                 Retrieval-Augmented Large Language
+                 Models through Question Complexity},
+    booktitle = {Proceedings of the 2024 Conference of
+                 the North American Chapter of the
+                 Association for Computational Linguistics:
+                 Human Language Technologies
+                 (Volume 1: Long Papers)},
+    publisher = {Association for Computational Linguistics},
+    address   = {Mexico City, Mexico},
+    year      = {2024},
+    pages     = {7036--7050},
+    doi       = {10.18653/v1/2024.naacl-long.389},
+    url       = {https://aclanthology.org/2024.naacl-long.389/}
+}
+
+% Self-RAG — additional background
+
+@inproceedings{asai2023selfrag,
+    author    = {Akari Asai and
+                 Zeqi Wu and
+                 Yizhong Wang and
+                 Avirup Sil and
+                 Hannaneh Hajishirzi},
+    title     = {{Self-RAG}: Learning to Retrieve,
+                 Generate, and Critique through
+                 Self-Reflection},
+    booktitle = {International Conference on
+                 Learning Representations},
+    year      = {2024},
+    url       = {https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html}
+}
+
+
+% ============================================================================
+% 05. MULTI-AGENT COORDINATION AND MARKET ALLOCATION
+% ============================================================================
+
+% Chain of Agents — multi-agent baseline
+
+@inproceedings{zhang2024chain,
+    author    = {Zhang, Yusen and
+                 Sun, Ruoxi and
+                 Chen, Yanfei and
+                 Pfister, Tomas and
+                 Zhang, Rui and
+                 Arik, Sercan O.},
+    title     = {Chain of Agents: Large Language Models
+                 Collaborating on Long-Context Tasks},
+    booktitle = {Advances in Neural Information
+                 Processing Systems},
+    year      = {2024},
+    volume    = {37},
+    url       = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/ee71a4b14ec26710b39ee6be113d7750-Abstract.html}
+}
+
+% Contract Net Protocol — distributed bidding
+
+@article{smith1980contract,
+    author  = {Reid G. Smith},
+    title   = {The Contract Net Protocol:
+               High-Level Communication and Control
+               in a Distributed Problem Solver},
+    journal = {IEEE Transactions on Computers},
+    year    = {1980},
+    volume  = {C-29},
+    number  = {12},
+    pages   = {1104--1113},
+    doi     = {10.1109/TC.1980.1675516}
+}
+
+% Market-oriented programming
+
+@article{wellman1993market,
+    author  = {Michael P. Wellman},
+    title   = {A Market-Oriented Programming Environment
+               and its Application to Distributed
+               Multicommodity Flow Problems},
+    journal = {Journal of Artificial Intelligence Research},
+    year    = {1993},
+    volume  = {1},
+    pages   = {1--23},
+    doi     = {10.1613/JAIR.2}
+}
+
+
+% ============================================================================
+% 06. OPTIMIZATION AND DECISION THEORY
+% ============================================================================
+
+% Knapsack optimization — whole-sentence allocation
+
+@book{kellerer2004knapsack,
+    author    = {Kellerer, Hans and
+                 Pferschy, Ulrich and
+                 Pisinger, David},
+    title     = {Knapsack Problems},
+    publisher = {Springer},
+    address   = {Berlin},
+    year      = {2004},
+    doi       = {10.1007/978-3-540-24777-7}
+}
+
+% Polymatroid optimization — Proposition 1
+
+@incollection{edmonds1970submodular,
+    author    = {Edmonds, Jack},
+    title     = {Submodular Functions, Matroids,
+                 and Certain Polyhedra},
+    booktitle = {Combinatorial Structures and
+                 Their Applications},
+    year      = {1970},
+    pages     = {69--87}
+}
+
+% Value-of-information theory
+
+@article{howard1966information,
+    author  = {Howard, Ronald A.},
+    title   = {Information Value Theory},
+    journal = {IEEE Transactions on Systems Science
+               and Cybernetics},
+    year    = {1966},
+    volume  = {2},
+    number  = {1},
+    pages   = {22--26}
+}
+
+% Decision-making with a reject option
+
+@article{chow1970optimum,
+    author  = {Chow, C. K.},
+    title   = {On Optimum Recognition Error
+               and Reject Tradeoff},
+    journal = {IEEE Transactions on Information Theory},
+    year    = {1970},
+    volume  = {16},
+    number  = {1},
+    pages   = {41--46}
+}
+
+
+% ============================================================================
+% 07. ABSTENTION, CALIBRATION AND EARLIER CONTROLLER
+% ============================================================================
+
+% Foundations of selective classification
+
+@article{elyaniv2010foundations,
+    author  = {Ran El-Yaniv and
+               Yair Wiener},
+    title   = {On the Foundations of Noise-free
+               Selective Classification},
+    journal = {Journal of Machine Learning Research},
+    year    = {2010},
+    url     = {https://jmlr.csail.mit.edu/papers/v11/el-yaniv10a.html}
+}
+
+% Selective classification for neural networks
+
+@inproceedings{geifman2017selective,
+    author    = {Yonatan Geifman and
+                 Ran El-Yaniv},
+    title     = {Selective Classification for
+                 Deep Neural Networks},
+    booktitle = {Advances in Neural Information
+                 Processing Systems},
+    year      = {2017},
+    url       = {https://papers.neurips.cc/paper/2017/file/4a8423d5e91fda00bb7e46540e2b0cf1-Paper.pdf}
+}
+
+% Abstention in language models
+
+@article{wen2024know,
+    author  = {Bingbing Wen and
+               Jihan Yao and
+               Shangbin Feng and
+               Chenjun Xu and
+               Yulia Tsvetkov and
+               Bill Howe and
+               Lucy Lu Wang},
+    title   = {Know Your Limits:
+               A Survey of Abstention in
+               Large Language Models},
+    journal = {Transactions of the Association
+               for Computational Linguistics},
+    year    = {2025},
+    url     = {https://aclanthology.org/2025.tacl-1.26/}
+}
+
+% Temperature scaling and model calibration
+
+@inproceedings{guo2017calibration,
+    author    = {Chuan Guo and
+                 Geoff Pleiss and
+                 Yu Sun and
+                 Kilian Q. Weinberger},
+    title     = {On Calibration of Modern Neural Networks},
+    booktitle = {Proceedings of the 34th International
+                 Conference on Machine Learning},
+    year      = {2017},
+    url       = {https://proceedings.mlr.press/v70/guo17a.html}
+}
+
+% LightGBM — earlier learned acquisition controller
+
+@inproceedings{ke2017lightgbm,
+    author    = {Guolin Ke and
+                 Qi Meng and
+                 Thomas Finley and
+                 Taifeng Wang and
+                 Wei Chen and
+                 Weidong Ma and
+                 Qiwei Ye and
+                 Tie-Yan Liu},
+    title     = {{LightGBM}: A Highly Efficient Gradient
+                 Boosting Decision Tree},
+    booktitle = {Advances in Neural Information
+                 Processing Systems},
+    year      = {2017},
+    url       = {https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+}
+
+
+% ============================================================================
+% 08. LANGUAGE MODELS AND IMPLEMENTATION RESOURCES
+% ============================================================================
+
+% Qwen2.5 — main language-model family
+
+@misc{qwen2024technical,
+    author       = {{Qwen Team}},
+    title        = {{Qwen2.5} Technical Report},
+    year         = {2024},
+    howpublished = {arXiv:2412.15115},
+    url          = {https://arxiv.org/abs/2412.15115}
+}
+
+% Qwen2.5-7B-Instruct model card
+
+@misc{qwen25_7b_instruct_modelcard,
+    author       = {{Qwen Team}},
+    title        = {{Qwen2.5-7B-Instruct}},
+    year         = {2024},
+    howpublished = {Hugging Face model card},
+    url          = {https://huggingface.co/Qwen/Qwen2.5-7B-Instruct}
+}
+
+% DistilGPT2 — ABSP attention-scoring proxy
+
+@misc{distilgpt2_modelcard,
+    author       = {{Hugging Face}},
+    title        = {{DistilGPT2}},
+    howpublished = {Hugging Face model card},
+    url          = {https://huggingface.co/distilbert/distilgpt2}
+}
+
+% Original GPT-2 technical report
+
+@techreport{radford2019gpt2,
+    author      = {Radford, Alec and
+                   Wu, Jeffrey and
+                   Child, Rewon and
+                   Luan, David and
+                   Amodei, Dario and
+                   Sutskever, Ilya},
+    title       = {Language Models Are Unsupervised
+                   Multitask Learners},
+    institution = {OpenAI},
+    year        = {2019},
+    url         = {https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}
+}
+
+% MiniLM — earlier evidence-recovery experiments
+
+@misc{minilm_l6_v2_modelcard,
+    author       = {{Sentence Transformers}},
+    title        = {{all-MiniLM-L6-v2}},
+    howpublished = {Hugging Face model card},
+    url          = {https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}
+}
+
+
+% ============================================================================
+% 09. STATISTICAL EVALUATION
+% ============================================================================
+
+% Cluster bootstrap confidence intervals
+
+@article{field2007clusterbootstrap,
+    author  = {Field, C. A. and
+               Welsh, A. H.},
+    title   = {Bootstrapping Clustered Data},
+    journal = {Journal of the Royal Statistical Society:
+               Series B (Statistical Methodology)},
+    year    = {2007},
+    volume  = {69},
+    number  = {3},
+    pages   = {369--390},
+    doi     = {10.1111/j.1467-9868.2007.00593.x},
+    url     = {https://doi.org/10.1111/j.1467-9868.2007.00593.x}
+}
+
+
+% ============================================================================
+% END OF REFERENCES
+% ============================================================================ 

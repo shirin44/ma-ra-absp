@@ -7,7 +7,7 @@ import re
 import sys
 
 D = pathlib.Path("docs/presentation")
-ALLOWED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",   # slide, figure and table numbers; H1, H2, P1, P2
+ALLOWED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",   # slide, figure and table numbers; H1, H2, P1, P2
            "50",                  # matched coverage (%)
            "0.2", "0.4", "0.6",   # retention ratios
            "750", "500",          # the illustrative example
@@ -25,7 +25,7 @@ def main():
         names = set(re.findall(r"\{\{(\w+)\}\}", s))
         problems += [f"{t}: unknown number {x}" for x in sorted(names - set(n))]
         if names <= set(n):
-            text = re.sub(r"\{\{(\w+)\}\}", lambda m: n[m[1]]["text"].replace("{,}", ","), s)
+            text = re.sub(r"\{\{(\w+)\}\}", lambda m: re.sub(r"\\ensuremath\{([^{}]*)\}", r"\1", n[m[1]]["text"].replace("{,}", ",")), s)
             out = D / t.name
             if check and (not out.exists() or out.read_text() != text):
                 problems.append(f"{out} is out of date")

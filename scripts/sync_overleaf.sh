@@ -56,5 +56,9 @@ if [ -f results/clue_strata/REPORT.md ]; then cp results/clue_strata/REPORT.md "
 if [ -f results/baseline_absp/REPORT.md ]; then cp results/baseline_absp/REPORT.md "$DEST/reports/baseline_absp_report.md"; fi
 if [ -f results/market_diagnostics/REPORT.md ]; then cp results/market_diagnostics/REPORT.md "$DEST/reports/market_diagnostics_report.md"; fi
 if [ -f results/paper5/example_s5.md ]; then cp results/paper5/example_s5.md "$DEST/reports/example_s5.md"; fi
-cp assets/references.bib "$DEST/references.bib"
+if [ -f assets/references_named.bib ]; then
+  cp assets/references_named.bib "$DEST/references.bib"
+else
+  cp assets/references.bib "$DEST/references.bib"
+fi
 echo "synced to $DEST: $(ls "$DEST/figures" | wc -l | tr -d ' ') figures (PDF), $(ls "$DEST/tables" | wc -l | tr -d ' ') tables"

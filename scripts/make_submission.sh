@@ -13,7 +13,7 @@ OUT=${1:-../ma-ra-absp-submission}
 mkdir -p "$OUT"
 git archive HEAD | tar -x -C "$OUT"
 [ -s .identity_patterns ] || { echo "Missing .identity_patterns (untracked, one name per line)"; exit 2; }
-rm -f "$OUT/MORNING_REPORT.md" "$OUT/scripts/make_submission.sh"   # working notes; this script contains the patterns
+rm -f "$OUT/MORNING_REPORT.md" "$OUT/scripts/make_submission.sh" "$OUT/assets/references_named.bib"   # working notes; this script contains the patterns
 find "$OUT" -type f \( -name '*.md' -o -name '*.sh' -o -name '*.py' -o -name '*.tex' -o -name '*.yaml' -o -name '*.json' -o -name '*.jsonl' -o -name '*.log' -o -name '*.txt' -o -name '*.csv' \) -print0 |
   xargs -0 perl -pi -e '
     s/\bi-0[0-9a-f]{8,17}\b/INSTANCE_ID/g;

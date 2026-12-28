@@ -1,12 +1,12 @@
 # MA-RA-ABSP
 
-Experimental code for the COSC3009 (Intelligent Decision Making) A3 report "Cut to the Clause: A Multi-Agent Evidence Market for
+Experimental code for the COSC3009 (Intelligent Decision Making) A3 report "Cut to the Clause: Question-Aware Multi-Agent Evidence Selection for
 Long-Document Decisions". For status, decisions and known problems, see [PROGRESS.md](PROGRESS.md).
 
 The project has two parts:
 1. **Compression changes decisions (H1, final):** on a synthetic policy benchmark, ABSP compression causes wrong decisions, and
    restoring the critical clauses fixes most of them (`PREREGISTRATION.md`, Phase 5 and 6 plans).
-2. **MA-ABSP, the proposed method:** agents each read one 400-word chunk and bid on its sentences; a clearing rule buys whole
+2. **MA-ABSP, the proposed method:** agents each read one sentence-aligned chunk of approximately 400 words and submit one scalar relevance bid; a clearing rule buys whole
    sentences under a word budget, with a cap per agent, so no agent reads the whole document. Tested in five pre-registered
    studies (`plans/MA_ABSP_STUDY*.md`) and three registered checks (`plans/HYBRID_CONFIRM.md`, H18; `plans/H19_MISTRAL_INFBENCH.md`, H19; `plans/H20_ABSP_MISTRAL.md`, H20 and H21); all are final. The theory is in
    `docs/theory_sentence_market.md`. Registered primary hypotheses supported: 14 of 19 (H1, H4–H21; H2, H3 and H3b tested earlier
@@ -125,7 +125,7 @@ Other analyses (post-hoc and descriptive, not pre-registered):
 
 Then refresh the paper assets and copy them to Overleaf:
 ```bash
-.venv/bin/python -m maraabsp.experiments.paper_assets   # numbers.json/.tex and tables for studies 1 to 5 and H18
+.venv/bin/python -m maraabsp.experiments.paper_assets   # numbers.json/.tex and tables for studies 1 to 5 and H18–H21
 bash scripts/sync_overleaf.sh [--regen]                 # 6 figures, 8 tables, reports, references.bib -> ../overleaf/
 ```
 
@@ -135,10 +135,10 @@ bash scripts/sync_overleaf.sh [--regen]                 # 6 figures, 8 tables, r
 |---|---|
 | Fill or check the numbers in the slide outline and overview | `.venv/bin/python scripts/build_presentation.py [--check]` |
 | Recompute the structural diagnostics (no decision model) | `.venv/bin/python -m maraabsp.experiments.phase5_diagnostics` |
-| Local demo (see `docs/presentation/demo_guide.md`) | `.venv/bin/python scripts/demo.py [--part 1 or 2]` |
+| Final MA-ABSP demo (see `docs/presentation/demo_guide.md`) | `.venv/bin/python scripts/demo_market.py [--budget 2000\|4000\|8000]` |
 | Anonymous submission copy (no git history; AWS details and working notes removed; fails if an identifying string remains) | `bash scripts/make_submission.sh` |
 
-Result numbers come from `assets/generated/` (numbers.json, numbers.tex, tab_*.tex); never type them by hand. The paper itself is written outside this repo.
+Result numbers come from `assets/generated/` (numbers.json, numbers.tex, tab_*.tex); never type them by hand. The paper itself is written outside this repo. The 20-slide Canva deck is maintained outside this repo; `docs/presentation/` mirrors its final content. `assets/references_named.bib` matches the non-anonymous Overleaf course report; `assets/references.bib` is the complete anonymized-reference variant for anonymous exports.
 
 ## Running on AWS
 
