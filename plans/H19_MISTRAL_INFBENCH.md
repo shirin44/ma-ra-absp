@@ -34,3 +34,10 @@ H19 asks whether the InfiniteBench gain over lexical retrieval also holds when t
 - **Stopping rules:** the run stops if the cost cap (USD 5) would be exceeded. A technical failure (for example an out-of-memory
   error) may be fixed and the run resumed. Rows already written are kept unchanged, and any fix is documented here, with a timestamp,
   before the report.
+
+## Note added after the run (28 Dec 2026; not part of the registration)
+The USD 5 stopping rule above was not met. On 23 Dec, before the run that produced the rows, the user lifted the cost limit ("idc
+about cost") when no g6e.xlarge capacity was available, and the run used g6e.16xlarge. This was not recorded here before the run.
+The run cost about USD 6.09, plus about USD 0.9 for an aborted start with no job (`results/logs/aws_sessions.log`). The deviation
+concerned cost only: all 229 planned questions were evaluated, the hypothesis, data and analysis are as registered, and the rows
+were committed before analysis (b4a4a0d).
