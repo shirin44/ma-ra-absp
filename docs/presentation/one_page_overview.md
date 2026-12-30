@@ -11,7 +11,7 @@
 | Question | Main result |
 |---|---|
 | RQ1: compression errors | On 300 synthetic policies, ABSP changed correct decisions into errors in 43.3%, 32.3%, 27.7% at the three retention ratios. Restoring omitted critical clauses repairs about two thirds of matched errors (diagnostic oracle only). |
-| RQ2: agent bidding vs ABSP | QuALITY H4 +6.5 pp; critical clauses H5 +9.4 pp; Credit +3.6 pp; H8 +4.7 pp. Qwen novel comparisons are post-hoc (InfiniteBench +27.1, DetectiveQA +18.4 pp). Registered Mistral replications H20 DetectiveQA +18.4 [+15.1, +21.8], H21 InfiniteBench +32.0 [+26.5, +37.4] pp, both supported. H21 reuses H19 market predictions as pre-specified. |
+| RQ2: multi-agent selection vs ABSP | QuALITY H4 +6.5 pp; critical clauses H5 +9.4 pp; Credit +3.6 pp; H8 +4.7 pp. Qwen novel comparisons are post-hoc (InfiniteBench +27.1, DetectiveQA +18.4 pp). Registered Mistral replications H20 DetectiveQA +18.4 [+15.1, +21.8], H21 InfiniteBench +32.0 [+26.5, +37.4] pp, both supported. H21 reuses H19 market predictions as pre-specified. |
 | RQ3: standard selectors | Gains over BM25: QuALITY +2.8, InfiniteBench +6.6, DetectiveQA +6.2 pp. No reliable superiority over dense reranking; hybrid H18 +0.7 [-2.5, +3.8] pp unsupported. |
 | RQ4: model family | H17 DetectiveQA +7.0 pp and H19 InfiniteBench +6.7 pp over BM25. H17 changes both families; H19–H21 use Qwen bids with Mistral decider. |
 
